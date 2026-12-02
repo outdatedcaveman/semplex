@@ -97,5 +97,9 @@ Run in parallel by Gemini from the Spike 10c state; renumbered at the merge (ori
 ├ 84  head of the observable module (irreversible case)                  frozen: H84.1 neither; H84.2 held; H84.3 vacuous; output-generator lead (exploratory)
 ├ 85  LM whole number spectrum                                           frozen: H85.1 held (marginal); H85.2 held
 ├ 86  growth-rate race (mechanism of C43)                               frozen: H86.3 held; H86.1, H86.2 neither; H86.4 no verdict; H86.5, H86.6 broken
-└ 87  generator principle (C45′), fresh automata + readout control      frozen: H87.1, H87.2, H87.4, H87.5 held; H87.3 broken (readout effect)
+├ 87  generator principle (C45′), fresh automata + readout control      frozen: H87.1, H87.2, H87.4, H87.5 held; H87.3 broken (readout effect)
+├ 88–98 Gemini Master Principle round (see claims/PROPOSED_TRIAGE_2026-11-25.md)  triaged: classes A–D
+├ 99  two-sided Gramian W_c+W_o with stay letter (Gemini)                frozen: no verdict (6/312 separable)
+├ 100 W_c+W_o on NO_id DFAs; D1 adds W_c, state identity               frozen: no verdict (13/200 separable; P224)
+└ 101 BASIN SWITCH → A2: graded consensus on six real datasets           frozen: H101.1-3 held (4/6 beat kernel; P225)
 ```

@@ -18,14 +18,14 @@
   "pillar": "Theory",
   "serves": "E1",
   "title": "Real data: the theory currently fails there",
-  "status": "OPEN",
+  "status": "CLOSED",
   "leverage": "HIGH",
-  "have": "Pre-registered test on four real datasets (Spike 45): the Occam pull holds only on Wine (0.74); it is broken on Breast Cancer (0.29) and Diabetes (0.45). The kernel predicts the net better than Occam on 3 of 4, and beats the trained net on 3 of 4. Spike 46: the simpler-circuit predictor beats the kernel on Wine only.",
-  "missing": "A version of the theory that predicts trained nets on noisy real tasks better than the kernel does.",
+  "have": "Pre-registered test on four real datasets (Spike 45): the Occam pull holds only on Wine (0.74); it is broken on Breast Cancer (0.29) and Diabetes (0.45). The kernel predicts the net better than Occam on 3 of 4, and beats the trained net on 3 of 4. Spike 46: the simpler-circuit predictor beats the kernel on Wine only. Spike 101: with the graded consensus of 20 sampled minimum circuits (C23) instead of a 3-circuit vote, the circuit majority predicts trained nets better than the kernel on 4 of 6 real datasets (Wine, Digits, credit-g, Pima; the closing test, met narrowly) and seeds split where circuits split (rho 0.62-0.85). Still kernel-like: Breast Cancer, Diabetes. Exploratory: the nets themselves are less accurate than the kernel on 4 of 6.",
+  "missing": "Why Breast Cancer and Diabetes stay kernel-like; a replication on fresh splits and seeds; real data beyond 6-bit binarised cells. Note that nets generalise worse than the kernel on most of these tasks (an E1 question, not A2).",
   "closes_when": "Pre-registered on the same four datasets plus two new ones: a stated predictor agrees with trained nets more than the kernel does in at least 4 of 6.",
-  "next": "Blocked on A8: no predictor yet beats the kernel on these datasets",
+  "next": "Replicate Spike 101 on fresh splits/seeds and at 8 bits; test whether the kernel-like datasets are the ones with the most label-noisy majority cells (link to A8).",
   "blocked_by": "",
-  "claims": "P155 P156"
+  "claims": "P155 P156 P225"
  },
  {
   "id": "A8",
@@ -62,7 +62,7 @@
   "title": "One predictor for the net's held-out outputs",
   "status": "PARTIAL",
   "leverage": "MEDIUM",
-  "have": "Graded consensus (Spike 50): the majority of minimum circuits agrees with a single net on 0.91–0.93 of held-out inputs (kernel 0.85–0.88), and the share of circuits per value tracks the share of seeds (ρ 0.76–0.79). Seeds themselves split on 15–18% of runs where circuits split evenly.",
+  "have": "Graded consensus (Spike 50): the majority of minimum circuits agrees with a single net on 0.91–0.93 of held-out inputs (kernel 0.85–0.88), and the share of circuits per value tracks the share of seeds (ρ 0.76–0.79). Seeds themselves split on 15–18% of runs where circuits split evenly. Spike 101: the seed-circuit correspondence holds on six real datasets (rho 0.62-0.85).",
   "missing": "The 0.93 bar is met in one of three cells. Because seeds disagree on split inputs, the right target is the seed distribution q(x), not one net.",
   "closes_when": "Pre-registered: p̂ predicts q(x) with mean absolute error ≤ 0.10 over held-out inputs at n = 8 and 10, beating every kernel-based predictor of q.",
   "next": "Report C23's circuit share p(x) under three counting rules (weight vectors, circuits up to symmetry, distinct completions); the census in arXiv:2611.17583 shows outcome shares can change with the counting rule",

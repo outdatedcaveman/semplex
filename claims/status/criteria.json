@@ -4,10 +4,10 @@
   "name": "Predicts",
   "test": "On tasks outside the class it was fitted on, including real data, the theory predicts held-out behaviour better than the kernel baseline, in a pre-registered test.",
   "gaps": 6,
-  "OPEN": 1,
+  "OPEN": 0,
   "PARTIAL": 4,
-  "CLOSED": 1,
-  "progress_pct": 50
+  "CLOSED": 2,
+  "progress_pct": 67
  },
  {
   "id": "E2",

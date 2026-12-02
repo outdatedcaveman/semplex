@@ -458,5 +458,15 @@
   "learned": "Deviation D1 (before run): the v1 selection separated W_c+W_o from W_o by letting W_c dominate, which pushed it towards W_c alone (cos 0.85) and the centred state identity P_perp (cos 0.86). With both added as competitors, 13 of 200 search trials qualify (v1: 89). On irreversible DFAs, the two-sided Gramian is mostly indistinguishable by Gram alignment from an isotropic state code.",
   "moved": "A12: PARTIAL → PARTIAL (Spike 100 UNDERPOWERED after D1: Gram alignment on searched automata cannot separate W_c+W_o from W_o and the centred state identity; the irreversible-case principle needs constructed families or a non-alignment statistic.)",
   "claims": "P224"
+ },
+ {
+  "spike": "101",
+  "date": "2026-12-02",
+  "commit": "(this commit)",
+  "question": "On six real datasets, does the graded consensus of 20 sampled minimum circuits predict trained nets better than the kernel, and better than Spike 45's 3-circuit vote; do seeds split where circuits split?",
+  "overall": "HELD",
+  "learned": "Spike 45's real-data failure was partly a predictor artefact: the majority of 20 minimum circuits beats the kernel at predicting nets on 4 of 6 datasets, and seeds split where circuits split on real data too (C23 extends). Not on Breast Cancer or Diabetes. Exploratory: nets themselves are less accurate than the kernel on 4 of 6, so the theory predicts what nets do, not that they do better.",
+  "moved": "A2: OPEN → CLOSED (Closing test met as stated (4 of 6, narrowly; Wine +0.013 against a +0.01 bar). Breast Cancer and Diabetes remain kernel-like.); A4: PARTIAL → PARTIAL (C23 seed-circuit correspondence replicated on real data (rho 0.62-0.85).)",
+  "claims": "P225"
  }
 ]

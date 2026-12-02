@@ -72,4 +72,36 @@ python -m experiments.spike101 analyse
 
 ## Results
 
-*(Pre-registered: nothing has been run.)*
+`experiments/results/spike101.json`; raw outputs in `spike101_raw/`. Every split compiled with 20 verified samples, and nets fit 0.98–1.00. All guards pass, except H101.3 on credit-g: 96 mixed cells, against 100 required, so no verdict there.
+
+| Dataset | mean cost | agree graded | agree kernel | agree occam3 | graded − kernel | graded − occam3 | ρ(p̂, q) | bal. net | bal. kernel | bal. graded |
+|---|---|---|---|---|---|---|---|---|---|---|
+| breast_cancer | 1.00 | 0.834 | 0.876 | 0.839 | -0.042 | -0.004 | 0.762 | 0.743 | 0.672 | 0.544 |
+| wine | 2.20 | 0.938 | 0.925 | 0.897 | +0.013 | +0.040 | 0.853 | 0.857 | 0.874 | 0.847 |
+| digits | 3.92 | 0.809 | 0.780 | 0.784 | +0.029 | +0.025 | 0.745 | 0.689 | 0.700 | 0.673 |
+| diabetes | 3.80 | 0.762 | 0.807 | 0.710 | -0.044 | +0.052 | 0.622 | 0.709 | 0.745 | 0.620 |
+| credit_g | 1.00 | 0.985 | 0.861 | 0.968 | +0.124 | +0.017 | 0.799 (guard: 96 mixed) | 0.889 | 0.757 | 0.894 |
+| pima | 3.73 | 0.864 | 0.828 | 0.817 | +0.036 | +0.047 | 0.796 | 0.714 | 0.766 | 0.682 |
+
+### Verdicts
+
+- **H101.1 HELD, narrowly: 4 of 6** (Wine +0.013, Digits +0.029, credit-g +0.124, Pima +0.036).
+  - It is broken on Breast Cancer (−0.042) and Diabetes (−0.044), the two datasets where Spike 45 also broke.
+  - Wine clears its bar (+0.01) by only 0.003.
+- **H101.2 HELD: 4 of 6** (Wine, Digits, Diabetes, Pima ≥ +0.02).
+  - Breast Cancer is −0.004 (cost 1, where the 3-vote and the 20-vote almost coincide).
+  - credit-g is +0.017.
+- **H101.3 HELD: 5 of 5 datasets with a verdict** (ρ 0.62–0.85; credit-g no verdict at 96 mixed cells, ρ 0.80).
+
+### What this means
+
+- **The real-data failure was partly a predictor artefact.**
+  - With 20 sampled minimum circuits instead of 3, the circuit majority predicts trained nets better than the kernel on 4 of 6 real datasets. This meets the closing test of gap A2 as stated.
+  - The training seeds split where the circuits split on every dataset with a verdict (ρ ≥ 0.62), which extends C23 from clean synthetic targets to real data.
+- **It is not uniform.** On Breast Cancer (cost 1, 3 positive cells of 28) and Diabetes, the kernel still predicts the nets better. Both are datasets where a few noisy majority cells carry the labels.
+- **Exploratory, not pre-registered:** predicting the nets is not the same as nets generalising well. Against the cell labels, a single trained net is more accurate than the kernel on 2 of 6 datasets (Breast Cancer, credit-g) and less accurate on 4.
+  - The theory now predicts *what nets do* on real data. It does not say nets do better than the kernel there; on these tasks they mostly do not.
+- **Caveats.**
+  - p̂ comes from random-objective samples, not a uniform sample of minimum circuits.
+  - The tasks are 6-bit binarisations with majority-labelled cells, a coarse proxy for real data.
+  - H101.1 holds at the minimum count, with one dataset near its bar. A replication on fresh splits and seeds would make it secure.

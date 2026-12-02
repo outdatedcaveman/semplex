@@ -2043,6 +2043,51 @@
    "claims": [
     "P224"
    ]
+  },
+  {
+   "spike": "101",
+   "date": "2026-12-02",
+   "commit": "(this commit)",
+   "question": "On six real datasets, does the graded consensus of 20 sampled minimum circuits predict trained nets better than the kernel, and better than Spike 45's 3-circuit vote; do seeds split where circuits split?",
+   "overall": "HELD",
+   "verdicts": [
+    {
+     "id": "H101.1",
+     "verdict": "HELD",
+     "measured": "graded - kernel >= +0.01 in 4/6 (Wine +0.013, Digits +0.029, credit-g +0.124, Pima +0.036); Breast Cancer -0.042, Diabetes -0.044",
+     "bar": ">= +0.01 in >= 4/6"
+    },
+    {
+     "id": "H101.2",
+     "verdict": "HELD",
+     "measured": "graded - occam3 >= +0.02 in 4/6",
+     "bar": ">= +0.02 in >= 4/6"
+    },
+    {
+     "id": "H101.3",
+     "verdict": "HELD",
+     "measured": "rho 0.62-0.85 in 5/5 with a verdict (credit-g guard: 96 mixed cells)",
+     "bar": "rho >= 0.40 in >= 4/6"
+    }
+   ],
+   "learned": "Spike 45's real-data failure was partly a predictor artefact: the majority of 20 minimum circuits beats the kernel at predicting nets on 4 of 6 datasets, and seeds split where circuits split on real data too (C23 extends). Not on Breast Cancer or Diabetes. Exploratory: nets themselves are less accurate than the kernel on 4 of 6, so the theory predicts what nets do, not that they do better.",
+   "gaps_moved": [
+    {
+     "gap": "A2",
+     "from": "OPEN",
+     "to": "CLOSED",
+     "why": "Closing test met as stated (4 of 6, narrowly; Wine +0.013 against a +0.01 bar). Breast Cancer and Diabetes remain kernel-like."
+    },
+    {
+     "gap": "A4",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "C23 seed-circuit correspondence replicated on real data (rho 0.62-0.85)."
+    }
+   ],
+   "claims": [
+    "P225"
+   ]
   }
  ]
 }
