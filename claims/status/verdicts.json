@@ -1406,5 +1406,29 @@
   "verdict": "HELD",
   "measured": "rho 0.62-0.85 in 5/5 with a verdict (credit-g guard: 96 mixed cells)",
   "bar": "rho >= 0.40 in >= 4/6"
+ },
+ {
+  "key": "102:H102.1",
+  "spike": "102",
+  "id": "H102.1",
+  "verdict": "BROKEN",
+  "measured": "median active units 6 at T=0, 7 at T*=1e-3",
+  "bar": "active(T*) <= active(0) - 1"
+ },
+ {
+  "key": "102:H102.2",
+  "spike": "102",
+  "id": "H102.2",
+  "verdict": "BROKEN",
+  "measured": "agree_occam 0.890 -> 0.866",
+  "bar": ">= +0.03"
+ },
+ {
+  "key": "102:H102.3",
+  "spike": "102",
+  "id": "H102.3",
+  "verdict": "BROKEN",
+  "measured": "collapsed 0.00 at every T (fit 0.72 at 1e-2)",
+  "bar": "collapsed >= 0.5 at some T"
  }
 ]

@@ -468,5 +468,15 @@
   "learned": "Spike 45's real-data failure was partly a predictor artefact: the majority of 20 minimum circuits beats the kernel at predicting nets on 4 of 6 datasets, and seeds split where circuits split on real data too (C23 extends). Not on Breast Cancer or Diabetes. Exploratory: nets themselves are less accurate than the kernel on 4 of 6, so the theory predicts what nets do, not that they do better.",
   "moved": "A2: OPEN → CLOSED (Closing test met as stated (4 of 6, narrowly; Wine +0.013 against a +0.01 bar). Breast Cancer and Diabetes remain kernel-like.); A4: PARTIAL → PARTIAL (C23 seed-circuit correspondence replicated on real data (rho 0.62-0.85).)",
   "claims": "P225"
+ },
+ {
+  "spike": "102",
+  "date": "2026-12-02",
+  "commit": "(this commit)",
+  "question": "Does Langevin temperature (symmetry entropy, arXiv:2611.27889) switch ReLU units off and strengthen the pull toward the minimum circuit?",
+  "overall": "BROKEN",
+  "learned": "In the finite-time training regime, Langevin noise turns units on and moves nets away from the minimum circuit; the Occam pull is not a symmetry-entropy effect of noise. Fitted width-8 ReLU nets keep 6 effective units (minimum 2) at every temperature.",
+  "moved": "A3: OPEN → OPEN (Thermodynamic (symmetry-entropy) route to the Occam pull refuted in the training regime (P226).); A9: OPEN → OPEN (Effective unit count does not fall toward the minimum with noise (6 vs 2).)",
+  "claims": "P226"
  }
 ]

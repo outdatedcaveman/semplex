@@ -431,3 +431,29 @@ Four delegated readers, reading abstracts and key sections only.
 
     This is queued as work order G-B in GEMINI.md.
   - For all of mathematics: Mathlib-wide graphs are feasible (this repo shows it), and module- and premise-level tools exist (Mathlib import graph, LeanDojo, blueprint `\uses` graphs). Linking declarations to the theorems of the literature at scale does not exist yet.
+
+### Sources read on 2026-12-02 (while integrating Antigravity's 104-link batch; read from Mouseion)
+
+Antigravity's batch branch was not yet pushed. These entries come from abstracts and metadata in Mouseion (`kb_get_ref`). Batch membership is confirmed by Antigravity's summary only for Spectral Ghost, epiplexity and proof dissimilarity. The others were found by topic search during the integration. Each entry says what was read.
+
+- **Portilheiro, Liebana, Saxe & Orbanz, "Renormalized Entropy from Symmetries: Simplicity Bias and Neural Heat Death", arXiv:2611.27889** (abstract).
+  - Claim: parameter symmetries induce an entropy over represented functions under Langevin dynamics with vanishing Gaussian regularisation. For homogeneous activations it favours inactive neurons, up to "heat death".
+  - What changes here: it is the first analytic candidate for our Occam pull as volume or entropy. **Tested in Spike 102 and refuted in the training regime:** noise turns units on and weakens the pull (P226). The equilibrium statement stays untested.
+- **Finzi, Qiu, Jiang, Izmailov, Kolter & Wilson, "From Entropy to Epiplexity", arXiv:2601.03220** (abstract).
+  - Claim: epiplexity is the structural information a computationally bounded observer can extract, excluding time-bounded entropy. It depends on data order and computation.
+  - What changes here: it is the right information measure for E1 on real data. Spike 101's two kernel-like datasets (Breast Cancer, Diabetes) are candidates for low epiplexity per cell, i.e. labels dominated by unlearnable noise. Next: estimate it per task and test whether it orders the datasets by graded − kernel.
+- **Dai, Li & Schuurmans, "Spectral Ghost in Representation Learning", arXiv:2601.20154** (abstract).
+  - Claim: a representation is sufficient for any linear-head downstream task iff it spans the spectral decomposition of the pointwise mutual information. SimCLR through GPT and CLIP are parametrisations of this.
+  - What changes here: this is prior art for the predictive-state geometry law (C37) and the "predictive energy" ordering (C43's value term). Our kernel k₁ is a PMI-type operator, so the *existence* of a spectral target is not new. What remains ours is which components a learner takes first (the Gibbs rule) and the irreversible case.
+  - Antigravity's WP-7 value (cos 0.948 between the ghost operator and G on Regime B) has no null yet. With `cerp.gram_nulls`, centred random Grams already reach about 0.74 (P224), so it is not evidence until compared.
+- **Murphy & Brostow, "The Platonic Representation Hypothesis in Jacobian-Space", arXiv:2611.33304** (abstract).
+  - Claim: vision and language models' output-Jacobian spaces agree up to one rotation, which transfers to unseen words and classes and is causally effective.
+  - What changes here: this supports A11 (shared geometry up to a gauge) on the *action* side, not only activations. It matches *Plato's Key* (2026-11-26 batch). A test on our automata: whether the Jacobian of the readout, rather than the state Gram, is what aligns across learners. That is a readout-aware statistic of the kind P224 says is needed.
+- **Karkada, Korchinski, Nava, Wyart & Bahri, arXiv:2602.15029**: already recorded (2026-11-22 triage). Prior art for C29 (geometry from statistical symmetry).
+- **Nikolaou, "How Far Apart Are Two Proofs? Measuring Proof Dissimilarity in a Proof Kernel and in Lean/Mathlib", 2026** (metadata).
+  - Antigravity ported it to `cerp/proof_dissimilarity` (median dissimilarity 0.988 over 1,670 theorems).
+  - What changes here: it is a tool for the G-B dependency graph, finding near-duplicate theorems among the 118 Master Principle modules. The median alone means nothing without a baseline (shuffled-name or random-pair).
+- **Olejniczak et al., "What are the Right Symmetries for Formal Theorem Proving?", 2026** (metadata). Relevant to MathEye and the angelic checker; not read further.
+- **Antigravity's WP-8 "tangential" probes** (Lexotomy KL invariance 3e-17, Z12 circle radius CV 8e-16, etc.).
+  - These are numerical confirmations of identities that hold by construction. They are engineering checks, class C in the 2026-11-25 triage, and not evidence for any semplex claim.
+

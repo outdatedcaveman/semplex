@@ -101,5 +101,6 @@ Run in parallel by Gemini from the Spike 10c state; renumbered at the merge (ori
 ├ 88–98 Gemini Master Principle round (see claims/PROPOSED_TRIAGE_2026-11-25.md)  triaged: classes A–D
 ├ 99  two-sided Gramian W_c+W_o with stay letter (Gemini)                frozen: no verdict (6/312 separable)
 ├ 100 W_c+W_o on NO_id DFAs; D1 adds W_c, state identity               frozen: no verdict (13/200 separable; P224)
-└ 101 BASIN SWITCH → A2: graded consensus on six real datasets           frozen: H101.1-3 held (4/6 beat kernel; P225)
+├ 101 BASIN SWITCH → A2: graded consensus on six real datasets           frozen: H101.1-3 held (4/6 beat kernel; P225)
+└ 102 A9/A3: symmetry entropy (Langevin T) → fewer units, more Occam?    frozen: H102.1-3 broken (noise turns units on; P226)
 ```

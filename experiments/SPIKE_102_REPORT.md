@@ -48,4 +48,31 @@ python -m experiments.spike102 analyse
 
 ## Results
 
-*(Pre-registered: nothing has been run.)*
+`experiments/results/spike102.json`; raw outputs in `spike102_raw/`. 100 tasks × 5 seeds at each temperature.
+
+| T | fit | active units, median (mean) | agree Occam | agree kernel | collapsed |
+|---|---|---|---|---|---|
+| 0 | 1.000 | 6 (6.30) | 0.889 | 0.823 | 0.00 |
+| 1e-06 | 1.000 | 6 (6.30) | 0.888 | 0.824 | 0.00 |
+| 1e-05 | 1.000 | 6 (6.29) | 0.888 | 0.823 | 0.00 |
+| 0.0001 | 1.000 | 6 (6.33) | 0.885 | 0.825 | 0.00 |
+| 0.001 | 1.000 | 7 (6.58) | 0.867 | 0.823 | 0.00 |
+| 0.01 | 0.724 | 7 (6.70) | 0.831 | 0.795 | 0.00 |
+
+T\* = 1e-3, the largest temperature with fit ≥ 0.90.
+
+### Verdicts
+
+- **H102.1 BROKEN.** The median active count rises from 6 at T = 0 to 7 at T\*, where the hypothesis predicted at least one fewer unit. Noise switches units *on*, not off.
+- **H102.2 BROKEN.** Occam agreement falls from 0.890 to 0.866 at T\*, and to 0.831 at 1e-2. Agreement with the kernel barely moves (0.823 → 0.823).
+- **H102.3 BROKEN.** No net collapses to a constant output at any temperature in the grid. Fit is lost (0.72 at 1e-2) before any heat death.
+
+### What this means
+
+- In this finite-time training regime (8,000 steps, wd = 1e-3), the symmetry-entropy simplicity bias of Portilheiro et al. does **not** appear. Langevin noise spreads weight over more units and moves the function away from the minimum circuit.
+- So the Occam pull measured here and in Spikes 36–50 is not an equilibrium-entropy effect of noise; it arises at zero temperature.
+- That leaves A3's mechanism with the dynamical candidates (feature-learning rate, Spike 43's kernel-then-Occam timing) rather than the thermodynamic one.
+- **Limitations.**
+  - The source's result is an equilibrium statement as wd → 0 and t → ∞. 8,000 steps at η = 0.05 may not mix at small T, so the test is of the *training* regime, not the equilibrium.
+  - The temperature grid ends where fit fails. A heat-death regime may exist beyond 1e-2, but nets there no longer fit their data.
+- **A9:** fitted width-8 ReLU nets keep a median of 6 effective units against a minimum of 2, at every temperature. The effective hyperplane count does not fall toward the minimum with noise.

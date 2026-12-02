@@ -2088,6 +2088,51 @@
    "claims": [
     "P225"
    ]
+  },
+  {
+   "spike": "102",
+   "date": "2026-12-02",
+   "commit": "(this commit)",
+   "question": "Does Langevin temperature (symmetry entropy, arXiv:2611.27889) switch ReLU units off and strengthen the pull toward the minimum circuit?",
+   "overall": "BROKEN",
+   "verdicts": [
+    {
+     "id": "H102.1",
+     "verdict": "BROKEN",
+     "measured": "median active units 6 at T=0, 7 at T*=1e-3",
+     "bar": "active(T*) <= active(0) - 1"
+    },
+    {
+     "id": "H102.2",
+     "verdict": "BROKEN",
+     "measured": "agree_occam 0.890 -> 0.866",
+     "bar": ">= +0.03"
+    },
+    {
+     "id": "H102.3",
+     "verdict": "BROKEN",
+     "measured": "collapsed 0.00 at every T (fit 0.72 at 1e-2)",
+     "bar": "collapsed >= 0.5 at some T"
+    }
+   ],
+   "learned": "In the finite-time training regime, Langevin noise turns units on and moves nets away from the minimum circuit; the Occam pull is not a symmetry-entropy effect of noise. Fitted width-8 ReLU nets keep 6 effective units (minimum 2) at every temperature.",
+   "gaps_moved": [
+    {
+     "gap": "A3",
+     "from": "OPEN",
+     "to": "OPEN",
+     "why": "Thermodynamic (symmetry-entropy) route to the Occam pull refuted in the training regime (P226)."
+    },
+    {
+     "gap": "A9",
+     "from": "OPEN",
+     "to": "OPEN",
+     "why": "Effective unit count does not fall toward the minimum with noise (6 vs 2)."
+    }
+   ],
+   "claims": [
+    "P226"
+   ]
   }
  ]
 }
