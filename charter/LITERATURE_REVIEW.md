@@ -457,3 +457,21 @@ Antigravity's batch branch was not yet pushed. These entries come from abstracts
 - **Antigravity's WP-8 "tangential" probes** (Lexotomy KL invariance 3e-17, Z12 circle radius CV 8e-16, etc.).
   - These are numerical confirmations of identities that hold by construction. They are engineering checks, class C in the 2026-11-25 triage, and not evidence for any semplex claim.
 
+#### Addendum after the batch branch was pushed (`gemini/lit-eval-2026-12-02`, merged into this branch)
+
+Antigravity's dossier (`research/LITERATURE_EVALUATION_2026-12-02.md`) lists 99 unique resources, of which about 60 are tagged for semplex. Read and checked here:
+
+- **Its WP-1 constructed automata (`experiments/results/out_of_pool_gramian_synthesis.json`)**: 8 of 389 candidates separate W_c + W_o from W_o, G and ooᵀ at ≤ 0.80.
+  - Re-checked with `cerp.gram_nulls.candidate_agreement`, **all 8 fail against the centred state identity P⊥** (cos 0.83–0.94), and 6 of 8 also fail against W_c alone (0.79–0.91).
+  - This is the same failure mode as Spike 100 v1 (P224). Constructed families must be scored against all six candidates.
+- **Its null hierarchy (`whitened_null_hierarchy.json`)** reproduces PR #12's chance level: N0 median 0.746, p95 0.826 over the 12 monoids.
+  - Its N5 is a spectrum-matched diagonal, not the state identity used by `cerp.gram_nulls`. The two modules should converge on one convention; `cerp.gram_nulls` is the one cited by the checklist.
+- **WP-6a (Jacobian gauge) and WP-8 probes**: identities that hold by construction (invariance to 1e-16). Class C engineering checks, not evidence.
+- **WP-6b**: the "symmetry-volume simplicity bias" it reports is the known implicit low-rank bias of gradient descent on factorised matrices (Gunasekar et al. 2017; Arora et al. 2019). It is not a test of Portilheiro et al.'s entropy. Spike 102 is the direct test, and it was refuted in the training regime.
+- **Batch items that bear on open gaps, not yet read beyond metadata:**
+  - Sun & Nielsen, *A Geometric Modeling of Occam's Razor in Deep Learning*, arXiv:1905.11027: prior art for any Fisher-geometry account of the Occam pull (A3). Read before proposing one.
+  - *Partially canonical axes in LLM representations*, arXiv:2611.26920: ReLU-type nonlinearities break rotation symmetry down to signed permutations. Relevant to A9 (which units carry the circuit) and A11 (gauge).
+  - *syntactic-parity-bp-lower-bounds* (GitHub, ObuchiYuki) and the algebraic natural-proofs barrier (arXiv:1701.01717): lower-bound techniques for B3 (minimality certificates).
+  - *A measurement-noise scaling law for cellular representation learning* (Nature Machine Intelligence 2026): a noise-dose law is the shape A8 needs.
+  - *Learning from Natural Images Untangles Number Sense*, arXiv:2611.33615: bears on the number-geometry results (Spikes 82, 85).
+

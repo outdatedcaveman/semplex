@@ -1,0 +1,25 @@
+{
+ "seed": 20261202,
+ "dims": {
+  "n_samples": 24,
+  "d_in": 8,
+  "d_hid": 12,
+  "d_out": 6
+ },
+ "part1_jacobian_prh_gauge": {
+  "jacobian_gram_diff_under_O_d_R_plus": 3.9688538916062973e-16,
+  "jacobian_gram_diff_under_shear": 0.1850888756866296,
+  "jacobian_procrustes_rec_err": 6.157311585328599e-16
+ },
+ "part2_platos_imprint_conjugation": {
+  "naive_single_layer_swap_rel_err": 1.582335962783874,
+  "activation_aligned_swap_rel_err": 1.4028070068149813e-15,
+  "weight_conjugated_imprint_rel_err": 1.3915805181947006e-15,
+  "zero_grad_imprint_exact": true
+ },
+ "part3_partially_canonical_axes": {
+  "relu_equivariance_defect_dense_O_d": 1.0684171934260924,
+  "relu_equivariance_defect_permutation_S_d": 0.0,
+  "nonlinearity_breaks_O_d_to_S_d": true
+ }
+}

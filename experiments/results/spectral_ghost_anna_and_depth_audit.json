@@ -1,0 +1,57 @@
+{
+ "seed": 20261202,
+ "part1_spectral_ghost": {
+  "regime_b_m": 8,
+  "regime_b_wc_over_wo": 1.1150331254372512,
+  "cos_wc_wo": 0.28332577456585756,
+  "cos_ghost_Wc": 0.2575227677497052,
+  "cos_ghost_Wo": 0.838009458052822,
+  "cos_ghost_WcWo": 0.6635652550775983,
+  "cos_ghost_G": 0.9477492877518712,
+  "top2_subspace_align_ghost_Wc": 0.21181973282952918,
+  "top2_subspace_align_ghost_G": 0.4859502319260636
+ },
+ "part2_anna_regime_b": {
+  "baseline": {
+   "anna_weight": 0.0,
+   "test_acc": 0.96875,
+   "learned_eff_rank": 3.4490360090565955,
+   "cos_learned_Wc": 0.593811577330917,
+   "cos_learned_Wo": 0.8207501524490355,
+   "cos_learned_WcWo": 0.8745284575778516,
+   "cos_learned_G": 0.7489798319307849
+  },
+  "anna_reg_015": {
+   "anna_weight": 0.15,
+   "test_acc": 0.990953947368421,
+   "learned_eff_rank": 3.332661925024842,
+   "cos_learned_Wc": 0.5661953392336656,
+   "cos_learned_Wo": 0.8358938547117742,
+   "cos_learned_WcWo": 0.8652992086045933,
+   "cos_learned_G": 0.7666778788351836
+  },
+  "delta_cos_G": 0.01769804690439869,
+  "delta_cos_WcWo": -0.009229248973258275,
+  "delta_eff_rank": -0.11637408403175353
+ },
+ "part3_cross_layer_depth": {
+  "depth": 12,
+  "dim": 24,
+  "seq_jacobian_frob": 0.6871798634529114,
+  "cross_jacobian_frob": 0.8679391145706177,
+  "seq_min_sv": 0.028339454904198647,
+  "cross_min_sv": 0.007217776495963335,
+  "seq_eff_rank": 19.906478881835938,
+  "cross_eff_rank": 18.846033096313477,
+  "cross_boosts_jacobian_frob": true
+ },
+ "part4_on_policy_distill_vs_1bit_rl": {
+  "horizon": 6,
+  "n_episodes_budget": 300,
+  "rl_1bit_episodes_to_90pct": 110,
+  "rl_1bit_final_seq_prob": 0.9794718623161316,
+  "opd_dense_episodes_to_90pct": 91,
+  "opd_dense_final_seq_prob": 0.9406123757362366,
+  "dense_distillation_beats_1bit_rl": true
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "n_samples": 24,
+ "d": 12,
+ "part1_procrustes_chain": {
+  "max_cosine_diff": 5.551115123125783e-16,
+  "norm_gram_diff": 3.1991153771639246e-16,
+  "max_spectrum_diff": 3.3306690738754696e-16,
+  "direct_A_to_C_rel_err": 8.529638783880381e-16,
+  "chained_A_B_C_rel_err": 1.6100110715975915e-15
+ },
+ "part2_contextual_ring_algebra_separation": {
+  "hadamard_product_rel_defect_under_O_d_R_plus": 1.2112084459537933,
+  "hadamard_product_rel_defect_under_perm_s1": 0.0,
+  "orthogonality_preserves_ring_product": false
+ },
+ "part3_anchored_vs_unanchored_dark_subspace": {
+  "anchored_fit_rel_err": 7.711971797338754e-16,
+  "unanchored_dark_transfer_cos": 0.2467163245324347,
+  "geometric_fit_guarantees_unanchored_truth": false
+ }
+}
