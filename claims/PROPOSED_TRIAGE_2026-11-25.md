@@ -65,7 +65,7 @@ Reading:
 ## Promotion checklist (for any agent)
 
 1. State exactly what is proved, and say where it is standard (cite it). A proof of a textbook result is formalisation work, not a finding.
-2. For any empirical alignment metric, report the null: chance level and 95th percentile for the same automata. Report how much the candidates agree with each other, and test only where they disagree.
+2. For any empirical alignment metric, report the null: chance level and 95th percentile for the same automata. Report how much the candidates agree with each other, and test only where they disagree. `cerp.gram_nulls.alignment_report` does all three, including the state-identity baseline (Spike 100, P224).
 3. If the hypothesised structure is built into the architecture, the result is an engineering result.
 4. Pre-registration: predictions committed before results *on the branch that ran them*. Link the commits.
 5. Then add the `P###` row to `claims/REGISTER.md` with its dependencies, and run `python -m cerp.register check` (0 problems).
