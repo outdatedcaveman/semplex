@@ -1,0 +1,70 @@
+{
+ "seed": 20261202,
+ "part1_lexotomy_kl": {
+  "kl_under_logit_shift": 3.348323826176075e-17,
+  "kl_under_interior_perturbation": 0.13813996058010922,
+  "softmax_shift_invariant": true
+ },
+ "part2_symmetry_arch_prior": {
+  "z12_circle_radius_cv": 7.550332863779062e-16,
+  "init_gram_cos_mlp": 0.7223459919878144,
+  "init_gram_cos_residual": 0.5615922240698076,
+  "arch_prior_shifts_init_geometry": true
+ },
+ "part3_fwsp_bezier": {
+  "fwsp_loss_init": 0.6931471785599455,
+  "fwsp_loss_final": 0.05958594892195868,
+  "fwsp_drop": 0.6335612296379868,
+  "xor_endpoint_loss": 0.04725693061901778,
+  "linear_mid_loss": 1.3288897271602602,
+  "bezier_max_barrier_loss": 0.41666815069237517,
+  "fwsp_and_bezier_verified": true
+ },
+ "part4_bandit_noise_ceiling": {
+  "bandit_regret_clean": 2.015000000000001,
+  "bandit_regret_with_extra_exog": 6.165000000000002,
+  "noise_ceiling_gram_cos": {
+   "0.05": 0.9981460835672333,
+   "0.25": 0.9556931115239966,
+   "0.75": 0.7031352344016862,
+   "1.5": 0.43507565716684987
+  },
+  "extra_info_hurts_and_noise_scales": true
+ },
+ "part5_loop_contraction_cf": {
+  "loop_delta_step1": 2.7567823785212564,
+  "loop_delta_step10": 4.245556605065e-06,
+  "shallow_loop3_deep_loop10_cos": 0.9999434730671709,
+  "raw_transition_coverage": 0.5416666666666666,
+  "counterfactual_transition_coverage": 1.0,
+  "contraction_and_cf_verified": true
+ },
+ "part6_guidance_masked_detour": {
+  "guidance_base_var": 2.734767554377518,
+  "guidance_sharpened_var": 1.982207587138406,
+  "ar_scarce_bce": 0.5290236586584232,
+  "masked_scarce_bce": 0.3006180265960286,
+  "direct_noisy_mse": 0.17952280803298484,
+  "coarse_detour_mse": 0.17310936569244725,
+  "all_three_verified": true
+ },
+ "part7_mdl_doxastic": {
+  "mdl_by_rank": {
+   "1": -3.3123747867425095,
+   "2": -1551.9704457877615,
+   "3": -1376.8890410830752,
+   "6": -1008.6224387254188
+  },
+  "mdl_selected_rank": 2,
+  "low_snr_doxastic": "suspend",
+  "high_snr_doxastic": "commit",
+  "mdl_and_doxastic_verified": true
+ },
+ "part8_sphere_and_carving": {
+  "linear_rings_acc": 0.475,
+  "sphere_field_rings_acc": 1.0,
+  "carved_sparsity": 0.5,
+  "carved_rings_acc": 1.0,
+  "sphere_and_carving_verified": true
+ }
+}

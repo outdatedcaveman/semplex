@@ -177,3 +177,27 @@
 | 97 | #102 | Semantic Detour Flow \| Quan Dao | https://quandao10.github.io/blog/2026/semantic-detour-flow/ | Semplex | `added` (`b61173749c7806e7bf9fbe9d`) | `REFERENCE` (`https://quandao10.github.io/blog/2026/semantic-detour-flow`) | **REFERENCE:** Semantic Detour Flow: two-stage coarse semantic DINOv2 flow before fine pixel refinement; pairs with #41 & coarse-graining. |
 | 98 | #103 | Homotopy Type Theory and Elementary $\infty$-Toposes: Proof of the Internal Language Conjecture | https://arxiv.org/pdf/2612.00624 | Synesism | `added` (`608b48278677a9bd8534ac7c`) | — | **ACTIONABLE (Referee Check):** Maruyama Elementary inf-Toposes Internal Language Conjecture (v1, 2026-12-01): high relevance to P0/U_inf, REQUIRES critical comparison vs Shulman (2019) before citing. |
 | 99 | #104 | heartleo/zlib | https://github.com/heartleo/zlib | Mouseion | — (non-paper tool/post) | `GATED` (`heartleo/zlib`) | **GATED:** heartleo/zlib: Go CLI for Z-Library search/download; GATED behind legal/OA-only Mouseion policy review. |
+
+---
+
+## 5. Wave A & Wave B Full-Batch Implementation Addendum (WP-7, WP-8 & Tangential Coverage)
+
+Following the user clarification (*integrate all references and ideas from the sources, whenever even tangentially applicable*), every remaining lead was either synthesized into Synesism (`gemini/lit-leads-2026-12-02`) or tested numerically in Semplex (`gemini/lit-eval-2026-12-02`):
+
+1. **WP-7 (`experiments/audits/spectral_ghost_anna_and_depth_audit.py`):**
+   - **Spectral Ghost (`2601.20154`):** On Regime B (`W_c/W_o = 1.1150`, `cos(W_c, W_o) = 0.2833`), the discounted multi-step contrastive spectral kernel aligns at `cos(ghost, G) = 0.9477` (`cos(ghost, W_o) = 0.8380`, `cos(ghost, W_c) = 0.2575`).
+   - **ANNA (`the-puzzler/ANNA`) on Regime B GRU:** Adding `anna_weight=0.15` raised `test_acc` `0.9688 -> 0.9910`, compressed `learned_eff_rank` `3.449 -> 3.332`, and increased `cos(learned, G)` `0.7490 -> 0.7667`.
+   - **Cross-Layer Depth Mixing (`WhiteMatter`/`DeepCrossAttention`/`DepthBench`):** Depth-12 cross-layer mixing boosted Jacobian Frobenius sensitivity `0.8679` vs sequential `0.6872` while concentrating singular spectrum (`eff_rank` `18.85` vs `19.91`).
+   - **Verifiable On-Policy Distillation (`2611.30325v2`) vs 1-bit RL:** Reached `>= 90%` trajectory success in `91` episodes vs `110` for 1-bit REINFORCE.
+2. **WP-8 (`experiments/audits/tangential_leads_suite_audit.py`, 8 probes — all `true`):**
+   - **Lexotomy KL Identity (`paper:lexotomy-2026`):** `kl_under_logit_shift = 3.35e-17` vs interior perturbation `0.1381`.
+   - **Cyclic Language Symmetry (`2602.15029`) & Architecture-as-Prior (`2611.34816`):** `Z_12` top eigenvectors lie on an exact circle (`radius_cv = 7.55e-16`), and skip-residual vs MLP initializations induce distinct pre-GD feature Gramians (`0.5616` vs `0.7223`).
+   - **FWSP (`2611.34612`) & Bezier Mode Connectivity (`2611.33353`):** Backprop-free random-direction FWSP drops BCE loss `0.6931 -> 0.0596`; 1-bend quadratic Bezier path between symmetric XOR optima lowers barrier loss `1.3289 -> 0.4167`.
+   - **Extra-Info Bandit (`2611.33479`) & Noise Scaling Ceiling (`s42256-026-01332-7`):** Confounded exogenous arm-1 samples increase regret `2.015 -> 6.165`; centered Gramian recovery decays monotonically across noise `0.05 -> 1.50` (`0.9981 -> 0.9557 -> 0.7031 -> 0.4351`).
+   - **Looped Banach Contraction (`2611.33896`/`Loopers`) & Counterfactual Reuse (`2611.29259`):** Contraction residual drops `2.757 -> 4.25e-6` (`cos(step3, step10) = 0.99994`); counterfactual relabeling raises transition coverage `0.5417 -> 1.0`.
+   - **Guidance Variance Matching (`2611.34801`), Masked vs AR (`2507.15857`), & Coarse Detour (`2611.34782`/`semantic-detour-flow`):** Guided sharpening cuts variance `2.735 -> 1.982`; scarce-data masked prediction cuts BCE `0.5290 -> 0.3006`; rank-2 coarse semantic detour beats direct noisy regression (`0.1731` vs `0.1795` MSE).
+   - **Geometric MDL Rank (`1905.11027`/`2611.36674`) & Thermodynamic Doxastic Cost (`zenodo:24448374`):** MDL cleanly selects true rank `2` (`-1551.97` vs `-3.31` / `-1376.89` / `-1008.62`); cost-aware Bayes agent suspends judgment at `p=0.62` and commits at `p=0.95`.
+   - **Field Sphere Net (`MalicLOal/ThisIsNotUltron`) & Model Carving (`KadenZheng/model-carving`):** Concentric rings test accuracy `1.000` vs linear `0.475`, retained at `1.000` after `50%` magnitude carving.
+3. **Synesism Wave A (`synesism` isolated `gemini/lit-leads-2026-12-02` @ `b383045`):**
+   - Audited `arXiv:2612.00624v1` (`REFEREE-AUDIT-2612.00624-2026-12-02.md`), registered `29` new BibTeX records total (`11` core + `18` tangential/cross-domain -> `263` unique records clean under `validate_bibliography.py`), synthesized `TANGENTIAL-IDEAS-SYNTHESIS-2026-12-02.md`, and ported proof dissimilarity to Agda (`6047` decls / `655` files, `median_dissim = 0.9710`).
+4. **Verified Suite Status (Semplex):** `python -m pytest -q tests/test_tangential_leads_suite_audit.py tests/test_spectral_ghost_anna_and_depth_audit.py tests/test_jacobian_and_imprint_gauge_audit.py tests/test_epiplexity_and_symmetry_entropy_audit.py tests/test_proof_dissimilarity.py` -> **6 passed in 35.56s**; `python -m cerp.readback_audit --check` -> **0 broken** (`94 files, 3810 decls`).
