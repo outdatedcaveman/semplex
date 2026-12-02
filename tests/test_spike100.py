@@ -40,7 +40,7 @@ def _make_synthetic_no_id_pool(n: int = 24) -> list[dict]:
 
 def _synthetic_eval(D: np.ndarray, O: np.ndarray, pi: np.ndarray) -> tuple[dict, np.ndarray]:
     ops = MP.master_operators(D, O.astype(float), pi)
-    cands = AUDIT.candidate_matrices_from_ops(ops)
+    cands = S100.candidate_matrices(ops, pi)
     raw_g = 0.5 * (cands["WcWo"] + cands["WcWo"].T)
     ev, vecs = np.linalg.eigh(raw_g)
     G_learned = vecs @ np.diag(np.maximum(ev, 0.0)) @ vecs.T

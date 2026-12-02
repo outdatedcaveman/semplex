@@ -63,3 +63,24 @@ python -m experiments.spike100 analyse
 ## 7. Results & Deviation Log
 
 *(Pre-registered — `predict()`, `run()`, and `analyse()` have not yet been executed.)*
+
+## 8. Deviation D1 (2026-12-02, before `run()`): two competitors added
+
+**What was wrong.** The candidate set left out two simpler explanations of a learned Gram. The `predict()` search lowered cos(W_c + W_o, W_o) by letting W_c dominate (‖W_c‖/‖W_o‖ median 1.17). That moved W_c + W_o *towards* those two explanations. On the 20 automata the first lock selected (`spike100_v1_predictions.json`, lock `4b8475beee32`), the median cosines were:
+
+| W_c + W_o against | median | range |
+|---|---|---|
+| W_o (registered) | 0.787 | 0.76–0.80 |
+| **W_c alone** (not registered) | **0.847** | 0.78–0.91 |
+| **P⊥ = I − 1_π1_πᵀ**, the centred state identity (not registered) | **0.857** | 0.81–0.92 |
+
+P⊥ is the Gram, in the same √π-weighted centred coordinates, of a network that just encodes the states isotropically. A 64-unit GRU on 6–12 states can be expected to learn something close to it. With these two added, 1 of the 89 eligible automata had max cos ≤ 0.80 (30 had ≤ 0.85). A HELD verdict on the v1 lock would therefore not have separated "two-sided Gramian" from "past reachability" or "encodes the states".
+
+**Change.**
+- `COMPETITOR_KEYS` and `ALL_CAND_KEYS` gain `Wc` and `Pc` (P⊥). Everything else is unchanged: gates, thresholds, search budget, seeds, learners, nulls and verdict rules.
+- The search objective now uses the maximum over all six competitors.
+- The frozen Spike 99 helpers take the seven-candidate set only during Spike 100's `run`/`analyse`/train calls, and the Spike 99 set is restored after. `spike99.py` is not edited.
+
+**What is kept.** The v1 artefacts stay in `experiments/results/spike100_v1_*.json`. No training had run on them. `predict()` was re-run with this deviation, and the new lock replaces v1 for `run()`.
+
+**Pre-stated reading.** If fewer than 20 automata pass, Spike 100 is UNDERPOWERED / NO VERDICT, and that is a finding: by this search, W_c + W_o cannot be separated from W_c alone or from P⊥ on NO_id DFAs. The next step would then be constructive design against all six competitors, not a looser threshold.

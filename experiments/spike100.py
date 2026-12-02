@@ -60,8 +60,42 @@ LOCK_PATH = RESULTS / "spike100_selection_lock.json"
 OUT_PATH = RESULTS / "spike100.json"
 
 TARGET_KEY = S99.TARGET_KEY
-COMPETITOR_KEYS = S99.COMPETITOR_KEYS
-ALL_CAND_KEYS = S99.ALL_CAND_KEYS
+# Deviation D1 (2026-12-02, before run(); see SPIKE_100_REPORT.md section 8): two competitors added.
+#   "Wc": past-reachability Gramian alone (tests "two-sided" against "past-only").
+#   "Pc": centred state identity P_perp = I - 1_pi 1_pi^T in sqrt(pi)-weighted coordinates, the Gram of an
+#         isotropic state code (tests "W_c + W_o" against "the network just encodes the states").
+# The frozen Spike 99 helpers read these names from their module at call time, so Spike 100's entry points rebind
+# them for the duration of the call (`_seven_candidates`) and restore them after; spike99.py itself is not edited.
+EXTRA_COMPETITOR_KEYS = ("Wc", "Pc")
+COMPETITOR_KEYS = tuple(S99.COMPETITOR_KEYS) + EXTRA_COMPETITOR_KEYS
+ALL_CAND_KEYS = tuple(S99.ALL_CAND_KEYS) + EXTRA_COMPETITOR_KEYS
+
+
+def _seven_candidates(fn):
+    """Run fn with the Spike 99 helpers bound to the D1 candidate set, then restore the Spike 99 set."""
+    import functools
+
+    @functools.wraps(fn)
+    def wrapper(*args, **kwargs):
+        old = (S99.COMPETITOR_KEYS, S99.ALL_CAND_KEYS)
+        S99.COMPETITOR_KEYS, S99.ALL_CAND_KEYS = COMPETITOR_KEYS, ALL_CAND_KEYS
+        try:
+            return fn(*args, **kwargs)
+        finally:
+            S99.COMPETITOR_KEYS, S99.ALL_CAND_KEYS = old
+
+    return wrapper
+
+
+def candidate_matrices(ops: dict, pi: np.ndarray) -> dict:
+    """Spike 99 candidate matrices plus the two D1 competitors (Wc, Pc)."""
+    mats = AUDIT.candidate_matrices_from_ops(ops)
+    pi = np.asarray(pi, dtype=float)
+    w = np.sqrt(pi)
+    one = w / np.linalg.norm(w)
+    mats["Wc"] = np.asarray(ops["Wc"], dtype=float)
+    mats["Pc"] = np.eye(len(pi)) - np.outer(one, one)
+    return mats
 
 MAX_COMP_THRESHOLD = 0.80
 MIN_PI_OCC = 0.01
@@ -272,7 +306,7 @@ def evaluate_no_id_candidate(
         k1_norm = float(np.linalg.norm(k1_sym))
         k1_eigs = np.sort(np.linalg.eigvalsh(k1_sym))[::-1]
         k1_eigengap = float(k1_eigs[0] - k1_eigs[1]) if len(k1_eigs) >= 2 else float(k1_eigs[0])
-        mats = AUDIT.candidate_matrices_from_ops(ops)
+        mats = candidate_matrices(ops, pi_occ)
         pw_5 = AUDIT.pairwise_cosine_matrix(mats, ALL_CAND_KEYS)
         max_comp = float(max(pw_5[TARGET_KEY][c] for c in COMPETITOR_KEYS))
 
@@ -869,6 +903,7 @@ def predict(
     return payload
 
 
+@_seven_candidates
 def _train_or_eval_one(
     A: dict,
     arch: str,
@@ -889,7 +924,7 @@ def _train_or_eval_one(
     aid = int(A["id"])
     pi_occ = S81.visit_dist(Dl, s0, np.ones(L) / L, T=SEQ_LEN, burn=BURN)
     ops = MP.master_operators(Dl, O, pi_occ)
-    cand_mats = AUDIT.candidate_matrices_from_ops(ops)
+    cand_mats = candidate_matrices(ops, pi_occ)
 
     seed = expected_train_seed(arch, aid, seed_idx)
     eval_seed = expected_eval_seed(aid, seed_idx)
@@ -959,6 +994,7 @@ def _train_or_eval_one(
     return normalize_seed_run_record(raw_rec)
 
 
+@_seven_candidates
 def run(
     pred_path: pathlib.Path = PRED_PATH,
     lock_path: pathlib.Path = LOCK_PATH,
@@ -1016,6 +1052,7 @@ def run(
     return lock_info
 
 
+@_seven_candidates
 def analyse(
     out_path: pathlib.Path = OUT_PATH,
     pred_path: pathlib.Path = PRED_PATH,
@@ -1092,7 +1129,7 @@ def analyse(
             O = np.asarray(A["O"], dtype=float)
             pi_occ = S81.visit_dist(Dl, int(A["s0"]), np.ones(Dl.shape[0]) / Dl.shape[0], T=SEQ_LEN, burn=BURN)
             aut_pis.append(pi_occ)
-            aut_cands.append(AUDIT.candidate_matrices_from_ops(MP.master_operators(Dl, O, pi_occ)))
+            aut_cands.append(candidate_matrices(MP.master_operators(Dl, O, pi_occ), pi_occ))
         agg_null_b = S99.aggregate_null_b_test(
             [grams_by_aut[aid] for aid in ordered_aids],
             aut_cands,
