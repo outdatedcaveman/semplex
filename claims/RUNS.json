@@ -2010,6 +2010,39 @@
     }
    ],
    "claims": []
+  },
+  {
+   "spike": "100",
+   "date": "2026-12-02",
+   "commit": "(this commit)",
+   "question": "On operator-separable NO_id irreversible DFAs, does a GRU's learned state Gram follow W_c + W_o above nulls and discriminate it from W_o, G(lambda0), o o^T, the k1 top mode, W_c alone and the centred state identity?",
+   "overall": "NO VERDICT",
+   "verdicts": [
+    {
+     "id": "H100.1",
+     "verdict": "NO VERDICT",
+     "measured": "N_elig = 13 of 200 trials (UNDERPOWERED)",
+     "bar": "N_elig >= 20"
+    },
+    {
+     "id": "H100.2",
+     "verdict": "NO VERDICT",
+     "measured": "not run (UNDERPOWERED)",
+     "bar": "aggregate D >= 0.05, >= 14/20 automata HELD"
+    }
+   ],
+   "learned": "Deviation D1 (before run): the v1 selection separated W_c+W_o from W_o by letting W_c dominate, which pushed it towards W_c alone (cos 0.85) and the centred state identity P_perp (cos 0.86). With both added as competitors, 13 of 200 search trials qualify (v1: 89). On irreversible DFAs, the two-sided Gramian is mostly indistinguishable by Gram alignment from an isotropic state code.",
+   "gaps_moved": [
+    {
+     "gap": "A12",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Spike 100 UNDERPOWERED after D1: Gram alignment on searched automata cannot separate W_c+W_o from W_o and the centred state identity; the irreversible-case principle needs constructed families or a non-alignment statistic."
+    }
+   ],
+   "claims": [
+    "P224"
+   ]
   }
  ]
 }

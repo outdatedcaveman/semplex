@@ -62,7 +62,7 @@ python -m experiments.spike100 analyse
 
 ## 7. Results & Deviation Log
 
-*(Pre-registered — `predict()`, `run()`, and `analyse()` have not yet been executed.)*
+See §9 (results after Deviation D1). The v1 `predict()` (89 eligible) is superseded by D1 before any training.
 
 ## 8. Deviation D1 (2026-12-02, before `run()`): two competitors added
 
@@ -84,3 +84,25 @@ P⊥ is the Gram, in the same √π-weighted centred coordinates, of a network t
 **What is kept.** The v1 artefacts stay in `experiments/results/spike100_v1_*.json`. No training had run on them. `predict()` was re-run with this deviation, and the new lock replaces v1 for `run()`.
 
 **Pre-stated reading.** If fewer than 20 automata pass, Spike 100 is UNDERPOWERED / NO VERDICT, and that is a finding: by this search, W_c + W_o cannot be separated from W_c alone or from P⊥ on NO_id DFAs. The next step would then be constructive design against all six competitors, not a looser threshold.
+
+## 9. Results (2026-12-02): UNDERPOWERED / NO VERDICT
+
+`predict()` with D1 (`experiments/results/spike100_predictions.json`, lock `c522054004c7`):
+
+| Stage | Count |
+|---|---|
+| Independent search trials | 200 |
+| Trials whose winner passed all gates (six competitors, ≤ 0.80) | **13** |
+| Required | 20 |
+
+The search budget, mutation schedule and gates are unchanged from v1. With the four Spike 99 competitors, 89 of 200 trials succeed; with W_c and P⊥ added, 13 do.
+- Among the 13, the binding competitor (the one closest to W_c + W_o) is P⊥ in 6, W_o in 5 and G(λ₀) in 2. Their max cos ranges from 0.760 to 0.799.
+- Over all 200 trials, the best value the search reached has median 0.831 (10th percentile 0.804).
+
+**Verdict: H1 and H2 NO VERDICT (UNDERPOWERED).** No network was trained.
+
+**What is learned.**
+- On ordinary irreversible DFAs (no stay letter) reachable by local search, the two-sided Gramian rarely separates from *both* the future Gramian W_o and the centred state identity P⊥ at once.
+- The more W_c dominates, the more W_c + W_o looks like an isotropic state code.
+- So a learned Gram near W_c + W_o is, on most automata, indistinguishable from "the network keeps the states apart".
+- The open question in A12 (what principle replaces the group rule on irreversible systems) cannot be settled by Gram alignment on random or locally searched automata. It needs either a family constructed to separate all six candidates, or a statistic other than Frobenius alignment (for example interventions, or a readout-free test).
