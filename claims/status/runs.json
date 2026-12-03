@@ -528,5 +528,15 @@
   "learned": "The razor as defined is dominated by confidence and barely predicts Occam agreement; a confidence-free variant leans -0.12 (exploratory).",
   "moved": "A4: PARTIAL → PARTIAL (Fisher razor is not the counting rule in this form (P231).)",
   "claims": "P231"
+ },
+ {
+  "spike": "108",
+  "date": "2026-12-03",
+  "commit": "(this commit)",
+  "question": "Plato's Key on the atlas: does a Procrustes-rotated hidden key carry the donor's held-out answer, across seeds, activations and widths, and do circuit answers transfer more easily?",
+  "overall": "HELD (4 of 5)",
+  "learned": "Plato's Key reproduces on the atlas: nets share their hidden geometry up to one rotation and scale, across seeds, tanh/ReLU and width 8/32; maps compose; and the shared content is biased toward the minimum circuit (circuit answers transfer 74-86% vs 55-69%).",
+  "moved": "A11: PARTIAL → PARTIAL (Gauge universality shown functionally on the atlas and tied to the minimum circuit (P232).); A9: PARTIAL → PARTIAL (The hidden key carries circuit answers preferentially (P232).)",
+  "claims": "P232"
  }
 ]

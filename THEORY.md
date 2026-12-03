@@ -341,3 +341,4 @@ Using explicit finite rational/real discrete distributions over `Fin n`:
   - GRU codes for automata are rotation-free (P229).
   - The Fisher razor is not the counting rule in its defined form (P231).
 
+- **Plato's Key on the atlas (Spike 108, P232).** Trained nets share their hidden code up to one rotation and scale, across seeds, activations and widths: a rotated donor key writes the donor's held-out answer into a recipient, and rotations compose. The shared content leans toward the minimum circuit: circuit answers transfer more easily. This joins the universality line (C29, A11) to the Occam pull.

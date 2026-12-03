@@ -2334,6 +2334,63 @@
    "claims": [
     "P231"
    ]
+  },
+  {
+   "spike": "108",
+   "date": "2026-12-03",
+   "commit": "(this commit)",
+   "question": "Plato's Key on the atlas: does a Procrustes-rotated hidden key carry the donor's held-out answer, across seeds, activations and widths, and do circuit answers transfer more easily?",
+   "overall": "HELD (4 of 5)",
+   "verdicts": [
+    {
+     "id": "H108.1",
+     "verdict": "NEITHER",
+     "measured": "rot 0.712 vs control 0.558 on disagreement inputs",
+     "bar": "rot >= 0.30 and margin >= 0.20"
+    },
+    {
+     "id": "H108.2",
+     "verdict": "HELD",
+     "measured": "max ridge - rot = 0.034",
+     "bar": "<= 0.05"
+    },
+    {
+     "id": "H108.3",
+     "verdict": "HELD",
+     "measured": "cross-architecture 0.730-0.745",
+     "bar": ">= 0.25"
+    },
+    {
+     "id": "H108.4",
+     "verdict": "HELD",
+     "measured": "chain/direct 1.01",
+     "bar": ">= 0.90"
+    },
+    {
+     "id": "H108.5",
+     "verdict": "HELD",
+     "measured": "median asymmetry +0.143",
+     "bar": ">= 0.10"
+    }
+   ],
+   "learned": "Plato's Key reproduces on the atlas: nets share their hidden geometry up to one rotation and scale, across seeds, tanh/ReLU and width 8/32; maps compose; and the shared content is biased toward the minimum circuit (circuit answers transfer 74-86% vs 55-69%).",
+   "gaps_moved": [
+    {
+     "gap": "A11",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Gauge universality shown functionally on the atlas and tied to the minimum circuit (P232)."
+    },
+    {
+     "gap": "A9",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "The hidden key carries circuit answers preferentially (P232)."
+    }
+   ],
+   "claims": [
+    "P232"
+   ]
   }
  ]
 }

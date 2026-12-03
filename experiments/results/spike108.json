@@ -1,0 +1,75 @@
+{
+ "fit": {
+  "tanh8": 1.0,
+  "relu32": 1.0
+ },
+ "pairs": {
+  "tanh8->tanh8": {
+   "dis_rot": 0.7115384615384616,
+   "dis_ridge": 0.7451923076923077,
+   "dis_random": 0.4951923076923077,
+   "dis_shuffled": 0.5576923076923077,
+   "all_rot": 0.9495833333333333,
+   "all_ridge": 0.9641666666666666,
+   "all_random": 0.5570833333333334,
+   "all_shuffled": 0.5520833333333334,
+   "n_dis_points": 208,
+   "dis_rot_donor_occam": 0.7425742574257426,
+   "dis_rot_donor_nonoccam": 0.6822429906542056
+  },
+  "relu32->relu32": {
+   "dis_rot": 0.6488095238095238,
+   "dis_ridge": 0.48214285714285715,
+   "dis_random": 0.5059523809523809,
+   "dis_shuffled": 0.47023809523809523,
+   "all_rot": 0.9379166666666666,
+   "all_ridge": 0.9466666666666667,
+   "all_random": 0.5958333333333333,
+   "all_shuffled": 0.5508333333333333,
+   "n_dis_points": 168,
+   "dis_rot_donor_occam": 0.7333333333333333,
+   "dis_rot_donor_nonoccam": 0.5512820512820513
+  },
+  "tanh8->relu32": {
+   "dis_rot": 0.7452471482889734,
+   "dis_ridge": 0.7186311787072244,
+   "dis_random": 0.5171102661596958,
+   "dis_shuffled": 0.5361216730038023,
+   "all_rot": 0.9366666666666666,
+   "all_ridge": 0.9354166666666667,
+   "all_random": 0.59625,
+   "all_shuffled": 0.56375,
+   "n_dis_points": 263,
+   "dis_rot_donor_occam": 0.7984496124031008,
+   "dis_rot_donor_nonoccam": 0.6940298507462687
+  },
+  "relu32->tanh8": {
+   "dis_rot": 0.7300380228136882,
+   "dis_ridge": 0.6311787072243346,
+   "dis_random": 0.5513307984790875,
+   "dis_shuffled": 0.5133079847908745,
+   "all_rot": 0.9295833333333333,
+   "all_ridge": 0.8925,
+   "all_random": 0.5908333333333333,
+   "all_shuffled": 0.5866666666666667,
+   "n_dis_points": 263,
+   "dis_rot_donor_occam": 0.8582089552238806,
+   "dis_rot_donor_nonoccam": 0.5968992248062015
+  }
+ },
+ "chain": {
+  "dis_chain": 0.7211538461538461,
+  "dis_direct": 0.7115384615384616,
+  "all_chain": 0.9504166666666667,
+  "all_direct": 0.9495833333333333
+ },
+ "chain_ratio": 1.0135135135135134,
+ "occam_asymmetry_median_over_pairs": 0.14323552185405702,
+ "verdicts": {
+  "H108.1": "NEITHER",
+  "H108.2": "HELD",
+  "H108.3": "HELD",
+  "H108.4": "HELD",
+  "H108.5": "HELD"
+ }
+}

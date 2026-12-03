@@ -107,5 +107,6 @@ Run in parallel by Gemini from the Spike 10c state; renumbered at the merge (ori
 ├ 104 epiplexity: atlas coordinate + kernel-like datasets                 frozen: H104.1-2 held; H104.3 neither (P228)
 ├ 105 A12: GRU unit axes vs states / W_c+W_o                              frozen: H105.2 broken; H105.4 held (rotation-free code; P229)
 ├ 106 A3: init kernel aligned to random deep guide                        frozen: H106.1 broken (init kernel not causal; P230)
-└ 107 A3/A4: Fisher razor predicts Occam seeds?                           frozen: H107.1-2 neither (P231)
+├ 107 A3/A4: Fisher razor predicts Occam seeds?                           frozen: H107.1-2 neither (P231)
+└ 108 Plato's Key on the atlas (rotated hidden keys)                      frozen: H108.2-5 held; H108.1 neither (P232)
 ```

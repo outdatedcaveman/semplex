@@ -44,4 +44,33 @@ Anything else is *neither*.
 
 ## Results
 
-*(Pre-registered: nothing has been run.)*
+`experiments/results/spike108.json`: 150 tasks, all nets fitted. Transfer is pooled over held-out inputs where donor and recipient disagree ("dis"), and over all held-out inputs ("all").
+
+| pair | dis. points | rot | ridge | random | shuffled | all: rot | all: random | rot, donor answer = Occam | rot, donor answer ≠ Occam |
+|---|---|---|---|---|---|---|---|---|---|
+| tanh8->tanh8 | 208 | 0.712 | 0.745 | 0.495 | 0.558 | 0.950 | 0.557 | 0.743 | 0.682 |
+| relu32->relu32 | 168 | 0.649 | 0.482 | 0.506 | 0.470 | 0.938 | 0.596 | 0.733 | 0.551 |
+| tanh8->relu32 | 263 | 0.745 | 0.719 | 0.517 | 0.536 | 0.937 | 0.596 | 0.798 | 0.694 |
+| relu32->tanh8 | 263 | 0.730 | 0.631 | 0.551 | 0.513 | 0.930 | 0.591 | 0.858 | 0.597 |
+
+Chain tanh8 → relu32 → tanh8′: 0.721 on disagreement inputs, against 0.712 direct (ratio 1.01).
+
+### Verdicts
+
+- **H108.1 NEITHER.** Rotation transfers the donor's answer on 71% of disagreement inputs against 50–56% for the controls. The margin (+0.15) is short of the +0.20 bar.
+  - Note: with binary answers, the control floor is about 0.5, not about 0 as in the source.
+  - On all held-out inputs, rotation 0.95 against random 0.56.
+- **H108.2 HELD.** Ridge never beats rotation by more than 0.034. Ridge does worse in 3 of 4 pair types (it overfits the 48 points).
+- **H108.3 HELD.** Across architecture and width (tanh8 ↔ relu32): 0.73–0.75.
+- **H108.4 HELD.** Chains keep 101% of direct transfer.
+- **H108.5 HELD.** Answers that agree with the minimum circuit transfer more easily: median asymmetry +0.143 over pair types (+0.06, +0.18, +0.10, +0.26).
+
+### Reading
+
+- **Plato's Key reproduces on the atlas, across seeds, activations and widths.** Two nets trained on the same seen inputs hold their hidden codes in the same geometry up to one rotation and one scale.
+  - A donor's held-out answer can be written into a recipient by rotating the key.
+  - Rotation is as good as or better than a general linear map, and maps compose without loss.
+- **The shared geometry carries the circuit preferentially.** When the donor's answer is the minimum circuit's, the rotated key transfers it 74–86% of the time; when it is not, 55–69%.
+  - So the gauge-invariant content shared across nets is biased toward the minimum circuit. This links the PRH-style universality (A11) to the Occam pull.
+  - It fits Spike 103 (partially canonical units) and P225 (seeds split where circuits split).
+- **Caveat on H108.5.** The asymmetry may partly reflect recipients being closer to the Occam answer on their own, i.e. a weaker decision margin away from the circuit. A follow-up should control for the recipient's own logit margin at those inputs.

@@ -1550,5 +1550,45 @@
   "verdict": "NEITHER",
   "measured": "pooled -0.031",
   "bar": "<= -0.15"
+ },
+ {
+  "key": "108:H108.1",
+  "spike": "108",
+  "id": "H108.1",
+  "verdict": "NEITHER",
+  "measured": "rot 0.712 vs control 0.558 on disagreement inputs",
+  "bar": "rot >= 0.30 and margin >= 0.20"
+ },
+ {
+  "key": "108:H108.2",
+  "spike": "108",
+  "id": "H108.2",
+  "verdict": "HELD",
+  "measured": "max ridge - rot = 0.034",
+  "bar": "<= 0.05"
+ },
+ {
+  "key": "108:H108.3",
+  "spike": "108",
+  "id": "H108.3",
+  "verdict": "HELD",
+  "measured": "cross-architecture 0.730-0.745",
+  "bar": ">= 0.25"
+ },
+ {
+  "key": "108:H108.4",
+  "spike": "108",
+  "id": "H108.4",
+  "verdict": "HELD",
+  "measured": "chain/direct 1.01",
+  "bar": ">= 0.90"
+ },
+ {
+  "key": "108:H108.5",
+  "spike": "108",
+  "id": "H108.5",
+  "verdict": "HELD",
+  "measured": "median asymmetry +0.143",
+  "bar": ">= 0.10"
  }
 ]
