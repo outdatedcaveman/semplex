@@ -39,7 +39,7 @@ A literature review (`charter/LITERATURE_REVIEW.md`) found prior work for most o
 
 **Spikes 10b and 10c** treat learning rules as observers: rule dictionaries by what a rule may see and by the layer's symmetry group, a Lean-proved task-blindness theorem, and a search showing that a broadcast error with permutation symmetry suffices to learn all 222 four-input elements (`experiments/SPIKE_10b_REPORT.md`, `SPIKE_10c_REPORT.md`).
 
-**Spikes 11–16** (run from a second session; see `HANDOFF_CLAUDE.md`): mechanism volume and width compression (11), a causal model distilled to a kernel-verified circuit (12), statistical lift, grokking and depth separation (13), two real-data case studies (14), the **Ur-Compiler** (`cerp/ur_compiler.py`), which factors Boolean, LTS, stochastic, continuous and causal specifications into circuits and threshold nets with optional Lean LRAT certificates (15–16), and Lean §§17–19.
+**Spikes 11 onward** are listed in `ROADMAP.md`, with every claim in `claims/REGISTER.md`. Spikes 38–42 are the Gemini session's work (originally numbered 12–16; see `HANDOFF_CLAUDE.md`): causal-circuit distillation, statistical lift and depth certificates, a real-data case study, and the **Ur-Compiler** (`cerp/ur_compiler.py`), which factors Boolean, LTS, stochastic, continuous and causal specifications into circuits and threshold nets with optional Lean LRAT certificates.
 
 **Audit (2026-11-17):** `AUDIT.md` maps how the pieces connect, where they can break, what was fixed, and what is left for review.
 
@@ -62,6 +62,10 @@ python -m experiments.spike05                         # LTS equivalence hierarch
 python -m experiments.spike08                         # periodic table of circuits + compiler v1 (~2 min, needs numpy)
 ```
 
+### With OpenResearch
+
+The repository can be imported into [OpenResearch](https://github.com/alphaXiv/OpenResearch) as it is. Set the project's fixed run command to `python -m experiments.orx_run`; each experiment node commits its own `experiments/orx_node.json`. Conventions are in `charter/OPENRESEARCH.md`, and the experiment tree is in `experiments/TREE.md`. Turn OpenResearch telemetry off first (`orx telemetry off`).
+
 ## Layout
 
 | Path | Contents |
@@ -73,7 +77,7 @@ python -m experiments.spike08                         # periodic table of circui
 | `cerp/sat.py`, `cerp/lts.py`, `cerp/csir.py` | Spikes 03, 05, 07: untrusted CDCL solver, LTS algorithms, CSIR schema |
 | `cerp/atlas.py`, `cerp/bounds.py`, `cerp/netsolve.py`, `cerp/geometry.py`, `cerp/crunch.py`, `atlas/` | Spikes 08/08b: circuit atlas builder and compiler, lower bounds, CP-SAT solver for other families, weight-space geometry, overnight jobs; the generated tables |
 | `cerp/train.py`, `cerp/learnrules.py`, `cerp/localrules.py` | Spikes 09–10c: training small nets, learning rules, rule dictionaries and search (JAX) |
-| `cerp/ur_compiler.py`, `cerp/lean_bridge.py` | Spikes 12–16: the Ur-Compiler and the Python ↔ Lean bridge |
+| `cerp/ur_compiler.py`, `cerp/lean_bridge.py` | Spikes 38–42: the Ur-Compiler and the Python ↔ Lean bridge |
 | `csir/examples/` | Example CSIR bundles from three fragments |
 | `proofs/lean/` | Lean 4 proofs: kernel deciders, certificate checkers and threshold nets (`Cerp.lean`), the theory (`Theory.lean`), lower bounds (`Bounds.lean`), with axiom audits |
 | `THEORY.md` | Protocol-Frame Theory: definitions, theorems, conjectures |

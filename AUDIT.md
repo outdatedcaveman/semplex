@@ -210,6 +210,16 @@ code ≠ code), **E** inefficient, **N** no longer needed. Status column is fill
 
 ## Part 3 — What was changed
 
+> **Merge note (2026-12-03).** `master` moved on by ~350 commits while this PR was open and
+> renumbered the Gemini session's work: its Spikes 12–16 are now **Spikes 38–42**, and the
+> register rows cited below as P073, P076 and P078 are now **P146, P149 and P151**
+> (`SPIKE_16_REPORT.md` → `SPIKE_42_REPORT.md`). The merge applied the corrections to the
+> renumbered rows. For B1, `master` had independently replaced the single-draw assertion with a
+> 5-seed average; the merge keeps `master`'s version of that test. `master` also introduced a
+> freeze rule (an experiment script may not change after its verdict; `cerp.status` enforces it),
+> so the merge **reverts** this audit's edits to experiment scripts (unused imports, N1) and the
+> move of `spike16_results.json` (I10); `SPIKE_42_REPORT.md` links to the file where it is.
+
 Test suite after the fixes, with Lean: **135 passed, 0 failed** (was 130 passed, 1 failed; 4 new
 regression tests). All three Lean files compile; all 81 audited theorems use at most
 `propext`, `Quot.sound`, `Classical.choice`, and none uses `sorryAx`. `pyflakes` is clean over

@@ -19,3 +19,4 @@ open Cerp
 #print axioms eval_pbToExpr
 #print axioms tseitinTNetGo_complete
 #print axioms tseitinTNetMiter_lrat_unsat_implies_equiv
+#print axioms tseitinTNetMiterPB_lrat_unsat_implies_equiv

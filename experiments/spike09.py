@@ -13,7 +13,7 @@ import json
 import pathlib
 import random
 import time
-from collections import defaultdict
+from collections import Counter, defaultdict
 
 import numpy as np
 
