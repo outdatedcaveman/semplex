@@ -1590,5 +1590,37 @@
   "verdict": "HELD",
   "measured": "median asymmetry +0.143",
   "bar": ">= 0.10"
+ },
+ {
+  "key": "109:H109.1",
+  "spike": "109",
+  "id": "H109.1",
+  "verdict": "HELD",
+  "measured": "0.999 (self 1.000; controls <= 0.661)",
+  "bar": ">= 0.85, >= 0.9 self, controls <= 0.70"
+ },
+ {
+  "key": "109:H109.2",
+  "spike": "109",
+  "id": "H109.2",
+  "verdict": "HELD",
+  "measured": "0.993",
+  "bar": ">= 0.80"
+ },
+ {
+  "key": "109:H109.3",
+  "spike": "109",
+  "id": "H109.3",
+  "verdict": "NO VERDICT",
+  "measured": "transformer fits >= 0.99 on 3/16 (0.819 on those)",
+  "bar": ">= 6 automata"
+ },
+ {
+  "key": "109:H109.4",
+  "spike": "109",
+  "id": "H109.4",
+  "verdict": "HELD",
+  "measured": "ridge - rot <= 0.007",
+  "bar": "<= 0.05"
  }
 ]

@@ -2391,6 +2391,57 @@
    "claims": [
     "P232"
    ]
+  },
+  {
+   "spike": "109",
+   "date": "2026-12-03",
+   "commit": "(this commit)",
+   "question": "Plato's Key for belief states: does a rotated donor hidden state make a recipient GRU continue from the donor's automaton state (across seeds, readouts, a transformer)?",
+   "overall": "HELD (3 of 4; transformer no verdict)",
+   "verdicts": [
+    {
+     "id": "H109.1",
+     "verdict": "HELD",
+     "measured": "0.999 (self 1.000; controls <= 0.661)",
+     "bar": ">= 0.85, >= 0.9 self, controls <= 0.70"
+    },
+    {
+     "id": "H109.2",
+     "verdict": "HELD",
+     "measured": "0.993",
+     "bar": ">= 0.80"
+    },
+    {
+     "id": "H109.3",
+     "verdict": "NO VERDICT",
+     "measured": "transformer fits >= 0.99 on 3/16 (0.819 on those)",
+     "bar": ">= 6 automata"
+    },
+    {
+     "id": "H109.4",
+     "verdict": "HELD",
+     "measured": "ridge - rot <= 0.007",
+     "bar": "<= 0.05"
+    }
+   ],
+   "learned": "The learned automaton (belief) state is one object up to a rotation across recurrent learners: a rotated GRU key makes another GRU continue exactly from the donor's state (99.3-99.9% of state-dependent outputs). Exploratory: transformer keys transfer in proportion to how well the transformer learned the automaton (rho 0.80).",
+   "gaps_moved": [
+    {
+     "gap": "A12",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "A substrate-level invariant for the irreversible case: the belief state is transportable up to rotation (P233)."
+    },
+    {
+     "gap": "A11",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Gauge universality of states across learners (P233)."
+    }
+   ],
+   "claims": [
+    "P233"
+   ]
   }
  ]
 }

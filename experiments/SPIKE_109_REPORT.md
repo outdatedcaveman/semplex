@@ -46,4 +46,36 @@ Anything else is *neither*.
 
 ## Results
 
-*(Pre-registered: nothing has been run.)*
+`experiments/results/spike109.json`, 16 automata.
+- The GRUs fit every automaton (1.00).
+- The transformer reaches fit ≥ 0.99 on only 3 of 16 (mean 0.93), as in Spike 60, where 2-layer transformers struggled.
+
+Accuracy is pooled over informative suffix positions (those whose output depends on the start state).
+
+| donor → GRU recipient | rot | ridge | shuffled | random | automata |
+|---|---|---|---|---|---|
+| self-swap (recipient's own key) | 1.000 | | | | 16 |
+| GRU, other seed | **0.999** | 0.999 | 0.569 | 0.661 | 16 |
+| GRU with MLP readout | **0.993** | 1.000 | 0.661 | 0.629 | 16 |
+| transformer (guarded, fit ≥ 0.99) | 0.819 | 0.830 | 0.626 | 0.610 | 3 |
+
+### Verdicts
+
+- **H109.1 HELD:** 0.999, against 1.000 self-swap and controls ≤ 0.66.
+- **H109.2 HELD:** 0.993.
+- **H109.3 NO VERDICT:** only 3 automata pass the transformer fit guard.
+- **H109.4 HELD:** ridge − rot ≤ 0.007.
+
+**Exploratory (not pre-registered).** Over all 16 automata, regardless of fit, the transformer's rotated key gives 0.773 against 0.642 random.
+- Per automaton, transfer accuracy tracks how well the transformer learned the automaton (Spearman 0.80, p = 2e-4).
+- On the best-learned automata it reaches 0.90–0.95.
+
+### Reading
+
+- **The learned automaton state is one object up to a rotation across recurrent learners.** Take a GRU's hidden state after a prefix, rotate it once into another GRU (a different seed, or one trained with a different readout), and the recipient continues *exactly* from the donor's automaton state: 99.3–99.9% on every state-dependent future output, against 57–66% for the controls.
+  - A rotation is all it takes (ridge gains ≤ 0.007).
+  - This is the substrate-level invariant the irreversible-case programme lacked. Static Gram alignment could not discriminate (P224), and GRU unit axes carry nothing (P229). Yet the belief state itself is fully transportable.
+- **Transformers converge toward the same state as they learn the automaton.** Transfer from a transformer rises with its fit (ρ 0.80) and approaches the GRU level where it learns the task.
+  - This supports one shared belief state that learners approach to the degree they learn, rather than inequivalent solutions.
+  - It is exploratory: the guarded test has too few automata.
+- **Next:** use the transport map as the measuring instrument for the irreversible case. Ask which *coordinates* of the shared state are fixed across learners, i.e. what Procrustes leaves invariant. Retest transformers trained with NextLat (arXiv:2511.05963) on all 16 automata, which should lift both fit and transfer.
