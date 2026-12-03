@@ -104,7 +104,7 @@ def hard_margin_from_gram(K: np.ndarray, y: np.ndarray, *, tol: float = 1e-10) -
             or np.min(alpha) < -1e-10):
         return MarginResult(False, 0.0, float("inf"), dual_obj,
                             np.zeros(n, dtype=int), alpha > 1e-8,
-                            bool(result.success), str(result.message), b, alpha.copy())
+                            bool(result.success), str(result.message), 0.0, alpha.copy())
     gamma = 1.0 / np.sqrt(qnorm)
     scores = K @ (alpha * y)
     sv = alpha > max(1e-8, 1e-7 * alpha.max())
@@ -115,10 +115,10 @@ def hard_margin_from_gram(K: np.ndarray, y: np.ndarray, *, tol: float = 1e-10) -
     if np.min(margins) < 1.0 - 2e-5:
         return MarginResult(False, 0.0, float("inf"), dual_obj,
                             np.zeros(n, dtype=int), sv, bool(result.success),
-                            "dual candidate failed primal margin feasibility")
+                            "dual candidate failed primal margin feasibility", b, alpha.copy())
     return MarginResult(True, float(gamma), qnorm, dual_obj,
                         np.where(scores + b >= 0.0, 1, -1), sv,
-                        bool(result.success), str(result.message))
+                        bool(result.success), str(result.message), b, alpha.copy())
 
 
 
