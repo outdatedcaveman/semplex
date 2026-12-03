@@ -73,13 +73,13 @@ def export_split(dataset: str, split_index: int, task: dict,
         return row
 
     cost = int(compiled["cost"])
-    if compiled.get("artifact") is not None:
-        initial_pred = evaluate_artifact(compiled["artifact"])
-        row["compile_artifact_care_verified"] = bool(np.array_equal(initial_pred[care_mask], expected[care_mask]))
     width = 0 if cost == 1 else cost - 1
     spec = netsolve.layered(N_BITS, [] if width == 0 else [width])
     expected = np.asarray([(f >> x) & 1 for x in range(N_CELLS)], dtype=bool)
     care_mask = np.asarray([(care >> x) & 1 for x in range(N_CELLS)], dtype=bool)
+    if compiled.get("artifact") is not None:
+        initial_pred = evaluate_artifact(compiled["artifact"])
+        row["compile_artifact_care_verified"] = bool(np.array_equal(initial_pred[care_mask], expected[care_mask]))
     for seed in range(samples):
         st, artifact = netsolve.solve(
             f & care, N_BITS, spec, W=W, care=care,
