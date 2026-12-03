@@ -2508,6 +2508,45 @@
    "claims": [
     "P235"
    ]
+  },
+  {
+   "spike": "111",
+   "date": "2026-12-03",
+   "commit": "(this commit)",
+   "question": "Does a NextLat belief-state objective make transformers learn the automata and share the GRU's transportable state?",
+   "overall": "MIXED",
+   "verdicts": [
+    {
+     "id": "H111.1",
+     "verdict": "BROKEN",
+     "measured": "fit>=0.99: 3 -> 3",
+     "bar": "+4"
+    },
+    {
+     "id": "H111.2",
+     "verdict": "HELD",
+     "measured": "transfer 0.781 -> 0.854 (better on 16/16)",
+     "bar": ">= +0.05"
+    },
+    {
+     "id": "H111.3",
+     "verdict": "HELD",
+     "measured": "rho(fit, transfer) 0.876",
+     "bar": ">= 0.5"
+    }
+   ],
+   "learned": "NextLat moves the transformer's state toward the GRU's shared belief state (transfer +0.07, 16/16) without improving output fit: state structure and fit dissociate; transfer tracks fit (rho 0.88) prospectively.",
+   "gaps_moved": [
+    {
+     "gap": "A12",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Transformers approach the shared belief state; a belief-state objective moves them toward it (P236)."
+    }
+   ],
+   "claims": [
+    "P236"
+   ]
   }
  ]
 }

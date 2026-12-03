@@ -1654,5 +1654,29 @@
   "verdict": "HELD",
   "measured": "stratified +0.128 (raw +0.152); positive in 4/4 bins",
   "bar": ">= +0.07"
+ },
+ {
+  "key": "111:H111.1",
+  "spike": "111",
+  "id": "H111.1",
+  "verdict": "BROKEN",
+  "measured": "fit>=0.99: 3 -> 3",
+  "bar": "+4"
+ },
+ {
+  "key": "111:H111.2",
+  "spike": "111",
+  "id": "H111.2",
+  "verdict": "HELD",
+  "measured": "transfer 0.781 -> 0.854 (better on 16/16)",
+  "bar": ">= +0.05"
+ },
+ {
+  "key": "111:H111.3",
+  "spike": "111",
+  "id": "H111.3",
+  "verdict": "HELD",
+  "measured": "rho(fit, transfer) 0.876",
+  "bar": ">= 0.5"
  }
 ]

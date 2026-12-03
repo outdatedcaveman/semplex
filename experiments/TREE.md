@@ -109,5 +109,8 @@ Run in parallel by Gemini from the Spike 10c state; renumbered at the merge (ori
 ├ 106 A3: init kernel aligned to random deep guide                        frozen: H106.1 broken (init kernel not causal; P230)
 ├ 107 A3/A4: Fisher razor predicts Occam seeds?                           frozen: H107.1-2 neither (P231)
 ├ 108 Plato's Key on the atlas (rotated hidden keys)                      frozen: H108.2-5 held; H108.1 neither (P232)
-└ 109 NEW STEP: Plato's Key for belief states (GRU seeds/readouts/TF)      frozen: H109.1,2,4 held; H109.3 no verdict (P233)
+├ 109 NEW STEP: Plato's Key for belief states (GRU seeds/readouts/TF)      frozen: H109.1,2,4 held; H109.3 no verdict (P233)
+├ 110 invariant metric of the shared state (future / past / output)       frozen: H110.3 broken; 1-2 neither (output-dominated; P234)
+├ 111 NextLat transformers: fit and state transfer                        frozen: H111.2-3 held; H111.1 broken (P236)
+└ 112 Spike 108 circuit bias vs recipient margin                          frozen: H112.1 held (P235)
 ```

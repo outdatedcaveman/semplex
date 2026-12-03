@@ -344,3 +344,8 @@ Using explicit finite rational/real discrete distributions over `Fin n`:
 - **Plato's Key on the atlas (Spike 108, P232).** Trained nets share their hidden code up to one rotation and scale, across seeds, activations and widths: a rotated donor key writes the donor's held-out answer into a recipient, and rotations compose. The shared content leans toward the minimum circuit: circuit answers transfer more easily. This joins the universality line (C29, A11) to the Occam pull.
 
 - **The belief state is a gauge-invariant object (Spike 109, P233).** Across GRU seeds and readouts, the hidden state after a prefix is the same object up to one rotation: rotated into another GRU, it makes that GRU continue exactly from the donor's automaton state (99.3–99.9%). This is the first substrate-level invariant for the irreversible case, where static Gram geometry could not discriminate (P224, P229). Transformers approach it as they learn (exploratory).
+
+- **Spikes 110–112 on the shared state.**
+  - Its *identity* is invariant across learners (P233), while its *metric* follows the current output, not future distinguishability (P234).
+  - A belief-state objective moves transformers toward it without raising their accuracy (P236). How close a transformer's state is to it tracks how well it learned (ρ 0.88).
+  - The circuit bias of the shared geometry on the atlas survives control for margin (P235).

@@ -22,4 +22,24 @@ Anything else is *neither*.
 
 ## Results
 
-*(Pre-registered: nothing has been run.)*
+`experiments/results/spike111.json`: 16 automata. The GRU recipients fit all 16 (1.00).
+
+| | automata with fit ≥ 0.99 | mean fit | transfer into the GRU (rot) | random control |
+|---|---|---|---|---|
+| standard transformer | 3 | 0.930 | 0.781 | 0.665 |
+| NextLat transformer | 3 | 0.935 | **0.854** | 0.662 |
+
+NextLat transfers better on **16 of 16** automata. ρ(fit, transfer) over NextLat runs = 0.876.
+
+### Verdicts
+
+- **H111.1 BROKEN:** no gain in the number of automata learned (3 → 3); mean fit +0.006.
+- **H111.2 HELD:** +0.073 pooled transfer.
+- **H111.3 HELD:** ρ = 0.88, replicating Spike 109's exploratory 0.80 prospectively.
+
+### Reading
+
+- **NextLat does not make the transformer *answer* better, but it makes its *state* more like the GRU's belief state.** Transfer into a GRU rises on 16/16 automata (pooled 0.78 → 0.85), with output accuracy essentially unchanged.
+  - So state structure and output fit dissociate. A belief-state objective moves the transformer toward the shared, transportable state that recurrent learners reach, as Theorem 3.2 of the source predicts.
+  - The fit bottleneck lies elsewhere (2 layers, positional attention), not in the absence of a state.
+- **How well a transformer learns an automaton predicts how close its state is to the GRU's (ρ 0.88).** That supports P233's picture: one shared belief state, approached by learners to the degree they learn.
