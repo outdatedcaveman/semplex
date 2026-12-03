@@ -64,6 +64,8 @@ def export_split(dataset: str, split_index: int, task: dict,
             "time_limit": compile_seconds,
             "workers": 1,
         },
+        "compile_artifact": compiled.get("artifact"),
+        "compile_artifact_care_verified": False,
         "witness_samples": [],
     }
     if compiled.get("status") != "sat" or compiled.get("cost") is None:
@@ -71,6 +73,9 @@ def export_split(dataset: str, split_index: int, task: dict,
         return row
 
     cost = int(compiled["cost"])
+    if compiled.get("artifact") is not None:
+        initial_pred = evaluate_artifact(compiled["artifact"])
+        row["compile_artifact_care_verified"] = bool(np.array_equal(initial_pred[care_mask], expected[care_mask]))
     width = 0 if cost == 1 else cost - 1
     spec = netsolve.layered(N_BITS, [] if width == 0 else [width])
     expected = np.asarray([(f >> x) & 1 for x in range(N_CELLS)], dtype=bool)
