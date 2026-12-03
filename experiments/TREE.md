@@ -102,5 +102,10 @@ Run in parallel by Gemini from the Spike 10c state; renumbered at the merge (ori
 ├ 99  two-sided Gramian W_c+W_o with stay letter (Gemini)                frozen: no verdict (6/312 separable)
 ├ 100 W_c+W_o on NO_id DFAs; D1 adds W_c, state identity               frozen: no verdict (13/200 separable; P224)
 ├ 101 BASIN SWITCH → A2: graded consensus on six real datasets           frozen: H101.1-3 held (4/6 beat kernel; P225)
-└ 102 A9/A3: symmetry entropy (Langevin T) → fewer units, more Occam?    frozen: H102.1-3 broken (noise turns units on; P226)
+├ 102 A9/A3: symmetry entropy (Langevin T) → fewer units, more Occam?    frozen: H102.1-3 broken (noise turns units on; P226)
+├ 103 A9: axis-sensitive circuit-unit matching                            frozen: H103.3-4 held; 1-2 neither (partially canonical; P227)
+├ 104 epiplexity: atlas coordinate + kernel-like datasets                 frozen: H104.1-2 held; H104.3 neither (P228)
+├ 105 A12: GRU unit axes vs states / W_c+W_o                              frozen: H105.2 broken; H105.4 held (rotation-free code; P229)
+├ 106 A3: init kernel aligned to random deep guide                        frozen: H106.1 broken (init kernel not causal; P230)
+└ 107 A3/A4: Fisher razor predicts Occam seeds?                           frozen: H107.1-2 neither (P231)
 ```

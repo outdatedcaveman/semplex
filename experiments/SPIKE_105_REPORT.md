@@ -31,4 +31,22 @@ Anything else is *neither*.
 
 ## Results
 
-*(Pre-registered: nothing has been run.)*
+`experiments/results/spike105.json`: 63 fitted runs, 14 automata.
+
+| median privilege (native − rotated) | state indicators | eig W_c+W_o | eig W_o | output o |
+|---|---|---|---|---|
+| trained | +0.003 | −0.018 | −0.017 | +0.009 |
+| untrained | −0.018 | −0.013 | −0.013 | −0.004 |
+
+By readout: the MLP readout gives state +0.017, the linear readout −0.001.
+
+**Verdicts.**
+- H105.1 NEITHER.
+- H105.2 BROKEN.
+- H105.3 NEITHER: W_c+W_o − W_o = +0.004.
+- H105.4 HELD: state privilege rises by +0.033 with training.
+
+**Reading.**
+- GRU hidden units are not axis-aligned with the W_c + W_o directions. They are slightly *less* aligned than a random rotation of the same geometry, so the axis test gives no support for the two-sided Gramian.
+- Training does move units toward individual states (localist tuning), most with an MLP readout, but only to about the chance level of a rotation.
+- In 64-unit GRUs on automata with 5–12 states, the code is essentially rotation-free: a population code, unlike the partially canonical first layer of Spike 103.

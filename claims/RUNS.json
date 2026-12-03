@@ -2133,6 +2133,207 @@
    "claims": [
     "P226"
    ]
+  },
+  {
+   "spike": "103",
+   "date": "2026-12-03",
+   "commit": "(this commit)",
+   "question": "Are trained hidden units matched to minimum-circuit units beyond a rotation (axis-sensitive, arXiv:2611.26920)?",
+   "overall": "MIXED",
+   "verdicts": [
+    {
+     "id": "H103.1",
+     "verdict": "NEITHER",
+     "measured": "median privilege 0.049",
+     "bar": ">= 0.05"
+    },
+    {
+     "id": "H103.2",
+     "verdict": "NEITHER",
+     "measured": "own - mismatched 0.022",
+     "bar": ">= 0.03"
+    },
+    {
+     "id": "H103.3",
+     "verdict": "HELD",
+     "measured": "+0.066 over init",
+     "bar": ">= 0.03"
+    },
+    {
+     "id": "H103.4",
+     "verdict": "HELD",
+     "measured": "ceil - native 0.091",
+     "bar": ">= 0.05"
+    }
+   ],
+   "learned": "The first layer is partially canonical for the minimum circuit: training moves units toward the circuit's hyperplanes beyond rotation (-0.017 -> +0.049), far from the best readout (0.89).",
+   "gaps_moved": [
+    {
+     "gap": "A9",
+     "from": "OPEN",
+     "to": "PARTIAL",
+     "why": "First positive account: units partially carry the circuit (P227)."
+    }
+   ],
+   "claims": [
+    "P227"
+   ]
+  },
+  {
+   "spike": "104",
+   "date": "2026-12-03",
+   "commit": "(this commit)",
+   "question": "Does prequential epiplexity track minimum circuit cost across the atlas, and explain the kernel-like real datasets?",
+   "overall": "MIXED",
+   "verdicts": [
+    {
+     "id": "H104.1",
+     "verdict": "HELD",
+     "measured": "Spearman 0.601",
+     "bar": ">= 0.5"
+    },
+    {
+     "id": "H104.2",
+     "verdict": "HELD",
+     "measured": "partial 0.539",
+     "bar": ">= 0.4"
+    },
+    {
+     "id": "H104.3",
+     "verdict": "NEITHER",
+     "measured": "Diabetes lowest; Breast Cancer 5th of 6",
+     "bar": "both lowest two"
+    }
+   ],
+   "learned": "Epiplexity is monotone in minimum neuron count over the 4-input atlas (74 -> 563 nats for cost 1 -> 5): an information coordinate for the atlas. It does not explain Breast Cancer's kernel-likeness.",
+   "gaps_moved": [
+    {
+     "gap": "A12",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Atlas gains an information coordinate (P228)."
+    },
+    {
+     "gap": "A2",
+     "from": "CLOSED",
+     "to": "CLOSED",
+     "why": "Breast Cancer not explained by low epiplexity."
+    }
+   ],
+   "claims": [
+    "P228"
+   ]
+  },
+  {
+   "spike": "105",
+   "date": "2026-12-03",
+   "commit": "(this commit)",
+   "question": "Are GRU units axis-aligned with automaton structure (states, W_c+W_o and W_o eigenvectors, output) beyond rotation?",
+   "overall": "MIXED",
+   "verdicts": [
+    {
+     "id": "H105.1",
+     "verdict": "NEITHER",
+     "measured": "state privilege +0.003",
+     "bar": ">= 0.05"
+    },
+    {
+     "id": "H105.2",
+     "verdict": "BROKEN",
+     "measured": "eig W_c+W_o -0.018",
+     "bar": ">= 0.05"
+    },
+    {
+     "id": "H105.3",
+     "verdict": "NEITHER",
+     "measured": "+0.004",
+     "bar": ">= 0.02"
+    },
+    {
+     "id": "H105.4",
+     "verdict": "HELD",
+     "measured": "+0.033 over init",
+     "bar": ">= 0.03"
+    }
+   ],
+   "learned": "GRU units are not axis-aligned with W_c+W_o directions; the recurrent code is essentially rotation-free (population code). Training moves units slightly toward states.",
+   "gaps_moved": [
+    {
+     "gap": "A12",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Axis test gives no support for the two-sided Gramian (P229)."
+    }
+   ],
+   "claims": [
+    "P229"
+   ]
+  },
+  {
+   "spike": "106",
+   "date": "2026-12-03",
+   "commit": "(this commit)",
+   "question": "Is the initial kernel causal for the Occam pull (label-free alignment to a random deep guide, arXiv:2611.34816)?",
+   "overall": "BROKEN",
+   "verdicts": [
+    {
+     "id": "H106.1",
+     "verdict": "BROKEN",
+     "measured": "delta_deep +0.0013 (CKA 0.51 -> 0.93)",
+     "bar": "|delta| >= 0.02"
+    },
+    {
+     "id": "H106.2",
+     "verdict": "NEITHER",
+     "measured": "+0.0013",
+     "bar": ">= +0.02"
+    }
+   ],
+   "learned": "Reshaping the initial geometry leaves the outcome unchanged; the pull is not set by the initial kernel.",
+   "gaps_moved": [
+    {
+     "gap": "A3",
+     "from": "OPEN",
+     "to": "OPEN",
+     "why": "Initial-kernel route refuted (P230); with P226, mechanism narrows to label-driven dynamics."
+    }
+   ],
+   "claims": [
+    "P230"
+   ]
+  },
+  {
+   "spike": "107",
+   "date": "2026-12-03",
+   "commit": "(this commit)",
+   "question": "Does the Fisher razor (arXiv:1905.11027) of a trained net predict which seeds land on the minimum circuit?",
+   "overall": "NEITHER",
+   "verdicts": [
+    {
+     "id": "H107.1",
+     "verdict": "NEITHER",
+     "measured": "median rho -0.047",
+     "bar": "<= -0.2"
+    },
+    {
+     "id": "H107.2",
+     "verdict": "NEITHER",
+     "measured": "pooled -0.031",
+     "bar": "<= -0.15"
+    }
+   ],
+   "learned": "The razor as defined is dominated by confidence and barely predicts Occam agreement; a confidence-free variant leans -0.12 (exploratory).",
+   "gaps_moved": [
+    {
+     "gap": "A4",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Fisher razor is not the counting rule in this form (P231)."
+    }
+   ],
+   "claims": [
+    "P231"
+   ]
   }
  ]
 }

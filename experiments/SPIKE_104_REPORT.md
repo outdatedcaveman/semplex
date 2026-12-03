@@ -22,4 +22,21 @@ Anything else is *neither*.
 
 ## Results
 
-*(Pre-registered: nothing has been run.)*
+`experiments/results/spike104.json`.
+
+**Arm A (atlas, 221 classes).** Mean epiplexity by minimum neuron count: cost 1: 74.5 nats; cost 3: 278.7; cost 4: 359.4; cost 5: 562.2. Spearman(S, cost) = 0.601; after controlling for balance, 0.539.
+
+**Arm B (real).** Structural fraction S/(S+H), from lowest to highest:
+
+| Diabetes | credit-g | Pima | Digits | Breast Cancer | Wine |
+|---|---|---|---|---|---|
+| 0.030 | 0.035 | 0.052 | 0.056 | 0.056 | 0.219 |
+
+**Verdicts.**
+- H104.1 HELD.
+- H104.2 HELD.
+- H104.3 NEITHER: Diabetes is lowest, but Breast Cancer is fifth of six.
+
+**Reading.**
+- Prequential epiplexity of a fixed small learner is monotone in minimum circuit cost across the whole 4-input atlas, beyond label balance. The atlas gains an information coordinate: structural bits a bounded learner extracts, which rise with the cost of the cheapest exact circuit.
+- On real data epiplexity does **not** explain the two kernel-like datasets. Breast Cancer has comparatively *much* learnable structure, yet its nets stay kernel-like. Diabetes fits the noise account; Breast Cancer needs another (its 3-of-28 positive cells, i.e. class imbalance at the cell level, is the next candidate).

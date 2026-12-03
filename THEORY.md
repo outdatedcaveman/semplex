@@ -333,3 +333,11 @@ Using explicit finite rational/real discrete distributions over `Fin n`:
 - **`XOR6` (`H-C`) & `parity5` (`H-E`):** `32/64` fails to grok (`0/9` seeds up to 3,000 steps); at `48/64`, unregularized Adam reaches `0.9375` while `wd=0.01` exhibits anti-parity collapse (`0.2292`). Bounded-weight CP-SAT (`|w| <= 4`) verifies `chain(5,3)` (`3` neurons, `sat` `0.596s`) vs depth-2 `[3,1]` (`4` neurons, `unsat` `17.539s`), and `[3,1]` `unsat` for `parity4` (`13.985s`), leaving unbounded $\mathbb{R}^4$ Lean mechanization of `parity4 >= 5` open past the $\binom{1882}{3}$ enumeration barrier.
 
 - **Refuted, Spike 102 (P226): the Occam pull as symmetry entropy of noise.** Following Portilheiro et al. (arXiv:2611.27889), positive-temperature Langevin training should favour inactive units and so the minimum circuit. In the training regime it does the opposite: noise turns units on (median 6 → 7) and lowers agreement with the minimum circuit (0.890 → 0.866). The pull arises at zero temperature.
+
+- **2026-12-03, five tests from the literature (Spikes 103–107).**
+  - The first hidden layer is *partially canonical* for the minimum circuit (P227): units move toward the circuit's hyperplanes beyond rotation. This is the first positive answer on what the layer represents (A9).
+  - Epiplexity rises with minimum circuit cost across the 4-input atlas (P228), giving the atlas an information coordinate.
+  - The Occam pull is **not** set by the initial kernel (P230, refuted). With P226 (not noise), its mechanism must lie in the label-driven dynamics after the kernel phase.
+  - GRU codes for automata are rotation-free (P229).
+  - The Fisher razor is not the counting rule in its defined form (P231).
+

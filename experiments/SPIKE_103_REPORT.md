@@ -33,4 +33,20 @@ Anything else is *neither*.
 
 ## Results
 
-*(Pre-registered: nothing has been run.)*
+`experiments/results/spike103.json`; 100 tasks × 10 seeds, all fitted, every task with 5 verified circuits.
+
+| median | native | rotated | ceiling | privilege | privilege at init | privilege vs a mismatched circuit |
+|---|---|---|---|---|---|---|
+| | 0.775 | 0.730 | 0.891 | 0.049 | −0.017 | 0.006 |
+
+Privilege is positive in 76% of nets. The median of (own − mismatched privilege) is 0.022, positive in 67%.
+
+**Verdicts.**
+- H103.1 NEITHER: 0.049, just under the 0.05 bar.
+- H103.2 NEITHER: 0.022 against a 0.03 bar.
+- H103.3 HELD: +0.066 over initialisation.
+- H103.4 HELD: ceiling − native = 0.091.
+
+**Reading.** The hidden layer is *partially canonical* for the minimum circuit, as the source found for LLMs. Training moves individual units toward the circuit's hyperplanes, beyond what a rotation of the same geometry gives (−0.017 at init → +0.049 trained). But the units stay well short of the best readout (0.89).
+- Most of the match to the task's own circuit is rotation-invariant: native 0.77 against 0.59 for a mismatched circuit. The axis-specific part is small (about 0.02–0.05).
+- This is the first positive answer for A9: units carry the circuit partly, and not as clean one-to-one copies (consistent with Spike 47).

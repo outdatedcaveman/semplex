@@ -22,4 +22,16 @@ Here Δ_X = agree_occam(X) − agree_occam(standard). Anything else is *neither*
 
 ## Results
 
-*(Pre-registered: nothing has been run.)*
+`experiments/results/spike106.json`. Alignment worked: CKA rose 0.51 → 0.93 against the deep guide and 0.55 → 1.00 against the same-size guide. All nets fit.
+
+| arm | agree Occam | agree kernel |
+|---|---|---|
+| standard | 0.8947 | 0.7977 |
+| deep guide | 0.8959 | 0.7978 |
+| same guide | 0.8933 | 0.7983 |
+
+**Verdicts.**
+- H106.1 BROKEN: Δ_deep = +0.0013, under the 0.005 floor.
+- H106.2 NEITHER.
+
+**Reading.** Reshaping the initial representational geometry substantially, without labels, leaves the trained nets' held-out behaviour unchanged, toward both the minimum circuit and the kernel. The Occam pull is not set by the initial kernel. Together with Spike 102 (not noise), the candidate mechanisms narrow to the training dynamics on the labels themselves (feature learning after the kernel phase, Spike 43). Limits: only the first layer was aligned, to one kind of guide.

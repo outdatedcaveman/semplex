@@ -14,10 +14,10 @@
   "name": "Explains",
   "test": "The pull toward the minimum circuit is derived from the training dynamics (a theorem or a quantitative law verified prospectively), not only observed.",
   "gaps": 5,
-  "OPEN": 2,
-  "PARTIAL": 3,
+  "OPEN": 1,
+  "PARTIAL": 4,
   "CLOSED": 0,
-  "progress_pct": 30
+  "progress_pct": 40
  },
  {
   "id": "E3",

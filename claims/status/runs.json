@@ -478,5 +478,55 @@
   "learned": "In the finite-time training regime, Langevin noise turns units on and moves nets away from the minimum circuit; the Occam pull is not a symmetry-entropy effect of noise. Fitted width-8 ReLU nets keep 6 effective units (minimum 2) at every temperature.",
   "moved": "A3: OPEN → OPEN (Thermodynamic (symmetry-entropy) route to the Occam pull refuted in the training regime (P226).); A9: OPEN → OPEN (Effective unit count does not fall toward the minimum with noise (6 vs 2).)",
   "claims": "P226"
+ },
+ {
+  "spike": "103",
+  "date": "2026-12-03",
+  "commit": "(this commit)",
+  "question": "Are trained hidden units matched to minimum-circuit units beyond a rotation (axis-sensitive, arXiv:2611.26920)?",
+  "overall": "MIXED",
+  "learned": "The first layer is partially canonical for the minimum circuit: training moves units toward the circuit's hyperplanes beyond rotation (-0.017 -> +0.049), far from the best readout (0.89).",
+  "moved": "A9: OPEN → PARTIAL (First positive account: units partially carry the circuit (P227).)",
+  "claims": "P227"
+ },
+ {
+  "spike": "104",
+  "date": "2026-12-03",
+  "commit": "(this commit)",
+  "question": "Does prequential epiplexity track minimum circuit cost across the atlas, and explain the kernel-like real datasets?",
+  "overall": "MIXED",
+  "learned": "Epiplexity is monotone in minimum neuron count over the 4-input atlas (74 -> 563 nats for cost 1 -> 5): an information coordinate for the atlas. It does not explain Breast Cancer's kernel-likeness.",
+  "moved": "A12: PARTIAL → PARTIAL (Atlas gains an information coordinate (P228).); A2: CLOSED → CLOSED (Breast Cancer not explained by low epiplexity.)",
+  "claims": "P228"
+ },
+ {
+  "spike": "105",
+  "date": "2026-12-03",
+  "commit": "(this commit)",
+  "question": "Are GRU units axis-aligned with automaton structure (states, W_c+W_o and W_o eigenvectors, output) beyond rotation?",
+  "overall": "MIXED",
+  "learned": "GRU units are not axis-aligned with W_c+W_o directions; the recurrent code is essentially rotation-free (population code). Training moves units slightly toward states.",
+  "moved": "A12: PARTIAL → PARTIAL (Axis test gives no support for the two-sided Gramian (P229).)",
+  "claims": "P229"
+ },
+ {
+  "spike": "106",
+  "date": "2026-12-03",
+  "commit": "(this commit)",
+  "question": "Is the initial kernel causal for the Occam pull (label-free alignment to a random deep guide, arXiv:2611.34816)?",
+  "overall": "BROKEN",
+  "learned": "Reshaping the initial geometry leaves the outcome unchanged; the pull is not set by the initial kernel.",
+  "moved": "A3: OPEN → OPEN (Initial-kernel route refuted (P230); with P226, mechanism narrows to label-driven dynamics.)",
+  "claims": "P230"
+ },
+ {
+  "spike": "107",
+  "date": "2026-12-03",
+  "commit": "(this commit)",
+  "question": "Does the Fisher razor (arXiv:1905.11027) of a trained net predict which seeds land on the minimum circuit?",
+  "overall": "NEITHER",
+  "learned": "The razor as defined is dominated by confidence and barely predicts Occam agreement; a confidence-free variant leans -0.12 (exploratory).",
+  "moved": "A4: PARTIAL → PARTIAL (Fisher razor is not the counting rule in this form (P231).)",
+  "claims": "P231"
  }
 ]

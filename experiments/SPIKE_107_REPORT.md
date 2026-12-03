@@ -23,4 +23,15 @@ Only tasks with ≥ 5 fitted seeds and non-constant agreement are scored. Anythi
 
 ## Results
 
-*(Pre-registered: nothing has been run.)*
+`experiments/results/spike107.json`: 140 tasks scored, all nets fitted.
+
+**Verdicts.**
+- H107.1 NEITHER: median within-task Spearman(razor, Occam agreement) = −0.047; 54% negative.
+- H107.2 NEITHER: pooled −0.031.
+
+Against the kernel, the median is +0.040. Exploratory: the confidence-free (NTK-weighted) razor gives −0.115.
+
+**Reading.**
+- Among seeds of the same task, the Fisher razor of the trained net barely predicts which seeds land on the minimum circuit. The defined razor is dominated by output confidence.
+- The confidence-free variant leans in the predicted direction (−0.12), short of the −0.2 bar and not pre-registered.
+- The razor is not, in this form, the counting rule A4 needs. Any follow-up should pre-register the NTK-weighted version.
