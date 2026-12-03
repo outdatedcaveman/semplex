@@ -16,15 +16,11 @@ def test_cost2_boolean_hidden_collapse():
             for v in range(-2, 3):
                 for c in range(-3, 4):
                     y = (v * h + c >= 0).astype(int)
-                    reduced = cost2_reduction(w, b, X, W=2, B=5)
-                    # The returned map is an equivalent reduction for its own
-                    # canonical output choice; verify cost-1 witness directly.
+                    reduced = cost2_reduction(w, b, v, c, X, W=2, B=5)
+                    assert np.array_equal(reduced["predictions"], y)
                     assert np.array_equal(
-                        (X @ reduced["weights"] + reduced["bias"] >= 0).astype(int),
-                        reduced["predictions"],
+                        (X @ reduced["weights"] + reduced["bias"] >= 0).astype(int), y
                     )
-            assert np.unique(h).size <= 2
-
 
 def test_quotient_gram_coordinate_invariance():
     rng = np.random.default_rng(105)
