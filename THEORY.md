@@ -349,3 +349,8 @@ Using explicit finite rational/real discrete distributions over `Fin n`:
   - Its *identity* is invariant across learners (P233), while its *metric* follows the current output, not future distinguishability (P234).
   - A belief-state objective moves transformers toward it without raising their accuracy (P236). How close a transformer's state is to it tracks how well it learned (ρ 0.88).
   - The circuit bias of the shared geometry on the atlas survives control for margin (P235).
+
+- **Spikes 113–115.**
+  - The shared state is a *common refinement* of the minimal automaton, indexed by recent history and identical across learners up to rotation (P237).
+  - Transformers reach it under a belief-state objective, more so at depth 4 (transfer 0.92), without becoming more accurate (P239).
+  - Plato's Key and its circuit bias hold at n = 8. On real data the bias is half as large (P238).

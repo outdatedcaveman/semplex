@@ -1726,5 +1726,29 @@
   "verdict": "NEITHER",
   "measured": "stratified +0.048",
   "bar": ">= 0.05"
+ },
+ {
+  "key": "114:H114.1",
+  "spike": "114",
+  "id": "H114.1",
+  "verdict": "NEITHER",
+  "measured": "5/16 learned (depth 2: 3)",
+  "bar": ">= 8"
+ },
+ {
+  "key": "114:H114.2",
+  "spike": "114",
+  "id": "H114.2",
+  "verdict": "BROKEN",
+  "measured": "5 -> 5",
+  "bar": ">= +2"
+ },
+ {
+  "key": "114:H114.3",
+  "spike": "114",
+  "id": "H114.3",
+  "verdict": "HELD",
+  "measured": "transfer 0.800 -> 0.923 (better on 15/16)",
+  "bar": ">= +0.05"
  }
 ]

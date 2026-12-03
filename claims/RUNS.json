@@ -2631,6 +2631,45 @@
    "claims": [
     "P238"
    ]
+  },
+  {
+   "spike": "114",
+   "date": "2026-12-03",
+   "commit": "(this commit)",
+   "question": "Do 4-layer transformers learn the automata, and does NextLat lift fit and state transfer at depth 4?",
+   "overall": "MIXED",
+   "verdicts": [
+    {
+     "id": "H114.1",
+     "verdict": "NEITHER",
+     "measured": "5/16 learned (depth 2: 3)",
+     "bar": ">= 8"
+    },
+    {
+     "id": "H114.2",
+     "verdict": "BROKEN",
+     "measured": "5 -> 5",
+     "bar": ">= +2"
+    },
+    {
+     "id": "H114.3",
+     "verdict": "HELD",
+     "measured": "transfer 0.800 -> 0.923 (better on 15/16)",
+     "bar": ">= +0.05"
+    }
+   ],
+   "learned": "Depth helps slightly; NextLat again leaves fit unchanged while pulling the transformer state toward the GRU's shared state, more strongly at depth 4 (transfer 0.92): state convergence and task accuracy dissociate.",
+   "gaps_moved": [
+    {
+     "gap": "A12",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Replicated and strengthened at depth 4 (P239)."
+    }
+   ],
+   "claims": [
+    "P239"
+   ]
   }
  ]
 }

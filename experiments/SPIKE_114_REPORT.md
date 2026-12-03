@@ -19,4 +19,25 @@ Anything else is *neither*.
 
 ## Results
 
-*(Pre-registered: nothing has been run.)*
+`experiments/results/spike114.json`: 16 automata.
+
+| | fit ≥ 0.99 | mean fit | transfer into the GRU |
+|---|---|---|---|
+| depth 2 standard (Spike 111) | 3 | 0.930 | 0.781 |
+| depth 2 NextLat (Spike 111) | 3 | 0.935 | 0.854 |
+| depth 4 standard | 5 | 0.959 | 0.800 |
+| depth 4 NextLat | 5 | 0.969 | **0.923** |
+
+NextLat transfers better on **15 of 16** automata at depth 4. ρ(fit, transfer): standard 0.79, NextLat 0.69.
+
+### Verdicts
+
+- **H114.1 NEITHER:** 5 of 16 learned, against 3 at depth 2.
+- **H114.2 BROKEN:** NextLat adds no learned automata (5 → 5).
+- **H114.3 HELD:** +0.124 transfer.
+
+### Reading
+
+- Depth helps a little (3 → 5 automata learned; mean fit 0.93 → 0.96) but is not the whole bottleneck.
+- NextLat again leaves fit unchanged while pulling the state toward the GRU's. The effect is larger at depth 4 (+0.12, transfer 0.92) than at depth 2 (+0.07).
+- Twice now, a belief-state objective makes the transformer's internal state much closer to the shared recurrent state without making its outputs more correct: *state convergence and task accuracy dissociate*. The shared state is reachable by transformers. What they lack for these automata is not the state but its reliable use.
