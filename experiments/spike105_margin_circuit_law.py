@@ -131,7 +131,6 @@ def hard_margin_primal(H: np.ndarray, y: np.ndarray,
         raise ValueError("parameter_metric must be symmetric with shape (k,k)")
     np.linalg.cholesky(P)
     A = -y[:, None] * np.column_stack([H, np.ones(n)])
-    phase1 = minimize  # keep scipy import surface small; use HiGHS for feasibility
     from scipy.optimize import linprog
     feasible = linprog(np.zeros(k + 1), A_ub=A, b_ub=-np.ones(n),
                        bounds=[(None, None)] * (k + 1), method="highs")
