@@ -33,7 +33,7 @@ theorem spike105_bit_gate_classification (v c : Int) :
     (∀ h, spike105BitGate v c h = !h) := by
   by_cases h0 : spike105BitGate v c false = false
   · by_cases h1 : spike105BitGate v c true = false
-    · right; left
+    · left
       intro h
       cases h <;> simp [h0, h1]
     · right; right; left
@@ -43,7 +43,7 @@ theorem spike105_bit_gate_classification (v c : Int) :
     · right; right; right
       intro h
       cases h <;> simp [h0, h1]
-    · left
+    · right; left
       intro h
       cases h <;> simp [h0, h1]
 
