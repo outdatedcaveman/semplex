@@ -27,4 +27,19 @@ Between the two bars it is *neither*.
 
 ## Results
 
-*(Pre-registered: nothing has been run.)*
+`experiments/results/spike112.json`: 902 disagreement points over the four pair types (Spike 108's nets, recomputed).
+
+| margin bin (recipient's own logit toward the donor's answer) | mean | n circuit | n other | success difference |
+|---|---|---|---|---|
+| 1 | -7.69 | 74 | 152 | +0.171 |
+| 2 | -3.38 | 106 | 119 | +0.107 |
+| 3 | -1.77 | 129 | 96 | +0.095 |
+| 4 | -0.53 | 145 | 81 | +0.143 |
+
+- Raw difference: +0.152. Margin-stratified (Mantel–Haenszel weights): **+0.128**.
+- Logistic regression: circuit coefficient +0.62, margin coefficient +0.08 per logit unit.
+- The confound is real but small: at circuit points the recipient's own margin is 1.32 logit units closer to the donor's answer.
+
+**Verdict.** H112.1 HELD: +0.128, positive in all four bins.
+
+**Reading.** The circuit asymmetry of P232 is not the recipients' own margins: within every margin band, answers that agree with the minimum circuit transfer 10–17 points more often. The geometry shared across nets carries the circuit's answers preferentially, beyond how close each recipient already was.

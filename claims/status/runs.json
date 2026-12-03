@@ -548,5 +548,25 @@
   "learned": "The learned automaton (belief) state is one object up to a rotation across recurrent learners: a rotated GRU key makes another GRU continue exactly from the donor's state (99.3-99.9% of state-dependent outputs). Exploratory: transformer keys transfer in proportion to how well the transformer learned the automaton (rho 0.80).",
   "moved": "A12: PARTIAL → PARTIAL (A substrate-level invariant for the irreversible case: the belief state is transportable up to rotation (P233).); A11: PARTIAL → PARTIAL (Gauge universality of states across learners (P233).)",
   "claims": "P233"
+ },
+ {
+  "spike": "110",
+  "date": "2026-12-03",
+  "commit": "(this commit)",
+  "question": "Which geometry of the shared belief state (distances between state centroids) is invariant across learners: future distinguishability, past context, or output?",
+  "overall": "MIXED",
+  "learned": "The learned inter-state distances are largely shared (0.77) and organised mainly by the current output (0.53), not by future distinguishability (0.28) or past context (0.20): state identity is invariant, its metric follows the output.",
+  "moved": "A12: PARTIAL → PARTIAL (The invariant metric of the shared belief state is output-dominated (P234).)",
+  "claims": "P234"
+ },
+ {
+  "spike": "112",
+  "date": "2026-12-03",
+  "commit": "(this commit)",
+  "question": "Does Spike 108's circuit asymmetry survive control for the recipient's own margin?",
+  "overall": "HELD",
+  "learned": "The minimum-circuit bias of rotated-key transfer is not explained by recipients' own margins.",
+  "moved": "A11: PARTIAL → PARTIAL (Circuit bias of the shared geometry survives margin control (P235).)",
+  "claims": "P235"
  }
 ]

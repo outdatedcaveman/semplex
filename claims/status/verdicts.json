@@ -1622,5 +1622,37 @@
   "verdict": "HELD",
   "measured": "ridge - rot <= 0.007",
   "bar": "<= 0.05"
+ },
+ {
+  "key": "110:H110.1",
+  "spike": "110",
+  "id": "H110.1",
+  "verdict": "NEITHER",
+  "measured": "cross-learner rho 0.768",
+  "bar": ">= 0.8"
+ },
+ {
+  "key": "110:H110.2",
+  "spike": "110",
+  "id": "H110.2",
+  "verdict": "NEITHER",
+  "measured": "future 0.277; future - past +0.051",
+  "bar": "future >= 0.6 and margin >= 0.1"
+ },
+ {
+  "key": "110:H110.3",
+  "spike": "110",
+  "id": "H110.3",
+  "verdict": "BROKEN",
+  "measured": "future - output -0.301",
+  "bar": ">= 0.1"
+ },
+ {
+  "key": "112:H112.1",
+  "spike": "112",
+  "id": "H112.1",
+  "verdict": "HELD",
+  "measured": "stratified +0.128 (raw +0.152); positive in 4/4 bins",
+  "bar": ">= +0.07"
  }
 ]

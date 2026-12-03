@@ -32,4 +32,21 @@ Anything else is *neither*.
 
 ## Results
 
-*(Pre-registered: nothing has been run.)*
+`experiments/results/spike110.json`: 11 automata with m ≥ 5, all fitted runs.
+
+| median Spearman | cross-learner | learned vs future | learned vs past | learned vs output |
+|---|---|---|---|---|
+| | 0.768 | 0.277 | 0.200 | 0.526 |
+
+Median ρ(future) − ρ(past) = +0.051; ρ(future) − ρ(output) = −0.301.
+
+**Verdicts.**
+- H110.1 NEITHER: 0.77, just under 0.8.
+- H110.2 NEITHER.
+- H110.3 BROKEN.
+
+**Reading.**
+- The learned distances between states are largely shared across seeds and readouts (0.77). They are organised mainly by the *current output*: states with different outputs sit far apart.
+- Future distinguishability adds nothing beyond the output split; past context even less.
+- So the transportable belief state of P233 is not a metric copy of the observational (Nerode) geometry. Learners must separate all states (they transfer exactly), but the scale of the separation follows the output, the term the loss acts on directly.
+- This mirrors C45′ (P223, the output vector leads) and P224: the *identity* of the state is invariant across learners, its *metric* only partly.
