@@ -475,3 +475,23 @@ Antigravity's dossier (`research/LITERATURE_EVALUATION_2026-12-02.md`) lists 99 
   - *A measurement-noise scaling law for cellular representation learning* (Nature Machine Intelligence 2026): a noise-dose law is the shape A8 needs.
   - *Learning from Natural Images Untangles Number Sense*, arXiv:2611.33615: bears on the number-geometry results (Spikes 82, 85).
 
+#### Second pass on 2026-12-03: four batch sources read in full or in their method sections (via alphaXiv)
+
+- **de Varda, D'Elia, Tuckute, Fedorenko & Khosla, "Partially canonical axes in large language model representations", arXiv:2611.26920** (read: method, results, discussion).
+  - Method: each target unit is matched to its best-correlated source unit, and the score is held-out correlation. This is computed in the native basis, under a fraction α of a random rotation, and under the optimal rotation Q\*.
+  - Findings: random < native ≪ optimal, across 12 LLMs and against other models, brain data and features. The privilege is near zero at initialisation and grows through training.
+  - What changes here: **every alignment test semplex has run (Gram cosine, CKA) is rotation-invariant, so it is blind to axis structure.** That is part of why P224 could not discriminate.
+  - This gives an axis-sensitive statistic with a built-in null (the random rotation) and ceiling (the optimal rotation). Two uses:
+    - A9: are trained hidden units matched to minimum-circuit hyperplanes beyond a rotation?
+    - A12: do GRU units match the Krohn–Rhodes components (reset vs. permutation parts)?
+- **Finzi, Qiu, Jiang, Izmailov, Kolter & Wilson, "From Entropy to Epiplexity", arXiv:2601.03220** (read: definitions and estimation).
+  - The prequential estimate of epiplexity is the area under the online loss curve above its final value. It can be computed from training runs we already do.
+  - The authors place it as the compute-bounded version of excess entropy (Crutchfield & Packard), which is the predictive-information lineage of A12.
+  - What changes here: it gives the atlas a candidate information coordinate (structural bits a bounded learner extracts per task), to be tested against minimum-circuit cost. It also gives a prediction for Spike 101: the kernel-like datasets have low epiplexity relative to time-bounded entropy.
+- **Sun & Nielsen, "A Geometric Modeling of Occam's Razor in Deep Learning", arXiv:1905.11027** (read: sections 5–8).
+  - With a Gaussian prior, description length ≈ −log p(X|θ̂) + (rank J/2) log N + ½ Σ log(σλᵢ + 1/N). Directions with near-zero Fisher eigenvalue cost nothing ("negative complexity").
+  - What changes here: this is a computable *counting rule* for C23. Instead of counting minimum circuits uniformly, weight each solution by its Fisher-razor volume. A4 names the counting rule as the open question. It is also prior art for any Fisher-geometry account of A3.
+- **Subramaniam, Katz & Cheung, "Transferring Architecture as an Optimization Prior", arXiv:2611.34816** (read: method, theory, results).
+  - Aligning a network at initialisation to a *random* deeper guide (CKA or DiffKNN, no labels) improves training. They show the initial feature kernel K₀ fixes the first supervised updates.
+  - What changes here: this is a causal handle on A3. The init kernel can be changed without changing the architecture. If the Occam pull moves with the init kernel, the kernel-first phase (Spike 43) is causal for which circuit the net ends near.
+
