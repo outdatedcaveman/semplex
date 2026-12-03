@@ -169,13 +169,14 @@ def transport_metric(A: np.ndarray, P: np.ndarray) -> np.ndarray:
 
 
 def cost2_reduction(hidden_weights: Sequence[int], hidden_bias: int,
+                    output_weight: int, output_bias: int,
                     input_bits: np.ndarray, W: int, B: int) -> dict:
-    """Return the equivalent cost-1 threshold for a 1-hidden/1-output circuit.
+    """Collapse a 1-hidden/1-output integer threshold circuit to one threshold.
 
-    Step convention is 1[z >= 0], integer inputs and integer parameters.
-    The output threshold of a single Boolean hidden bit is constant, identity,
-    or negation. Negation is represented by (-w, -b-1); the all-ones
-    exceptional boundary is reduced to the constant-zero threshold.
+    The outer gate is 1[v*h+c >= 0], with h in {0,1}. Its truth table is
+    constant, h, or 1-h. Negation uses (-w,-b-1), since integer preactivations
+    satisfy z<0 iff -z-1>=0. If h is identically one, its complement is the
+    constant-zero threshold; if h is identically zero, its complement is one.
     """
     X = np.asarray(input_bits, dtype=int)
     w = np.asarray(hidden_weights, dtype=int)
@@ -184,36 +185,28 @@ def cost2_reduction(hidden_weights: Sequence[int], hidden_bias: int,
     if np.any(np.abs(w) > W) or abs(hidden_bias) > B:
         raise ValueError("hidden parameters exceed declared bounds")
     h = (X @ w + int(hidden_bias) >= 0).astype(int)
-    # Enumerate all Boolean threshold maps g(h) = 1[v*h+c >= 0].
-    candidates = []
-    for v in range(-2, 3):
-        for c in range(-3, 4):
-            out = (v * h + c >= 0).astype(int)
-            if np.unique(out).size <= 1:
-                candidates.append((out, "constant"))
-            elif np.array_equal(out, h):
-                candidates.append((out, "identity"))
-            elif np.array_equal(out, 1 - h):
-                candidates.append((out, "negation"))
-    if not candidates:
-        raise AssertionError("a Boolean threshold map must be constant, identity, or negation")
-    # Return canonical bounded single-threshold parameters for the induced map.
-    for out, kind in candidates:
-        if kind == "constant":
-            value = int(out[0])
-            w1, b1 = np.zeros_like(w), (0 if value else -1)
-        elif kind == "identity":
-            w1, b1 = w.copy(), int(hidden_bias)
+    out = (int(output_weight) * h + int(output_bias) >= 0).astype(int)
+    if np.unique(out).size == 1:
+        value = int(out[0])
+        w1, b1, kind = np.zeros_like(w), (0 if value else -1), "constant"
+    elif np.array_equal(out, h):
+        w1, b1, kind = w.copy(), int(hidden_bias), "identity"
+    elif np.array_equal(out, 1 - h):
+        kind = "negation"
+        if np.all(h == 1):
+            w1, b1 = np.zeros_like(w), -1
+        elif np.all(h == 0):
+            w1, b1 = np.zeros_like(w), 0
         else:
-            if np.all(h == 1):
-                w1, b1 = np.zeros_like(w), -1
-            else:
-                w1, b1 = -w.copy(), -int(hidden_bias) - 1
-        if np.all(np.abs(w1) <= W) and abs(int(b1)) <= B:
-            return {"kind": kind, "weights": w1, "bias": int(b1), "predictions": out.copy()}
-    raise ValueError("no equivalent bounded cost-1 witness under supplied bounds")
-
-
+            w1, b1 = -w.copy(), -int(hidden_bias) - 1
+    else:
+        raise AssertionError("a threshold of one Boolean bit has only four possible maps")
+    if np.any(np.abs(w1) > W) or abs(int(b1)) > B:
+        raise ValueError("equivalent threshold exceeds declared bounds")
+    pred = (X @ w1 + int(b1) >= 0).astype(int)
+    if not np.array_equal(pred, out):
+        raise AssertionError("internal cost-2 reduction mismatch")
+    return {"kind": kind, "weights": w1, "bias": int(b1), "predictions": pred}
 def ridge_risk_delta(eigenvalues: np.ndarray, population_eigenvalues: np.ndarray,
                      beta: np.ndarray, sigma2: float, n_samples: int,
                      lam: float) -> float:
