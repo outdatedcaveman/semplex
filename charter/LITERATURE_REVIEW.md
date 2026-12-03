@@ -495,3 +495,19 @@ Antigravity's dossier (`research/LITERATURE_EVALUATION_2026-12-02.md`) lists 99 
   - Aligning a network at initialisation to a *random* deeper guide (CKA or DiffKNN, no labels) improves training. They show the initial feature kernel K₀ fixes the first supervised updates.
   - What changes here: this is a causal handle on A3. The init kernel can be changed without changing the architecture. If the Occam pull moves with the init kernel, the kernel-first phase (Spike 43) is causal for which circuit the net ends near.
 
+#### Third pass on 2026-12-03 (batch sources read; what each changes)
+
+- **Hazy Research, *Plato's Key* (blog, 2026-11-25)** (read in full).
+  - Method: a centred orthogonal Procrustes rotation plus one global scale maps a donor LLM's subject-token key into a recipient, which then outputs the donor's fact.
+  - Results: median 41% (73% of self-swap); controls ≤ 2.2%; ridge rarely better; chains keep 99%; 18% of "dark memories" are recovered.
+  - **Implemented here as Spike 108 (P232)**, which reproduces it on the atlas across seeds, tanh/ReLU and width, and finds circuit answers transfer more easily. **Spike 109** extends it to belief states on automata.
+- **Teoh et al., *Next-Latent Prediction Transformers Learn Compact World Models*, arXiv:2511.05963** (read: method, theorem, world-model results).
+  - An auxiliary loss makes a transformer's hidden state predictable from the previous hidden state and the next token. If next-token and transition consistency hold, the hidden state is a belief state (Thm 3.2).
+  - It gives lower effective latent rank and more coherent world maps than next-token training (taxi map: rank 52.7 vs 160.1).
+  - What changes here: this is the transformer-side intervention for A12. If Spike 109 finds transformers do not share the GRU's state up to rotation, NextLat is the pre-registered next test (closure, C32).
+- **Cho, Lee, Deneuville & Jang, *Learning from Natural Images Untangles Number Sense*, arXiv:2611.33615** (read: results).
+  - Training does not create numerosity selectivity, which is present at initialisation. It *separates* the numerosity and proportion subspaces (larger principal angle, less overlap), without numerical labels.
+  - What changes here: a geometry-of-separation measure (principal angle and overlap between variable subspaces) for the LM number spectrum (Spikes 82, 85), and a reminder that unit selectivity at initialisation is no evidence of learning. That is the init control used in Spikes 103 and 105.
+- **vukrosic/training-law-finder** (README read). A held-out, pre-registered leaderboard for candidate formulas predicting LLM training outcomes, tied to its own transformer testbed and run data. Its *scoring discipline* matches ours; the tool itself does not take arbitrary tabular data. Not adopted.
+- **"A measurement-noise scaling law for cellular representation learning", Nature Machine Intelligence (2026)**: behind an authorisation redirect, not read. Left for A8 when accessible.
+
