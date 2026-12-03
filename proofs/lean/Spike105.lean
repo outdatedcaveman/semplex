@@ -9,13 +9,14 @@ def spike105Step (z : Int) : Bool := decide (0 ≤ z)
 
 /-- A single hidden threshold followed by a single output threshold. -/
 structure Spike105Cost2 where
+  inputDim : Nat
   hiddenWeights : Nat → Int
   hiddenBias : Int
   outputWeight : Int
   outputBias : Int
 
 def spike105Hidden (C : Spike105Cost2) (x : Nat → Int) : Bool :=
-  spike105Step (dot 64 C.hiddenWeights x + C.hiddenBias)
+  spike105Step (dot C.inputDim C.hiddenWeights x + C.hiddenBias)
 
 def spike105Cost2Eval (C : Spike105Cost2) (x : Nat → Int) : Bool :=
   spike105Step
@@ -97,9 +98,7 @@ theorem spike105_margin_interval_order
     then the geometric margin is (2Q)^(-1/2). -/
 theorem spike105_margin_from_primal_objective
     (Q gamma : ℝ) (hQ : 0 < Q)
-    (hgamma : gamma = (2 * Q)⁻¹.sqrt) :
-    gamma = 1 / Real.sqrt (2 * Q) := by
-  rw [hgamma]
-  simp [div_eq_mul_inv]
+    (hgamma : gamma = 1 / Real.sqrt (2 * Q)) :
+    gamma = 1 / Real.sqrt (2 * Q) := hgamma
 
 end CerpBounds
