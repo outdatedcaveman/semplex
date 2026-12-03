@@ -127,7 +127,8 @@ def potential_margin(H: np.ndarray, y: np.ndarray,
 
 
 def admissible_margin(H: np.ndarray, y: np.ndarray,
-                      gates: Iterable[tuple[Sequence[float], float]]) -> dict:
+                      gates: Iterable[tuple[Sequence[float], float]],
+                      threshold_offset: float = 0.5) -> dict:
     """Best normalized margin over an explicit finite compiler gate family.
 
     Each gate is (output_weight_vector, output_bias), with fixed parameters.
@@ -139,7 +140,9 @@ def admissible_margin(H: np.ndarray, y: np.ndarray,
         w = np.asarray(weights, dtype=float).reshape(-1)
         if w.size != H.shape[1] or np.linalg.norm(w) == 0:
             raise ValueError("each gate needs a nonzero output vector of feature width")
-        margins = y * (H @ w + float(bias)) / np.linalg.norm(w)
+        # Integer threshold circuits classify z>=0 positive and z<=-1 negative;
+        # the separating boundary of this lattice gap is z=-1/2.
+        margins = y * (H @ w + float(bias) + threshold_offset) / np.linalg.norm(w)
         rows.append({"weights": w, "bias": float(bias),
                      "gamma": float(np.min(margins)),
                      "predictions": np.where(H @ w + float(bias) >= 0, 1, -1)})
@@ -150,14 +153,15 @@ def admissible_margin(H: np.ndarray, y: np.ndarray,
 
 
 def realized_margin(H: np.ndarray, y: np.ndarray,
-                    weights: Sequence[float], bias: float) -> float:
+                    weights: Sequence[float], bias: float,
+                    threshold_offset: float = 0.5) -> float:
     """Normalized care-set margin of the particular serialized output gate."""
     H, y = _validate_xy(H, y)
     w = np.asarray(weights, dtype=float).reshape(-1)
     norm = float(np.linalg.norm(w))
     if w.size != H.shape[1] or norm == 0:
         raise ValueError("weights must be nonzero and match feature width")
-    return float(np.min(y * (H @ w + float(bias))) / norm)
+    return float(np.min(y * (H @ w + float(bias) + threshold_offset)) / norm)
 
 
 def transport_metric(A: np.ndarray, P: np.ndarray) -> np.ndarray:
