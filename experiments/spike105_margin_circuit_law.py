@@ -75,6 +75,8 @@ def hard_margin_from_gram(K: np.ndarray, y: np.ndarray, *, tol: float = 1e-10) -
         raise ValueError("K must be a finite square Gram matrix matching y")
     if not np.allclose(K, K.T, atol=1e-9, rtol=1e-9):
         raise ValueError("K must be symmetric")
+    if float(np.linalg.eigvalsh(0.5 * (K + K.T)).min()) < -1e-8:
+        raise ValueError("K must be positive semidefinite")
     if np.unique(y).size != 2 or not np.isin(y, (-1, 1)).all():
         raise ValueError("y must contain both classes encoded as -1/+1")
     Q = (y[:, None] * y[None, :]) * K
@@ -95,13 +97,15 @@ def hard_margin_from_gram(K: np.ndarray, y: np.ndarray, *, tol: float = 1e-10) -
                       "jac": lambda a: y.astype(float)}],
         options={"ftol": tol, "maxiter": 5000, "disp": False},
     )
-    alpha = np.maximum(np.asarray(result.x, dtype=float), 0.0)
+    raw_alpha = np.asarray(result.x, dtype=float)
+    alpha = np.maximum(raw_alpha, 0.0)
     qnorm = float(alpha @ Q @ alpha)
     # Reject numerical "solutions" with a material dual feasibility/KKT defect.
     eq_err = abs(float(y @ alpha))
     dual_obj = float(alpha.sum() - 0.5 * qnorm)
+    duality_gap = qnorm - float(alpha.sum())
     if (not result.success or qnorm <= 0 or eq_err > 1e-7
-            or np.min(alpha) < -1e-10):
+            or np.min(raw_alpha) < -1e-8 or abs(duality_gap) > 2e-5):
         return MarginResult(False, 0.0, float("inf"), dual_obj,
                             np.zeros(n, dtype=int), alpha > 1e-8,
                             bool(result.success), str(result.message), 0.0, alpha.copy())
