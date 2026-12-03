@@ -28,6 +28,8 @@ class MarginResult:
     support: np.ndarray
     solver_success: bool
     message: str
+    bias: float = 0.0
+    dual_alpha: np.ndarray | None = None
 
 
 def _validate_xy(H: np.ndarray, y: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
@@ -102,7 +104,7 @@ def hard_margin_from_gram(K: np.ndarray, y: np.ndarray, *, tol: float = 1e-10) -
             or np.min(alpha) < -1e-10):
         return MarginResult(False, 0.0, float("inf"), dual_obj,
                             np.zeros(n, dtype=int), alpha > 1e-8,
-                            bool(result.success), str(result.message))
+                            bool(result.success), str(result.message), b, alpha.copy())
     gamma = 1.0 / np.sqrt(qnorm)
     scores = K @ (alpha * y)
     sv = alpha > max(1e-8, 1e-7 * alpha.max())
