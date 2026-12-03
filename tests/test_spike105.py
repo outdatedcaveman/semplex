@@ -3,7 +3,7 @@ import pytest
 
 from experiments.spike105_margin_circuit_law import (
     admissible_margin, cost2_reduction, hard_margin_from_gram,
-    potential_margin, quotient_gram, realized_margin, ridge_risk_delta,
+    potential_margin, quotient_gram, realized_margin, ridge_risk_delta, hard_margin_primal,
     transport_metric,
 )
 
@@ -69,3 +69,25 @@ def test_realized_margin_is_exact_gate_margin():
 def test_ridge_risk_delta_zero_at_zero_lambda():
     assert ridge_risk_delta(np.array([1., 2.]), np.array([1., 1.]),
                             np.array([0.5, 0.2]), 1.0, 20, 0.0) == pytest.approx(0.0)
+
+
+def test_primal_dual_agreement_independent_solvers():
+    X = np.array([[-2.0, 0.0], [-1.0, 0.2], [1.0, -0.2], [2.0, 0.0]])
+    y = np.array([-1, -1, 1, 1])
+    dual = potential_margin(X, y)
+    primal = hard_margin_primal(X, y)
+    assert dual.separable and primal["separable"]
+    assert dual.primal_norm_sq == pytest.approx(2 * primal["objective"], rel=1e-5)
+    assert dual.gamma == pytest.approx(1 / np.sqrt(2 * primal["objective"]), rel=1e-5)
+
+
+def test_duplicate_coordinate_requires_metric_transport():
+    rng = np.random.default_rng(1051)
+    H = rng.normal(size=(10, 2))
+    A = np.array([[1.0, 0.0, 1.0], [0.0, 1.0, 0.0]])
+    P = np.eye(2)
+    Pnew = transport_metric(A, P)
+    K1 = quotient_gram(H, P)
+    K2 = quotient_gram(H @ A, Pnew)
+    assert np.max(np.abs(K1 - K2)) < 1e-10
+    assert not np.allclose(K1, quotient_gram(H @ A))
