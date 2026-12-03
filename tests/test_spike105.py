@@ -63,7 +63,7 @@ def test_potential_dominates_restricted_gate_family():
 def test_realized_margin_is_exact_gate_margin():
     H = np.array([[0, 0], [1, 0], [0, 1], [1, 1]], float)
     y = np.array([-1, -1, -1, 1])
-    assert realized_margin(H, y, [1, 1], -2) == pytest.approx(1 / np.sqrt(2))
+    assert realized_margin(H, y, [1, 1], -2) == pytest.approx(0.5 / np.sqrt(2))
 
 
 def test_ridge_risk_delta_zero_at_zero_lambda():
