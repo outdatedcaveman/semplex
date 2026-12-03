@@ -51,20 +51,22 @@ def train(TK, seed):
     gW1 = (p["W2"][:, None, :, None] * d[:, :, :, None] * XS[None, :, None, :]).reshape(B, K, M * n)
     gb1 = p["W2"][:, None, :] * d
     G = np.concatenate([gW1, gb1, h, np.ones((B, K, 1))], axis=2)          # (B, K, D)
-    razor, rank = np.zeros(B), np.zeros(B, int)
+    razor, rank, razor_ntk = np.zeros(B), np.zeros(B, int), np.zeros(B)
     for b in range(B):
         cm = C[b] > 0; N = int(cm.sum()); w = pr[b, cm] * (1 - pr[b, cm])
         Gs = G[b, cm]; J = (Gs * w[:, None]).T @ Gs / N
         lam = np.clip(np.linalg.eigvalsh(J), 0, None)
         razor[b] = 0.5 * np.sum(np.log(SIGMA * N * lam + 1)); rank[b] = int((lam > 1e-6 * lam.max()).sum())
-    return out, fit, razor, rank
+        lam_n = np.clip(np.linalg.eigvalsh(0.25 * Gs.T @ Gs / N), 0, None)      # exploratory: confidence-free weight 1/4
+        razor_ntk[b] = 0.5 * np.sum(np.log(SIGMA * N * lam_n + 1))
+    return out, fit, razor, rank, razor_ntk
 
 
 def run():
     RAW.mkdir(parents=True, exist_ok=True)
     TK, _ = tasks()
-    out, fit, razor, rank = train(TK, 10_700)
-    (RAW / "nets.json").write_text(json.dumps({"out": out.astype(int).tolist(), "fit": fit.tolist(), "razor": razor.tolist(), "rank": rank.tolist()}))
+    out, fit, razor, rank, razor_ntk = train(TK, 10_700)
+    (RAW / "nets.json").write_text(json.dumps({"out": out.astype(int).tolist(), "fit": fit.tolist(), "razor": razor.tolist(), "rank": rank.tolist(), "razor_ntk": razor_ntk.tolist()}))
     print("fit", float(fit.mean()), "razor median", float(np.median(razor[fit])))
 
 
@@ -84,11 +86,19 @@ def analyse():
             rhos.append(float(spearmanr(rz, ag)[0]))
             rk_k.append(float(spearmanr(rz, ak)[0]) if np.ptp(ak) > 0 else np.nan)
         pooled_r += list(rankdata(rz) / len(rz)); pooled_a += list(rankdata(ag) / len(ag))
+    rz2 = np.array(D["razor_ntk"]); ex = []
+    for i, ((f, c), o) in enumerate(zip(TK, occ)):
+        h = np.array([not (c >> x) & 1 for x in range(K)]); kp = S36.kpred(Th, n, f, c)[h]
+        pm = np.array(o["preds"], float).mean(0)[h]; op = np.where(pm > 0.5, True, np.where(pm < 0.5, False, kp))
+        idx = [i * SEEDS + j for j in range(SEEDS) if fit[i * SEEDS + j]]
+        ag = np.array([(out[b][h] == op).mean() for b in idx]) if idx else np.array([])
+        if len(idx) >= 5 and np.ptp(ag) > 0:
+            ex.append(float(spearmanr(rz2[idx], ag)[0]))
     med = float(np.median(rhos)); pooled = float(spearmanr(pooled_r, pooled_a)[0])
     tri_low = lambda v, hi, lo: "HELD" if v <= hi else "BROKEN" if v >= lo else "NEITHER"
     res = {"n_tasks_scored": len(rhos), "fit": float(fit.mean()), "median_rho_razor_occam": med,
            "median_rho_razor_kernel": float(np.nanmedian(rk_k)), "pooled_within_task_rho": pooled,
-           "share_negative": float(np.mean(np.array(rhos) < 0)),
+           "share_negative": float(np.mean(np.array(rhos) < 0)), "exploratory_median_rho_razor_ntk_occam": float(np.median(ex)) if ex else None,
            "verdicts": {"H107.1": tri_low(med, -0.2, 0.0), "H107.2": tri_low(pooled, -0.15, 0.0)}}
     OUT.write_text(json.dumps(res, indent=1)); print(json.dumps(res, indent=1))
 

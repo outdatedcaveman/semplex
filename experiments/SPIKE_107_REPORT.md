@@ -10,6 +10,8 @@
   - Razor complexity = ½ Σᵢ log(σ N λᵢ + 1), with σ = 0.25 (the initialisation variance).
 - **Occam agreement.** Each net's agreement with the minimum-circuit majority on held-out inputs (ties go to the kernel).
 
+**Amendment before any run (2026-12-03).** A smoke test showed that on fitted nets p(1 − p) ≈ 0 on the seen inputs, so the Fisher term mostly measures confidence (the margin). The pre-registered razor stays as defined. A confidence-free variant is logged as exploratory, without a verdict: the same formula with the weight fixed at 1/4, i.e. the empirical NTK Gram.
+
 ## Hypotheses
 
 | ID | Hypothesis | Held if | Broken if |
