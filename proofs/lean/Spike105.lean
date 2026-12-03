@@ -54,6 +54,19 @@ theorem spike105_step_negate (z : Int) :
   unfold spike105Step
   cases z <;> simp <;> omega
 
+/-- Negating an integer threshold preserves a symmetric weight interval. -/
+theorem spike105_negated_weight_bounds
+    (W w : Int) (hlo : -W ≤ w) (hhi : w ≤ W) :
+    -W ≤ -w ∧ -w ≤ W := by
+  omega
+
+/-- If the original bias is not at the all-positive upper endpoint B,
+    the integer complement bias remains in [-B,B]. -/
+theorem spike105_negated_bias_bounds
+    (B b : Int) (hlo : -B ≤ b) (hhi : b ≤ B - 1) :
+    -B ≤ -b - 1 ∧ -b - 1 ≤ B := by
+  omega
+
 /-- Cost-2 collapse as a function-level theorem. -/
 theorem spike105_cost2_is_unary_map (C : Spike105Cost2) (x : Nat → Int) :
     spike105Cost2Eval C x = spike105BitGate C.outputWeight C.outputBias
