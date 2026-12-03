@@ -119,6 +119,44 @@ def hard_margin_from_gram(K: np.ndarray, y: np.ndarray, *, tol: float = 1e-10) -
                         bool(result.success), str(result.message))
 
 
+
+def hard_margin_primal(H: np.ndarray, y: np.ndarray,
+                       parameter_metric: np.ndarray | None = None,
+                       *, tol: float = 1e-10) -> dict:
+    """Independent primal hard-margin solve, including a phase-I LP feasibility check."""
+    H, y = _validate_xy(H, y)
+    n, k = H.shape
+    P = np.eye(k) if parameter_metric is None else np.asarray(parameter_metric, float)
+    if P.shape != (k, k) or not np.allclose(P, P.T, atol=1e-12, rtol=1e-12):
+        raise ValueError("parameter_metric must be symmetric with shape (k,k)")
+    np.linalg.cholesky(P)
+    A = -y[:, None] * np.column_stack([H, np.ones(n)])
+    phase1 = minimize  # keep scipy import surface small; use HiGHS for feasibility
+    from scipy.optimize import linprog
+    feasible = linprog(np.zeros(k + 1), A_ub=A, b_ub=-np.ones(n),
+                       bounds=[(None, None)] * (k + 1), method="highs")
+    if not feasible.success:
+        return {"separable": False, "objective": float("inf"),
+                "weights": np.zeros(k), "bias": 0.0, "message": feasible.message}
+    x0 = feasible.x
+    def objective(z):
+        w = z[:k]
+        return 0.5 * float(w @ P @ w)
+    def gradient(z):
+        return np.r_[P @ z[:k], 0.0]
+    result = minimize(
+        objective, x0, jac=gradient, method="SLSQP",
+        constraints=[{"type": "ineq",
+                      "fun": lambda z: y * (H @ z[:k] + z[k]) - 1.0,
+                      "jac": lambda z: y[:, None] * np.column_stack([H, np.ones(n)])}],
+        options={"ftol": tol, "maxiter": 5000, "disp": False},
+    )
+    margins = y * (H @ result.x[:k] + result.x[k])
+    ok = bool(result.success and np.min(margins) >= 1.0 - 2e-5)
+    return {"separable": ok, "objective": float(objective(result.x)),
+            "weights": result.x[:k].copy(), "bias": float(result.x[k]),
+            "min_margin": float(np.min(margins)), "message": str(result.message)}
+
 def potential_margin(H: np.ndarray, y: np.ndarray,
                      parameter_metric: np.ndarray | None = None) -> MarginResult:
     """Unrestricted affine-readout potential margin on a fixed hidden map."""
@@ -236,7 +274,7 @@ def regularization_grid() -> tuple[float, ...]:
 
 __all__ = [
     "MarginResult", "quotient_gram", "hard_margin_from_gram",
-    "potential_margin", "admissible_margin", "realized_margin",
+    "potential_margin", "admissible_margin", "realized_margin", "hard_margin_primal",
     "transport_metric", "cost2_reduction", "ridge_risk_delta",
     "regularization_grid",
 ]
