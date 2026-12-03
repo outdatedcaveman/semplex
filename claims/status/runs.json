@@ -578,5 +578,25 @@
   "learned": "NextLat moves the transformer's state toward the GRU's shared belief state (transfer +0.07, 16/16) without improving output fit: state structure and fit dissociate; transfer tracks fit (rho 0.88) prospectively.",
   "moved": "A12: PARTIAL → PARTIAL (Transformers approach the shared belief state; a belief-state objective moves them toward it (P236).)",
   "claims": "P236"
+ },
+ {
+  "spike": "113",
+  "date": "2026-12-03",
+  "commit": "(this commit)",
+  "question": "Do learners collapse to the minimal automaton, and is any finer structure shared?",
+  "overall": "MIXED",
+  "learned": "Learners keep a state set finer than the minimal automaton (36% within-state variance, 71% of it recent history), and that refinement is shared across learners up to rotation (R2 0.74).",
+  "moved": "A12: PARTIAL → PARTIAL (The shared state is a common refinement of the minimal automaton (P237).)",
+  "claims": "P237"
+ },
+ {
+  "spike": "115",
+  "date": "2026-12-03",
+  "commit": "(this commit)",
+  "question": "Do Plato's Key and its circuit bias hold at n = 8 and on real data?",
+  "overall": "HELD (2 of 3)",
+  "learned": "Rotated-key transfer holds at n = 8 and on six real datasets; the margin-controlled circuit bias holds at n = 8 (+0.12) and is half as large on real data (+0.05).",
+  "moved": "A11: PARTIAL → PARTIAL (Gauge transfer and circuit bias at n = 8 (P238).); A6: PARTIAL → PARTIAL (Circuit bias of shared geometry holds at n = 8 (P238).)",
+  "claims": "P238"
  }
 ]

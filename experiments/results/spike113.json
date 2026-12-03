@@ -1,0 +1,11 @@
+{
+ "n_automata": 16,
+ "median_collapse": 0.35906456410884857,
+ "median_ctx_share": 0.7075216174125671,
+ "median_resid_shared_R2": 0.7369675040245056,
+ "verdicts": {
+  "H113.1": "BROKEN",
+  "H113.2": "HELD",
+  "H113.3": "HELD"
+ }
+}

@@ -24,4 +24,19 @@ Anything else is *neither*.
 
 ## Results
 
-*(Pre-registered: nothing has been run.)*
+`experiments/results/spike115.json`.
+
+| setting | disagreement points | rot | random | shuffled | circuit asymmetry (raw / margin-stratified) |
+|---|---|---|---|---|---|
+| n = 8 | 3438 | 0.748 | 0.501 | 0.507 | +0.129 / **+0.116** |
+| real (6 datasets) | 763 | 0.784 | 0.467 | 0.501 | +0.069 / +0.048 |
+
+**Verdicts.**
+- H115.1 HELD: margins over the controls +0.24 at n = 8 and +0.28 on real data.
+- H115.2 HELD: +0.116 at n = 8.
+- H115.3 NEITHER: +0.048 on real data, just under the +0.05 bar (raw +0.069).
+
+**Reading.**
+- Plato's Key generalises: rotated keys transfer the donor's answer at n = 8 (0.75 against 0.50 controls) and on all six real datasets (0.78 against 0.47–0.50).
+- The circuit bias of the shared geometry holds at n = 8 at the n = 6 size (+0.12 after margin control).
+- On real data it is about half as large (+0.05), the same direction as at n = 6 but not reaching the bar. That is consistent with Spike 101, where the circuit majority predicts real-data nets in 4 of 6 datasets only.

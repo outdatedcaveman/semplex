@@ -24,4 +24,19 @@ Anything else is *neither*.
 
 ## Results
 
-*(Pre-registered: nothing has been run.)*
+`experiments/results/spike113.json`: 16 automata, both GRUs fit 1.00.
+
+| median | collapse (within-state variance share) | share of residual explained by the last two letters | residual shared across learners (R²) |
+|---|---|---|---|
+| | 0.359 | 0.708 | 0.737 |
+
+**Verdicts.**
+- H113.1 BROKEN: 0.36, far from collapse.
+- H113.2 HELD: 0.74.
+- H113.3 HELD: 0.71.
+
+**Reading.**
+- Learners do **not** collapse onto the minimal automaton. About a third of hidden-state variance lies *within* minimal states, and 71% of it is the last two letters, i.e. recent history.
+- That finer structure is itself **shared** across learners: after the rotation, one GRU's within-state residual predicts the other's with R² 0.74.
+- So the transportable object (P233) is a common state set *finer* than the minimal automaton: the minimal state plus a shared, history-indexed refinement. Recent history carries no extra predictive information about the outputs, yet learners keep it, and keep the *same* version of it.
+- This refines closure (C32): the minimal automaton is present as an exact coarse-graining (P233: readouts continue correctly), but it is not the representation. The representation is a shared finer state.

@@ -1678,5 +1678,53 @@
   "verdict": "HELD",
   "measured": "rho(fit, transfer) 0.876",
   "bar": ">= 0.5"
+ },
+ {
+  "key": "113:H113.1",
+  "spike": "113",
+  "id": "H113.1",
+  "verdict": "BROKEN",
+  "measured": "collapse 0.359",
+  "bar": "<= 0.10"
+ },
+ {
+  "key": "113:H113.2",
+  "spike": "113",
+  "id": "H113.2",
+  "verdict": "HELD",
+  "measured": "shared residual R2 0.737",
+  "bar": ">= 0.30"
+ },
+ {
+  "key": "113:H113.3",
+  "spike": "113",
+  "id": "H113.3",
+  "verdict": "HELD",
+  "measured": "last-two-letter share 0.708",
+  "bar": ">= 0.50"
+ },
+ {
+  "key": "115:H115.1",
+  "spike": "115",
+  "id": "H115.1",
+  "verdict": "HELD",
+  "measured": "rot - control +0.24 (n8), +0.28 (real)",
+  "bar": ">= 0.10"
+ },
+ {
+  "key": "115:H115.2",
+  "spike": "115",
+  "id": "H115.2",
+  "verdict": "HELD",
+  "measured": "stratified +0.116",
+  "bar": ">= 0.05"
+ },
+ {
+  "key": "115:H115.3",
+  "spike": "115",
+  "id": "H115.3",
+  "verdict": "NEITHER",
+  "measured": "stratified +0.048",
+  "bar": ">= 0.05"
  }
 ]
