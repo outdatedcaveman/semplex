@@ -74,9 +74,15 @@ Targeted literature retrieval resolved the four §17 dossier gaps and establishe
 2. **Observational program calculi (`ObsCalculi15`, Schmidt-Schauß, Sabel, Niehren & Schwinghammer, TCS 577, 2015):** Provides abstract observational calculi and proof methods for adequacy and full abstraction of translations across functional/contextual-equivalence calculi. **Implication:** Observational preservation under language translation is *prior art*.
 3. **Categorical probability & sufficiency (`Fritz20`, Adv. Math. 370, 2020, arXiv:1908.07021):** Formalizes Markov kernels, conditional independence, disintegration, and classical sufficiency theorems (Fisher–Neyman, Basu, Bahadur) diagrammatically inside symmetric monoidal categories (Markov categories). **Implication:** Synthetic sufficiency & stochastic kernels have an established categorical home, though without compiler trace relations or quantitative protocol-obstruction budgets.
 4. **Ontological realism & SEP compositionality (`Smith10`, Applied Ontology 5(3–4), 2010; `SEP-Comp`, `SEP-Cat`):** Smith & Ceusters defend separating objective reality (universals/particulars) from internal database/conceptual schemes; SEP *Compositionality* and *Category Theory* formulate Fregean meaning homomorphisms as functors from syntactic categories to semantic categories/toposes.
-5. **Anytime-valid statistics & Peircean triadic semiosis (`Ramdas23` / Shafer–Vovk game-theoretic statistics, e-values & test martingales; Peirce Sign–Object–Interpretant):** Safe anytime-valid inference (SAVI) proves Ville's inequality for nonnegative supermartingales / e-processes under arbitrary optional stopping, while Peirce's triadic semiosis models meaning via operational/pragmatic *Interpretants*.
+5. **Anytime-valid statistics & Peircean triadic semiosis (`Ville39`, `ShaferVovk19`, `RamdasSAVI23` / Shafer–Vovk game-theoretic statistics, e-values & test martingales; Peirce Sign–Object–Interpretant):** Safe anytime-valid inference (SAVI) proves Ville's inequality for nonnegative supermartingales / e-processes under arbitrary optional stopping, while Peirce's triadic semiosis models meaning via operational/pragmatic *Interpretants*.
 
-**Genuine original mathematical niche (not yet unified in any retrieved source):** Coupling Abate-style heterogeneous protocol/trace morphisms with **explicit quantitative warrant contraction** (total variation data-processing under post-processing kernels + additive protocol distortion budgets), an explicit **obstruction theorem showing where naive lossy composition fails**, **Peircean `Interpretant` quotients** inducing task-relative observational equivalences, and **machine-checked finite anytime-valid e-process stopping bounds (`Ville`)** inside one Lean 4 development (`proofs/lean/Theory.lean`).
+**What is ours here (reworded 2026-12-04, audit item I13).** Every ingredient listed is classical:
+- total-variation data processing;
+- Ville's inequality (1939) and finite optional stopping;
+- protocol and trace morphisms (Abate19);
+- the "Peircean" quotient, which is definitional (a corollary of Theorem 3; see THEORY §7.3).
+
+What is new is only their **co-location in one Lean 4 development connected to running code**, with the lossy-composition counterexample as a worked finite example. That is an engineering and integration contribution, not an original mathematical niche. Earlier wording claimed the latter and is withdrawn.
 
 ## 4. Where the frontier appears to be: proposed new hypotheses
 
@@ -511,3 +517,66 @@ Antigravity's dossier (`research/LITERATURE_EVALUATION_2026-12-02.md`) lists 99 
 - **vukrosic/training-law-finder** (README read). A held-out, pre-registered leaderboard for candidate formulas predicting LLM training outcomes, tied to its own transformer testbed and run data. Its *scoring discipline* matches ours; the tool itself does not take arbitrary tabular data. Not adopted.
 - **"A measurement-noise scaling law for cellular representation learning", Nature Machine Intelligence (2026)**: behind an authorisation redirect, not read. Left for A8 when accessible.
 
+### Sources read on 2026-12-03 (user-supplied batch of 75 links; read 2026-12-04)
+
+The full list, with a read level per item, is in Synesism `hott-ultimate/literature/INTAKE-2026-12-03.md` (synesism-workshop PR #49). This section keeps what bears on semplex. Read levels: FULL, PARTIAL (sections named), ABSTRACT, NOT RETRIEVED.
+
+**Already triaged on 2026-12-02** (`research/LITERATURE_EVALUATION_2026-12-02.md`, merged with PR #16); not re-evaluated here:
+- Portilheiro–Liebana–Saxe–Orbanz 2611.27889, already used in PR #16's spikes;
+- de Varda et al. 2611.26920 (Spike 103, P227);
+- Dai–Li–Schuurmans 2601.20154 (WP-7);
+- 2611.33102, 2611.21119, 2611.33615, 2611.37471;
+- Niu–Sterling–Harper 2024 and Decalf 2307.05938;
+- `ObuchiYuki/syntactic-parity-bp-lower-bounds`, `xerj`, `sigilante/avon`, `rasbt/reasoning-from-scratch`;
+- the Nature Sci. Rep. article (s41598-026-61372-2);
+- Maruyama 2612.00624.
+
+**Bearing on semplex:**
+
+- **Chow, "Almost-natural proofs", arXiv:0805.1385** (PARTIAL: abstract, §1, Theorem 1 and its proof).
+  - Weakening Razborov–Rudich's largeness condition slightly lets useful properties exist under the same pseudorandomness assumption.
+  - What changes here: our lower-bound certificates (`cerp/kernel_bounds.py`, `Bounds.lean`) are per-function and exact at n ≤ 5. Being neither constructive-and-large nor general, they sit outside the natural-proofs barrier by construction.
+  - Any claim that the atlas's method *generalises* to super-polynomial lower bounds would have to say which side of Chow's line it falls on. No such claim is made now.
+- **Chia, Chou, Zhang, Zhang, "Quantum Meets the Minimum Circuit Size Problem", arXiv:2108.03171** (ABSTRACT) and **Bell, "Going Meta on MCSP", HMC thesis 250 (2021)** (abstract page in full).
+  - The atlas *is* MCSP, solved exactly for threshold circuits at n ≤ 4, plus CP-SAT certificates beyond.
+  - Bell (after Saks–Santhanam): NP-completeness of approximating MCSP within a superpolynomial factor would give E ⊄ P/poly.
+  - What changes here: the compiler's exactness cannot be expected to scale in general. Scaling claims (gap B2 / E3) should stay about factorable classes (profile rank), not about MCSP at large.
+- **Isaev, Makai, McKay et al., "Canonical labelling of random regular graphs", arXiv:2602.17567** (ABSTRACT).
+  - Colour refinement distinguishes all vertices of G(n,d) w.h.p. and gives a canonical labelling.
+  - What changes here: colour refinement is an observational power in PFT's sense (protocols = refinement rounds). The result is an instance of PFT Thm 11, finitary uniqueness: when the protocols separate every pair, the canonical representation is unique. It is a natural external example for THEORY §3.3. No claim.
+- **Krishnamurthy, "On the Impact of Extra Information in Bandit Learning", arXiv:2611.33479** (ABSTRACT; also 12-02).
+  - UCB can incur strictly higher regret with free, unbiased extra samples.
+  - What changes here: a sharp counterpoint to reading PFT Theorem 1 (more Ω ⇒ finer distinctions) as "more information helps". Thm 1 is about determinacy, not about what a fixed learning rule does with the information. This is the same gap as C7 / Thm 12: observational power bounds what a rule *can* learn, not what it *does*.
+- **Sáez, X thread on "tensor information geometry" (30 posts, 1 Dec 2026)** (FULL thread; the paper it describes is unnamed and was not read).
+  - A price function on placed tensors that is additive under ⊗ and monotone under local maps yields CAT(0) spaces.
+  - Lower bounds come from comparing the exact price of a structured tensor with the price implied by a rank decomposition. The claimed result is ω ≥ 9/4, non-constructive.
+  - What changes here: this is the same proof shape as our certificates: a monotone, additive invariant evaluated two ways. Worth reading the paper once named, as a possible template for neuron-count lower bounds beyond the exact table (WP-C).
+- **Goncharov, Milius, Schröder, Tsampas, Urbat, "Towards a Higher-Order Mathematical Operational Semantics", arXiv:2210.13387** (PARTIAL: abstract, §1).
+  - Abstract GSOS extended to higher-order languages gives compositionality from the rule format.
+  - What changes here: prior art for CSIR's "compositional by construction" ambitions (charter §8). It belongs with Abate19 and ObsCalculi15 in §3c.
+- **Hoover, Blayney, Whittington, "Classical Energies Learn to Reason 1,000× Faster than Looped Models", arXiv:2611.17309 + `Prefrontal-AI/CRAM`** (ABSTRACT + README).
+  - A learned Hopfield–Tank energy solves Sudoku-Extreme (99.996%) with ≈7,700 nonzero weights, trained in 42 ms.
+  - What changes here: with Chen et al. 2611.08977 (11-12 batch), energy descent is a small-circuit alternative to looped models. It is a candidate case for the compiler: does the learned energy's constraint structure match the minimal constraint set the compiler would emit?
+- **Zheng, Sharma, "Model Carving", arXiv:2611.27962** (ABSTRACT).
+  - Training that learns a Transformer's topology along with its weights.
+  - What changes here: a direct way to ask whether learned topologies approach atlas-minimal ones (A9). Not testable at our scale without porting.
+- **Albantakis et al., "Evolution of Integrated Causal Structures in Animats Exposed to Environments of Increasing Complexity", PLoS Comput. Biol. (2014), 10.1371/journal.pcbi.1003966** (abstract and author summary).
+  - Evolved small logic-gate networks gain concepts and integrated information as the environment demands more memory.
+  - What changes here: evolved Boolean networks are atlas objects. Comparing evolved circuits with minimal ones (do they stay near the cost floor?) would be an evolution-side analogue of Spike 09.
+- **Frontiers Comput. Neurosci. 2019, 10.3389/fncom.2019.00088** (abstract, §1) and **Shvartzman & Ram 2024, PMC11003675, self-replicating ANNs** (abstract via Europe PMC).
+  - Background on the evolution of prediction and on evolutionary dynamics in neural networks. No change.
+- **Vinck & De Haro, "On Algebraic Background-Independence", arXiv:2610.22042** (PARTIAL: §1).
+  - Observer-dressed observable algebras.
+  - What changes here: philosophically close to PFT's "objects relative to Ω". It is a physics instance of protocol-relativity, recorded for THEORY §6's prior-art list.
+- **AI-produced mathematics, Nov–Dec 2026** (READMEs and abstracts): OpenAI strongly polynomial LP (with Lean), deterministic linear-time MST (ECCC TR26-339), AxiomMath ERH for totally real fields in Lean, conditional on three published theorems entered as axioms.
+  - What changes here: AxiomMath's practice (cited theorems as named axioms, `#print axioms` showing exactly those) is our warrant calculus's "conditions" field in practice. It supports keeping `conditions` mandatory in CSIR warrants.
+
+**Not retrieved:** the Cell/Neuron article (S0896-6273(26)00827-5), MDPI Biomimetics 11(11):835, OpenReview LssUgDHqQj (browser check), and Calvin Luo's diffusion tutorial (connection failed).
+
+**Not relevant to semplex:** the arithmetic geometry, physics and HoTT items (routed to Synesism's intake); STED-FM (Nature Methods); Mamba; NarrowSpec, LoopTitan and KDA+ (architecture engineering); vNM in Lean (2506.07066); Sagebrush.
+
+**Hypotheses suggested (not pre-registered):** two T4 bets proposed jointly with Synesism (`_reconciliation/semplex-synesism-2026-12-04.md` in synesism-workshop):
+- **B1:** canonicity of the learned first layer is concentrated exactly in the task-symmetry-invariant subspace.
+- **B2:** Plato's-Key transfer succeeds exactly on inputs determined by the invariant profile.
+
+Each would need its own pre-registered spike (rule 1) before any run.

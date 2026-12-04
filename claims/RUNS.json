@@ -2750,6 +2750,108 @@
    ]
   },
   {
+   "spike": "120",
+   "date": "2026-12-04",
+   "commit": "(this commit)",
+   "question": "Is cross-seed canonicity of the hidden layer concentrated in the task-symmetric part? (Synesism T4 bet B1)",
+   "overall": "BROKEN",
+   "verdicts": [
+    {
+     "id": "H120.1",
+     "verdict": "BROKEN",
+     "measured": "run 1: D = -0.012, priv_Q = 0.068; run 2: D = -0.013, priv_Q = 0.064 (replicated)",
+     "bar": "held D >= 0.04 and priv_Q <= 0.01; broken D <= 0 or priv_Q >= 0.03"
+    },
+    {
+     "id": "H120.2",
+     "verdict": "BROKEN",
+     "measured": "-0.006 / -0.009",
+     "bar": "held >= 0.03, broken <= 0"
+    },
+    {
+     "id": "H120.3",
+     "verdict": "BROKEN",
+     "measured": "-0.012 / -0.008",
+     "bar": "held >= 0.03, broken <= 0"
+    },
+    {
+     "id": "H120.4 (run 1)",
+     "verdict": "NEITHER",
+     "measured": "relu32 D = +0.0003",
+     "bar": "held D >= 0.04 and priv_Q <= 0.01; broken D <= 0"
+    },
+    {
+     "id": "H120.4 (run 2)",
+     "verdict": "BROKEN",
+     "measured": "-0.002",
+     "bar": "held D >= 0.04 and priv_Q <= 0.01; broken D <= 0"
+    }
+   ],
+   "learned": "What independent learners share is not limited to what the task's symmetry fixes: the anti-invariant part of the hidden code is as canonical as the invariant part (about 0.06 over a random rotation each).",
+   "gaps_moved": [
+    {
+     "gap": "A9",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Canonicity is not localized to the task-symmetric subspace (P242)."
+    }
+   ],
+   "claims": [
+    "P242"
+   ]
+  },
+  {
+   "spike": "121",
+   "date": "2026-12-04",
+   "commit": "(this commit)",
+   "question": "Does Plato's-Key transfer split by symmetry partner? (Synesism T4 bet B2)",
+   "overall": "BROKEN",
+   "verdicts": [
+    {
+     "id": "H121.1",
+     "verdict": "BROKEN",
+     "measured": "run 1: gap +0.003, T_u - C_u = 0.230; run 2: gap -0.020, T_u - C_u = 0.258 (replicated)",
+     "bar": "held gap >= 0.15 and T_u - C_u <= 0.05; broken gap <= 0 or T_u - C_u >= 0.15"
+    },
+    {
+     "id": "H121.2",
+     "verdict": "NEITHER",
+     "measured": "tercile gaps +0.065, +0.071, -0.122 / +0.026, +0.049, -0.127",
+     "bar": "held all >= 0.10; broken <= 0 in >= 2"
+    },
+    {
+     "id": "H121.3",
+     "verdict": "HELD",
+     "measured": "completion 0.916 / 0.907",
+     "bar": "held >= 0.75, broken <= 0.55"
+    },
+    {
+     "id": "H121.4 (run 1)",
+     "verdict": "BROKEN",
+     "measured": "relu32 gap -0.041",
+     "bar": "held gap >= 0.15 and T_u - C_u <= 0.05; broken gap <= 0"
+    },
+    {
+     "id": "H121.4 (run 2)",
+     "verdict": "NEITHER",
+     "measured": "+0.051",
+     "bar": "held gap >= 0.15 and T_u - C_u <= 0.05; broken gap <= 0"
+    }
+   ],
+   "learned": "The shared geometry carries a net's held-out answers whether or not the task's symmetry fixes them: rotated keys transfer equally on inputs whose symmetry partner was or was not labelled.",
+   "gaps_moved": [
+    {
+     "gap": "A11",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Plato's-Key transfer does not track symmetry partnership (P243)."
+    }
+   ],
+   "claims": [
+    "P243"
+   ]
+  },
+  {
    "spike": "118",
    "date": "2026-12-04",
    "commit": "(this commit)",

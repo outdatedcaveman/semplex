@@ -78,3 +78,23 @@ def test_kernel_is_independent_of_the_rest_of_cerp():
         root = mod.split(".")[0]
         assert root == "__future__" or root in sys.stdlib_module_names, f"non-stdlib import {mod}"
         assert root != "cerp"
+
+
+def test_sibling_kernels_import_only_stdlib_and_the_kernel():
+    """ADR-0005: kernel_lts and kernel_bounds join the trusted base, so they get the same rule;
+    the only non-stdlib import allowed is the kernel's own token and Verdict (`from .kernel import ...`)."""
+    from cerp import kernel_bounds, kernel_lts
+    for mod_obj in (kernel_lts, kernel_bounds):
+        src = pathlib.Path(mod_obj.__file__).read_text()
+        for node in ast.walk(ast.parse(src)):
+            if isinstance(node, ast.ImportFrom):
+                if node.level:
+                    assert node.level == 1 and node.module == "kernel", f"{mod_obj.__name__}: relative import {node.module}"
+                    continue
+                mod = node.module
+            elif isinstance(node, ast.Import):
+                mod = node.names[0].name
+            else:
+                continue
+            root = mod.split(".")[0]
+            assert root == "__future__" or root in sys.stdlib_module_names, f"{mod_obj.__name__}: non-stdlib import {mod}"

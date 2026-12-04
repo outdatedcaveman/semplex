@@ -277,6 +277,11 @@ So: **volume decides what is available; tanh gradient training adds an informati
 
 - **C5, trust-indexed escalation (PROVED in an assumed linear-gain model; Lean, P139).** Given per-claim cost and impact, the threshold policy `0 < impact − ratio·cost` maximizes total net benefit over all escalation policies on any finite claim list and is unique on non-tie claims (`threshold_escalation_optimal`). The proof is pointwise maximization summed. The open part is whether escalation gains are additive across claims that share dependencies (the ledger's `affected_by` sets overlap).
 
+- **Refuted (2026-12-04), two joint bets with Synesism.** *Canonicity = invariance* (B1) and *the shared structure carries exactly what relations fix* (B2) both failed, as pre-registered and replicated in two independent runs (Spikes 120–121, P242–P243).
+  - Across independently trained nets, the part of the hidden code that separates task-indistinguishable inputs is as shared as the task-symmetric part.
+  - Plato's-Key transfer carries answers whether or not the task's symmetry fixes them.
+  - So what learners share is not limited to the task's Ω-profile. It includes structure that comes from the shared inputs and the architecture.
+
 ## 6. What this does *not* claim, and what is already known
 
 A literature review (`charter/LITERATURE_REVIEW.md`, 2026-11-11) found prior work for most of the core. **The theory is a synthesis of known results in one machine-checked framework, not new mathematics.**
@@ -317,10 +322,10 @@ For indexed protocol frames `(Φ₁, Φ₂)` and morphisms `FrameHom`:
 ### 7.2 Constructive Finite Markov-Kernel Data-Processing Contraction (`Theory.lean` §18, P145)
 Using explicit finite rational/real discrete distributions over `Fin n`:
 - **`tv_deterministic_dpi`**: Deterministic pushforward maps never increase total-variation distance.
-- **`markov_kernel_dpi`, `markov_kernel_dpi_comp`**: Finite stochastic Markov kernels satisfy $D_{\mathrm{TV}}(K \mu, K \nu) \le D_{\mathrm{TV}}(\mu, \nu)$ and compose inductively across multi-step transitions (`T-step-TV` grounding the Ur-Compiler's `stochastic_lts` approximation bounds without Mathlib measure theory).
+- **`markov_kernel_dpi`, `markov_kernel_dpi_comp`**: Finite stochastic Markov kernels satisfy $D_{\mathrm{TV}}(K \mu, K \nu) \le D_{\mathrm{TV}}(\mu, \nu)$ and compose inductively across multi-step transitions (this *motivates*, but does not ground, the Ur-Compiler's `stochastic_lts` horizon bound: that bound is a union bound `T·(1 − max p)` and does not use these theorems; audit item 4, 2026-12-04).
 
 ### 7.3 Peircean Triadic Semiosis & Anytime-Valid Ville/Optional Stopping (`Theory.lean` §19, P146)
-- **`indist_implies_pragEquiv`, `peirce_pragmatic_maxim`**: Formalizing Peirce's `Sign–Object–Interpretant` triad over action-observation frames, two signs yield indistinguishable practical consequences across all admissible Interpretant contexts if and only if they fall in the same observational determinacy equivalence class.
+- **`indist_implies_pragEquiv`, `peirce_pragmatic_maxim`**: With signs `rep : P → H → S` and an interpretant `interp : P → S → Act`, objects indistinguishable by their signs are indistinguishable in practical consequence, and a query determined through the interpretant is determined by the signs. Only this direction is proved: the converse needs `interp` to be injective on the relevant signs. Both facts follow from Theorem 3 and congruence; the Peircean reading is an interpretation, not extra mathematics (corrected by the 2026-11-17 audit).
 - **`applyStop_preserves_supermartingale`, `optional_stopping_supermartingale`, `ville_anytime_valid_bound`**: Over finite horizons `T`, any adapted causal stopping policy preserves the discrete nonnegative supermartingale property and obeys Ville's anytime-valid inequality ($\mathbb{P}(\max_{t \le T} M_t \ge \alpha) \le \mathbb{E}[M_0]/\alpha$). Connecting concrete `cerp/epistemics.py` empirical tests directly to instances of `ville_anytime_valid_bound` remains an open bridge.
 
 ### 7.4 Verified Integer-Weight `ThresholdNet` Emission (`Cerp.lean` Part D, P147–P148)
@@ -328,7 +333,7 @@ Using explicit finite rational/real discrete distributions over `Fin n`:
 - **Measured scaling bottleneck:** `pbToExpr` expands a fan-in-`d` threshold neuron using an exponential $O(2^d)$ Shannon `ite` tree. Consequently, pure-kernel `by decide` passes `xor3` (4 `TNode`s, 173 clauses, 8 LRAT steps) in `219.37s` but times out (`>900s`) on `xor4` (5 `TNode`s, 431 clauses, 16 LRAT steps), where `native_decide` succeeds in `14.78s`. A linear $O(d \cdot w)$ binary-adder pseudo-Boolean encoding in `Cerp.lean` is required before kernel LRAT net verification scales to high-fan-in multi-layer networks.
 
 ### 7.5 Spike 42 Empirical Corrections & Negative Results (P149–P151)
-- **Local rule variance (`test_localrules.py`):** The intermittent `0.875 < 0.9` score on `rng(1)` gen 3 reflects Monte-Carlo initialization variance of pure backprop (`mean=0.9521`, `min=0.875` over 20 seeds), not CEM dropping backprop (`a[bp]=1.0`).
+- **Local rule variance (`test_localrules.py`):** The `0.875 < 0.9` score (deterministic for a given platform and seed, not intermittent) on `rng(1)` gen 3 reflects Monte-Carlo initialization variance of pure backprop (`mean=0.9521`, `min=0.875` over 20 seeds), not CEM dropping backprop (`a[bp]=1.0`).
 - **Width coarsening (`H-A` vs `H-D`, $n=8$):** Single-unit alignment fades with width (`0.3713` at $W=8 \to 0.3062$ at $W=32$) while linear subspace $R^2$ climbs to `0.9850` (`SPIKE_42_REPORT.md` §2).
 - **`XOR6` (`H-C`) & `parity5` (`H-E`):** `32/64` fails to grok (`0/9` seeds up to 3,000 steps); at `48/64`, unregularized Adam reaches `0.9375` while `wd=0.01` exhibits anti-parity collapse (`0.2292`). Bounded-weight CP-SAT (`|w| <= 4`) verifies `chain(5,3)` (`3` neurons, `sat` `0.596s`) vs depth-2 `[3,1]` (`4` neurons, `unsat` `17.539s`), and `[3,1]` `unsat` for `parity4` (`13.985s`), leaving unbounded $\mathbb{R}^4$ Lean mechanization of `parity4 >= 5` open past the $\binom{1882}{3}$ enumeration barrier.
 
