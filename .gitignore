@@ -10,3 +10,4 @@ experiments/results/spike61_raw/
 experiments/results/spike68_raw/*.npz
 *.angelic.lean
 *.angelic.json
+experiments/results/spike120_raw/*.npz
