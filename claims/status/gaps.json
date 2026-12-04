@@ -20,12 +20,12 @@
   "title": "Real data: the theory currently fails there",
   "status": "CLOSED",
   "leverage": "HIGH",
-  "have": "Pre-registered test on four real datasets (Spike 45): the Occam pull holds only on Wine (0.74); it is broken on Breast Cancer (0.29) and Diabetes (0.45). The kernel predicts the net better than Occam on 3 of 4, and beats the trained net on 3 of 4. Spike 46: the simpler-circuit predictor beats the kernel on Wine only. Spike 101: with the graded consensus of 20 sampled minimum circuits (C23) instead of a 3-circuit vote, the circuit majority predicts trained nets better than the kernel on 4 of 6 real datasets (Wine, Digits, credit-g, Pima; the closing test, met narrowly) and seeds split where circuits split (rho 0.62-0.85). Still kernel-like: Breast Cancer, Diabetes. Exploratory: the nets themselves are less accurate than the kernel on 4 of 6. Spike 104: low epiplexity explains Diabetes but not Breast Cancer.",
+  "have": "Pre-registered test on four real datasets (Spike 45): the Occam pull holds only on Wine (0.74); it is broken on Breast Cancer (0.29) and Diabetes (0.45). The kernel predicts the net better than Occam on 3 of 4, and beats the trained net on 3 of 4. Spike 46: the simpler-circuit predictor beats the kernel on Wine only. Spike 101: with the graded consensus of 20 sampled minimum circuits (C23) instead of a 3-circuit vote, the circuit majority predicts trained nets better than the kernel on 4 of 6 real datasets (Wine, Digits, credit-g, Pima; the closing test, met narrowly) and seeds split where circuits split (rho 0.62-0.85). Still kernel-like: Breast Cancer, Diabetes. Exploratory: the nets themselves are less accurate than the kernel on 4 of 6. Spike 104: low epiplexity explains Diabetes but not Breast Cancer. Spike 129 (P254): class-balanced training does not change the kernel-likeness of Breast Cancer (-0.064) or Diabetes (-0.042).",
   "missing": "Why Breast Cancer and Diabetes stay kernel-like; a replication on fresh splits and seeds; real data beyond 6-bit binarised cells. Note that nets generalise worse than the kernel on most of these tasks (an E1 question, not A2).",
   "closes_when": "Pre-registered on the same four datasets plus two new ones: a stated predictor agrees with trained nets more than the kernel does in at least 4 of 6.",
   "next": "Replicate Spike 101 on fresh splits/seeds and at 8 bits; test whether the kernel-like datasets are the ones with the most label-noisy majority cells (link to A8).",
   "blocked_by": "",
-  "claims": "P155 P156 P225"
+  "claims": "P155 P156 P225 P254"
  },
  {
   "id": "A8",

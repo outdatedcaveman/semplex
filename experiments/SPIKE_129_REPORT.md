@@ -24,4 +24,25 @@ Anything else is *neither*.
 
 ## Results
 
-*(Pre-registered: nothing has been run.)*
+`experiments/results/spike129.json`.
+
+| dataset | graded − kernel, unweighted (Spike 101) | class-balanced | fit |
+|---|---|---|---|
+| breast_cancer | -0.042 | -0.064 | 1.000 |
+| wine | +0.013 | +0.018 | 1.000 |
+| digits | +0.029 | +0.023 | 1.000 |
+| diabetes | -0.044 | -0.042 | 0.980 |
+| credit_g | +0.124 | +0.124 | 1.000 |
+| pima | +0.036 | +0.037 | 0.968 |
+
+### Verdicts
+
+- **H129.1 BROKEN:** Breast Cancer −0.064, worse than before.
+- **H129.2 BROKEN:** Diabetes −0.042.
+- **H129.3 NEITHER:** 4 of 6, as before.
+
+### Reading
+
+- **Class imbalance does not explain why Breast Cancer and Diabetes nets stay kernel-like.** Balancing the loss leaves every dataset where it was, and pushes Breast Cancer further toward the kernel.
+- The account must lie in the *structure* of those two tasks. In light of the mechanism (P247–P253), a candidate is that the residual-driven local-correlation flow finds no strongly label-correlated hyperplane in their cells, so the kernel phase is never left decisively.
+- Next: measure the early kernel adaptation (Spike 123's eNTK test) on the six datasets, and test whether its size orders them by graded − kernel.

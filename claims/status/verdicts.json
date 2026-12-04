@@ -2110,5 +2110,29 @@
   "verdict": "NEITHER",
   "measured": "fits seen 37%",
   "bar": ">= 70%"
+ },
+ {
+  "key": "129:H129.1",
+  "spike": "129",
+  "id": "H129.1",
+  "verdict": "BROKEN",
+  "measured": "BC -0.064",
+  "bar": ">= +0.01"
+ },
+ {
+  "key": "129:H129.2",
+  "spike": "129",
+  "id": "H129.2",
+  "verdict": "BROKEN",
+  "measured": "Diabetes -0.042",
+  "bar": ">= +0.01"
+ },
+ {
+  "key": "129:H129.3",
+  "spike": "129",
+  "id": "H129.3",
+  "verdict": "NEITHER",
+  "measured": "4/6",
+  "bar": ">= 5/6"
  }
 ]

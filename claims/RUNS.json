@@ -3240,6 +3240,45 @@
    "claims": [
     "P253"
    ]
+  },
+  {
+   "spike": "129",
+   "date": "2026-12-04",
+   "commit": "(this commit)",
+   "question": "Is Breast Cancer's (and Diabetes') kernel-likeness a class-imbalance effect?",
+   "overall": "BROKEN",
+   "verdicts": [
+    {
+     "id": "H129.1",
+     "verdict": "BROKEN",
+     "measured": "BC -0.064",
+     "bar": ">= +0.01"
+    },
+    {
+     "id": "H129.2",
+     "verdict": "BROKEN",
+     "measured": "Diabetes -0.042",
+     "bar": ">= +0.01"
+    },
+    {
+     "id": "H129.3",
+     "verdict": "NEITHER",
+     "measured": "4/6",
+     "bar": ">= 5/6"
+    }
+   ],
+   "learned": "Class-balanced training leaves all datasets where they were; imbalance does not explain the kernel-like datasets.",
+   "gaps_moved": [
+    {
+     "gap": "A2",
+     "from": "CLOSED",
+     "to": "CLOSED",
+     "why": "Imbalance ruled out for Breast Cancer and Diabetes (P254)."
+    }
+   ],
+   "claims": [
+    "P254"
+   ]
   }
  ]
 }

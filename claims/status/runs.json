@@ -748,5 +748,15 @@
   "learned": "Coordinate-wise back-fitting over the global threshold-unit bank does not close the gap (+0.003): the remainder of the pull lies in locality (sigma'-weighted correlation around each unit's position) and cooperation among units, not in more global greedy selection.",
   "moved": "A3: PARTIAL → PARTIAL (Global greedy selection saturates at ~63% of the gap (P253).)",
   "claims": "P253"
+ },
+ {
+  "spike": "129",
+  "date": "2026-12-04",
+  "commit": "(this commit)",
+  "question": "Is Breast Cancer's (and Diabetes') kernel-likeness a class-imbalance effect?",
+  "overall": "BROKEN",
+  "learned": "Class-balanced training leaves all datasets where they were; imbalance does not explain the kernel-like datasets.",
+  "moved": "A2: CLOSED → CLOSED (Imbalance ruled out for Breast Cancer and Diabetes (P254).)",
+  "claims": "P254"
  }
 ]
