@@ -3,7 +3,12 @@
     "allow": [
       "Bash(pip install:*)",
       "Bash(pip3 install:*)",
-      "Bash(python3 -m pip install:*)"
+      "Bash(python3 -m pip install:*)",
+      "Bash",
+      "WebFetch",
+      "WebSearch",
+      "mcp__Egon_Mind",
+      "mcp__claude-code-remote"
     ]
   }
 }
