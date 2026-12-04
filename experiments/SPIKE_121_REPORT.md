@@ -3,7 +3,7 @@
 **Date:** 2026-12-04 · **Status:** pre-registered (this commit, before any code or run)
 **Follows:** Spike 108 (Plato's Key reproduces on the atlas: rotation transfers the donor's answer on 0.71 of disagreement inputs against ≈0.5 controls; P232) and Spike 120 (same planted tasks).
 **Gaps:** A11, A9.
-**Joint with Synesism:** bet B2 in synesism-workshop `_reconciliation/semplex-synesism-2026-12-04.md`. Bruno accepted it on 2026-12-04. It is logged in `hott-ultimate/PREREGISTERED-PREDICTIONS.md` and `GENERATIVITY-LOG.md` (G-259).
+**Joint with Synesism:** bet B2 in synesism-workshop `_reconciliation/semplex-synesism-2026-12-04.md`. Bruno accepted it on 2026-12-04. It is logged in `hott-ultimate/PREREGISTERED-PREDICTIONS.md` and `GENERATIVITY-LOG.md` (G-271).
 **Code dependency:**
 - the Spike 36 net recipe at PR #16 commit `3a9319d`;
 - the Spike 108 transfer procedure (`experiments/spike108.py`: centred Procrustes plus a global norm-ratio scale, fitted on seen inputs; random and shuffled controls) at the same commit.

@@ -3,7 +3,7 @@
 **Date:** 2026-12-04 · **Status:** pre-registered (this commit, before any code or run)
 **Follows:** Spike 103 (the first layer is partially canonical: privilege 0.049 over a random rotation, P227), Theorem 15 (orbit-constancy of circuit probabilities, P069) and the Curie bias (P070).
 **Gaps:** A9 (what the hidden layer represents), A11 (shared geometry across learners).
-**Joint with Synesism:** bet B1 in synesism-workshop `_reconciliation/semplex-synesism-2026-12-04.md`. Bruno accepted it on 2026-12-04. It is logged in `hott-ultimate/PREREGISTERED-PREDICTIONS.md` and `GENERATIVITY-LOG.md` (G-258).
+**Joint with Synesism:** bet B1 in synesism-workshop `_reconciliation/semplex-synesism-2026-12-04.md`. Bruno accepted it on 2026-12-04. It is logged in `hott-ultimate/PREREGISTERED-PREDICTIONS.md` and `GENERATIVITY-LOG.md` (G-270).
 **Code dependency:** reuses the Spike 36 net recipe (`experiments/spike36.py` `train`) at PR #16 commit `3a9319d`. The run script `experiments/spike120.py` is written after this commit and before any run.
 
 ## Why
