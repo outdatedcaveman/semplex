@@ -2134,5 +2134,21 @@
   "verdict": "NEITHER",
   "measured": "4/6",
   "bar": ">= 5/6"
+ },
+ {
+  "key": "132:H132.1",
+  "spike": "132",
+  "id": "H132.1",
+  "verdict": "HELD",
+  "measured": "model 0.943 vs circuit 0.903",
+  "bar": ">= circuit - 0.01"
+ },
+ {
+  "key": "132:H132.2",
+  "spike": "132",
+  "id": "H132.2",
+  "verdict": "HELD",
+  "measured": "model - greedy +0.082",
+  "bar": ">= +0.02"
  }
 ]

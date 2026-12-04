@@ -3279,6 +3279,45 @@
    "claims": [
     "P254"
    ]
+  },
+  {
+   "spike": "132",
+   "date": "2026-12-04",
+   "commit": "(this commit)",
+   "question": "Does a reduced model (local residual-correlation flow, exact readout) predict trained nets as well as the circuit majority?",
+   "overall": "HELD",
+   "verdicts": [
+    {
+     "id": "H132.1",
+     "verdict": "HELD",
+     "measured": "model 0.943 vs circuit 0.903",
+     "bar": ">= circuit - 0.01"
+    },
+    {
+     "id": "H132.2",
+     "verdict": "HELD",
+     "measured": "model - greedy +0.082",
+     "bar": ">= +0.02"
+    }
+   ],
+   "learned": "A reduced mechanistic model (units move by their local residual correlation; readout refit exactly; no optimiser, no co-training) predicts trained nets at 0.943, better than the circuit majority (0.903): the mechanism reproduces the nets' behaviour.",
+   "gaps_moved": [
+    {
+     "gap": "A3",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "A reduced mechanistic model reproduces nets better than the circuit theory (P255); ceiling and ablations pending (Spike 133)."
+    },
+    {
+     "gap": "A4",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Mechanistic predictor of a single net at 0.943 (P255)."
+    }
+   ],
+   "claims": [
+    "P255"
+   ]
   }
  ]
 }

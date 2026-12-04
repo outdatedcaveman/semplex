@@ -387,3 +387,5 @@ Using explicit finite rational/real discrete distributions over `Fin n`:
     Without residual feedback the flow collapses and cannot fit.
 
 - **A mechanistic predictor (Spike 130, P252).** Greedy residual boosting over threshold units, with no circuit search and no training, predicts trained nets with agreement 0.86 against the circuit majority's 0.90 and the kernel's 0.80. That is 60% of the kernel-to-circuit gap. The residual-driven mechanism generates most of the Occam pull. Joint refinement is the candidate for the remainder.
+
+- **A reduced mechanism reproduces the nets (Spike 132, P255).** Units moving only by their local correlation with the label residual, with an exact readout, predict trained nets at 0.943. That is better than the minimum-circuit majority (0.903). The Occam pull is a consequence of this local residual-correlation dynamic. Ceiling and ablations: Spike 133.

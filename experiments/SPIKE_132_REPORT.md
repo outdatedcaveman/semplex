@@ -31,4 +31,27 @@ Anything else is *neither*.
 
 ## Results
 
-*(Pre-registered: nothing has been run.)*
+`experiments/results/spike132.json`: 300 tasks; every model seed fits.
+
+| predictor of trained nets (held-out) | agreement |
+|---|---|
+| **reduced mechanism (local residual-correlation flow, exact readout)** | **0.943** |
+| circuit majority | 0.903 |
+| greedy residual boosting (Spike 130) | 0.861 |
+| NTK | 0.799 |
+
+### Verdicts
+
+- **H132.1 HELD:** +0.040 over the circuit majority.
+- **H132.2 HELD:** +0.082 over greedy.
+
+### Reading
+
+- **The reduced mechanism reproduces what trained nets do better than the minimum-circuit theory itself.** Eight units, each moving only by the label residual's correlation with the inputs inside its own sensitive region, with an exactly refit readout, predict the nets' held-out outputs at 0.943 agreement. That beats the circuit majority (0.903) and is far above the kernel (0.799).
+- It does this from independent random starting points, with no Adam, no weight decay and no co-trained readout.
+- **Locality and parallel cooperation matter:** the same idea made global and sequential (Spike 130) reaches only 0.861.
+- **Two checks are still owed:**
+  - the *ceiling*: how well other trained seeds predict a net (seed-to-seed agreement);
+  - *ablations*: the same model without locality (σ′ → 1) and without the residual (y − ½).
+
+  Both are pre-registered as Spike 133 before any further claim.

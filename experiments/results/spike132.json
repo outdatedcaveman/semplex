@@ -1,0 +1,13 @@
+{
+ "n_tasks": 300,
+ "model_fit_rate": 1.0,
+ "agree_model": 0.9428171296296296,
+ "agree_occam": 0.902775462962963,
+ "agree_kernel": 0.7986226851851851,
+ "agree_greedy": 0.8611134259259259,
+ "share_of_gap": 1.384451260168022,
+ "verdicts": {
+  "H132.1": "HELD",
+  "H132.2": "HELD"
+ }
+}
