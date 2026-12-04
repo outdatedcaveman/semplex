@@ -29,6 +29,8 @@ r_t ≈ F(μ_{q_{t−1}}, x_t) − μ_{q_t} + J_{q_{t−1}, x_t} r_{t−1}.
 
 Anything else is *neither*.
 
+**Disclosure.** While debugging, `gru_linearised_r2` was run once on one automaton (id 194) with 10 sequences before this report was committed (R² 0.95). Criteria were already fixed in the draft and are unchanged.
+
 ## Results
 
 *(Pre-registered: nothing has been run.)*
