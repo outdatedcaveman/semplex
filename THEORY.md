@@ -369,3 +369,5 @@ Using explicit finite rational/real discrete distributions over `Fin n`:
   - Transformer failure is a composition-depth limit: error saturates near 10% after about 25 letters, whatever the training length or NextLat (P245).
 
 - **The Occam pull is function-first (Spike 122, P246).** Outputs move toward the circuit majority during the exit from the kernel phase (steps 30–100), before hidden units align with the circuit's hyperplanes. Unit discovery is staged, one hyperplane at a time, but comes after. A derivation of the pull must work at the level of the function update, not unit discovery.
+
+- **Mechanism located: early kernel adaptation (Spike 123, P247).** Within the first 100 steps the first layer reshapes the network's tangent kernel. Kernel regression with the adapted kernel completes the minimum circuit (0.81 vs 0.67 at initialisation). Freezing the first layer after step 100 keeps 71% of the pull. The Occam pull is the kernel the first layer learns at the exit from the lazy phase. The open question is why that update favours small circuits.

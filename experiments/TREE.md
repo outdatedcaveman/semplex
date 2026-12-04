@@ -120,5 +120,6 @@ Run in parallel by Gemini from the Spike 10c state; renumbered at the merge (ori
 ├ 117 why NextLat transformers fail despite reaching the state            frozen: H117.3 held (state lost with length; P241)
 ├ 118 refinement across GRU / LSTM / tanh-RNN; transient?                 frozen: H118.1, H118.3 held; H118.2 neither (gated learners share; P244)
 ├ 119 transformer state loss: depth vs training length                    frozen: H119.1 held; H119.2-3 neither (depth limit, saturates; P245)
-└ 122 dynamics of the Occam pull: unit locking vs function pull           frozen: H122.1 broken; H122.2-3 neither (function-first; P246)
+├ 122 dynamics of the Occam pull: unit locking vs function pull           frozen: H122.1 broken; H122.2-3 neither (function-first; P246)
+└ 123 MECHANISM: early kernel adaptation (eNTK; first-layer freeze)       frozen: H123.1-2 held; H123.3-4 neither (P247)
 ```

@@ -2967,6 +2967,51 @@
    "claims": [
     "P246"
    ]
+  },
+  {
+   "spike": "123",
+   "date": "2026-12-04",
+   "commit": "(this commit)",
+   "question": "Is the Occam pull kernel adaptation at the exit from the lazy phase (eNTK prediction; causal first-layer freeze)?",
+   "overall": "HELD (2), NEITHER (2)",
+   "verdicts": [
+    {
+     "id": "H123.1",
+     "verdict": "HELD",
+     "measured": "+0.157",
+     "bar": ">= +0.05"
+    },
+    {
+     "id": "H123.2",
+     "verdict": "HELD",
+     "measured": "+0.144",
+     "bar": ">= +0.05"
+    },
+    {
+     "id": "H123.3",
+     "verdict": "NEITHER",
+     "measured": "80% by step 100",
+     "bar": ">= 90%"
+    },
+    {
+     "id": "H123.4",
+     "verdict": "NEITHER",
+     "measured": "freeze@100 recovers 71%; freeze@0 7% (50/1000 fit)",
+     "bar": ">= 80% and <= 20%"
+    }
+   ],
+   "learned": "The Occam pull is early first-layer feature learning that adapts the kernel: the eNTK at step 100 predicts the circuit majority 0.667 -> 0.811 (80% of total adaptation); freezing the first layer at step 100 keeps 71% of the pull, at 300 keeps 89%.",
+   "gaps_moved": [
+    {
+     "gap": "A3",
+     "from": "OPEN",
+     "to": "PARTIAL",
+     "why": "Mechanism located: early kernel adaptation by the first layer carries most of the pull (P247)."
+    }
+   ],
+   "claims": [
+    "P247"
+   ]
   }
  ]
 }

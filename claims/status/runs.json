@@ -678,5 +678,15 @@
   "learned": "The function moves to the minimum circuit (steps 30-100) before the hidden units align with its hyperplanes; unit discovery is staged (88%) but only modestly ordered by label utility (62%). The Occam pull is a function-level selection, not unit discovery.",
   "moved": "A3: OPEN → OPEN (Unit-discovery account of the pull refuted; the pull is function-first (P246).)",
   "claims": "P246"
+ },
+ {
+  "spike": "123",
+  "date": "2026-12-04",
+  "commit": "(this commit)",
+  "question": "Is the Occam pull kernel adaptation at the exit from the lazy phase (eNTK prediction; causal first-layer freeze)?",
+  "overall": "HELD (2), NEITHER (2)",
+  "learned": "The Occam pull is early first-layer feature learning that adapts the kernel: the eNTK at step 100 predicts the circuit majority 0.667 -> 0.811 (80% of total adaptation); freezing the first layer at step 100 keeps 71% of the pull, at 300 keeps 89%.",
+  "moved": "A3: OPEN → PARTIAL (Mechanism located: early kernel adaptation by the first layer carries most of the pull (P247).)",
+  "claims": "P247"
  }
 ]

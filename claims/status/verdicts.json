@@ -1950,5 +1950,37 @@
   "verdict": "NEITHER",
   "measured": "rho 0.18",
   "bar": ">= 0.30"
+ },
+ {
+  "key": "123:H123.1",
+  "spike": "123",
+  "id": "H123.1",
+  "verdict": "HELD",
+  "measured": "+0.157",
+  "bar": ">= +0.05"
+ },
+ {
+  "key": "123:H123.2",
+  "spike": "123",
+  "id": "H123.2",
+  "verdict": "HELD",
+  "measured": "+0.144",
+  "bar": ">= +0.05"
+ },
+ {
+  "key": "123:H123.3",
+  "spike": "123",
+  "id": "H123.3",
+  "verdict": "NEITHER",
+  "measured": "80% by step 100",
+  "bar": ">= 90%"
+ },
+ {
+  "key": "123:H123.4",
+  "spike": "123",
+  "id": "H123.4",
+  "verdict": "NEITHER",
+  "measured": "freeze@100 recovers 71%; freeze@0 7% (50/1000 fit)",
+  "bar": ">= 80% and <= 20%"
  }
 ]
