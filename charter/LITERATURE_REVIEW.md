@@ -74,9 +74,15 @@ Targeted literature retrieval resolved the four §17 dossier gaps and establishe
 2. **Observational program calculi (`ObsCalculi15`, Schmidt-Schauß, Sabel, Niehren & Schwinghammer, TCS 577, 2015):** Provides abstract observational calculi and proof methods for adequacy and full abstraction of translations across functional/contextual-equivalence calculi. **Implication:** Observational preservation under language translation is *prior art*.
 3. **Categorical probability & sufficiency (`Fritz20`, Adv. Math. 370, 2020, arXiv:1908.07021):** Formalizes Markov kernels, conditional independence, disintegration, and classical sufficiency theorems (Fisher–Neyman, Basu, Bahadur) diagrammatically inside symmetric monoidal categories (Markov categories). **Implication:** Synthetic sufficiency & stochastic kernels have an established categorical home, though without compiler trace relations or quantitative protocol-obstruction budgets.
 4. **Ontological realism & SEP compositionality (`Smith10`, Applied Ontology 5(3–4), 2010; `SEP-Comp`, `SEP-Cat`):** Smith & Ceusters defend separating objective reality (universals/particulars) from internal database/conceptual schemes; SEP *Compositionality* and *Category Theory* formulate Fregean meaning homomorphisms as functors from syntactic categories to semantic categories/toposes.
-5. **Anytime-valid statistics & Peircean triadic semiosis (`Ramdas23` / Shafer–Vovk game-theoretic statistics, e-values & test martingales; Peirce Sign–Object–Interpretant):** Safe anytime-valid inference (SAVI) proves Ville's inequality for nonnegative supermartingales / e-processes under arbitrary optional stopping, while Peirce's triadic semiosis models meaning via operational/pragmatic *Interpretants*.
+5. **Anytime-valid statistics & Peircean triadic semiosis (`Ville39`, `ShaferVovk19`, `RamdasSAVI23` / Shafer–Vovk game-theoretic statistics, e-values & test martingales; Peirce Sign–Object–Interpretant):** Safe anytime-valid inference (SAVI) proves Ville's inequality for nonnegative supermartingales / e-processes under arbitrary optional stopping, while Peirce's triadic semiosis models meaning via operational/pragmatic *Interpretants*.
 
-**Genuine original mathematical niche (not yet unified in any retrieved source):** Coupling Abate-style heterogeneous protocol/trace morphisms with **explicit quantitative warrant contraction** (total variation data-processing under post-processing kernels + additive protocol distortion budgets), an explicit **obstruction theorem showing where naive lossy composition fails**, **Peircean `Interpretant` quotients** inducing task-relative observational equivalences, and **machine-checked finite anytime-valid e-process stopping bounds (`Ville`)** inside one Lean 4 development (`proofs/lean/Theory.lean`).
+**What is ours here (reworded 2026-12-04, audit item I13).** Every ingredient listed is classical:
+- total-variation data processing;
+- Ville's inequality (1939) and finite optional stopping;
+- protocol and trace morphisms (Abate19);
+- the "Peircean" quotient, which is definitional (a corollary of Theorem 3; see THEORY §7.3).
+
+What is new is only their **co-location in one Lean 4 development connected to running code**, with the lossy-composition counterexample as a worked finite example. That is an engineering and integration contribution, not an original mathematical niche. Earlier wording claimed the latter and is withdrawn.
 
 ## 4. Where the frontier appears to be: proposed new hypotheses
 

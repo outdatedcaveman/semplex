@@ -303,3 +303,21 @@ without your input.
 13. **Earlier spike reports are not rewritten.** For example, `SPIKE_01_REPORT.md` says the
     kernel is 220 lines and `SPIKE_08_REPORT.md` predates the 08b/09 corrections. Reports are
     records of what was known then; corrections live in later reports and in the register.
+
+## Part 4: Follow-up on the review list (2026-12-04, Bruno: "do it all")
+
+| item | status |
+|---|---|
+| 1 (I13) novelty wording in LITERATURE_REVIEW §3c | **done**: reworded to "co-location in one Lean development connected to running code"; the "original mathematical niche" claim is withdrawn |
+| 2 (I12) references | **done**: `Ramdas23` split into `Ville39`, `ShaferVovk19` and `RamdasSAVI23` (all MEMORY level, said so); "search summary verified" rows relabelled META |
+| 3 (I14) continuous `eps_bound` | **done**: grid rounding is now defined. `coord_eps = 1/(2(2^bits−1))` and `eps_bound = L·√d·coord_eps` bound the *value* error \|f(x) − f(grid(x))\|, stated in the code as not a classification bound; `None` without L. Test updated to the exact values |
+| 4 (THEORY §7.2 "grounds") | **done**: now "motivates, does not ground"; the code's bound is a union bound |
+| 5 (I15) TNode round trip in Lean | open: needs a `TNode.render` in `Cerp.lean` |
+| 6 (I16) `atlas_min_neurons` name | open: renaming touches tests and recorded JSON; deferred |
+| 7 (E4) `rup_to_lrat` complexity | open |
+| 8 (E5) `distill_causal_rule` scan | open; fine at current sizes |
+| 9 (N2) failed meta-learning code | kept as historical; its experiment scripts are frozen (rule 2) and import it |
+| 10 (N3) `train.py` vs `learnrules.py` | kept; both are imported by frozen scripts |
+| 11 (N5) kernel size | **proposed**: `decisions/ADR-0005-trusted-base-growth.md` (for Bruno). The import-independence test now also covers `kernel_lts` and `kernel_bounds` (`test_sibling_kernels_import_only_stdlib_and_the_kernel`) |
+| 12 missing reports | resolved by master's renumbering: the Gemini spikes are 38–42, each with a report |
+| 13 old reports not rewritten | by design (records of what was known then) |
