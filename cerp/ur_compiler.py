@@ -1018,8 +1018,13 @@ def compile_unified(spec: dict[str, Any]) -> dict[str, Any]:
         threshold = float(spec.get("threshold", 0.5))
         lipschitz = spec.get("lipschitz")
         adaptive = bool(spec.get("adaptive", False)) and (lipschitz is not None)
-        coord_eps = 2.0 ** (-bits)
-        eps_bound = float(lipschitz) * math.sqrt(dim) * coord_eps if lipschitz is not None else coord_eps
+        # Grid: coordinate value q / (2^bits - 1), q = 0 .. 2^bits - 1. An input x in [0,1]^d is meant to be
+        # rounded coordinate-wise to the nearest grid point; each coordinate then moves by at most
+        # coord_eps = 1 / (2 (2^bits - 1)). eps_bound bounds |f(x) - f(grid(x))| = L * sqrt(d) * coord_eps for an
+        # L-Lipschitz f (Euclidean). It bounds the error of the VALUE, not of the thresholded output [f >= t]:
+        # near the threshold the compiled bit can still be wrong (audit item 3, 2026-12-04).
+        coord_eps = 1.0 / (2.0 * ((1 << bits) - 1)) if bits > 0 else 0.5
+        eps_bound = float(lipschitz) * math.sqrt(dim) * coord_eps if lipschitz is not None else None
 
         vars_list = [f"x{d}_b{b}" for d in range(dim) for b in range(bits)]
         denom = float((1 << bits) - 1) if bits > 0 else 1.0

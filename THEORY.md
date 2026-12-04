@@ -322,7 +322,7 @@ For indexed protocol frames `(Φ₁, Φ₂)` and morphisms `FrameHom`:
 ### 7.2 Constructive Finite Markov-Kernel Data-Processing Contraction (`Theory.lean` §18, P145)
 Using explicit finite rational/real discrete distributions over `Fin n`:
 - **`tv_deterministic_dpi`**: Deterministic pushforward maps never increase total-variation distance.
-- **`markov_kernel_dpi`, `markov_kernel_dpi_comp`**: Finite stochastic Markov kernels satisfy $D_{\mathrm{TV}}(K \mu, K \nu) \le D_{\mathrm{TV}}(\mu, \nu)$ and compose inductively across multi-step transitions (`T-step-TV` grounding the Ur-Compiler's `stochastic_lts` approximation bounds without Mathlib measure theory).
+- **`markov_kernel_dpi`, `markov_kernel_dpi_comp`**: Finite stochastic Markov kernels satisfy $D_{\mathrm{TV}}(K \mu, K \nu) \le D_{\mathrm{TV}}(\mu, \nu)$ and compose inductively across multi-step transitions (this *motivates*, but does not ground, the Ur-Compiler's `stochastic_lts` horizon bound: that bound is a union bound `T·(1 − max p)` and does not use these theorems; audit item 4, 2026-12-04).
 
 ### 7.3 Peircean Triadic Semiosis & Anytime-Valid Ville/Optional Stopping (`Theory.lean` §19, P146)
 - **`indist_implies_pragEquiv`, `peirce_pragmatic_maxim`**: With signs `rep : P → H → S` and an interpretant `interp : P → S → Act`, objects indistinguishable by their signs are indistinguishable in practical consequence, and a query determined through the interpretant is determined by the signs. Only this direction is proved: the converse needs `interp` to be injective on the relevant signs. Both facts follow from Theorem 3 and congruence; the Peircean reading is an interpretation, not extra mathematics (corrected by the 2026-11-17 audit).

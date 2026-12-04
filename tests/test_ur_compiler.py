@@ -119,8 +119,9 @@ def test_unified_continuous_compilation():
         "name": "halfspace_2d",
     })
     assert out["validation_errors"] == []
-    assert out["coord_eps"] == 0.125
-    assert out["eps_bound"] > 0.125
+    # grid spacing 1/7 at 3 bits; nearest-point rounding moves a coordinate by at most 1/14
+    assert abs(out["coord_eps"] - 1 / 14) < 1e-12
+    assert abs(out["eps_bound"] - math.sqrt(2) / 14) < 1e-12   # L = 1, d = 2
     comp = out["compiled"]
     assert comp["circuit"] is not None
     # Check origin (0, 0) -> 0 and (1, 1) -> 1
