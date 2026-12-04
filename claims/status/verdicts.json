@@ -2094,5 +2094,21 @@
   "verdict": "HELD",
   "measured": "greedy - kernel +0.062",
   "bar": ">= +0.05"
+ },
+ {
+  "key": "131:H131.1",
+  "spike": "131",
+  "id": "H131.1",
+  "verdict": "NEITHER",
+  "measured": "back-fit 0.864 vs greedy 0.861, circuit 0.903",
+  "bar": ">= circuit - 0.01"
+ },
+ {
+  "key": "131:H131.2",
+  "spike": "131",
+  "id": "H131.2",
+  "verdict": "NEITHER",
+  "measured": "fits seen 37%",
+  "bar": ">= 70%"
  }
 ]

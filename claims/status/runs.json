@@ -738,5 +738,15 @@
   "learned": "Greedy residual boosting over threshold units, with no circuit search or training, recovers 60% of the kernel-to-circuit gap in predicting trained nets: the residual-driven mechanism generates most of the Occam pull.",
   "moved": "A3: PARTIAL → PARTIAL (A mechanistic predictor generates most of the pull (P252).); A4: PARTIAL → PARTIAL (A training-free mechanistic predictor of nets (P252).)",
   "claims": "P252"
+ },
+ {
+  "spike": "131",
+  "date": "2026-12-04",
+  "commit": "(this commit)",
+  "question": "Does back-fitting the greedy boosting model close the gap to the circuit majority?",
+  "overall": "NEITHER",
+  "learned": "Coordinate-wise back-fitting over the global threshold-unit bank does not close the gap (+0.003): the remainder of the pull lies in locality (sigma'-weighted correlation around each unit's position) and cooperation among units, not in more global greedy selection.",
+  "moved": "A3: PARTIAL → PARTIAL (Global greedy selection saturates at ~63% of the gap (P253).)",
+  "claims": "P253"
  }
 ]

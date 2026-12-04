@@ -22,4 +22,25 @@ Anything else is *neither*.
 
 ## Results
 
-*(Pre-registered: nothing has been run.)*
+`experiments/results/spike131.json`: 300 tasks.
+
+**Agreement with trained nets (held-out):**
+- back-fit 0.864;
+- greedy 0.861;
+- circuit majority 0.903;
+- kernel 0.799.
+
+Back-fitted pairs fit the seen labels on 37% of tasks. Share of the kernel-to-circuit gap: 63%.
+
+### Verdicts
+
+- **H131.1 NEITHER:** +0.003 over greedy.
+- **H131.2 NEITHER:** 37%.
+
+### Reading
+
+- **Coordinate-wise refinement over the global threshold-unit bank does not close the gap.** Re-selecting each unit against the others' residual barely changes the prediction (+0.003) or the fit rate.
+- So the missing ~40% is not "more of the same greedy choice". It lies in what the global max-correlation criterion leaves out:
+  - **locality:** each unit's update is the σ′-weighted, *local* correlation around its own position (P248), so units choose hyperplanes near where they start, not the globally best ones;
+  - **cooperation:** 8 units share the residual simultaneously.
+- **Next model:** a *local* boosting predictor. Start units at random positions, move each by its σ′-weighted residual correlation, and score the result against nets. This sits between the greedy model (global, sequential) and the net (local, parallel).
