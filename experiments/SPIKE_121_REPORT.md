@@ -64,6 +64,17 @@ If there are fewer than 100 disagreement inputs in either stratum, H121.1 is *ne
 
 **Reported without a criterion:** the counts per stratum; the `fixed` stratum's rates; the `all held-out` rates (Spike 108's second column), by stratum.
 
+## Replication (pre-registered 2026-12-04, before any run; Bruno's decision)
+
+**Run 2** uses Spike 120's run-2 tasks and nets (generator rng 12_100, net seeds 12_110 / 12_120). Code and criteria are unchanged. Run 2 is executed whatever run 1's verdict was.
+
+Replication status of H121.1 (the Synesism bet B2) uses the same rule as Spike 120:
+- **replicated:** the same verdict in both runs;
+- **not replicated:** held in one run and broken in the other;
+- **unsettled:** *neither* in at least one run.
+
+If H121.3 (the precondition) is broken in a run, B2 is void for that run. A void run can neither replicate nor contradict the other.
+
 ## Results
 
 Not run.

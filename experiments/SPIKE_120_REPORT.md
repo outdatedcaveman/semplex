@@ -75,6 +75,22 @@ Anything else is *neither*. H120.1 decides the Synesism bet:
 
 **Reported without a criterion:** native and rot in each subspace; fit rates; the number of units dropped by the variance floor; the distribution of D over tasks; |orbits| per task.
 
+## Replication (pre-registered 2026-12-04, before any run; Bruno's decision)
+
+The run above is **run 1**. **Run 2** repeats it exactly on a fresh batch:
+- new tasks: generator rng 12_100 and seen-set rng 12_101, same rejection rules, 150 tasks, with no task identical to a run-1 task;
+- new net seeds: base 12_110 (tanh) and 12_120 (ReLU);
+- new rotation rng: 12_130.
+
+Code and criteria are unchanged. Run 2 is executed whatever run 1's verdict was.
+
+**Replication status of H120.1** (the Synesism bet B1):
+- **replicated:** the same verdict (held, or broken) in both runs;
+- **not replicated:** held in one run and broken in the other;
+- **unsettled:** *neither* in at least one run.
+
+Both runs' numbers are reported side by side; neither replaces the other.
+
 ## Results
 
 Not run.
