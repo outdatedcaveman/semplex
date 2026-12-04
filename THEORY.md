@@ -377,3 +377,11 @@ Using explicit finite rational/real discrete distributions over `Fin n`:
   - Iterating this flow, with no residual feedback needed, yields a kernel whose regression completes the minimum circuit.
   - It is optimiser-independent and first-layer driven. A single giant step is not enough.
   - The analytic task left: show that the fixed points of the iterated local-Chow flow are the minimum circuit's hyperplanes for threshold-circuit targets.
+
+- **Spikes 126–127.**
+  - The GRU history refinement is derived by the GRU's own linearised update (R² 0.91; P250).
+  - The mechanism of the Occam pull is the *residual-driven* local-Chow flow (P251):
+    - the local label correlation starts each unit toward the circuit;
+    - residual feedback spreads the units over the circuit's different hyperplanes, one at a time (staged, P246).
+
+    Without residual feedback the flow collapses and cannot fit.

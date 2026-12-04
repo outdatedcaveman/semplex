@@ -1,0 +1,1 @@
+{"id": 215, "fit": {"lstm": 1.0, "rnn": 1.0}, "letter_share_gru": 0.4707304537296295, "edge_share_gru": 0.6989078521728516, "letter_share_lstm": 0.563865065574646, "edge_share_lstm": 0.8046274781227112, "letter_share_rnn": 0.6087450981140137, "edge_share_rnn": 0.7537750005722046, "gru_linearised_r2": 0.949489951133728}

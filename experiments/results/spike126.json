@@ -1,0 +1,24 @@
+{
+ "n_automata": 16,
+ "gru": {
+  "n": 16,
+  "median_letter_share": 0.5254973471164703,
+  "median_edge_share": 0.6497649550437927
+ },
+ "lstm": {
+  "n": 16,
+  "median_letter_share": 0.5563310384750366,
+  "median_edge_share": 0.7343319952487946
+ },
+ "rnn": {
+  "n": 15,
+  "median_letter_share": 0.6087450981140137,
+  "median_edge_share": 0.7537750005722046
+ },
+ "median_gru_linearised_r2": 0.9067554473876953,
+ "verdicts": {
+  "H126.1": "NEITHER",
+  "H126.2": "HELD",
+  "H126.3": "BROKEN"
+ }
+}

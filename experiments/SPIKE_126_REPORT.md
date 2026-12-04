@@ -33,4 +33,21 @@ Anything else is *neither*.
 
 ## Results
 
-*(Pre-registered: nothing has been run.)*
+`experiments/results/spike126.json`: 16 automata (tanh-RNN: 15 fitted).
+
+| | share explained by (state, last letter) | by (state, previous state, last letter) |
+|---|---|---|
+| GRU | 0.525 | 0.650 |
+| LSTM | 0.556 | 0.734 |
+| tanh-RNN | 0.609 | 0.754 |
+
+GRU linearised one-step derivation: median R² **0.907**.
+
+**Verdicts.**
+- H126.1 NEITHER: 0.65–0.73.
+- H126.2 HELD.
+- H126.3 BROKEN: the tanh-RNN is *more* edge-determined (0.75).
+
+**Reading.**
+- **The refinement is derived:** the GRU's own update, evaluated and linearised at the state centroids, predicts 91% of the within-state residual one step ahead. The history trace is the linear response of the recurrent update to the latest letter, propagated through its Jacobian.
+- **The "edge" account is not what makes gated learners share it.** Edges explain only 65–75% in every architecture, and *more* in the tanh-RNN, whose trace is not shared (P244). What makes GRU and LSTM agree must lie in their Jacobians (decay and directions), not in which history variables they keep. Next: compare the state Jacobians of independently trained learners.

@@ -3090,6 +3090,84 @@
    "claims": [
     "P249"
    ]
+  },
+  {
+   "spike": "126",
+   "date": "2026-12-04",
+   "commit": "(this commit)",
+   "question": "Is the history refinement the automaton's edge, and does the GRU's linearised update derive it?",
+   "overall": "MIXED",
+   "verdicts": [
+    {
+     "id": "H126.1",
+     "verdict": "NEITHER",
+     "measured": "edge share GRU 0.65, LSTM 0.73",
+     "bar": ">= 0.80"
+    },
+    {
+     "id": "H126.2",
+     "verdict": "HELD",
+     "measured": "linearised R2 0.91",
+     "bar": ">= 0.70"
+    },
+    {
+     "id": "H126.3",
+     "verdict": "BROKEN",
+     "measured": "RNN edge share 0.75 (higher)",
+     "bar": "gated - RNN >= 0.10"
+    }
+   ],
+   "learned": "The GRU's own linearised update derives 91% of the within-state refinement; the edge account does not explain why gated learners share it (the tanh-RNN is more edge-determined).",
+   "gaps_moved": [
+    {
+     "gap": "A12",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Refinement derived from the update equations (P250)."
+    }
+   ],
+   "claims": [
+    "P250"
+   ]
+  },
+  {
+   "spike": "127",
+   "date": "2026-12-04",
+   "commit": "(this commit)",
+   "question": "Are the fixed points of the pure local-Chow flow the minimum circuit's hyperplanes?",
+   "overall": "BROKEN",
+   "verdicts": [
+    {
+     "id": "H127.1",
+     "verdict": "BROKEN",
+     "measured": "lock 0.51 -> 0.59",
+     "bar": ">= 0.85"
+    },
+    {
+     "id": "H127.2",
+     "verdict": "NEITHER",
+     "measured": "specificity 0.11",
+     "bar": ">= 0.15"
+    },
+    {
+     "id": "H127.3",
+     "verdict": "NO VERDICT",
+     "measured": "0.1% fit",
+     "bar": ">= 100 fitted"
+    }
+   ],
+   "learned": "The pure fixed-weight local-Chow flow does not converge to the circuit and destroys fitting capacity; residual feedback is what spreads units over different hyperplanes. The mechanism is the residual-driven (boosting-like) local-Chow flow.",
+   "gaps_moved": [
+    {
+     "gap": "A3",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Mechanism refined: residual feedback is essential over long runs (P251)."
+    }
+   ],
+   "claims": [
+    "P251"
+   ]
   }
  ]
 }

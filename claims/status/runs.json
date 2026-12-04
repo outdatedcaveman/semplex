@@ -708,5 +708,25 @@
   "learned": "The circuit bias is carried by the iterated local label-correlation (local Chow) flow of the first layer itself; residual feedback is needed to fit, not to bias; optimiser-independent; first-layer driven.",
   "moved": "A3: PARTIAL → PARTIAL (Mechanism reduced to the iterated local-Chow flow of the first layer (P249).)",
   "claims": "P249"
+ },
+ {
+  "spike": "126",
+  "date": "2026-12-04",
+  "commit": "(this commit)",
+  "question": "Is the history refinement the automaton's edge, and does the GRU's linearised update derive it?",
+  "overall": "MIXED",
+  "learned": "The GRU's own linearised update derives 91% of the within-state refinement; the edge account does not explain why gated learners share it (the tanh-RNN is more edge-determined).",
+  "moved": "A12: PARTIAL → PARTIAL (Refinement derived from the update equations (P250).)",
+  "claims": "P250"
+ },
+ {
+  "spike": "127",
+  "date": "2026-12-04",
+  "commit": "(this commit)",
+  "question": "Are the fixed points of the pure local-Chow flow the minimum circuit's hyperplanes?",
+  "overall": "BROKEN",
+  "learned": "The pure fixed-weight local-Chow flow does not converge to the circuit and destroys fitting capacity; residual feedback is what spreads units over different hyperplanes. The mechanism is the residual-driven (boosting-like) local-Chow flow.",
+  "moved": "A3: PARTIAL → PARTIAL (Mechanism refined: residual feedback is essential over long runs (P251).)",
+  "claims": "P251"
  }
 ]

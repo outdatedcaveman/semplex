@@ -123,5 +123,7 @@ Run in parallel by Gemini from the Spike 10c state; renumbered at the merge (ori
 ├ 122 dynamics of the Occam pull: unit locking vs function pull           frozen: H122.1 broken; H122.2-3 neither (function-first; P246)
 ├ 123 MECHANISM: early kernel adaptation (eNTK; first-layer freeze)       frozen: H123.1-2 held; H123.3-4 neither (P247)
 ├ 124 one giant step vs local Chow direction                               frozen: H124.2-3 held; H124.1 broken (iterated, not one-shot; P248)
-└ 125 ingredients: residual feedback, optimiser, readout                   frozen: H125.2 held; H125.1 broken; H125.3 neither (local-Chow flow; P249)
+├ 125 ingredients: residual feedback, optimiser, readout                   frozen: H125.2 held; H125.1 broken; H125.3 neither (local-Chow flow; P249)
+├ 126 history refinement: edge? derived by the GRU's linearised update?   frozen: H126.2 held; H126.3 broken; H126.1 neither (P250)
+└ 127 fixed points of the pure local-Chow flow vs the circuit              frozen: H127.1 broken (residual feedback essential; P251)
 ```

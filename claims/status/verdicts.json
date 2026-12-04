@@ -2030,5 +2030,53 @@
   "verdict": "NEITHER",
   "measured": "frozen-readout/full 0.68 (42% fit)",
   "bar": ">= 0.7"
+ },
+ {
+  "key": "126:H126.1",
+  "spike": "126",
+  "id": "H126.1",
+  "verdict": "NEITHER",
+  "measured": "edge share GRU 0.65, LSTM 0.73",
+  "bar": ">= 0.80"
+ },
+ {
+  "key": "126:H126.2",
+  "spike": "126",
+  "id": "H126.2",
+  "verdict": "HELD",
+  "measured": "linearised R2 0.91",
+  "bar": ">= 0.70"
+ },
+ {
+  "key": "126:H126.3",
+  "spike": "126",
+  "id": "H126.3",
+  "verdict": "BROKEN",
+  "measured": "RNN edge share 0.75 (higher)",
+  "bar": "gated - RNN >= 0.10"
+ },
+ {
+  "key": "127:H127.1",
+  "spike": "127",
+  "id": "H127.1",
+  "verdict": "BROKEN",
+  "measured": "lock 0.51 -> 0.59",
+  "bar": ">= 0.85"
+ },
+ {
+  "key": "127:H127.2",
+  "spike": "127",
+  "id": "H127.2",
+  "verdict": "NEITHER",
+  "measured": "specificity 0.11",
+  "bar": ">= 0.15"
+ },
+ {
+  "key": "127:H127.3",
+  "spike": "127",
+  "id": "H127.3",
+  "verdict": "NO VERDICT",
+  "measured": "0.1% fit",
+  "bar": ">= 100 fitted"
  }
 ]

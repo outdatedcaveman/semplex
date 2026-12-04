@@ -29,4 +29,20 @@ Anything else is *neither*.
 
 ## Results
 
-*(Pre-registered: nothing has been run.)*
+`experiments/results/spike127.json`: 1,000 nets.
+
+**Lock to the circuit** (median): initialisation 0.512; after the flow 0.586 (mismatched circuit 0.430, specificity 0.110). After the flow, only 0.1% of nets can fit with a trained readout.
+
+**Verdicts.**
+- H127.1 BROKEN.
+- H127.2 NEITHER: specificity 0.11.
+- H127.3 NO VERDICT: 1 fitted net.
+
+**Reading.** **The pure local-Chow flow is not the mechanism on its own.** Run for 2,000 steps, it barely moves units toward the circuit (0.51 → 0.59, somewhat task-specific). It destroys the features' capacity to fit, consistent with units collapsing toward the same label-correlated direction.
+
+Together with P249 (100 fixed-weight steps already gave circuit-biased features on the 17% of nets that fit), this revises the mechanism:
+- the local-Chow direction *starts* units toward the circuit;
+- **residual feedback** is what spreads them over *different* hyperplanes, by letting each unit chase the label correlation that is still unexplained;
+- this is the staged discovery of P246.
+
+The mechanism is therefore the *residual-driven* local-Chow flow, a boosting-like dynamic, not the fixed-weight flow. P249's "residual feedback is not needed for the bias" holds only for short runs on the nets that fit.
