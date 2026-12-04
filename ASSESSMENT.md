@@ -2,6 +2,38 @@
 
 Updated at the end of each work session. The newest entry is first. Numbers are on the status board (`STATUS.md`).
 
+## 2026-12-04 (night), after Spikes 123–134: the mechanism
+
+**Goal scores:** see `STATUS.md`. A3 (mechanism) has moved from open to partial; the closing criterion asks for a derivation.
+
+**What changed.** The weakest pillar, E2 Explains, has its first positive account. Ten pre-registered spikes took it from "a list of exclusions" to a **mechanism that reproduces trained nets as well as they reproduce each other**:
+- **Where:** early first-layer feature learning reshapes the kernel. The eNTK at step 100 already completes the circuit (P247), and freezing the first layer there keeps most of the pull.
+- **What:** each unit follows the *local* (σ′-weighted) correlation between the inputs and the *label residual*:
+
+  sign(a_j) Σ (y − p) σ′(w_j·x + b_j) [x; 1].
+
+  One giant step is not enough (P248). Without the residual the flow collapses (P251). Without locality it fails (P256).
+- **How well:** a reduced model, with only this flow and an exact readout, predicts trained nets at the seed ceiling (0.943 vs 0.942, P256), and prospectively at n = 8 at 99.6% of the ceiling (P257). Both times it beats the minimum-circuit majority, which now reads as an *approximation* to what this dynamic computes.
+
+**Where the theory stands.**
+- **Prediction:** strong.
+- **Universality:** strong. Shared codes and shared states hold up to rotation.
+- **Explanation:** now has a mechanism, empirically exact up to seed noise for two-layer nets on Boolean tasks. It is not yet a theorem. The circuit-selection law (C19′/C23) becomes a *consequence* to be derived from it: the stable configurations of the local residual-correlation flow on threshold targets.
+
+**What is weak.**
+- No proof yet.
+- Width 8 and two layers only.
+- Real data: Breast Cancer and Diabetes stay unexplained (imbalance ruled out, P254).
+- Spike 128 (transformer + GRU layer) is still running.
+- Certification debt (D1 replications, C1 Lean bridge) is untouched.
+
+**New directions, ranked.**
+1. **Theorem.** Write the flow as an ODE on unit hyperplanes, and show that for two-unit threshold targets its stable fixed points with an exact readout are the minimum circuit's hyperplanes. Check candidate counterexamples numerically first.
+2. **Scale.** Test the reduced model prospectively at width ≥ 32, with ReLU, and with three layers, where the flow must be stated per layer.
+3. **Real data through the mechanism.** Run the reduced model on Spike 101's six datasets. If it predicts nets there at the ceiling too, the kernel-like datasets are explained by what the flow does on them.
+4. **Automata.** Derive why gated learners share the history trace from their Jacobians (P250). Finish Spike 128.
+5. **Certification:** D1 and C1.
+
 ## 2026-12-04 (late), after Spike 122
 
 **Goal scores:** E1 67%, E2 40%, E3 50%, E4 56% (unchanged).
