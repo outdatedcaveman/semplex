@@ -768,5 +768,15 @@
   "learned": "A reduced mechanistic model (units move by their local residual correlation; readout refit exactly; no optimiser, no co-training) predicts trained nets at 0.943, better than the circuit majority (0.903): the mechanism reproduces the nets' behaviour.",
   "moved": "A3: PARTIAL → PARTIAL (A reduced mechanistic model reproduces nets better than the circuit theory (P255); ceiling and ablations pending (Spike 133).); A4: PARTIAL → PARTIAL (Mechanistic predictor of a single net at 0.943 (P255).)",
   "claims": "P255"
+ },
+ {
+  "spike": "133",
+  "date": "2026-12-04",
+  "commit": "(this commit)",
+  "question": "Ceiling and ablations for the reduced mechanism",
+  "overall": "HELD (2), NEITHER (1)",
+  "learned": "The reduced mechanism predicts a trained net exactly as well as five other trained nets do (ratio 1.000); locality is necessary (-0.058); residual feedback matters (-0.046). The mechanism of the Occam pull is the local residual-correlation flow of the first-layer units.",
+  "moved": "A3: PARTIAL → PARTIAL (Mechanism reproduces nets to the seed ceiling (P256); a derivation (theorem) remains for CLOSED.); A4: PARTIAL → PARTIAL (Mechanistic predictor at the seed ceiling (P256).)",
+  "claims": "P256"
  }
 ]

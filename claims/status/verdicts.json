@@ -2150,5 +2150,29 @@
   "verdict": "HELD",
   "measured": "model - greedy +0.082",
   "bar": ">= +0.02"
+ },
+ {
+  "key": "133:H133.1",
+  "spike": "133",
+  "id": "H133.1",
+  "verdict": "HELD",
+  "measured": "full/ceiling 1.000",
+  "bar": ">= 0.98"
+ },
+ {
+  "key": "133:H133.2",
+  "spike": "133",
+  "id": "H133.2",
+  "verdict": "HELD",
+  "measured": "full - no_local +0.058",
+  "bar": ">= +0.02"
+ },
+ {
+  "key": "133:H133.3",
+  "spike": "133",
+  "id": "H133.3",
+  "verdict": "NEITHER",
+  "measured": "full - no_residual +0.046",
+  "bar": ">= +0.05"
  }
 ]

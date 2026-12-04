@@ -389,3 +389,10 @@ Using explicit finite rational/real discrete distributions over `Fin n`:
 - **A mechanistic predictor (Spike 130, P252).** Greedy residual boosting over threshold units, with no circuit search and no training, predicts trained nets with agreement 0.86 against the circuit majority's 0.90 and the kernel's 0.80. That is 60% of the kernel-to-circuit gap. The residual-driven mechanism generates most of the Occam pull. Joint refinement is the candidate for the remainder.
 
 - **A reduced mechanism reproduces the nets (Spike 132, P255).** Units moving only by their local correlation with the label residual, with an exact readout, predict trained nets at 0.943. That is better than the minimum-circuit majority (0.903). The Occam pull is a consequence of this local residual-correlation dynamic. Ceiling and ablations: Spike 133.
+
+- **THE MECHANISM OF THE OCCAM PULL (Spikes 122–133, P246–P256).**
+  - For two-layer nets on Boolean tasks, the pull is produced by a **local, residual-driven correlation flow of the first-layer units**: each unit moves along sign(a_j) Σ (y − p) σ′(w_j·x + b_j)[x; 1].
+  - A reduced model with only this flow and an exact readout predicts a trained net as well as other trained nets do (0.943, ratio 1.000). The minimum-circuit majority (0.903) approximates what this dynamic computes.
+  - Locality (σ′) is necessary; residual feedback spreads units over different hyperplanes.
+  - Excluded along the way: noise, the initial kernel, the Fisher razor, unit-first discovery, a single giant step, fixed-weight flow, and global greedy selection.
+  - Open: a theorem on the flow's fixed points for threshold-circuit targets, and prospective tests at n = 8, width 32, and depth.

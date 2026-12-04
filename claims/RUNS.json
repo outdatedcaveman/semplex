@@ -3318,6 +3318,51 @@
    "claims": [
     "P255"
    ]
+  },
+  {
+   "spike": "133",
+   "date": "2026-12-04",
+   "commit": "(this commit)",
+   "question": "Ceiling and ablations for the reduced mechanism",
+   "overall": "HELD (2), NEITHER (1)",
+   "verdicts": [
+    {
+     "id": "H133.1",
+     "verdict": "HELD",
+     "measured": "full/ceiling 1.000",
+     "bar": ">= 0.98"
+    },
+    {
+     "id": "H133.2",
+     "verdict": "HELD",
+     "measured": "full - no_local +0.058",
+     "bar": ">= +0.02"
+    },
+    {
+     "id": "H133.3",
+     "verdict": "NEITHER",
+     "measured": "full - no_residual +0.046",
+     "bar": ">= +0.05"
+    }
+   ],
+   "learned": "The reduced mechanism predicts a trained net exactly as well as five other trained nets do (ratio 1.000); locality is necessary (-0.058); residual feedback matters (-0.046). The mechanism of the Occam pull is the local residual-correlation flow of the first-layer units.",
+   "gaps_moved": [
+    {
+     "gap": "A3",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Mechanism reproduces nets to the seed ceiling (P256); a derivation (theorem) remains for CLOSED."
+    },
+    {
+     "gap": "A4",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Mechanistic predictor at the seed ceiling (P256)."
+    }
+   ],
+   "claims": [
+    "P256"
+   ]
   }
  ]
 }

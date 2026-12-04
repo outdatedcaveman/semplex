@@ -129,5 +129,6 @@ Run in parallel by Gemini from the Spike 10c state; renumbered at the merge (ori
 ├ 130 greedy residual boosting as a mechanistic predictor of nets          frozen: H130.2 held; H130.1 neither (60% of the gap; P252)
 ├ 131 back-fitting the greedy model                                        frozen: H131.1-2 neither (63%; locality missing; P253)
 ├ 129 real data: class-balanced loss (Breast Cancer, Diabetes)            frozen: H129.1-2 broken (imbalance ruled out; P254)
-└ 132 REDUCED MECHANISM: local residual-correlation flow, exact readout    frozen: H132.1-2 held (0.943 > circuit 0.903; P255)
+├ 132 REDUCED MECHANISM: local residual-correlation flow, exact readout    frozen: H132.1-2 held (0.943 > circuit 0.903; P255)
+└ 133 ceiling and ablations for the reduced mechanism                     frozen: H133.1-2 held (= seed ceiling; locality necessary; P256)
 ```
