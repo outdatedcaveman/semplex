@@ -15,10 +15,10 @@ Updated at the end of each work session. The newest entry is first. Numbers are 
 2. **A shared code.** Different nets, across seeds, tanh/ReLU and widths 8/32, hold the *same* hidden code up to one rotation (Plato's Key, P232). That shared code leans toward the minimum circuit, and the lean survives control for confidence (P235). This is the strongest link so far between "all models converge on one representation" and the pull toward small circuits.
 3. **Automata: one shared state.** Recurrent learners share one state up to rotation, exactly enough that one network's state can continue in another (P233). Its parts:
    - the **minimal automaton**, as an exact coarse-graining;
-   - a **fading trace of the last few letters**, which is stable (P240) and identical across *gated* learners (GRU, LSTM; P242) but not ungated ones;
+   - a **fading trace of the last few letters**, which is stable (P240) and identical across *gated* learners (GRU, LSTM; P244) but not ungated ones;
    - a metric organised by the current **output**, not by how distinguishable futures are (P234).
 
-   Transformers reach this state, more so with a belief-state objective (P236, P239), but lose it after about 25 composition steps (P241, P243).
+   Transformers reach this state, more so with a belief-state objective (P236, P239), but lose it after about 25 composition steps (P241, P245).
 4. **Mechanism (still the weakest pillar).** We know three things the Occam pull is *not*:
    - training noise or symmetry entropy (P226);
    - the initial kernel (P230);
@@ -44,6 +44,6 @@ Updated at the end of each work session. The newest entry is first. Numbers are 
 
 1. **Mechanism of the Occam pull (A3).** Derive it in the smallest setting where it occurs, two-unit targets at n = 4 to 6. Track which circuit's basin training enters after the kernel phase, using Plato's Key to measure distance to each minimum circuit during training. Pre-register a dynamical prediction: the order in which units lock onto circuit hyperplanes.
 2. **Why gating makes the history trace universal.** Derive the trace from the GRU/LSTM update equations (a linearised fading-memory kernel) and test the prediction against the measured trace. This would be the first *derived*, not observed, invariant of learned state.
-3. **A transformer intervention for depth.** Add one recurrent layer, or a scratch-pad, to a 4-layer transformer. Test whether the ~10% saturation and the 25-step horizon disappear while the state stays shared. This turns P243 from a description into a causal claim.
+3. **A transformer intervention for depth.** Add one recurrent layer, or a scratch-pad, to a 4-layer transformer. Test whether the ~10% saturation and the 25-step horizon disappear while the state stays shared. This turns P245 from a description into a causal claim.
 4. **Real data at scale.** Breast Cancer's cell-level class imbalance (3 of 28 positive cells) as the next candidate explanation. Repeat Spike 101 at 8 bits.
 5. **Certification debt.** Replicate the Gemini results the theory uses (D1). Close the Lean bridge for Theorem 15 (C1).

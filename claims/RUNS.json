@@ -2781,11 +2781,11 @@
      "gap": "A12",
      "from": "PARTIAL",
      "to": "PARTIAL",
-     "why": "The shared refinement is a gating-shaped history transient (P242)."
+     "why": "The shared refinement is a gating-shaped history transient (P244)."
     }
    ],
    "claims": [
-    "P242"
+    "P244"
    ]
   },
   {
@@ -2820,11 +2820,11 @@
      "gap": "A12",
      "from": "PARTIAL",
      "to": "PARTIAL",
-     "why": "Transformer failure is depth-bounded and saturating (P243)."
+     "why": "Transformer failure is depth-bounded and saturating (P245)."
     }
    ],
    "claims": [
-    "P243"
+    "P245"
    ]
   }
  ]

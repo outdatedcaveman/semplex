@@ -360,5 +360,5 @@ Using explicit finite rational/real discrete distributions over `Fin n`:
   - Transformers that fail an automaton lose the state as the sequence lengthens; they do not misread it (P241). Attention reaches the shared state but does not maintain it.
 
 - **Spikes 118–119.**
-  - The refinement is a decaying trace of the last few letters in every recurrent learner. Gated learners (GRU, LSTM) carry the *same* trace up to rotation; the ungated tanh-RNN does not (P242).
-  - Transformer failure is a composition-depth limit: error saturates near 10% after about 25 letters, whatever the training length or NextLat (P243).
+  - The refinement is a decaying trace of the last few letters in every recurrent learner. Gated learners (GRU, LSTM) carry the *same* trace up to rotation; the ungated tanh-RNN does not (P244).
+  - Transformer failure is a composition-depth limit: error saturates near 10% after about 25 letters, whatever the training length or NextLat (P245).
