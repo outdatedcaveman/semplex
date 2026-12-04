@@ -318,6 +318,6 @@ without your input.
 | 8 (E5) `distill_causal_rule` scan | open; fine at current sizes |
 | 9 (N2) failed meta-learning code | kept as historical; its experiment scripts are frozen (rule 2) and import it |
 | 10 (N3) `train.py` vs `learnrules.py` | kept; both are imported by frozen scripts |
-| 11 (N5) kernel size | **proposed**: `decisions/ADR-0005-trusted-base-growth.md` (for Bruno). The import-independence test now also covers `kernel_lts` and `kernel_bounds` (`test_sibling_kernels_import_only_stdlib_and_the_kernel`) |
+| 11 (N5) kernel size | **closed**: `decisions/ADR-0005-trusted-base-growth.md`, accepted by Bruno 2026-12-04. The import-independence test now also covers `kernel_lts` and `kernel_bounds` (`test_sibling_kernels_import_only_stdlib_and_the_kernel`) |
 | 12 missing reports | resolved by master's renumbering: the Gemini spikes are 38–42, each with a report |
 | 13 old reports not rewritten | by design (records of what was known then) |

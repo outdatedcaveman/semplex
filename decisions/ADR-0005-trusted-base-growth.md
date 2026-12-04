@@ -1,6 +1,6 @@
 # ADR-0005: How large the trusted Python kernel may grow
 
-**Status:** proposed (for Bruno) · **Date:** 2026-12-04 · **Revisits:** ADR-0002 ("revisit when the kernel grows past roughly 300 lines")
+**Status:** accepted (Bruno, 2026-12-04) · **Date:** 2026-12-04 · **Revisits:** ADR-0002 ("revisit when the kernel grows past roughly 300 lines")
 
 ## Context
 
@@ -36,4 +36,4 @@ The audit (`AUDIT.md`, N5) flagged the growth as undecided.
 ## Consequences
 
 - The import-independence test should be extended from `kernel.py` to `kernel_lts.py` and `kernel_bounds.py`. They import only `kernel`'s token and Verdict.
-- `AUDIT.md` N5 is closed by this ADR once Bruno accepts or amends it.
+- `AUDIT.md` N5 is closed by this ADR (accepted 2026-12-04).
