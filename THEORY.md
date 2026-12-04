@@ -396,3 +396,5 @@ Using explicit finite rational/real discrete distributions over `Fin n`:
   - Locality (σ′) is necessary; residual feedback spreads units over different hyperplanes.
   - Excluded along the way: noise, the initial kernel, the Fisher razor, unit-first discovery, a single giant step, fixed-weight flow, and global greedy selection.
   - Open: a theorem on the flow's fixed points for threshold-circuit targets, and prospective tests at n = 8, width 32, and depth.
+
+- **The mechanism on real data (Spike 135, P258).** On six real datasets the reduced mechanism predicts trained nets at the seed ceiling (5 of 6). It explains Breast Cancer and Diabetes, where the circuit majority had lost to the kernel. The circuit majority is an approximation; the local residual-correlation flow is the account.

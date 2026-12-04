@@ -2190,5 +2190,21 @@
   "verdict": "HELD",
   "measured": "model - graded +0.030",
   "bar": ">= 0"
+ },
+ {
+  "key": "135:H135.1",
+  "spike": "135",
+  "id": "H135.1",
+  "verdict": "HELD",
+  "measured": "5/6 at >= 0.98 of ceiling (Diabetes 0.972)",
+  "bar": ">= 5/6"
+ },
+ {
+  "key": "135:H135.2",
+  "spike": "135",
+  "id": "H135.2",
+  "verdict": "HELD",
+  "measured": "BC +0.085, Diabetes +0.037 over max(circuit, kernel)",
+  "bar": ">= +0.01 both"
  }
 ]

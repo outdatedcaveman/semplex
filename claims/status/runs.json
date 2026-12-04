@@ -788,5 +788,15 @@
   "learned": "The reduced mechanism generalises prospectively to n = 8: 99.6% of the seed ceiling, above the graded circuit consensus.",
   "moved": "A3: PARTIAL → PARTIAL (Mechanism holds prospectively at n = 8 (P257).); A6: PARTIAL → PARTIAL (Mechanism at n = 8 (P257).)",
   "claims": "P257"
+ },
+ {
+  "spike": "135",
+  "date": "2026-12-04",
+  "commit": "(this commit)",
+  "question": "Does the reduced mechanism predict real-data nets at the seed ceiling, including the kernel-like datasets?",
+  "overall": "HELD",
+  "learned": "On six real datasets the reduced mechanism predicts trained nets at the seed ceiling (5/6) and explains the kernel-like datasets, beating both circuit majority and kernel there: the circuit majority is an approximation, the mechanism is the account.",
+  "moved": "A2: CLOSED → CLOSED (Mechanism explains the kernel-like datasets (P258).); A3: PARTIAL → PARTIAL (Mechanism holds on real data (P258).)",
+  "claims": "P258"
  }
 ]

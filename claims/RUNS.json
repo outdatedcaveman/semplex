@@ -3402,6 +3402,45 @@
    "claims": [
     "P257"
    ]
+  },
+  {
+   "spike": "135",
+   "date": "2026-12-04",
+   "commit": "(this commit)",
+   "question": "Does the reduced mechanism predict real-data nets at the seed ceiling, including the kernel-like datasets?",
+   "overall": "HELD",
+   "verdicts": [
+    {
+     "id": "H135.1",
+     "verdict": "HELD",
+     "measured": "5/6 at >= 0.98 of ceiling (Diabetes 0.972)",
+     "bar": ">= 5/6"
+    },
+    {
+     "id": "H135.2",
+     "verdict": "HELD",
+     "measured": "BC +0.085, Diabetes +0.037 over max(circuit, kernel)",
+     "bar": ">= +0.01 both"
+    }
+   ],
+   "learned": "On six real datasets the reduced mechanism predicts trained nets at the seed ceiling (5/6) and explains the kernel-like datasets, beating both circuit majority and kernel there: the circuit majority is an approximation, the mechanism is the account.",
+   "gaps_moved": [
+    {
+     "gap": "A2",
+     "from": "CLOSED",
+     "to": "CLOSED",
+     "why": "Mechanism explains the kernel-like datasets (P258)."
+    },
+    {
+     "gap": "A3",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Mechanism holds on real data (P258)."
+    }
+   ],
+   "claims": [
+    "P258"
+   ]
   }
  ]
 }
