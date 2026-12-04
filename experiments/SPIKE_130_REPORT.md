@@ -30,4 +30,25 @@ Anything else is *neither*.
 
 ## Results
 
-*(Pre-registered: nothing has been run.)*
+`experiments/results/spike130.json`: 300 tasks; a bank of 61,361 distinct threshold units.
+
+| predictor | agreement with trained nets (held-out) |
+|---|---|
+| greedy residual boosting | 0.861 |
+| circuit majority | 0.903 |
+| NTK | 0.799 |
+
+- The greedy two-unit model fits all seen labels on 36% of tasks. On those, it agrees with nets 0.904 against 0.923 for the circuit majority.
+- Greedy and circuit-majority predictions agree on 86% of held-out inputs.
+
+### Verdicts
+
+- **H130.1 NEITHER:** −0.042.
+- **H130.2 HELD:** +0.062.
+
+### Reading
+
+- **A model with no circuit search and no training, only greedy residual boosting over threshold units, recovers 60% of the gap between the kernel and the circuit majority** in predicting what trained nets do.
+- The residual-driven account of the mechanism (P251) therefore *generates* most of the Occam pull.
+- The remaining ~40% comes from what greedy two-step selection misses. The nets keep refining all units jointly after discovery (P246's slow lock creep). Greedy choices are often not jointly consistent: the two greedy units fit the seen labels on only 36% of tasks.
+- **Next for the derivation:** replace one-pass greedy selection by its joint refinement (alternating re-selection of each unit against the residual of the others, i.e. back-fitting), and test whether that closes the gap to the circuit majority.

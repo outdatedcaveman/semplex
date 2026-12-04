@@ -385,3 +385,5 @@ Using explicit finite rational/real discrete distributions over `Fin n`:
     - residual feedback spreads the units over the circuit's different hyperplanes, one at a time (staged, P246).
 
     Without residual feedback the flow collapses and cannot fit.
+
+- **A mechanistic predictor (Spike 130, P252).** Greedy residual boosting over threshold units, with no circuit search and no training, predicts trained nets with agreement 0.86 against the circuit majority's 0.90 and the kernel's 0.80. That is 60% of the kernel-to-circuit gap. The residual-driven mechanism generates most of the Occam pull. Joint refinement is the candidate for the remainder.

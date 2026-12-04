@@ -2078,5 +2078,21 @@
   "verdict": "NO VERDICT",
   "measured": "0.1% fit",
   "bar": ">= 100 fitted"
+ },
+ {
+  "key": "130:H130.1",
+  "spike": "130",
+  "id": "H130.1",
+  "verdict": "NEITHER",
+  "measured": "greedy 0.861 vs circuit 0.903",
+  "bar": ">= circuit - 0.01"
+ },
+ {
+  "key": "130:H130.2",
+  "spike": "130",
+  "id": "H130.2",
+  "verdict": "HELD",
+  "measured": "greedy - kernel +0.062",
+  "bar": ">= +0.05"
  }
 ]

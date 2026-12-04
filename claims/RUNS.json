@@ -3168,6 +3168,45 @@
    "claims": [
     "P251"
    ]
+  },
+  {
+   "spike": "130",
+   "date": "2026-12-04",
+   "commit": "(this commit)",
+   "question": "Does greedy residual boosting over threshold units predict trained nets as well as the circuit majority?",
+   "overall": "HELD (1), NEITHER (1)",
+   "verdicts": [
+    {
+     "id": "H130.1",
+     "verdict": "NEITHER",
+     "measured": "greedy 0.861 vs circuit 0.903",
+     "bar": ">= circuit - 0.01"
+    },
+    {
+     "id": "H130.2",
+     "verdict": "HELD",
+     "measured": "greedy - kernel +0.062",
+     "bar": ">= +0.05"
+    }
+   ],
+   "learned": "Greedy residual boosting over threshold units, with no circuit search or training, recovers 60% of the kernel-to-circuit gap in predicting trained nets: the residual-driven mechanism generates most of the Occam pull.",
+   "gaps_moved": [
+    {
+     "gap": "A3",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "A mechanistic predictor generates most of the pull (P252)."
+    },
+    {
+     "gap": "A4",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "A training-free mechanistic predictor of nets (P252)."
+    }
+   ],
+   "claims": [
+    "P252"
+   ]
   }
  ]
 }
