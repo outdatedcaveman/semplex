@@ -628,5 +628,25 @@
   "learned": "Transformer failures are state-tracking failures that grow with sequence position (0 -> 11% by t = 30), not readout failures: attention reaches the shared state but does not maintain it.",
   "moved": "A12: PARTIAL → PARTIAL (Transformer failure located in state maintenance (P241).)",
   "claims": "P241"
+ },
+ {
+  "spike": "118",
+  "date": "2026-12-04",
+  "commit": "(this commit)",
+  "question": "Is the stable history refinement a transient, and shared across GRU, LSTM, tanh-RNN?",
+  "overall": "MIXED",
+  "learned": "The refinement is a decaying history transient (last 1/2/3 letters explain ~55/73/82%) in every recurrent architecture; GRU and LSTM share it (R2 0.59), the ungated tanh-RNN keeps a larger, unshared one (0.08): gating makes it learner-invariant.",
+  "moved": "A12: PARTIAL → PARTIAL (The shared refinement is a gating-shaped history transient (P242).)",
+  "claims": "P242"
+ },
+ {
+  "spike": "119",
+  "date": "2026-12-04",
+  "commit": "(this commit)",
+  "question": "Is the transformer's state loss about composition depth or training length?",
+  "overall": "MIXED",
+  "learned": "Transformer state loss is a composition-depth limit; error saturates near 10% after ~25 letters (resynchronising resets); NextLat does not change the curve.",
+  "moved": "A12: PARTIAL → PARTIAL (Transformer failure is depth-bounded and saturating (P243).)",
+  "claims": "P243"
  }
 ]

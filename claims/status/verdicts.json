@@ -1798,5 +1798,53 @@
   "verdict": "HELD",
   "measured": "probe at errors 0.191",
   "bar": "<= 0.5"
+ },
+ {
+  "key": "118:H118.1",
+  "spike": "118",
+  "id": "H118.1",
+  "verdict": "HELD",
+  "measured": "collapse GRU 0.38, LSTM 0.33, RNN 0.68",
+  "bar": ">= 0.15 all"
+ },
+ {
+  "key": "118:H118.2",
+  "spike": "118",
+  "id": "H118.2",
+  "verdict": "NEITHER",
+  "measured": "shared with GRU: LSTM 0.59, RNN 0.08",
+  "bar": "min >= 0.40"
+ },
+ {
+  "key": "118:H118.3",
+  "spike": "118",
+  "id": "H118.3",
+  "verdict": "HELD",
+  "measured": "GRU last-letter share 0.53",
+  "bar": ">= 0.50"
+ },
+ {
+  "key": "119:H119.1",
+  "spike": "119",
+  "id": "H119.1",
+  "verdict": "HELD",
+  "measured": "len60/len30 error at t=25-30: 1.18",
+  "bar": ">= 0.8"
+ },
+ {
+  "key": "119:H119.2",
+  "spike": "119",
+  "id": "H119.2",
+  "verdict": "NEITHER",
+  "measured": "growth x1.14",
+  "bar": ">= 1.5"
+ },
+ {
+  "key": "119:H119.3",
+  "spike": "119",
+  "id": "H119.3",
+  "verdict": "NEITHER",
+  "measured": "NextLat reduction 0.002",
+  "bar": ">= 0.20"
  }
 ]

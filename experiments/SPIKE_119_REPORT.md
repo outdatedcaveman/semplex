@@ -20,4 +20,23 @@ Anything else is *neither*.
 
 ## Results
 
-*(Pre-registered: nothing has been run.)*
+`experiments/results/spike119.json`: 16 automata.
+
+**Error rate by position** (every 5th position, averaged over automata):
+- len-60 NextLat: [0.0, 0.0017, 0.0131, 0.0495, 0.0728, 0.0903, 0.0828, 0.0927, 0.0923, 0.0953, 0.093, 0.0983]
+- len-60 standard: [0.0, 0.0027, 0.0161, 0.0538, 0.0867, 0.0964, 0.0886, 0.0934, 0.097, 0.1041, 0.0956, 0.1005]
+- len-30 NextLat (Spike 117): [0.0, 0.0017, 0.0053, 0.0228, 0.0495, 0.0723]
+
+**Key windows.**
+- At t = 25–30: len-30 0.073, len-60 0.087 (ratio 1.18).
+- At t = 50–60: NextLat 0.099, standard 0.099.
+
+**Verdicts.**
+- H119.1 HELD: ratio 1.18. Training on longer sequences does not lower the error at a given position.
+- H119.2 NEITHER: growth from t = 25–30 to t = 50–60 is only ×1.14.
+- H119.3 NEITHER: NextLat reduces late error by 0.2%.
+
+**Reading.**
+- The transformer's state loss is a **composition-depth** limit, not a training-length artefact. At the same position, error is as high or higher after training on twice-longer sequences.
+- The error does **not** grow without bound. It rises over the first ~25 letters and then **saturates** at about 9–10%. That is the signature of automata whose reset letters resynchronise the state: the transformer tracks short compositions, loses longer ones, and recovers at each reset.
+- NextLat does not change the error curve. Its benefit (P236, P239) is in the *geometry* of the state where it is tracked, not in tracking depth.
