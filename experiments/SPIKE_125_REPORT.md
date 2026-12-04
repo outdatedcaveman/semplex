@@ -28,4 +28,39 @@ Anything else is *neither*.
 
 ## Results
 
-*(Pre-registered: nothing has been run.)*
+`experiments/results/spike125.json`: 1,000 nets per arm; pull over fitted nets.
+
+| arm | fit rate | agree circuit | pull |
+|---|---|---|---|
+| full_adam | 1.000 | 0.895 | +0.0990 |
+| residual100_then_readout | 0.984 | 0.880 | +0.0715 |
+| fixed100_then_readout | 0.173 | 0.871 | +0.1066 |
+| frozen_readout | 0.423 | 0.890 | +0.0675 |
+| gd_0.3 | 1.000 | 0.901 | +0.0849 |
+| gd_1.0 | 1.000 | 0.907 | +0.0922 |
+| gd_3.0 | 1.000 | 0.906 | +0.0916 |
+
+Selected GD lr = 0.3. Ratios:
+- fixed / residual: 1.49;
+- GD / Adam: 0.86;
+- frozen readout / full: 0.68.
+
+### Verdicts
+
+- **H125.1 BROKEN:** 1.49. Caveat: only 17% of the fixed-weight nets fit.
+- **H125.2 HELD:** 0.86; every GD learning rate gives 86–93% of the Adam pull.
+- **H125.3 NEITHER:** 0.68; only 42% of nets fit with a frozen readout.
+
+### Reading
+
+- **Residual feedback is needed to *fit*, not to *bias* toward the circuit.** One hundred first-layer steps driven only by the fixed label correlation (½ − y), with no residual and no readout learning, produce features whose readout completes the circuit at least as strongly as full early training (pull 0.107 vs 0.071), on the nets they can fit.
+  - The bias is in the **iterated local label-correlation (local Chow) flow itself**.
+  - The residual makes the network fit the remaining labels.
+  - The 17% fit rate means this is shown on a selected subset.
+- **It is not an Adam artefact:** plain gradient descent gives the same pull (86–93%).
+- **The pull lives in the first layer:** with the readout frozen at initialisation, first-layer learning alone yields 68% of the pull, but nets often fail to fit.
+- **Mechanism, as it now stands (P247–P249):**
+  - In the first ~100 steps, each hidden unit is repeatedly tilted toward the label–input correlation inside its own sensitive slab (the local Chow vector).
+  - Iterating that flow moves units toward hyperplanes along which the labels separate locally. For two-unit threshold targets, those are the minimum circuit's hyperplanes.
+  - The kernel this produces completes the circuit.
+  - What remains is analytic: characterise the fixed points of the iterated local-Chow flow and prove they are the minimum circuit's hyperplanes for threshold-circuit targets.

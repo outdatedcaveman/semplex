@@ -3051,6 +3051,45 @@
    "claims": [
     "P248"
    ]
+  },
+  {
+   "spike": "125",
+   "date": "2026-12-04",
+   "commit": "(this commit)",
+   "question": "Which ingredients produce the early kernel adaptation: residual feedback, Adam, the readout?",
+   "overall": "MIXED",
+   "verdicts": [
+    {
+     "id": "H125.1",
+     "verdict": "BROKEN",
+     "measured": "fixed/residual pull ratio 1.49 (17% fit)",
+     "bar": "<= 0.5"
+    },
+    {
+     "id": "H125.2",
+     "verdict": "HELD",
+     "measured": "GD/Adam 0.86",
+     "bar": ">= 0.7"
+    },
+    {
+     "id": "H125.3",
+     "verdict": "NEITHER",
+     "measured": "frozen-readout/full 0.68 (42% fit)",
+     "bar": ">= 0.7"
+    }
+   ],
+   "learned": "The circuit bias is carried by the iterated local label-correlation (local Chow) flow of the first layer itself; residual feedback is needed to fit, not to bias; optimiser-independent; first-layer driven.",
+   "gaps_moved": [
+    {
+     "gap": "A3",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Mechanism reduced to the iterated local-Chow flow of the first layer (P249)."
+    }
+   ],
+   "claims": [
+    "P249"
+   ]
   }
  ]
 }

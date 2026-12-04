@@ -698,5 +698,15 @@
   "learned": "The early first-layer update follows the local (sigma'-weighted) Chow direction (cos 0.80), but one or two giant steps carry none of the pull: the adaptation is an iterated, residual-driven local-Chow flow.",
   "moved": "A3: PARTIAL → PARTIAL (Direction of the adaptation identified; one-step account refuted (P248).)",
   "claims": "P248"
+ },
+ {
+  "spike": "125",
+  "date": "2026-12-04",
+  "commit": "(this commit)",
+  "question": "Which ingredients produce the early kernel adaptation: residual feedback, Adam, the readout?",
+  "overall": "MIXED",
+  "learned": "The circuit bias is carried by the iterated local label-correlation (local Chow) flow of the first layer itself; residual feedback is needed to fit, not to bias; optimiser-independent; first-layer driven.",
+  "moved": "A3: PARTIAL → PARTIAL (Mechanism reduced to the iterated local-Chow flow of the first layer (P249).)",
+  "claims": "P249"
  }
 ]

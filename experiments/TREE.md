@@ -122,5 +122,6 @@ Run in parallel by Gemini from the Spike 10c state; renumbered at the merge (ori
 ├ 119 transformer state loss: depth vs training length                    frozen: H119.1 held; H119.2-3 neither (depth limit, saturates; P245)
 ├ 122 dynamics of the Occam pull: unit locking vs function pull           frozen: H122.1 broken; H122.2-3 neither (function-first; P246)
 ├ 123 MECHANISM: early kernel adaptation (eNTK; first-layer freeze)       frozen: H123.1-2 held; H123.3-4 neither (P247)
-└ 124 one giant step vs local Chow direction                               frozen: H124.2-3 held; H124.1 broken (iterated, not one-shot; P248)
+├ 124 one giant step vs local Chow direction                               frozen: H124.2-3 held; H124.1 broken (iterated, not one-shot; P248)
+└ 125 ingredients: residual feedback, optimiser, readout                   frozen: H125.2 held; H125.1 broken; H125.3 neither (local-Chow flow; P249)
 ```
