@@ -80,16 +80,17 @@
    "title": "Mechanism: why feature learning finds small circuits",
    "status": "OPEN",
    "leverage": "HIGH",
-   "have": "Correlation (73–81%), one causal arm (lazy regime moves nets back to the kernel), and timing (kernel first, Occam from step ~30). Spike 47 removes one candidate mechanism: the representation does not become the minimum circuit. Spike 49: what nets follow is the consensus of minimum circuits, at a rate independent of n and sample size. Spike 50: training noise resolves exactly the ambiguity minimum circuits leave (seed disagreement tracks circuit disagreement, ρ ≈ 0.78). Spike 51: the nets' own consequence relation is approximately cumulative (≈95%) but violates Rational Monotony 15% of the time and is stubborn under counter-evidence. Spike 102: Langevin noise (the symmetry-entropy route of arXiv:2611.27889) does not strengthen the pull; it weakens it (Occam agreement 0.890 to 0.866) and turns units on (P226, broken). Spike 106 (P230): aligning the initial geometry to a random deep guide (CKA 0.51 -> 0.93) leaves Occam agreement unchanged (+0.001): the pull is not set by the initial kernel.",
+   "have": "Correlation (73–81%), one causal arm (lazy regime moves nets back to the kernel), and timing (kernel first, Occam from step ~30). Spike 47 removes one candidate mechanism: the representation does not become the minimum circuit. Spike 49: what nets follow is the consensus of minimum circuits, at a rate independent of n and sample size. Spike 50: training noise resolves exactly the ambiguity minimum circuits leave (seed disagreement tracks circuit disagreement, ρ ≈ 0.78). Spike 51: the nets' own consequence relation is approximately cumulative (≈95%) but violates Rational Monotony 15% of the time and is stubborn under counter-evidence. Spike 102: Langevin noise (the symmetry-entropy route of arXiv:2611.27889) does not strengthen the pull; it weakens it (Occam agreement 0.890 to 0.866) and turns units on (P226, broken). Spike 106 (P230): aligning the initial geometry to a random deep guide (CKA 0.51 -> 0.93) leaves Occam agreement unchanged (+0.001): the pull is not set by the initial kernel. Spike 122 (P246): the pull is function-first: held-out outputs move toward the circuit majority at steps 30-100 while units are still aligning (units lead in only 19-25% of nets); unit discovery is staged (88%) but only modestly greedy (62%).",
    "claims": [
     "P129",
     "P152",
     "P226",
-    "P230"
+    "P230",
+    "P246"
    ],
    "missing": "A derivation. The unit-level selection law (volume × information tilt) is not shown to produce the Occam pull (C18 not supported).",
    "closes_when": "A stated law that predicts the Occam-sides fraction or S(t) from measurable quantities, confirmed in a prospective test.",
-   "next": "Mechanism narrowed to label-driven feature learning after the kernel phase: test whether the Occam pull appears when labels are revealed in stages (curriculum) or when the readout is frozen."
+   "next": "Derive the pull at the function level: which completion the post-kernel dynamics selects (e.g. the direction of the first non-kernel function update vs the circuit majority), before unit alignment."
   },
   {
    "id": "A4",

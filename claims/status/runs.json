@@ -668,5 +668,15 @@
   "learned": "Transformer state loss is a composition-depth limit; error saturates near 10% after ~25 letters (resynchronising resets); NextLat does not change the curve.",
   "moved": "A12: PARTIAL → PARTIAL (Transformer failure is depth-bounded and saturating (P245).)",
   "claims": "P245"
+ },
+ {
+  "spike": "122",
+  "date": "2026-12-04",
+  "commit": "(this commit)",
+  "question": "Do hidden units lock onto the minimum circuit's hyperplanes before the Occam pull, in a staged, greedy order?",
+  "overall": "BROKEN (1), NEITHER (2)",
+  "learned": "The function moves to the minimum circuit (steps 30-100) before the hidden units align with its hyperplanes; unit discovery is staged (88%) but only modestly ordered by label utility (62%). The Occam pull is a function-level selection, not unit discovery.",
+  "moved": "A3: OPEN → OPEN (Unit-discovery account of the pull refuted; the pull is function-first (P246).)",
+  "claims": "P246"
  }
 ]

@@ -1926,5 +1926,29 @@
   "verdict": "NEITHER",
   "measured": "NextLat reduction 0.002",
   "bar": ">= 0.20"
+ },
+ {
+  "key": "122:H122.1",
+  "spike": "122",
+  "id": "H122.1",
+  "verdict": "BROKEN",
+  "measured": "lock before pull in 19%",
+  "bar": ">= 70%"
+ },
+ {
+  "key": "122:H122.2",
+  "spike": "122",
+  "id": "H122.2",
+  "verdict": "NEITHER",
+  "measured": "staged x2 88%; greedy order 62%",
+  "bar": "staged >= 60% and greedy >= 65%"
+ },
+ {
+  "key": "122:H122.3",
+  "spike": "122",
+  "id": "H122.3",
+  "verdict": "NEITHER",
+  "measured": "rho 0.18",
+  "bar": ">= 0.30"
  }
 ]

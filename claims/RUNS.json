@@ -2928,6 +2928,45 @@
    "claims": [
     "P245"
    ]
+  },
+  {
+   "spike": "122",
+   "date": "2026-12-04",
+   "commit": "(this commit)",
+   "question": "Do hidden units lock onto the minimum circuit's hyperplanes before the Occam pull, in a staged, greedy order?",
+   "overall": "BROKEN (1), NEITHER (2)",
+   "verdicts": [
+    {
+     "id": "H122.1",
+     "verdict": "BROKEN",
+     "measured": "lock before pull in 19%",
+     "bar": ">= 70%"
+    },
+    {
+     "id": "H122.2",
+     "verdict": "NEITHER",
+     "measured": "staged x2 88%; greedy order 62%",
+     "bar": "staged >= 60% and greedy >= 65%"
+    },
+    {
+     "id": "H122.3",
+     "verdict": "NEITHER",
+     "measured": "rho 0.18",
+     "bar": ">= 0.30"
+    }
+   ],
+   "learned": "The function moves to the minimum circuit (steps 30-100) before the hidden units align with its hyperplanes; unit discovery is staged (88%) but only modestly ordered by label utility (62%). The Occam pull is a function-level selection, not unit discovery.",
+   "gaps_moved": [
+    {
+     "gap": "A3",
+     "from": "OPEN",
+     "to": "OPEN",
+     "why": "Unit-discovery account of the pull refuted; the pull is function-first (P246)."
+    }
+   ],
+   "claims": [
+    "P246"
+   ]
   }
  ]
 }
