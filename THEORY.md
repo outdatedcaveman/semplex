@@ -277,6 +277,11 @@ So: **volume decides what is available; tanh gradient training adds an informati
 
 - **C5, trust-indexed escalation (PROVED in an assumed linear-gain model; Lean, P139).** Given per-claim cost and impact, the threshold policy `0 < impact − ratio·cost` maximizes total net benefit over all escalation policies on any finite claim list and is unique on non-tie claims (`threshold_escalation_optimal`). The proof is pointwise maximization summed. The open part is whether escalation gains are additive across claims that share dependencies (the ledger's `affected_by` sets overlap).
 
+- **Refuted (2026-12-04), two joint bets with Synesism.** *Canonicity = invariance* (B1) and *the shared structure carries exactly what relations fix* (B2) both failed, as pre-registered and replicated in two independent runs (Spikes 120–121, P242–P243).
+  - Across independently trained nets, the part of the hidden code that separates task-indistinguishable inputs is as shared as the task-symmetric part.
+  - Plato's-Key transfer carries answers whether or not the task's symmetry fixes them.
+  - So what learners share is not limited to the task's Ω-profile. It includes structure that comes from the shared inputs and the architecture.
+
 ## 6. What this does *not* claim, and what is already known
 
 A literature review (`charter/LITERATURE_REVIEW.md`, 2026-11-11) found prior work for most of the core. **The theory is a synthesis of known results in one machine-checked framework, not new mathematics.**

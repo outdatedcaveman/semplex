@@ -1,6 +1,6 @@
 # Spike 120: Is cross-seed canonicity concentrated in the task-symmetric part of the hidden layer? (Synesism T4 bet B1)
 
-**Date:** 2026-12-04 · **Status:** pre-registered (this commit, before any code or run)
+**Date:** 2026-12-04 · **Status:** complete. Pre-registered in `00cfca9` and `424bdea`, before any code or run; scripts in `71ce310`; run 2026-12-04
 **Follows:** Spike 103 (the first layer is partially canonical: privilege 0.049 over a random rotation, P227), Theorem 15 (orbit-constancy of circuit probabilities, P069) and the Curie bias (P070).
 **Gaps:** A9 (what the hidden layer represents), A11 (shared geometry across learners).
 **Joint with Synesism:** bet B1 in synesism-workshop `_reconciliation/semplex-synesism-2026-12-04.md`. Bruno accepted it on 2026-12-04. It is logged in `hott-ultimate/PREREGISTERED-PREDICTIONS.md` and `GENERATIVITY-LOG.md` (G-270).
@@ -93,4 +93,34 @@ Both runs' numbers are reported side by side; neither replaces the other.
 
 ## Results
 
-Not run.
+`experiments/results/spike120.json`. Run 1 and run 2: 150 tasks each, every net fitted (tanh8 and relu32). Scripts committed in `71ce310`, before any run.
+
+Medians over tasks of per-task medians over 12 ordered seed pairs:
+
+| run, arm | D = priv_P − priv_Q | priv_P (invariant part) | priv_Q (anti-invariant part) | D − D(mismatched g′) | D − D(init) |
+|---|---|---|---|---|---|
+| 1, tanh8 | −0.012 | 0.056 | 0.068 | −0.006 | −0.012 |
+| 1, relu32 | +0.000 | 0.057 | 0.057 | +0.005 | +0.009 |
+| 2, tanh8 | −0.013 | 0.054 | 0.064 | −0.009 | −0.008 |
+| 2, relu32 | −0.002 | 0.059 | 0.059 | +0.009 | +0.005 |
+
+### Verdicts
+
+| ID | Run 1 | Run 2 |
+|---|---|---|
+| H120.1 (B1) | **BROKEN**: D = −0.012 ≤ 0, and priv_Q = 0.068 ≥ 0.03 | **BROKEN**: D = −0.013, priv_Q = 0.064 |
+| H120.2 | BROKEN (−0.006 ≤ 0) | BROKEN (−0.009) |
+| H120.3 | BROKEN (−0.012 ≤ 0) | BROKEN (−0.008) |
+| H120.4 | NEITHER (D = +0.0003: not ≤ 0 and not ≥ 0.04) | BROKEN (D = −0.002 ≤ 0) |
+
+**Replication status of H120.1:** replicated (broken in both runs). **Synesism bet B1 (G-270): a replicated miss.**
+
+### Reading
+
+- Cross-seed canonicity is **not** concentrated in the task-symmetric part of the hidden code.
+  - Both parts are canonical beyond a random rotation by about the same amount: 0.05–0.07 each, matching Spike 103's total of 0.049.
+  - In tanh nets the anti-invariant part, the one that separates inputs the task cannot distinguish, is slightly *more* shared than the invariant part.
+- The monist reading of P1 predicted the opposite: that the anti-invariant part carries no task content, so it is seed-arbitrary. It fails.
+  - What independent learners share includes structure the task's symmetry does not fix.
+  - The most plausible source is the shared input geometry and architecture: the same seen inputs and the same parametrisation, so the same inductive bias. This is the expert default named in the pre-registration.
+- Nothing here is about P1 as a metaphysical principle. It refutes one operational reading of it: "what is shared across learners is exactly what the task's indiscernibility relation fixes".
