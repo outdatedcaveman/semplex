@@ -1,6 +1,6 @@
 # Spike 121: Does Plato's-Key transfer split by symmetry partner? (Synesism T4 bet B2)
 
-**Date:** 2026-12-04 · **Status:** pre-registered (this commit, before any code or run)
+**Date:** 2026-12-04 · **Status:** complete. Pre-registered in `00cfca9` and `424bdea`, before any code or run; scripts in `71ce310`; run 2026-12-04
 **Follows:** Spike 108 (Plato's Key reproduces on the atlas: rotation transfers the donor's answer on 0.71 of disagreement inputs against ≈0.5 controls; P232) and Spike 120 (same planted tasks).
 **Gaps:** A11, A9.
 **Joint with Synesism:** bet B2 in synesism-workshop `_reconciliation/semplex-synesism-2026-12-04.md`. Bruno accepted it on 2026-12-04. It is logged in `hott-ultimate/PREREGISTERED-PREDICTIONS.md` and `GENERATIVITY-LOG.md` (G-271).
@@ -77,4 +77,38 @@ If H121.3 (the precondition) is broken in a run, B2 is void for that run. A void
 
 ## Results
 
-Not run.
+`experiments/results/spike121.json`. Spike 120's nets (all fitted), ordered pairs within each arm, rot / random / shuffled maps from Spike 108's code. Disagreement inputs, pooled:
+
+| run, arm | seen-partner: n, T_s (rot) | unseen-partner: n, T_u (rot) | C_u = max(random, shuffled) | T_s − T_u | T_u − C_u | completion (H121.3) |
+|---|---|---|---|---|---|---|
+| 1, tanh8 | 1302, 0.738 | 392, 0.735 | 0.505 | +0.003 | +0.230 | 0.916 |
+| 1, relu32 | 1036, 0.653 | 336, 0.693 | 0.536 | −0.041 | +0.158 | 0.908 |
+| 2, tanh8 | 1302, 0.757 | 422, 0.777 | 0.519 | −0.020 | +0.258 | 0.907 |
+| 2, relu32 | 974, 0.705 | 422, 0.654 | 0.521 | +0.051 | +0.133 | 0.909 |
+
+Recipient-margin terciles of T_s − T_u (tanh8):
+- run 1: +0.065, +0.071, −0.122;
+- run 2: +0.026, +0.049, −0.127.
+
+Fixed points (gx = x, not scored): 0.74 and 0.67.
+
+### Verdicts
+
+| ID | Run 1 | Run 2 |
+|---|---|---|
+| H121.1 (B2) | **BROKEN**: T_u − C_u = 0.230 ≥ 0.15 (gap +0.003) | **BROKEN**: T_u − C_u = 0.258, gap −0.020 ≤ 0 |
+| H121.2 | NEITHER (one tercile ≤ 0, two in (0, 0.10)) | NEITHER |
+| H121.3 (precondition) | HELD (0.916 ≥ 0.75) | HELD (0.907) |
+| H121.4 | BROKEN (gap −0.041 ≤ 0) | NEITHER (gap +0.051; T_u − C_u = 0.133 > 0.05) |
+
+The precondition held in both runs, so B2 is scored.
+
+**Replication status of H121.1:** replicated (broken in both runs). **Synesism bet B2 (G-271): a replicated miss.**
+
+### Reading
+
+- Rotated-key transfer works as well on held-out inputs whose symmetry partner was **never labelled** (0.74–0.78) as on inputs whose partner was labelled (0.74–0.76). Both are far above the ≈0.5 controls.
+- The networks *did* complete the symmetry: 91% of their answers on seen-partner inputs equal f.
+- So the shared geometry carries the networks' held-out answers wherever they are. It does not carry them only where the task's relations fix them.
+- The monist reading of P2 + P1 ("the shared structure carries exactly what relations fix") fails. The expert default ("transfer follows shared geometry") survives.
+- The margin split shows no symmetry effect. If anything, the most confident third of recipients transfer *less* on seen-partner inputs.

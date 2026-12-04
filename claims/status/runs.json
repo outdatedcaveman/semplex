@@ -628,5 +628,25 @@
   "learned": "Transformer failures are state-tracking failures that grow with sequence position (0 -> 11% by t = 30), not readout failures: attention reaches the shared state but does not maintain it.",
   "moved": "A12: PARTIAL → PARTIAL (Transformer failure located in state maintenance (P241).)",
   "claims": "P241"
+ },
+ {
+  "spike": "120",
+  "date": "2026-12-04",
+  "commit": "(this commit)",
+  "question": "Is cross-seed canonicity of the hidden layer concentrated in the task-symmetric part? (Synesism T4 bet B1)",
+  "overall": "BROKEN",
+  "learned": "What independent learners share is not limited to what the task's symmetry fixes: the anti-invariant part of the hidden code is as canonical as the invariant part (about 0.06 over a random rotation each).",
+  "moved": "A9: PARTIAL → PARTIAL (Canonicity is not localized to the task-symmetric subspace (P242).)",
+  "claims": "P242"
+ },
+ {
+  "spike": "121",
+  "date": "2026-12-04",
+  "commit": "(this commit)",
+  "question": "Does Plato's-Key transfer split by symmetry partner? (Synesism T4 bet B2)",
+  "overall": "BROKEN",
+  "learned": "The shared geometry carries a net's held-out answers whether or not the task's symmetry fixes them: rotated keys transfer equally on inputs whose symmetry partner was or was not labelled.",
+  "moved": "A11: PARTIAL → PARTIAL (Plato's-Key transfer does not track symmetry partnership (P243).)",
+  "claims": "P243"
  }
 ]
