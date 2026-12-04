@@ -1,0 +1,233 @@
+{
+ "datasets": {
+  "breast_cancer": {
+   "compiled_ok": 1.0,
+   "fit": 1.0,
+   "mean_cost": 1.0,
+   "mean_samples": 20.0,
+   "agree_graded": 0.8342857142857143,
+   "agree_kernel": 0.8764285714285714,
+   "agree_occam3": 0.8385714285714285,
+   "disagreements_net_kernel": 346,
+   "n_mixed": 148,
+   "rho": 0.7623165212324942,
+   "bal_graded": 0.5435396866170049,
+   "bal_kernel": 0.6720609641236407,
+   "bal_occam3": 0.6360561691925679,
+   "bal_net_seed0": 0.7427861974484117,
+   "d_graded_kernel": -0.04214285714285715,
+   "d_graded_occam3": -0.004285714285714226,
+   "guard_agree": true,
+   "guard_rho": true
+  },
+  "wine": {
+   "compiled_ok": 1.0,
+   "fit": 1.0,
+   "mean_cost": 2.2,
+   "mean_samples": 20.0,
+   "agree_graded": 0.9375,
+   "agree_kernel": 0.9247727272727273,
+   "agree_occam3": 0.8975,
+   "disagreements_net_kernel": 331,
+   "n_mixed": 199,
+   "rho": 0.8525298693654931,
+   "bal_graded": 0.8467298182071463,
+   "bal_kernel": 0.8740103549952405,
+   "bal_occam3": 0.7905783473799076,
+   "bal_net_seed0": 0.8569803347960345,
+   "d_graded_kernel": 0.012727272727272698,
+   "d_graded_occam3": 0.040000000000000036,
+   "guard_agree": true,
+   "guard_rho": true
+  },
+  "digits": {
+   "compiled_ok": 1.0,
+   "fit": 1.0,
+   "mean_cost": 3.925,
+   "mean_samples": 20.0,
+   "agree_graded": 0.8090384615384615,
+   "agree_kernel": 0.7798076923076923,
+   "agree_occam3": 0.7840384615384616,
+   "disagreements_net_kernel": 1145,
+   "n_mixed": 434,
+   "rho": 0.7447521265915996,
+   "bal_graded": 0.6725924547034003,
+   "bal_kernel": 0.6995532390171258,
+   "bal_occam3": 0.6739265326383719,
+   "bal_net_seed0": 0.6891908662199057,
+   "d_graded_kernel": 0.02923076923076917,
+   "d_graded_occam3": 0.02499999999999991,
+   "guard_agree": true,
+   "guard_rho": true
+  },
+  "diabetes": {
+   "compiled_ok": 1.0,
+   "fit": 0.9825,
+   "mean_cost": 3.8,
+   "mean_samples": 20.0,
+   "agree_graded": 0.7621843805049912,
+   "agree_kernel": 0.806615776081425,
+   "agree_occam3": 0.7101193971422979,
+   "disagreements_net_kernel": 988,
+   "n_mixed": 388,
+   "rho": 0.6220815330764372,
+   "bal_graded": 0.6199982163029907,
+   "bal_kernel": 0.7446637731137404,
+   "bal_occam3": 0.5857512337237647,
+   "bal_net_seed0": 0.7085439086747132,
+   "d_graded_kernel": -0.04443139557643383,
+   "d_graded_occam3": 0.05206498336269327,
+   "guard_agree": true,
+   "guard_rho": true
+  },
+  "credit_g": {
+   "compiled_ok": 1.0,
+   "fit": 1.0,
+   "mean_cost": 1.0,
+   "mean_samples": 20.0,
+   "agree_graded": 0.98453125,
+   "agree_kernel": 0.86078125,
+   "agree_occam3": 0.96765625,
+   "disagreements_net_kernel": 891,
+   "n_mixed": 96,
+   "rho": 0.7989288388578564,
+   "bal_graded": 0.8939427071944019,
+   "bal_kernel": 0.7569429258692324,
+   "bal_occam3": 0.8624170857934252,
+   "bal_net_seed0": 0.8890407464100882,
+   "d_graded_kernel": 0.12374999999999992,
+   "d_graded_occam3": 0.016874999999999973,
+   "guard_agree": true,
+   "guard_rho": false
+  },
+  "pima": {
+   "compiled_ok": 1.0,
+   "fit": 0.985,
+   "mean_cost": 3.725,
+   "mean_samples": 20.0,
+   "agree_graded": 0.8638506163886874,
+   "agree_kernel": 0.8281363306744017,
+   "agree_occam3": 0.8167150108774475,
+   "disagreements_net_kernel": 948,
+   "n_mixed": 394,
+   "rho": 0.7960297918844947,
+   "bal_graded": 0.6824340420463344,
+   "bal_kernel": 0.766094931808707,
+   "bal_occam3": 0.6503781787862546,
+   "bal_net_seed0": 0.7136412363766304,
+   "d_graded_kernel": 0.0357142857142857,
+   "d_graded_occam3": 0.047135605511239964,
+   "guard_agree": true,
+   "guard_rho": true
+  }
+ },
+ "meta": {
+  "breast_cancer": {
+   "rows": 569,
+   "observed_cells": 28,
+   "ones": 3,
+   "features": [
+    27,
+    22,
+    7,
+    20,
+    2,
+    23
+   ],
+   "sha256_X": "6b202a2072f9a0385f405a8f8605b1b06f6f36ae6d23d9cd6cbbc0974a416bc7",
+   "sha256_y": "8a1635cdff0c44dd19513865932aa43bb14577dc891b837c846bd1c6552ff40f"
+  },
+  "wine": {
+   "rows": 178,
+   "observed_cells": 44,
+   "ones": 15,
+   "features": [
+    0,
+    9,
+    12,
+    2,
+    10,
+    4
+   ],
+   "sha256_X": "8edcf3903afd97c64d51e0212eb10b213f7943da650574d1c055b836c5c35d37",
+   "sha256_y": "141e76d3215f88dfe0f9311183402f522042975a0d3af7226149529db23c3ac1"
+  },
+  "digits": {
+   "rows": 1797,
+   "observed_cells": 51,
+   "ones": 30,
+   "features": [
+    52,
+    20,
+    6,
+    5,
+    35,
+    12
+   ],
+   "sha256_X": "20def7f70a702f0af9732fbba4375e147a7d54fe70d8c45569b8e7c1c7010c10",
+   "sha256_y": "c6cb239cf860afd0cb07a54bc37c48948b9825569b144471bb8348b6eb7a8fea"
+  },
+  "diabetes": {
+   "rows": 442,
+   "observed_cells": 52,
+   "ones": 29,
+   "features": [
+    8,
+    2,
+    3,
+    7,
+    6,
+    9
+   ],
+   "sha256_X": "3108d770fbdb92eb6386b2f489879a126bc8c379a2d9f8bbd931ca876b9e2320",
+   "sha256_y": "35f3edb6c5686b6ab78f4c8739b49c97d2e054511f15eb34d0cbfc0f6ac2726e"
+  },
+  "credit_g": {
+   "rows": 1000,
+   "observed_cells": 63,
+   "ones": 11,
+   "features": [
+    0,
+    2,
+    1,
+    5,
+    4,
+    11
+   ],
+   "sha256_X": "4708c29326532a790fa5acb9ae4d4cb93f81e4dc39cb8f8031aa1f2625b569b3",
+   "sha256_y": "859c2113a0fb0e900ef2db3b44ced6a0e151b5285d523f72054efc3285abeb55"
+  },
+  "pima": {
+   "rows": 768,
+   "observed_cells": 57,
+   "ones": 18,
+   "features": [
+    1,
+    5,
+    7,
+    0,
+    6,
+    4
+   ],
+   "sha256_X": "db6367d8ed67a9f06f9276bd075617c0240bd36838c34d7b921f6b21df60036c",
+   "sha256_y": "47f027f9cd0be2d16358279b35804c9609e20e167534125ce6ee85bf957d5fa7"
+  }
+ },
+ "verdicts": {
+  "H101.1": {
+   "verdict": "HELD",
+   "n_held": 4,
+   "n_broken": 2
+  },
+  "H101.2": {
+   "verdict": "HELD",
+   "n_held": 4,
+   "n_broken": 1
+  },
+  "H101.3": {
+   "verdict": "HELD",
+   "n_held": 5,
+   "n_broken": 0
+  }
+ }
+}

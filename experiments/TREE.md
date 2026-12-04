@@ -97,5 +97,25 @@ Run in parallel by Gemini from the Spike 10c state; renumbered at the merge (ori
 ├ 84  head of the observable module (irreversible case)                  frozen: H84.1 neither; H84.2 held; H84.3 vacuous; output-generator lead (exploratory)
 ├ 85  LM whole number spectrum                                           frozen: H85.1 held (marginal); H85.2 held
 ├ 86  growth-rate race (mechanism of C43)                               frozen: H86.3 held; H86.1, H86.2 neither; H86.4 no verdict; H86.5, H86.6 broken
-└ 87  generator principle (C45′), fresh automata + readout control      frozen: H87.1, H87.2, H87.4, H87.5 held; H87.3 broken (readout effect)
+├ 87  generator principle (C45′), fresh automata + readout control      frozen: H87.1, H87.2, H87.4, H87.5 held; H87.3 broken (readout effect)
+├ 88–98 Gemini Master Principle round (see claims/PROPOSED_TRIAGE_2026-11-25.md)  triaged: classes A–D
+├ 99  two-sided Gramian W_c+W_o with stay letter (Gemini)                frozen: no verdict (6/312 separable)
+├ 100 W_c+W_o on NO_id DFAs; D1 adds W_c, state identity               frozen: no verdict (13/200 separable; P224)
+├ 101 BASIN SWITCH → A2: graded consensus on six real datasets           frozen: H101.1-3 held (4/6 beat kernel; P225)
+├ 102 A9/A3: symmetry entropy (Langevin T) → fewer units, more Occam?    frozen: H102.1-3 broken (noise turns units on; P226)
+├ 103 A9: axis-sensitive circuit-unit matching                            frozen: H103.3-4 held; 1-2 neither (partially canonical; P227)
+├ 104 epiplexity: atlas coordinate + kernel-like datasets                 frozen: H104.1-2 held; H104.3 neither (P228)
+├ 105 A12: GRU unit axes vs states / W_c+W_o                              frozen: H105.2 broken; H105.4 held (rotation-free code; P229)
+├ 106 A3: init kernel aligned to random deep guide                        frozen: H106.1 broken (init kernel not causal; P230)
+├ 107 A3/A4: Fisher razor predicts Occam seeds?                           frozen: H107.1-2 neither (P231)
+├ 108 Plato's Key on the atlas (rotated hidden keys)                      frozen: H108.2-5 held; H108.1 neither (P232)
+├ 109 NEW STEP: Plato's Key for belief states (GRU seeds/readouts/TF)      frozen: H109.1,2,4 held; H109.3 no verdict (P233)
+├ 110 invariant metric of the shared state (future / past / output)       frozen: H110.3 broken; 1-2 neither (output-dominated; P234)
+├ 111 NextLat transformers: fit and state transfer                        frozen: H111.2-3 held; H111.1 broken (P236)
+├ 112 Spike 108 circuit bias vs recipient margin                          frozen: H112.1 held (P235)
+├ 113 state granularity: minimal automaton or finer, shared?             frozen: H113.2-3 held; H113.1 broken (shared refinement; P237)
+├ 114 4-layer transformers ± NextLat                                      frozen: H114.3 held; H114.2 broken; H114.1 neither (P239)
+├ 115 Plato's Key at n = 8 and on real data                               frozen: H115.1-2 held; H115.3 neither (P238)
+├ 116 does the shared refinement shrink (long training, weight decay)?    frozen: H116.3 held; H116.2 broken; H116.1 neither (stable; P240)
+└ 117 why NextLat transformers fail despite reaching the state            frozen: H117.3 held (state lost with length; P241)
 ```

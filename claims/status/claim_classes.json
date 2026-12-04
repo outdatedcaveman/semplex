@@ -8,8 +8,12 @@
   "claims": 32
  },
  {
+  "class": "Other",
+  "claims": 25
+ },
+ {
   "class": "Refuted",
-  "claims": 18
+  "claims": 20
  },
  {
   "class": "Exploratory",
@@ -18,10 +22,6 @@
  {
   "class": "Proved on paper",
   "claims": 11
- },
- {
-  "class": "Other",
-  "claims": 9
  },
  {
   "class": "Kernel-checked",

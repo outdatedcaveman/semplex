@@ -1,0 +1,41 @@
+{
+ "n_points": 902,
+ "raw_diff": 0.15235604153555704,
+ "stratified_diff": 0.12752494162186306,
+ "strata": [
+  {
+   "bin": 0,
+   "n_occam": 74,
+   "n_non": 152,
+   "diff": 0.17051920341394022,
+   "toward_mean": -7.6919259117390375
+  },
+  {
+   "bin": 1,
+   "n_occam": 106,
+   "n_non": 119,
+   "diff": 0.10662755668305057,
+   "toward_mean": -3.3783016426097876
+  },
+  {
+   "bin": 2,
+   "n_occam": 129,
+   "n_non": 96,
+   "diff": 0.09520348837209303,
+   "toward_mean": -1.765000354897935
+  },
+  {
+   "bin": 3,
+   "n_occam": 145,
+   "n_non": 81,
+   "diff": 0.14312473392933167,
+   "toward_mean": -0.5303714669873157
+  }
+ ],
+ "median_margin_occam_minus_non": 1.3208169083516061,
+ "logit_coef_occam": 0.6200555424308616,
+ "logit_coef_margin": 0.08245321374016472,
+ "verdicts": {
+  "H112.1": "HELD"
+ }
+}

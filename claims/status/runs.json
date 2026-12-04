@@ -438,5 +438,195 @@
   "learned": "The generator lead is real against all structural rivals but is largely produced by the linear readout; C45' is refuted as a substrate-general principle.",
   "moved": "A12: PARTIAL → PARTIAL (Irreversible-case candidate C45' refuted as substrate-general (P223))",
   "claims": "P223"
+ },
+ {
+  "spike": "99",
+  "date": "2026-11-25",
+  "commit": "22b0cf5",
+  "question": "On irreversible automata with stay/identity action, do learned recurrent state Grams align with the two-sided Gramian W_c + W_o better than W_o, G(lambda) with heat, o o^T, and the predictive-kernel top mode?",
+  "overall": "NO VERDICT",
+  "learned": "Frozen selection pool yielded N_elig = 6 < 20 (UNDERPOWERED / NO VERDICT) because the stay-action identity letter creates structural collinearity (min_c max_B_c > 0.80); motivated Spike 100 NO_id Option A construction.",
+  "moved": "A12: PARTIAL → PARTIAL (Spike 99 frozen pool halted at N_elig=6 < 20 (UNDERPOWERED / NO VERDICT); follow-up pre-registered as Spike 100.)",
+  "claims": ""
+ },
+ {
+  "spike": "100",
+  "date": "2026-12-02",
+  "commit": "(this commit)",
+  "question": "On operator-separable NO_id irreversible DFAs, does a GRU's learned state Gram follow W_c + W_o above nulls and discriminate it from W_o, G(lambda0), o o^T, the k1 top mode, W_c alone and the centred state identity?",
+  "overall": "NO VERDICT",
+  "learned": "Deviation D1 (before run): the v1 selection separated W_c+W_o from W_o by letting W_c dominate, which pushed it towards W_c alone (cos 0.85) and the centred state identity P_perp (cos 0.86). With both added as competitors, 13 of 200 search trials qualify (v1: 89). On irreversible DFAs, the two-sided Gramian is mostly indistinguishable by Gram alignment from an isotropic state code.",
+  "moved": "A12: PARTIAL → PARTIAL (Spike 100 UNDERPOWERED after D1: Gram alignment on searched automata cannot separate W_c+W_o from W_o and the centred state identity; the irreversible-case principle needs constructed families or a non-alignment statistic.)",
+  "claims": "P224"
+ },
+ {
+  "spike": "101",
+  "date": "2026-12-02",
+  "commit": "(this commit)",
+  "question": "On six real datasets, does the graded consensus of 20 sampled minimum circuits predict trained nets better than the kernel, and better than Spike 45's 3-circuit vote; do seeds split where circuits split?",
+  "overall": "HELD",
+  "learned": "Spike 45's real-data failure was partly a predictor artefact: the majority of 20 minimum circuits beats the kernel at predicting nets on 4 of 6 datasets, and seeds split where circuits split on real data too (C23 extends). Not on Breast Cancer or Diabetes. Exploratory: nets themselves are less accurate than the kernel on 4 of 6, so the theory predicts what nets do, not that they do better.",
+  "moved": "A2: OPEN → CLOSED (Closing test met as stated (4 of 6, narrowly; Wine +0.013 against a +0.01 bar). Breast Cancer and Diabetes remain kernel-like.); A4: PARTIAL → PARTIAL (C23 seed-circuit correspondence replicated on real data (rho 0.62-0.85).)",
+  "claims": "P225"
+ },
+ {
+  "spike": "102",
+  "date": "2026-12-02",
+  "commit": "(this commit)",
+  "question": "Does Langevin temperature (symmetry entropy, arXiv:2611.27889) switch ReLU units off and strengthen the pull toward the minimum circuit?",
+  "overall": "BROKEN",
+  "learned": "In the finite-time training regime, Langevin noise turns units on and moves nets away from the minimum circuit; the Occam pull is not a symmetry-entropy effect of noise. Fitted width-8 ReLU nets keep 6 effective units (minimum 2) at every temperature.",
+  "moved": "A3: OPEN → OPEN (Thermodynamic (symmetry-entropy) route to the Occam pull refuted in the training regime (P226).); A9: OPEN → OPEN (Effective unit count does not fall toward the minimum with noise (6 vs 2).)",
+  "claims": "P226"
+ },
+ {
+  "spike": "103",
+  "date": "2026-12-03",
+  "commit": "(this commit)",
+  "question": "Are trained hidden units matched to minimum-circuit units beyond a rotation (axis-sensitive, arXiv:2611.26920)?",
+  "overall": "MIXED",
+  "learned": "The first layer is partially canonical for the minimum circuit: training moves units toward the circuit's hyperplanes beyond rotation (-0.017 -> +0.049), far from the best readout (0.89).",
+  "moved": "A9: OPEN → PARTIAL (First positive account: units partially carry the circuit (P227).)",
+  "claims": "P227"
+ },
+ {
+  "spike": "104",
+  "date": "2026-12-03",
+  "commit": "(this commit)",
+  "question": "Does prequential epiplexity track minimum circuit cost across the atlas, and explain the kernel-like real datasets?",
+  "overall": "MIXED",
+  "learned": "Epiplexity is monotone in minimum neuron count over the 4-input atlas (74 -> 563 nats for cost 1 -> 5): an information coordinate for the atlas. It does not explain Breast Cancer's kernel-likeness.",
+  "moved": "A12: PARTIAL → PARTIAL (Atlas gains an information coordinate (P228).); A2: CLOSED → CLOSED (Breast Cancer not explained by low epiplexity.)",
+  "claims": "P228"
+ },
+ {
+  "spike": "105",
+  "date": "2026-12-03",
+  "commit": "(this commit)",
+  "question": "Are GRU units axis-aligned with automaton structure (states, W_c+W_o and W_o eigenvectors, output) beyond rotation?",
+  "overall": "MIXED",
+  "learned": "GRU units are not axis-aligned with W_c+W_o directions; the recurrent code is essentially rotation-free (population code). Training moves units slightly toward states.",
+  "moved": "A12: PARTIAL → PARTIAL (Axis test gives no support for the two-sided Gramian (P229).)",
+  "claims": "P229"
+ },
+ {
+  "spike": "106",
+  "date": "2026-12-03",
+  "commit": "(this commit)",
+  "question": "Is the initial kernel causal for the Occam pull (label-free alignment to a random deep guide, arXiv:2611.34816)?",
+  "overall": "BROKEN",
+  "learned": "Reshaping the initial geometry leaves the outcome unchanged; the pull is not set by the initial kernel.",
+  "moved": "A3: OPEN → OPEN (Initial-kernel route refuted (P230); with P226, mechanism narrows to label-driven dynamics.)",
+  "claims": "P230"
+ },
+ {
+  "spike": "107",
+  "date": "2026-12-03",
+  "commit": "(this commit)",
+  "question": "Does the Fisher razor (arXiv:1905.11027) of a trained net predict which seeds land on the minimum circuit?",
+  "overall": "NEITHER",
+  "learned": "The razor as defined is dominated by confidence and barely predicts Occam agreement; a confidence-free variant leans -0.12 (exploratory).",
+  "moved": "A4: PARTIAL → PARTIAL (Fisher razor is not the counting rule in this form (P231).)",
+  "claims": "P231"
+ },
+ {
+  "spike": "108",
+  "date": "2026-12-03",
+  "commit": "(this commit)",
+  "question": "Plato's Key on the atlas: does a Procrustes-rotated hidden key carry the donor's held-out answer, across seeds, activations and widths, and do circuit answers transfer more easily?",
+  "overall": "HELD (4 of 5)",
+  "learned": "Plato's Key reproduces on the atlas: nets share their hidden geometry up to one rotation and scale, across seeds, tanh/ReLU and width 8/32; maps compose; and the shared content is biased toward the minimum circuit (circuit answers transfer 74-86% vs 55-69%).",
+  "moved": "A11: PARTIAL → PARTIAL (Gauge universality shown functionally on the atlas and tied to the minimum circuit (P232).); A9: PARTIAL → PARTIAL (The hidden key carries circuit answers preferentially (P232).)",
+  "claims": "P232"
+ },
+ {
+  "spike": "109",
+  "date": "2026-12-03",
+  "commit": "(this commit)",
+  "question": "Plato's Key for belief states: does a rotated donor hidden state make a recipient GRU continue from the donor's automaton state (across seeds, readouts, a transformer)?",
+  "overall": "HELD (3 of 4; transformer no verdict)",
+  "learned": "The learned automaton (belief) state is one object up to a rotation across recurrent learners: a rotated GRU key makes another GRU continue exactly from the donor's state (99.3-99.9% of state-dependent outputs). Exploratory: transformer keys transfer in proportion to how well the transformer learned the automaton (rho 0.80).",
+  "moved": "A12: PARTIAL → PARTIAL (A substrate-level invariant for the irreversible case: the belief state is transportable up to rotation (P233).); A11: PARTIAL → PARTIAL (Gauge universality of states across learners (P233).)",
+  "claims": "P233"
+ },
+ {
+  "spike": "110",
+  "date": "2026-12-03",
+  "commit": "(this commit)",
+  "question": "Which geometry of the shared belief state (distances between state centroids) is invariant across learners: future distinguishability, past context, or output?",
+  "overall": "MIXED",
+  "learned": "The learned inter-state distances are largely shared (0.77) and organised mainly by the current output (0.53), not by future distinguishability (0.28) or past context (0.20): state identity is invariant, its metric follows the output.",
+  "moved": "A12: PARTIAL → PARTIAL (The invariant metric of the shared belief state is output-dominated (P234).)",
+  "claims": "P234"
+ },
+ {
+  "spike": "112",
+  "date": "2026-12-03",
+  "commit": "(this commit)",
+  "question": "Does Spike 108's circuit asymmetry survive control for the recipient's own margin?",
+  "overall": "HELD",
+  "learned": "The minimum-circuit bias of rotated-key transfer is not explained by recipients' own margins.",
+  "moved": "A11: PARTIAL → PARTIAL (Circuit bias of the shared geometry survives margin control (P235).)",
+  "claims": "P235"
+ },
+ {
+  "spike": "111",
+  "date": "2026-12-03",
+  "commit": "(this commit)",
+  "question": "Does a NextLat belief-state objective make transformers learn the automata and share the GRU's transportable state?",
+  "overall": "MIXED",
+  "learned": "NextLat moves the transformer's state toward the GRU's shared belief state (transfer +0.07, 16/16) without improving output fit: state structure and fit dissociate; transfer tracks fit (rho 0.88) prospectively.",
+  "moved": "A12: PARTIAL → PARTIAL (Transformers approach the shared belief state; a belief-state objective moves them toward it (P236).)",
+  "claims": "P236"
+ },
+ {
+  "spike": "113",
+  "date": "2026-12-03",
+  "commit": "(this commit)",
+  "question": "Do learners collapse to the minimal automaton, and is any finer structure shared?",
+  "overall": "MIXED",
+  "learned": "Learners keep a state set finer than the minimal automaton (36% within-state variance, 71% of it recent history), and that refinement is shared across learners up to rotation (R2 0.74).",
+  "moved": "A12: PARTIAL → PARTIAL (The shared state is a common refinement of the minimal automaton (P237).)",
+  "claims": "P237"
+ },
+ {
+  "spike": "115",
+  "date": "2026-12-03",
+  "commit": "(this commit)",
+  "question": "Do Plato's Key and its circuit bias hold at n = 8 and on real data?",
+  "overall": "HELD (2 of 3)",
+  "learned": "Rotated-key transfer holds at n = 8 and on six real datasets; the margin-controlled circuit bias holds at n = 8 (+0.12) and is half as large on real data (+0.05).",
+  "moved": "A11: PARTIAL → PARTIAL (Gauge transfer and circuit bias at n = 8 (P238).); A6: PARTIAL → PARTIAL (Circuit bias of shared geometry holds at n = 8 (P238).)",
+  "claims": "P238"
+ },
+ {
+  "spike": "114",
+  "date": "2026-12-03",
+  "commit": "(this commit)",
+  "question": "Do 4-layer transformers learn the automata, and does NextLat lift fit and state transfer at depth 4?",
+  "overall": "MIXED",
+  "learned": "Depth helps slightly; NextLat again leaves fit unchanged while pulling the transformer state toward the GRU's shared state, more strongly at depth 4 (transfer 0.92): state convergence and task accuracy dissociate.",
+  "moved": "A12: PARTIAL → PARTIAL (Replicated and strengthened at depth 4 (P239).)",
+  "claims": "P239"
+ },
+ {
+  "spike": "116",
+  "date": "2026-12-04",
+  "commit": "(this commit)",
+  "question": "Does the shared history refinement shrink with longer training or weight decay?",
+  "overall": "MIXED",
+  "learned": "The history refinement of the minimal automaton is stable under 3x training and weight decay and stays learner-invariant: the minimal automaton is a coarse-graining of the learned state, not its endpoint.",
+  "moved": "A12: PARTIAL → PARTIAL (Shared refinement is stable (P240).)",
+  "claims": "P240"
+ },
+ {
+  "spike": "117",
+  "date": "2026-12-04",
+  "commit": "(this commit)",
+  "question": "Why do NextLat transformers reach the shared state yet answer wrongly?",
+  "overall": "MIXED",
+  "learned": "Transformer failures are state-tracking failures that grow with sequence position (0 -> 11% by t = 30), not readout failures: attention reaches the shared state but does not maintain it.",
+  "moved": "A12: PARTIAL → PARTIAL (Transformer failure located in state maintenance (P241).)",
+  "claims": "P241"
  }
 ]
