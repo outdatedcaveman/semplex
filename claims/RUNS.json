@@ -2670,6 +2670,84 @@
    "claims": [
     "P239"
    ]
+  },
+  {
+   "spike": "116",
+   "date": "2026-12-04",
+   "commit": "(this commit)",
+   "question": "Does the shared history refinement shrink with longer training or weight decay?",
+   "overall": "MIXED",
+   "verdicts": [
+    {
+     "id": "H116.1",
+     "verdict": "NEITHER",
+     "measured": "ratio 0.976",
+     "bar": "<= 0.7"
+    },
+    {
+     "id": "H116.2",
+     "verdict": "BROKEN",
+     "measured": "ratio 1.035",
+     "bar": "<= 0.7"
+    },
+    {
+     "id": "H116.3",
+     "verdict": "HELD",
+     "measured": "shared R2 0.71-0.80",
+     "bar": ">= 0.5"
+    }
+   ],
+   "learned": "The history refinement of the minimal automaton is stable under 3x training and weight decay and stays learner-invariant: the minimal automaton is a coarse-graining of the learned state, not its endpoint.",
+   "gaps_moved": [
+    {
+     "gap": "A12",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Shared refinement is stable (P240)."
+    }
+   ],
+   "claims": [
+    "P240"
+   ]
+  },
+  {
+   "spike": "117",
+   "date": "2026-12-04",
+   "commit": "(this commit)",
+   "question": "Why do NextLat transformers reach the shared state yet answer wrongly?",
+   "overall": "MIXED",
+   "verdicts": [
+    {
+     "id": "H117.1",
+     "verdict": "NEITHER",
+     "measured": "state probe 0.888",
+     "bar": ">= 0.95"
+    },
+    {
+     "id": "H117.2",
+     "verdict": "NEITHER",
+     "measured": "refit fixes 1/11",
+     "bar": ">= half"
+    },
+    {
+     "id": "H117.3",
+     "verdict": "HELD",
+     "measured": "probe at errors 0.191",
+     "bar": "<= 0.5"
+    }
+   ],
+   "learned": "Transformer failures are state-tracking failures that grow with sequence position (0 -> 11% by t = 30), not readout failures: attention reaches the shared state but does not maintain it.",
+   "gaps_moved": [
+    {
+     "gap": "A12",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Transformer failure located in state maintenance (P241)."
+    }
+   ],
+   "claims": [
+    "P241"
+   ]
   }
  ]
 }

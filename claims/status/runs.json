@@ -608,5 +608,25 @@
   "learned": "Depth helps slightly; NextLat again leaves fit unchanged while pulling the transformer state toward the GRU's shared state, more strongly at depth 4 (transfer 0.92): state convergence and task accuracy dissociate.",
   "moved": "A12: PARTIAL → PARTIAL (Replicated and strengthened at depth 4 (P239).)",
   "claims": "P239"
+ },
+ {
+  "spike": "116",
+  "date": "2026-12-04",
+  "commit": "(this commit)",
+  "question": "Does the shared history refinement shrink with longer training or weight decay?",
+  "overall": "MIXED",
+  "learned": "The history refinement of the minimal automaton is stable under 3x training and weight decay and stays learner-invariant: the minimal automaton is a coarse-graining of the learned state, not its endpoint.",
+  "moved": "A12: PARTIAL → PARTIAL (Shared refinement is stable (P240).)",
+  "claims": "P240"
+ },
+ {
+  "spike": "117",
+  "date": "2026-12-04",
+  "commit": "(this commit)",
+  "question": "Why do NextLat transformers reach the shared state yet answer wrongly?",
+  "overall": "MIXED",
+  "learned": "Transformer failures are state-tracking failures that grow with sequence position (0 -> 11% by t = 30), not readout failures: attention reaches the shared state but does not maintain it.",
+  "moved": "A12: PARTIAL → PARTIAL (Transformer failure located in state maintenance (P241).)",
+  "claims": "P241"
  }
 ]

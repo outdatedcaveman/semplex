@@ -29,4 +29,19 @@ Anything else is *neither*.
 
 ## Results
 
-*(Pre-registered: nothing has been run.)*
+`experiments/results/spike116.json`: 16 automata; all seeds fit in every arm.
+
+| arm | collapse (baseline 0.358) | ratio to baseline (median) | shared residual R² | last-two-letter share |
+|---|---|---|---|---|
+| 18,000 steps | 0.320 | 0.976 | 0.714 | 0.711 |
+| weight decay 0.1 | 0.365 | 1.035 | 0.803 | 0.706 |
+
+**Verdicts.**
+- H116.1 NEITHER: three times longer training shrinks collapse by only 2%.
+- H116.2 BROKEN: with weight decay the ratio is 1.04.
+- H116.3 HELD: the residual stays shared (R² 0.71–0.80).
+
+**Reading.**
+- The history refinement does not compress away. Tripling training or adding weight decay leaves about a third of hidden variance within minimal states, still 71% recent history, and still common to independently trained learners (more so under weight decay: 0.80).
+- So it is a stable, learner-invariant part of the representation, not a transient of unfinished training.
+- The minimal automaton is a coarse-graining of what networks learn, not its endpoint (refines C32).

@@ -1750,5 +1750,53 @@
   "verdict": "HELD",
   "measured": "transfer 0.800 -> 0.923 (better on 15/16)",
   "bar": ">= +0.05"
+ },
+ {
+  "key": "116:H116.1",
+  "spike": "116",
+  "id": "H116.1",
+  "verdict": "NEITHER",
+  "measured": "ratio 0.976",
+  "bar": "<= 0.7"
+ },
+ {
+  "key": "116:H116.2",
+  "spike": "116",
+  "id": "H116.2",
+  "verdict": "BROKEN",
+  "measured": "ratio 1.035",
+  "bar": "<= 0.7"
+ },
+ {
+  "key": "116:H116.3",
+  "spike": "116",
+  "id": "H116.3",
+  "verdict": "HELD",
+  "measured": "shared R2 0.71-0.80",
+  "bar": ">= 0.5"
+ },
+ {
+  "key": "117:H117.1",
+  "spike": "117",
+  "id": "H117.1",
+  "verdict": "NEITHER",
+  "measured": "state probe 0.888",
+  "bar": ">= 0.95"
+ },
+ {
+  "key": "117:H117.2",
+  "spike": "117",
+  "id": "H117.2",
+  "verdict": "NEITHER",
+  "measured": "refit fixes 1/11",
+  "bar": ">= half"
+ },
+ {
+  "key": "117:H117.3",
+  "spike": "117",
+  "id": "H117.3",
+  "verdict": "HELD",
+  "measured": "probe at errors 0.191",
+  "bar": "<= 0.5"
  }
 ]

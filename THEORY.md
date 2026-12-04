@@ -354,3 +354,7 @@ Using explicit finite rational/real discrete distributions over `Fin n`:
   - The shared state is a *common refinement* of the minimal automaton, indexed by recent history and identical across learners up to rotation (P237).
   - Transformers reach it under a belief-state objective, more so at depth 4 (transfer 0.92), without becoming more accurate (P239).
   - Plato's Key and its circuit bias hold at n = 8. On real data the bias is half as large (P238).
+
+- **Spikes 116–117.**
+  - The shared refinement of the minimal automaton is stable under longer training and weight decay, and stays learner-invariant (P240). The minimal automaton is a coarse-graining of what networks learn, not its endpoint.
+  - Transformers that fail an automaton lose the state as the sequence lengthens; they do not misread it (P241). Attention reaches the shared state but does not maintain it.

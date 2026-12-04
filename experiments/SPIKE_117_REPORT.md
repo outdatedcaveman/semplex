@@ -25,4 +25,22 @@ Anything else is *neither*.
 
 ## Results
 
-*(Pre-registered: nothing has been run.)*
+`experiments/results/spike117.json`: 16 automata, 11 not learned to fit ≥ 0.99.
+
+**Medians over the 11 unlearned automata.**
+- Linear state probe: 0.888.
+- Output accuracy: original readout 0.957; refitted readout 0.957. The refitted readout fixes 1 of 11.
+- State probe at error positions: **0.191**.
+
+Error rate by position, averaged over the unlearned automata: 0.000 at t = 1–4, 0.005 at t = 10, 0.060 at t = 20, 0.110 at t = 30.
+
+**Verdicts.**
+- H117.1 NEITHER: 0.89, between the bars.
+- H117.2 NEITHER: 1 of 11.
+- H117.3 HELD: 0.19.
+
+**Reading.**
+- The transformer's failures are **state** failures, not readout failures. Where it answers wrongly, its hidden state usually does not encode the right automaton state (probe 0.19). A refitted readout does no better than its own.
+- The errors grow steadily with sequence position, from none in the first 4 steps to 11% at step 30. The transformer tracks the state correctly early and loses it as the sequence lengthens.
+- This reconciles Spikes 114 and 109. Where it tracks, its state *is* the shared one (transfer 0.92). What it cannot do is keep tracking over long compositions, the known limit of fixed-depth transformers on state tracking (TC⁰).
+- The shared state is reachable by attention, but not maintainable by it at these depths.

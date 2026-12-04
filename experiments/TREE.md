@@ -115,5 +115,7 @@ Run in parallel by Gemini from the Spike 10c state; renumbered at the merge (ori
 ├ 112 Spike 108 circuit bias vs recipient margin                          frozen: H112.1 held (P235)
 ├ 113 state granularity: minimal automaton or finer, shared?             frozen: H113.2-3 held; H113.1 broken (shared refinement; P237)
 ├ 114 4-layer transformers ± NextLat                                      frozen: H114.3 held; H114.2 broken; H114.1 neither (P239)
-└ 115 Plato's Key at n = 8 and on real data                               frozen: H115.1-2 held; H115.3 neither (P238)
+├ 115 Plato's Key at n = 8 and on real data                               frozen: H115.1-2 held; H115.3 neither (P238)
+├ 116 does the shared refinement shrink (long training, weight decay)?    frozen: H116.3 held; H116.2 broken; H116.1 neither (stable; P240)
+└ 117 why NextLat transformers fail despite reaching the state            frozen: H117.3 held (state lost with length; P241)
 ```
