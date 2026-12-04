@@ -398,3 +398,4 @@ Using explicit finite rational/real discrete distributions over `Fin n`:
   - Open: a theorem on the flow's fixed points for threshold-circuit targets, and prospective tests at n = 8, width 32, and depth.
 
 - **The mechanism on real data (Spike 135, P258).** On six real datasets the reduced mechanism predicts trained nets at the seed ceiling (5 of 6). It explains Breast Cancer and Diabetes, where the circuit majority had lost to the kernel. The circuit majority is an approximation; the local residual-correlation flow is the account.
+- **The mechanism tracks the activation (Spike 136, P259).** With ReLU's hard window σ′ the reduced flow predicts ReLU nets at their seed ceiling, and with tanh's σ′ it predicts tanh nets at theirs. The matched model beats the mismatched one by 2–3 points, and on cells where the two activations' nets disagree, each model sides with its own activation (59% vs 5%). The locality window σ′ is where the activation's inductive bias enters.

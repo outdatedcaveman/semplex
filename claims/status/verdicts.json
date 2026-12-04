@@ -2206,5 +2206,29 @@
   "verdict": "HELD",
   "measured": "BC +0.085, Diabetes +0.037 over max(circuit, kernel)",
   "bar": ">= +0.01 both"
+ },
+ {
+  "key": "136:H136.1",
+  "spike": "136",
+  "id": "H136.1",
+  "verdict": "HELD",
+  "measured": "matched - mismatched: tanh nets +0.031, ReLU nets +0.024",
+  "bar": ">= +0.01 for both"
+ },
+ {
+  "key": "136:H136.2",
+  "spike": "136",
+  "id": "H136.2",
+  "verdict": "HELD",
+  "measured": "ReLU model / ReLU ceiling = 1.004",
+  "bar": ">= 0.98"
+ },
+ {
+  "key": "136:H136.3",
+  "spike": "136",
+  "id": "H136.3",
+  "verdict": "HELD",
+  "measured": "model majorities differ on 7.7% vs nets 6.7%",
+  "bar": ">= 0.5 x nets"
  }
 ]

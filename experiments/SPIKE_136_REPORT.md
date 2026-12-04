@@ -56,4 +56,26 @@ python -m experiments.spike136 analyse
 
 ## Results
 
-(to be filled after the run)
+`experiments/results/spike136.json`; raw model outputs in `spike136_raw/`. 300 tasks; both model activations fit every seed (fit rate 1.0).
+
+| nets \ model | tanh model | ReLU model | seed ceiling | matched − mismatched |
+|---|---|---|---|---|
+| tanh nets | **0.942** | 0.911 | 0.942 | +0.031 |
+| ReLU nets | 0.910 | **0.934** | 0.930 | +0.024 |
+
+- Majorities of tanh and ReLU nets differ on 6.7% of held-out cells (`cross_net` 0.933); the two model majorities differ on 7.7% (`cross_model` 0.923).
+- Matched model over ceiling: tanh 1.000, ReLU 1.004.
+
+### Verdicts
+
+- **H136.1 HELD.** The matched model wins for both net activations: +0.031 for tanh nets, +0.024 for ReLU nets (bar +0.01 for both). The discrimination guard passes (net majorities differ on 6.7% of cells ≥ 3%).
+- **H136.2 HELD.** The ReLU reduced model reaches 100.4% of the ReLU seed ceiling (bar 98%).
+- **H136.3 HELD.** The models differ across activations on 7.7% of cells, against 6.7% for the nets (bar: at least half).
+
+**Exploratory (not pre-registered).** On the 323 held-out cells where the tanh-net and ReLU-net majorities disagree, both models side with their own activation's nets on 59.4% of cells. Both side with the other activation on 5.3%. So the model reproduces *where* the activations differ, not just how often.
+
+### What this means
+
+- The reduced flow is activation-specific in the way trained nets are. Run with σ′ of tanh it predicts tanh nets; run with the hard ReLU window it predicts ReLU nets. Each sits at its own seed ceiling, and the cross-predictions lose 2.4–3.1 points.
+- This rules out the generic reading of P255–P258 ("any residual-correlation flow predicts any net"). The locality window σ′ is the part that carries the activation's inductive bias. This is the mechanism-level form of Teney et al.'s finding that the activation choice shapes what is learned.
+- **Limits.** Width 8, n = 6, two layers. Only two activations were tested; the nets are Spike 36's (AdamW, wd 0.03).

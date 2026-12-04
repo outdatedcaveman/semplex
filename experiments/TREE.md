@@ -132,5 +132,6 @@ Run in parallel by Gemini from the Spike 10c state; renumbered at the merge (ori
 ├ 132 REDUCED MECHANISM: local residual-correlation flow, exact readout    frozen: H132.1-2 held (0.943 > circuit 0.903; P255)
 ├ 133 ceiling and ablations for the reduced mechanism                     frozen: H133.1-2 held (= seed ceiling; locality necessary; P256)
 ├ 134 reduced mechanism at n = 8 (prospective)                            frozen: H134.1-2 held (99.6% of ceiling; P257)
-└ 135 reduced mechanism on the six real datasets                           frozen: H135.1-2 held (ceiling 5/6; explains BC, Diabetes; P258)
+├ 135 reduced mechanism on the six real datasets                           frozen: H135.1-2 held (ceiling 5/6; explains BC, Diabetes; P258)
+└ 136 reduced mechanism across activations (tanh vs ReLU)                  frozen: H136.1-3 held (each sigma predicts its own nets at ceiling; P259)
 ```
