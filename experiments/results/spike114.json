@@ -1,0 +1,28 @@
+{
+ "n_automata": 16,
+ "n_fit_099": {
+  "tf4": 5,
+  "tf4_nextlat": 5
+ },
+ "n_fit_099_depth2_spike111": {
+  "tf": 3,
+  "nextlat": 3
+ },
+ "mean_fit": {
+  "tf4": 0.9591500051319599,
+  "tf4_nextlat": 0.9687541797757149
+ },
+ "transfer": {
+  "tf4": 0.7996174717551819,
+  "tf4_nextlat": 0.9231607508228805
+ },
+ "rho_fit_transfer": {
+  "tf4": 0.7911764705882354,
+  "tf4_nextlat": 0.6882352941176471
+ },
+ "verdicts": {
+  "H114.1": "NEITHER",
+  "H114.2": "BROKEN",
+  "H114.3": "HELD"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "seed": 20261202,
+ "part1_epiplexity_bounded_observer": {
+  "spike81_dfa_stream": {
+   "order_k": 4,
+   "marginal_entropy_bits": 0.9974232097714444,
+   "time_bounded_ce_bits": 0.8264267700706773,
+   "epiplexity_gain_bits": 0.17099643970076706
+  },
+  "deterministic_lcg_stream": {
+   "order_k": 4,
+   "marginal_entropy_bits": 0.9999923807534021,
+   "time_bounded_ce_bits": 1.0077116482124266,
+   "epiplexity_gain_bits": 0.0
+  },
+  "dfa_has_higher_epiplexity_than_lcg": true
+ },
+ "part2_symmetry_entropy_simplicity_bias": {
+  "d": 12,
+  "true_rank": 2,
+  "target_eff_rank": 1.9339599591624768,
+  "ols_test_mse": 0.0035537819063377316,
+  "ols_eff_rank": 1.9700139674500803,
+  "bilinear_gd_test_mse": 0.00146385952720375,
+  "bilinear_gd_eff_rank": 1.9489309554214682,
+  "simplicity_rank_collapse_verified": true
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "k_states": 4,
+ "noise_eps": 0.08,
+ "expected_arm4_interop_analytic": 0.050488888888888896,
+ "arms": {
+  "arm1_shared_aligned": {
+   "mutual_info_bits": 1.1464325123593775,
+   "interoperability_rate": 0.8485333333333337,
+   "chance_baseline": 0.25
+  },
+  "arm2_shared_orthogonal_attention": {
+   "mutual_info_bits": 8.008566259537292e-17,
+   "interoperability_rate": 0.25,
+   "chance_baseline": 0.25
+  },
+  "arm3_independent_matched": {
+   "mutual_info_bits": 0.0,
+   "interoperability_rate": 0.25,
+   "chance_baseline": 0.25
+  },
+  "arm4_correlated_unaligned_codebook": {
+   "mutual_info_bits": 1.1464325123593775,
+   "interoperability_rate": 0.0504888888888889,
+   "chance_baseline": 0.25
+  }
+ },
+ "do_z1_interventions": [
+  {
+   "z1_star": 0,
+   "arm1_do_interop": 0.8485333333333334,
+   "arm4_do_interop": 0.050488888888888896
+  },
+  {
+   "z1_star": 1,
+   "arm1_do_interop": 0.8485333333333334,
+   "arm4_do_interop": 0.050488888888888896
+  },
+  {
+   "z1_star": 2,
+   "arm1_do_interop": 0.8485333333333334,
+   "arm4_do_interop": 0.050488888888888896
+  },
+  {
+   "z1_star": 3,
+   "arm1_do_interop": 0.8485333333333334,
+   "arm4_do_interop": 0.050488888888888896
+  }
+ ],
+ "verdict": {
+  "arm4_interop_threshold": 0.0625,
+  "statistical_dependence_without_shared_semantics_demonstrated": true
+ }
+}

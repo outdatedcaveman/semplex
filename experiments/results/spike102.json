@@ -1,0 +1,64 @@
+{
+ "temps": {
+  "0": {
+   "T": 0.0,
+   "fit": 1.0,
+   "active_median": 6.0,
+   "active_mean": 6.302,
+   "agree_occam": 0.8895,
+   "agree_kernel": 0.823125,
+   "collapsed": 0.0
+  },
+  "1e-06": {
+   "T": 1e-06,
+   "fit": 1.0,
+   "active_median": 6.0,
+   "active_mean": 6.304,
+   "agree_occam": 0.88775,
+   "agree_kernel": 0.824125,
+   "collapsed": 0.0
+  },
+  "1e-05": {
+   "T": 1e-05,
+   "fit": 1.0,
+   "active_median": 6.0,
+   "active_mean": 6.29,
+   "agree_occam": 0.8885,
+   "agree_kernel": 0.822875,
+   "collapsed": 0.0
+  },
+  "0.0001": {
+   "T": 0.0001,
+   "fit": 1.0,
+   "active_median": 6.0,
+   "active_mean": 6.328,
+   "agree_occam": 0.885375,
+   "agree_kernel": 0.825,
+   "collapsed": 0.0
+  },
+  "0.001": {
+   "T": 0.001,
+   "fit": 1.0,
+   "active_median": 7.0,
+   "active_mean": 6.578,
+   "agree_occam": 0.8665,
+   "agree_kernel": 0.822625,
+   "collapsed": 0.0
+  },
+  "0.01": {
+   "T": 0.01,
+   "fit": 0.724,
+   "active_median": 7.0,
+   "active_mean": 6.701657458563536,
+   "agree_occam": 0.8309737569060773,
+   "agree_kernel": 0.794889502762431,
+   "collapsed": 0.0
+  }
+ },
+ "T_star": 0.001,
+ "verdicts": {
+  "H102.1": "BROKEN",
+  "H102.2": "BROKEN",
+  "H102.3": "BROKEN"
+ }
+}

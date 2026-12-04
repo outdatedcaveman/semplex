@@ -1,0 +1,21 @@
+{
+ "n_rows": 1000,
+ "fit": 1.0,
+ "n_tasks": 100,
+ "median": {
+  "native": 0.7746286528999354,
+  "rot": 0.7302005997520378,
+  "ceil": 0.8907175380425455,
+  "privilege": 0.04899248687291524,
+  "privilege_mismatched": 0.005751765513231033,
+  "privilege_init": -0.017069070141768866,
+  "ceil_minus_native": 0.09082171069533213
+ },
+ "share_privilege_positive": 0.762,
+ "verdicts": {
+  "H103.1": "NEITHER",
+  "H103.2": "NEITHER",
+  "H103.3": "HELD",
+  "H103.4": "HELD"
+ }
+}

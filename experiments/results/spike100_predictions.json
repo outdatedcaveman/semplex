@@ -1,0 +1,29 @@
+{
+ "spike": 100,
+ "status": "UNDERPOWERED",
+ "automaton_class": "NO_id",
+ "denominators": {
+  "n_search_trials": 200,
+  "n_trial_winners_eligible": 13,
+  "n_duplicates_removed": 0,
+  "n_unique_eligible": 13
+ },
+ "max_competitor_threshold": 0.8,
+ "min_eligible_required": 20,
+ "n_eligible": 13,
+ "reason": "Only 13/200 independent NO_id trials yielded unique automata passing all hard gates (< 20). Threshold NOT relaxed.",
+ "selected_ids": [],
+ "selected_automata": [],
+ "selection_lock_file": "experiments/results/spike100_selection_lock.json",
+ "selection_lock_sha256": "c522054004c736a99205c4c0915a22948714173e736167e27bc83adbe9737787",
+ "candidate_audit_commit_sha": "41fd641c92778dec944d2e44575f29078a256cf1",
+ "source_file_sha256s": {
+  "experiments/audits/spike99_candidate_audit.py": "9f461b7519044419d5ee06fcf13fa4a15f03bff8f5115d42f4b0c8ac79e6bba9",
+  "experiments/master_principle.py": "72ed1e0c3b729f0636ece3c490304f929e9150a7b6372dbf7e85a756d936f83d",
+  "experiments/spike100.py": "2c79a5e1cc22725462fa3c2e84c173296a9af3369f1e33b92111ce3d576e7690",
+  "experiments/spike81.py": "52e24b7b26d85e730816f4ebf605e59fcfd9085c3e6f950a4cdc315ebfe6bdd6",
+  "experiments/spike84.py": "9568e136505095644de3511342e07f10e6fe0162e73eae3def7e48eb9af4967d",
+  "experiments/spike99.py": "90e271679bc5006d1a8e89d13fe5f53eac75763fb169908b0f689e6a1a04ee3b"
+ },
+ "pool_audit_file": "experiments/results/spike100_pool_audit.json"
+}

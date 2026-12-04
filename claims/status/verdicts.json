@@ -1358,5 +1358,445 @@
   "verdict": "HELD",
   "measured": "12/12 vs pi-head",
   "bar": ">= 70%"
+ },
+ {
+  "key": "99:H99.1",
+  "spike": "99",
+  "id": "H99.1",
+  "verdict": "NO VERDICT",
+  "measured": "N_elig = 6 (UNDERPOWERED)",
+  "bar": "N_elig >= 20"
+ },
+ {
+  "key": "100:H100.1",
+  "spike": "100",
+  "id": "H100.1",
+  "verdict": "NO VERDICT",
+  "measured": "N_elig = 13 of 200 trials (UNDERPOWERED)",
+  "bar": "N_elig >= 20"
+ },
+ {
+  "key": "100:H100.2",
+  "spike": "100",
+  "id": "H100.2",
+  "verdict": "NO VERDICT",
+  "measured": "not run (UNDERPOWERED)",
+  "bar": "aggregate D >= 0.05, >= 14/20 automata HELD"
+ },
+ {
+  "key": "101:H101.1",
+  "spike": "101",
+  "id": "H101.1",
+  "verdict": "HELD",
+  "measured": "graded - kernel >= +0.01 in 4/6 (Wine +0.013, Digits +0.029, credit-g +0.124, Pima +0.036); Breast Cancer -0.042, Diabetes -0.044",
+  "bar": ">= +0.01 in >= 4/6"
+ },
+ {
+  "key": "101:H101.2",
+  "spike": "101",
+  "id": "H101.2",
+  "verdict": "HELD",
+  "measured": "graded - occam3 >= +0.02 in 4/6",
+  "bar": ">= +0.02 in >= 4/6"
+ },
+ {
+  "key": "101:H101.3",
+  "spike": "101",
+  "id": "H101.3",
+  "verdict": "HELD",
+  "measured": "rho 0.62-0.85 in 5/5 with a verdict (credit-g guard: 96 mixed cells)",
+  "bar": "rho >= 0.40 in >= 4/6"
+ },
+ {
+  "key": "102:H102.1",
+  "spike": "102",
+  "id": "H102.1",
+  "verdict": "BROKEN",
+  "measured": "median active units 6 at T=0, 7 at T*=1e-3",
+  "bar": "active(T*) <= active(0) - 1"
+ },
+ {
+  "key": "102:H102.2",
+  "spike": "102",
+  "id": "H102.2",
+  "verdict": "BROKEN",
+  "measured": "agree_occam 0.890 -> 0.866",
+  "bar": ">= +0.03"
+ },
+ {
+  "key": "102:H102.3",
+  "spike": "102",
+  "id": "H102.3",
+  "verdict": "BROKEN",
+  "measured": "collapsed 0.00 at every T (fit 0.72 at 1e-2)",
+  "bar": "collapsed >= 0.5 at some T"
+ },
+ {
+  "key": "103:H103.1",
+  "spike": "103",
+  "id": "H103.1",
+  "verdict": "NEITHER",
+  "measured": "median privilege 0.049",
+  "bar": ">= 0.05"
+ },
+ {
+  "key": "103:H103.2",
+  "spike": "103",
+  "id": "H103.2",
+  "verdict": "NEITHER",
+  "measured": "own - mismatched 0.022",
+  "bar": ">= 0.03"
+ },
+ {
+  "key": "103:H103.3",
+  "spike": "103",
+  "id": "H103.3",
+  "verdict": "HELD",
+  "measured": "+0.066 over init",
+  "bar": ">= 0.03"
+ },
+ {
+  "key": "103:H103.4",
+  "spike": "103",
+  "id": "H103.4",
+  "verdict": "HELD",
+  "measured": "ceil - native 0.091",
+  "bar": ">= 0.05"
+ },
+ {
+  "key": "104:H104.1",
+  "spike": "104",
+  "id": "H104.1",
+  "verdict": "HELD",
+  "measured": "Spearman 0.601",
+  "bar": ">= 0.5"
+ },
+ {
+  "key": "104:H104.2",
+  "spike": "104",
+  "id": "H104.2",
+  "verdict": "HELD",
+  "measured": "partial 0.539",
+  "bar": ">= 0.4"
+ },
+ {
+  "key": "104:H104.3",
+  "spike": "104",
+  "id": "H104.3",
+  "verdict": "NEITHER",
+  "measured": "Diabetes lowest; Breast Cancer 5th of 6",
+  "bar": "both lowest two"
+ },
+ {
+  "key": "105:H105.1",
+  "spike": "105",
+  "id": "H105.1",
+  "verdict": "NEITHER",
+  "measured": "state privilege +0.003",
+  "bar": ">= 0.05"
+ },
+ {
+  "key": "105:H105.2",
+  "spike": "105",
+  "id": "H105.2",
+  "verdict": "BROKEN",
+  "measured": "eig W_c+W_o -0.018",
+  "bar": ">= 0.05"
+ },
+ {
+  "key": "105:H105.3",
+  "spike": "105",
+  "id": "H105.3",
+  "verdict": "NEITHER",
+  "measured": "+0.004",
+  "bar": ">= 0.02"
+ },
+ {
+  "key": "105:H105.4",
+  "spike": "105",
+  "id": "H105.4",
+  "verdict": "HELD",
+  "measured": "+0.033 over init",
+  "bar": ">= 0.03"
+ },
+ {
+  "key": "106:H106.1",
+  "spike": "106",
+  "id": "H106.1",
+  "verdict": "BROKEN",
+  "measured": "delta_deep +0.0013 (CKA 0.51 -> 0.93)",
+  "bar": "|delta| >= 0.02"
+ },
+ {
+  "key": "106:H106.2",
+  "spike": "106",
+  "id": "H106.2",
+  "verdict": "NEITHER",
+  "measured": "+0.0013",
+  "bar": ">= +0.02"
+ },
+ {
+  "key": "107:H107.1",
+  "spike": "107",
+  "id": "H107.1",
+  "verdict": "NEITHER",
+  "measured": "median rho -0.047",
+  "bar": "<= -0.2"
+ },
+ {
+  "key": "107:H107.2",
+  "spike": "107",
+  "id": "H107.2",
+  "verdict": "NEITHER",
+  "measured": "pooled -0.031",
+  "bar": "<= -0.15"
+ },
+ {
+  "key": "108:H108.1",
+  "spike": "108",
+  "id": "H108.1",
+  "verdict": "NEITHER",
+  "measured": "rot 0.712 vs control 0.558 on disagreement inputs",
+  "bar": "rot >= 0.30 and margin >= 0.20"
+ },
+ {
+  "key": "108:H108.2",
+  "spike": "108",
+  "id": "H108.2",
+  "verdict": "HELD",
+  "measured": "max ridge - rot = 0.034",
+  "bar": "<= 0.05"
+ },
+ {
+  "key": "108:H108.3",
+  "spike": "108",
+  "id": "H108.3",
+  "verdict": "HELD",
+  "measured": "cross-architecture 0.730-0.745",
+  "bar": ">= 0.25"
+ },
+ {
+  "key": "108:H108.4",
+  "spike": "108",
+  "id": "H108.4",
+  "verdict": "HELD",
+  "measured": "chain/direct 1.01",
+  "bar": ">= 0.90"
+ },
+ {
+  "key": "108:H108.5",
+  "spike": "108",
+  "id": "H108.5",
+  "verdict": "HELD",
+  "measured": "median asymmetry +0.143",
+  "bar": ">= 0.10"
+ },
+ {
+  "key": "109:H109.1",
+  "spike": "109",
+  "id": "H109.1",
+  "verdict": "HELD",
+  "measured": "0.999 (self 1.000; controls <= 0.661)",
+  "bar": ">= 0.85, >= 0.9 self, controls <= 0.70"
+ },
+ {
+  "key": "109:H109.2",
+  "spike": "109",
+  "id": "H109.2",
+  "verdict": "HELD",
+  "measured": "0.993",
+  "bar": ">= 0.80"
+ },
+ {
+  "key": "109:H109.3",
+  "spike": "109",
+  "id": "H109.3",
+  "verdict": "NO VERDICT",
+  "measured": "transformer fits >= 0.99 on 3/16 (0.819 on those)",
+  "bar": ">= 6 automata"
+ },
+ {
+  "key": "109:H109.4",
+  "spike": "109",
+  "id": "H109.4",
+  "verdict": "HELD",
+  "measured": "ridge - rot <= 0.007",
+  "bar": "<= 0.05"
+ },
+ {
+  "key": "110:H110.1",
+  "spike": "110",
+  "id": "H110.1",
+  "verdict": "NEITHER",
+  "measured": "cross-learner rho 0.768",
+  "bar": ">= 0.8"
+ },
+ {
+  "key": "110:H110.2",
+  "spike": "110",
+  "id": "H110.2",
+  "verdict": "NEITHER",
+  "measured": "future 0.277; future - past +0.051",
+  "bar": "future >= 0.6 and margin >= 0.1"
+ },
+ {
+  "key": "110:H110.3",
+  "spike": "110",
+  "id": "H110.3",
+  "verdict": "BROKEN",
+  "measured": "future - output -0.301",
+  "bar": ">= 0.1"
+ },
+ {
+  "key": "112:H112.1",
+  "spike": "112",
+  "id": "H112.1",
+  "verdict": "HELD",
+  "measured": "stratified +0.128 (raw +0.152); positive in 4/4 bins",
+  "bar": ">= +0.07"
+ },
+ {
+  "key": "111:H111.1",
+  "spike": "111",
+  "id": "H111.1",
+  "verdict": "BROKEN",
+  "measured": "fit>=0.99: 3 -> 3",
+  "bar": "+4"
+ },
+ {
+  "key": "111:H111.2",
+  "spike": "111",
+  "id": "H111.2",
+  "verdict": "HELD",
+  "measured": "transfer 0.781 -> 0.854 (better on 16/16)",
+  "bar": ">= +0.05"
+ },
+ {
+  "key": "111:H111.3",
+  "spike": "111",
+  "id": "H111.3",
+  "verdict": "HELD",
+  "measured": "rho(fit, transfer) 0.876",
+  "bar": ">= 0.5"
+ },
+ {
+  "key": "113:H113.1",
+  "spike": "113",
+  "id": "H113.1",
+  "verdict": "BROKEN",
+  "measured": "collapse 0.359",
+  "bar": "<= 0.10"
+ },
+ {
+  "key": "113:H113.2",
+  "spike": "113",
+  "id": "H113.2",
+  "verdict": "HELD",
+  "measured": "shared residual R2 0.737",
+  "bar": ">= 0.30"
+ },
+ {
+  "key": "113:H113.3",
+  "spike": "113",
+  "id": "H113.3",
+  "verdict": "HELD",
+  "measured": "last-two-letter share 0.708",
+  "bar": ">= 0.50"
+ },
+ {
+  "key": "115:H115.1",
+  "spike": "115",
+  "id": "H115.1",
+  "verdict": "HELD",
+  "measured": "rot - control +0.24 (n8), +0.28 (real)",
+  "bar": ">= 0.10"
+ },
+ {
+  "key": "115:H115.2",
+  "spike": "115",
+  "id": "H115.2",
+  "verdict": "HELD",
+  "measured": "stratified +0.116",
+  "bar": ">= 0.05"
+ },
+ {
+  "key": "115:H115.3",
+  "spike": "115",
+  "id": "H115.3",
+  "verdict": "NEITHER",
+  "measured": "stratified +0.048",
+  "bar": ">= 0.05"
+ },
+ {
+  "key": "114:H114.1",
+  "spike": "114",
+  "id": "H114.1",
+  "verdict": "NEITHER",
+  "measured": "5/16 learned (depth 2: 3)",
+  "bar": ">= 8"
+ },
+ {
+  "key": "114:H114.2",
+  "spike": "114",
+  "id": "H114.2",
+  "verdict": "BROKEN",
+  "measured": "5 -> 5",
+  "bar": ">= +2"
+ },
+ {
+  "key": "114:H114.3",
+  "spike": "114",
+  "id": "H114.3",
+  "verdict": "HELD",
+  "measured": "transfer 0.800 -> 0.923 (better on 15/16)",
+  "bar": ">= +0.05"
+ },
+ {
+  "key": "116:H116.1",
+  "spike": "116",
+  "id": "H116.1",
+  "verdict": "NEITHER",
+  "measured": "ratio 0.976",
+  "bar": "<= 0.7"
+ },
+ {
+  "key": "116:H116.2",
+  "spike": "116",
+  "id": "H116.2",
+  "verdict": "BROKEN",
+  "measured": "ratio 1.035",
+  "bar": "<= 0.7"
+ },
+ {
+  "key": "116:H116.3",
+  "spike": "116",
+  "id": "H116.3",
+  "verdict": "HELD",
+  "measured": "shared R2 0.71-0.80",
+  "bar": ">= 0.5"
+ },
+ {
+  "key": "117:H117.1",
+  "spike": "117",
+  "id": "H117.1",
+  "verdict": "NEITHER",
+  "measured": "state probe 0.888",
+  "bar": ">= 0.95"
+ },
+ {
+  "key": "117:H117.2",
+  "spike": "117",
+  "id": "H117.2",
+  "verdict": "NEITHER",
+  "measured": "refit fixes 1/11",
+  "bar": ">= half"
+ },
+ {
+  "key": "117:H117.3",
+  "spike": "117",
+  "id": "H117.3",
+  "verdict": "HELD",
+  "measured": "probe at errors 0.191",
+  "bar": "<= 0.5"
  }
 ]

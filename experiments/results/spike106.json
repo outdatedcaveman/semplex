@@ -1,0 +1,31 @@
+{
+ "arms": {
+  "standard": {
+   "fit": 1.0,
+   "agree_occam": 0.8946875,
+   "agree_kernel": 0.7976875,
+   "cka_before": null,
+   "cka_after": null
+  },
+  "deep_guide": {
+   "fit": 1.0,
+   "agree_occam": 0.8959375,
+   "agree_kernel": 0.7978125,
+   "cka_before": 0.5130484700202942,
+   "cka_after": 0.9323912262916565
+  },
+  "same_guide": {
+   "fit": 1.0,
+   "agree_occam": 0.89325,
+   "agree_kernel": 0.79825,
+   "cka_before": 0.5521033406257629,
+   "cka_after": 0.9979723691940308
+  }
+ },
+ "delta_deep": 0.0012500000000000844,
+ "delta_same": -0.0014374999999999805,
+ "verdicts": {
+  "H106.1": "BROKEN",
+  "H106.2": "NEITHER"
+ }
+}

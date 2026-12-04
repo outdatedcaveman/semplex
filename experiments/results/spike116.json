@@ -1,0 +1,26 @@
+{
+ "n_automata": 16,
+ "arms": {
+  "long": {
+   "n": 16,
+   "median_collapse": 0.3201553598046303,
+   "median_collapse_baseline": 0.3579057902097702,
+   "median_ratio": 0.976299818665787,
+   "median_resid_shared_R2": 0.7137123644351959,
+   "median_ctx_share": 0.7106994539499283
+  },
+  "wd": {
+   "n": 16,
+   "median_collapse": 0.36539236456155777,
+   "median_collapse_baseline": 0.3579057902097702,
+   "median_ratio": 1.0351395943190504,
+   "median_resid_shared_R2": 0.8030928671360016,
+   "median_ctx_share": 0.7060896158218384
+  }
+ },
+ "verdicts": {
+  "H116.1": "NEITHER",
+  "H116.2": "BROKEN",
+  "H116.3": "HELD"
+ }
+}

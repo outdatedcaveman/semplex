@@ -1,0 +1,1 @@
+{"id": 335, "m": 8, "fit": {"gru_a": 1.0, "gru_b": 1.0}, "collapse_gru_a": 0.522310733795166, "ctx_share_gru_a": 0.6378570795059204, "collapse_gru_b": 0.4846514165401459, "ctx_share_gru_b": 0.6326024532318115, "resid_shared_R2": 0.6706923246383667}

@@ -1,0 +1,16 @@
+{
+ "n_automata": 11,
+ "median_cross_learner_rho": 0.7678571428571428,
+ "median_rho": {
+  "future": 0.27726837538973476,
+  "past": 0.19999999999999998,
+  "output": 0.5258011380119805
+ },
+ "median_future_minus_past": 0.05088679843675181,
+ "median_future_minus_output": -0.30122419444778126,
+ "verdicts": {
+  "H110.1": "NEITHER",
+  "H110.2": "NEITHER",
+  "H110.3": "BROKEN"
+ }
+}

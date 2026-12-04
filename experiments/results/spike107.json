@@ -1,0 +1,13 @@
+{
+ "n_tasks_scored": 140,
+ "fit": 1.0,
+ "median_rho_razor_occam": -0.04715575488721523,
+ "median_rho_razor_kernel": 0.04020151261036848,
+ "pooled_within_task_rho": -0.03058798575808542,
+ "share_negative": 0.5428571428571428,
+ "exploratory_median_rho_razor_ntk_occam": -0.11546931393638263,
+ "verdicts": {
+  "H107.1": "NEITHER",
+  "H107.2": "NEITHER"
+ }
+}

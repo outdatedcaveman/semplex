@@ -432,11 +432,90 @@ Four delegated readers, reading abstracts and key sections only.
     This is queued as work order G-B in GEMINI.md.
   - For all of mathematics: Mathlib-wide graphs are feasible (this repo shows it), and module- and premise-level tools exist (Mathlib import graph, LeanDojo, blueprint `\uses` graphs). Linking declarations to the theorems of the literature at scale does not exist yet.
 
+### Sources read on 2026-12-02 (while integrating Antigravity's 104-link batch; read from Mouseion)
+
+Antigravity's batch branch was not yet pushed. These entries come from abstracts and metadata in Mouseion (`kb_get_ref`). Batch membership is confirmed by Antigravity's summary only for Spectral Ghost, epiplexity and proof dissimilarity. The others were found by topic search during the integration. Each entry says what was read.
+
+- **Portilheiro, Liebana, Saxe & Orbanz, "Renormalized Entropy from Symmetries: Simplicity Bias and Neural Heat Death", arXiv:2611.27889** (abstract).
+  - Claim: parameter symmetries induce an entropy over represented functions under Langevin dynamics with vanishing Gaussian regularisation. For homogeneous activations it favours inactive neurons, up to "heat death".
+  - What changes here: it is the first analytic candidate for our Occam pull as volume or entropy. **Tested in Spike 102 and refuted in the training regime:** noise turns units on and weakens the pull (P226). The equilibrium statement stays untested.
+- **Finzi, Qiu, Jiang, Izmailov, Kolter & Wilson, "From Entropy to Epiplexity", arXiv:2601.03220** (abstract).
+  - Claim: epiplexity is the structural information a computationally bounded observer can extract, excluding time-bounded entropy. It depends on data order and computation.
+  - What changes here: it is the right information measure for E1 on real data. Spike 101's two kernel-like datasets (Breast Cancer, Diabetes) are candidates for low epiplexity per cell, i.e. labels dominated by unlearnable noise. Next: estimate it per task and test whether it orders the datasets by graded − kernel.
+- **Dai, Li & Schuurmans, "Spectral Ghost in Representation Learning", arXiv:2601.20154** (abstract).
+  - Claim: a representation is sufficient for any linear-head downstream task iff it spans the spectral decomposition of the pointwise mutual information. SimCLR through GPT and CLIP are parametrisations of this.
+  - What changes here: this is prior art for the predictive-state geometry law (C37) and the "predictive energy" ordering (C43's value term). Our kernel k₁ is a PMI-type operator, so the *existence* of a spectral target is not new. What remains ours is which components a learner takes first (the Gibbs rule) and the irreversible case.
+  - Antigravity's WP-7 value (cos 0.948 between the ghost operator and G on Regime B) has no null yet. With `cerp.gram_nulls`, centred random Grams already reach about 0.74 (P224), so it is not evidence until compared.
+- **Murphy & Brostow, "The Platonic Representation Hypothesis in Jacobian-Space", arXiv:2611.33304** (abstract).
+  - Claim: vision and language models' output-Jacobian spaces agree up to one rotation, which transfers to unseen words and classes and is causally effective.
+  - What changes here: this supports A11 (shared geometry up to a gauge) on the *action* side, not only activations. It matches *Plato's Key* (2026-11-26 batch). A test on our automata: whether the Jacobian of the readout, rather than the state Gram, is what aligns across learners. That is a readout-aware statistic of the kind P224 says is needed.
+- **Karkada, Korchinski, Nava, Wyart & Bahri, arXiv:2602.15029**: already recorded (2026-11-22 triage). Prior art for C29 (geometry from statistical symmetry).
+- **Nikolaou, "How Far Apart Are Two Proofs? Measuring Proof Dissimilarity in a Proof Kernel and in Lean/Mathlib", 2026** (metadata).
+  - Antigravity ported it to `cerp/proof_dissimilarity` (median dissimilarity 0.988 over 1,670 theorems).
+  - What changes here: it is a tool for the G-B dependency graph, finding near-duplicate theorems among the 118 Master Principle modules. The median alone means nothing without a baseline (shuffled-name or random-pair).
+- **Olejniczak et al., "What are the Right Symmetries for Formal Theorem Proving?", 2026** (metadata). Relevant to MathEye and the angelic checker; not read further.
+- **Antigravity's WP-8 "tangential" probes** (Lexotomy KL invariance 3e-17, Z12 circle radius CV 8e-16, etc.).
+  - These are numerical confirmations of identities that hold by construction. They are engineering checks, class C in the 2026-11-25 triage, and not evidence for any semplex claim.
+
+#### Addendum after the batch branch was pushed (`gemini/lit-eval-2026-12-02`, merged into this branch)
+
+Antigravity's dossier (`research/LITERATURE_EVALUATION_2026-12-02.md`) lists 99 unique resources, of which about 60 are tagged for semplex. Read and checked here:
+
+- **Its WP-1 constructed automata (`experiments/results/out_of_pool_gramian_synthesis.json`)**: 8 of 389 candidates separate W_c + W_o from W_o, G and ooᵀ at ≤ 0.80.
+  - Re-checked with `cerp.gram_nulls.candidate_agreement`, **all 8 fail against the centred state identity P⊥** (cos 0.83–0.94), and 6 of 8 also fail against W_c alone (0.79–0.91).
+  - This is the same failure mode as Spike 100 v1 (P224). Constructed families must be scored against all six candidates.
+- **Its null hierarchy (`whitened_null_hierarchy.json`)** reproduces PR #12's chance level: N0 median 0.746, p95 0.826 over the 12 monoids.
+  - Its N5 is a spectrum-matched diagonal, not the state identity used by `cerp.gram_nulls`. The two modules should converge on one convention; `cerp.gram_nulls` is the one cited by the checklist.
+- **WP-6a (Jacobian gauge) and WP-8 probes**: identities that hold by construction (invariance to 1e-16). Class C engineering checks, not evidence.
+- **WP-6b**: the "symmetry-volume simplicity bias" it reports is the known implicit low-rank bias of gradient descent on factorised matrices (Gunasekar et al. 2017; Arora et al. 2019). It is not a test of Portilheiro et al.'s entropy. Spike 102 is the direct test, and it was refuted in the training regime.
+- **Batch items that bear on open gaps, not yet read beyond metadata:**
+  - Sun & Nielsen, *A Geometric Modeling of Occam's Razor in Deep Learning*, arXiv:1905.11027: prior art for any Fisher-geometry account of the Occam pull (A3). Read before proposing one.
+  - *Partially canonical axes in LLM representations*, arXiv:2611.26920: ReLU-type nonlinearities break rotation symmetry down to signed permutations. Relevant to A9 (which units carry the circuit) and A11 (gauge).
+  - *syntactic-parity-bp-lower-bounds* (GitHub, ObuchiYuki) and the algebraic natural-proofs barrier (arXiv:1701.01717): lower-bound techniques for B3 (minimality certificates).
+  - *A measurement-noise scaling law for cellular representation learning* (Nature Machine Intelligence 2026): a noise-dose law is the shape A8 needs.
+  - *Learning from Natural Images Untangles Number Sense*, arXiv:2611.33615: bears on the number-geometry results (Spikes 82, 85).
+
+#### Second pass on 2026-12-03: four batch sources read in full or in their method sections (via alphaXiv)
+
+- **de Varda, D'Elia, Tuckute, Fedorenko & Khosla, "Partially canonical axes in large language model representations", arXiv:2611.26920** (read: method, results, discussion).
+  - Method: each target unit is matched to its best-correlated source unit, and the score is held-out correlation. This is computed in the native basis, under a fraction α of a random rotation, and under the optimal rotation Q\*.
+  - Findings: random < native ≪ optimal, across 12 LLMs and against other models, brain data and features. The privilege is near zero at initialisation and grows through training.
+  - What changes here: **every alignment test semplex has run (Gram cosine, CKA) is rotation-invariant, so it is blind to axis structure.** That is part of why P224 could not discriminate.
+  - This gives an axis-sensitive statistic with a built-in null (the random rotation) and ceiling (the optimal rotation). Two uses:
+    - A9: are trained hidden units matched to minimum-circuit hyperplanes beyond a rotation?
+    - A12: do GRU units match the Krohn–Rhodes components (reset vs. permutation parts)?
+- **Finzi, Qiu, Jiang, Izmailov, Kolter & Wilson, "From Entropy to Epiplexity", arXiv:2601.03220** (read: definitions and estimation).
+  - The prequential estimate of epiplexity is the area under the online loss curve above its final value. It can be computed from training runs we already do.
+  - The authors place it as the compute-bounded version of excess entropy (Crutchfield & Packard), which is the predictive-information lineage of A12.
+  - What changes here: it gives the atlas a candidate information coordinate (structural bits a bounded learner extracts per task), to be tested against minimum-circuit cost. It also gives a prediction for Spike 101: the kernel-like datasets have low epiplexity relative to time-bounded entropy.
+- **Sun & Nielsen, "A Geometric Modeling of Occam's Razor in Deep Learning", arXiv:1905.11027** (read: sections 5–8).
+  - With a Gaussian prior, description length ≈ −log p(X|θ̂) + (rank J/2) log N + ½ Σ log(σλᵢ + 1/N). Directions with near-zero Fisher eigenvalue cost nothing ("negative complexity").
+  - What changes here: this is a computable *counting rule* for C23. Instead of counting minimum circuits uniformly, weight each solution by its Fisher-razor volume. A4 names the counting rule as the open question. It is also prior art for any Fisher-geometry account of A3.
+- **Subramaniam, Katz & Cheung, "Transferring Architecture as an Optimization Prior", arXiv:2611.34816** (read: method, theory, results).
+  - Aligning a network at initialisation to a *random* deeper guide (CKA or DiffKNN, no labels) improves training. They show the initial feature kernel K₀ fixes the first supervised updates.
+  - What changes here: this is a causal handle on A3. The init kernel can be changed without changing the architecture. If the Occam pull moves with the init kernel, the kernel-first phase (Spike 43) is causal for which circuit the net ends near.
+
+#### Third pass on 2026-12-03 (batch sources read; what each changes)
+
+- **Hazy Research, *Plato's Key* (blog, 2026-11-25)** (read in full).
+  - Method: a centred orthogonal Procrustes rotation plus one global scale maps a donor LLM's subject-token key into a recipient, which then outputs the donor's fact.
+  - Results: median 41% (73% of self-swap); controls ≤ 2.2%; ridge rarely better; chains keep 99%; 18% of "dark memories" are recovered.
+  - **Implemented here as Spike 108 (P232)**, which reproduces it on the atlas across seeds, tanh/ReLU and width, and finds circuit answers transfer more easily. **Spike 109** extends it to belief states on automata.
+- **Teoh et al., *Next-Latent Prediction Transformers Learn Compact World Models*, arXiv:2511.05963** (read: method, theorem, world-model results).
+  - An auxiliary loss makes a transformer's hidden state predictable from the previous hidden state and the next token. If next-token and transition consistency hold, the hidden state is a belief state (Thm 3.2).
+  - It gives lower effective latent rank and more coherent world maps than next-token training (taxi map: rank 52.7 vs 160.1).
+  - What changes here: this is the transformer-side intervention for A12. If Spike 109 finds transformers do not share the GRU's state up to rotation, NextLat is the pre-registered next test (closure, C32).
+- **Cho, Lee, Deneuville & Jang, *Learning from Natural Images Untangles Number Sense*, arXiv:2611.33615** (read: results).
+  - Training does not create numerosity selectivity, which is present at initialisation. It *separates* the numerosity and proportion subspaces (larger principal angle, less overlap), without numerical labels.
+  - What changes here: a geometry-of-separation measure (principal angle and overlap between variable subspaces) for the LM number spectrum (Spikes 82, 85), and a reminder that unit selectivity at initialisation is no evidence of learning. That is the init control used in Spikes 103 and 105.
+- **vukrosic/training-law-finder** (README read). A held-out, pre-registered leaderboard for candidate formulas predicting LLM training outcomes, tied to its own transformer testbed and run data. Its *scoring discipline* matches ours; the tool itself does not take arbitrary tabular data. Not adopted.
+- **"A measurement-noise scaling law for cellular representation learning", Nature Machine Intelligence (2026)**: behind an authorisation redirect, not read. Left for A8 when accessible.
+
 ### Sources read on 2026-12-03 (user-supplied batch of 75 links; read 2026-12-04)
 
 The full list, with a read level per item, is in Synesism `hott-ultimate/literature/INTAKE-2026-12-03.md` (synesism-workshop PR #49). This section keeps what bears on semplex. Read levels: FULL, PARTIAL (sections named), ABSTRACT, NOT RETRIEVED.
 
-**Already triaged on 2026-12-02** (`research/LITERATURE_EVALUATION_2026-12-02.md`, PR #16 branch); not re-evaluated here:
+**Already triaged on 2026-12-02** (`research/LITERATURE_EVALUATION_2026-12-02.md`, merged with PR #16); not re-evaluated here:
 - Portilheiro–Liebana–Saxe–Orbanz 2611.27889, already used in PR #16's spikes;
 - de Varda et al. 2611.26920 (Spike 103, P227);
 - Dai–Li–Schuurmans 2601.20154 (WP-7);
