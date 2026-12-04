@@ -1,0 +1,49 @@
+# Where the theory stands (qualitative assessment)
+
+Updated at the end of each work session. The newest entry is first. Numbers are on the status board (`STATUS.md`).
+
+## 2026-12-04, after Spikes 100–119
+
+**Goal scores:** E1 Predicts 67%, E2 Explains 40%, E3 Scales 50%, E4 Certified 56%. A2 (real data) is closed; A9 (what the hidden layer represents) has moved from open to partial.
+
+### What the theory now says
+
+1. **Prediction (Boolean atlas).** Trained nets go where the *majority of minimum circuits* goes.
+   - This held on clean synthetic targets before. It now also holds on 4 of 6 real datasets (P225) and at n = 8 (P238).
+   - The earlier real-data failure was largely a predictor artefact, from voting with only 3 circuits.
+   - It predicts *what nets do*, not that they generalise better: on most real tasks the nets themselves lose to the kernel.
+2. **A shared code.** Different nets, across seeds, tanh/ReLU and widths 8/32, hold the *same* hidden code up to one rotation (Plato's Key, P232). That shared code leans toward the minimum circuit, and the lean survives control for confidence (P235). This is the strongest link so far between "all models converge on one representation" and the pull toward small circuits.
+3. **Automata: one shared state.** Recurrent learners share one state up to rotation, exactly enough that one network's state can continue in another (P233). Its parts:
+   - the **minimal automaton**, as an exact coarse-graining;
+   - a **fading trace of the last few letters**, which is stable (P240) and identical across *gated* learners (GRU, LSTM; P242) but not ungated ones;
+   - a metric organised by the current **output**, not by how distinguishable futures are (P234).
+
+   Transformers reach this state, more so with a belief-state objective (P236, P239), but lose it after about 25 composition steps (P241, P243).
+4. **Mechanism (still the weakest pillar).** We know three things the Occam pull is *not*:
+   - training noise or symmetry entropy (P226);
+   - the initial kernel (P230);
+   - the Fisher razor in its defined form (P231).
+
+   It arises at zero temperature, from label-driven dynamics after the kernel phase, and that is where it has to be derived.
+
+### What changed in this period
+
+- The irreversible-automata line was stuck on *measurement*. Every static Gram test was confounded (P224). Two new instruments replaced static alignment with a *functional* test: Plato's Key transport and the null module `cerp.gram_nulls`. That unblocked it.
+- The literature sweep was productive once sources were tested rather than summarised: Plato's Key, NextLat, partially canonical axes and epiplexity all became experiments.
+- The atlas gained an information coordinate: epiplexity rises with circuit cost (P228).
+- Five candidate mechanisms or measures were refuted or found unsupported (P226, P229, P230, P231, P234) and are recorded as such.
+
+### What is weak
+
+- **E2 Explains (40%)** has no derivation yet. Every positive result is a regularity, not a theorem.
+- **Real data:** the circuit account predicts nets on 4 of 6 datasets, and Breast Cancer is unexplained (not noise, P228).
+- **Scale:** n = 8 is still small; width beyond 32 and depth beyond 2 layers are untested for the circuit pull.
+- **Certification (E4):** Gemini's unregistered results (D1) and the Lean bridge (C1) are untouched in this period.
+
+### New directions, ranked
+
+1. **Mechanism of the Occam pull (A3).** Derive it in the smallest setting where it occurs, two-unit targets at n = 4 to 6. Track which circuit's basin training enters after the kernel phase, using Plato's Key to measure distance to each minimum circuit during training. Pre-register a dynamical prediction: the order in which units lock onto circuit hyperplanes.
+2. **Why gating makes the history trace universal.** Derive the trace from the GRU/LSTM update equations (a linearised fading-memory kernel) and test the prediction against the measured trace. This would be the first *derived*, not observed, invariant of learned state.
+3. **A transformer intervention for depth.** Add one recurrent layer, or a scratch-pad, to a 4-layer transformer. Test whether the ~10% saturation and the 25-step horizon disappear while the state stays shared. This turns P243 from a description into a causal claim.
+4. **Real data at scale.** Breast Cancer's cell-level class imbalance (3 of 28 positive cells) as the next candidate explanation. Repeat Spike 101 at 8 bits.
+5. **Certification debt.** Replicate the Gemini results the theory uses (D1). Close the Lean bridge for Theorem 15 (C1).
