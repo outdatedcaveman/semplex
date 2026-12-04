@@ -580,3 +580,35 @@ The full list, with a read level per item, is in Synesism `hott-ultimate/literat
 - **B2:** Plato's-Key transfer succeeds exactly on inputs determined by the invariant profile.
 
 Each would need its own pre-registered spike (rule 1) before any run.
+
+### Sources read on 2026-12-04 (user-supplied batch of 8)
+
+Read levels: FULL, PARTIAL (sections named), ABSTRACT, NOT RETRIEVED.
+
+- **Teney et al., arXiv 2611.03756, "Language Models Can Benefit from Domain-Specific Inductive Biases"** (PARTIAL: abstract, method, discussion, via alphaXiv).
+  - Learned spline activations, tuned per domain, improve sample efficiency and generalization. The gains are domain-specific.
+  - The authors' candidate mechanisms are wider basins, more lottery tickets, and possibly less simplicity bias.
+  - **What it changes here:** in our reduced mechanism (Spikes 132–135, P255–P258), the activation enters only through σ′, the locality window of the residual correlation. The activation is therefore a direct handle on which circuit the pull selects. This gives a testable prediction: changing σ (tanh vs ReLU vs a smooth step) should change the reduced model's predictions and the trained nets' predictions *together*. That is the next prospective test of the mechanism.
+- **Uzunoglu et al., arXiv 2611.03617, "Tracing the Scientific Discovery Capacity of LLMs to Their Training Data"** (ABSTRACT and method summary).
+  - Good–Turing missing mass (the "monofact" rate) bounds both discovery and hallucination.
+  - **What it changes here:** nothing for the circuit theory. It is relevant to the Egon/meta side (how far an AI-run programme can be trusted to generate novel claims).
+- **Jakob, Kaplan & Poveda, arXiv 2611.37205, "HOD-supercompactness and the optimality of Woodin's HOD dichotomy"** (ABSTRACT and introduction).
+  - The HOD hypothesis is consistent with κ being the first HOD-supercompact cardinal carrying a club of HOD-regular cardinals.
+  - It refutes a conjecture of Woodin on cf(γ^{+HOD}).
+  - **What it changes here:** nothing in semplex. It is relevant to Synesism (ST-1, the V = HOD bet, and the Ultimate-L route). Flagged to the Synesism programme through the shared mind.
+- **Zhang, Terver, Rabbat, LeCun & Balestriero, arXiv 2610.06805, H-JEPA** (PARTIAL: abstract, theory section).
+  - Hierarchical JEPA world models: higher levels discard fast features.
+  - A slow-feature collapse theorem: no regularizer on the marginal law of the representation can exclude collapse; an inverse-dynamics term is needed.
+  - **What it changes here:** it bears on gap A12 (state hierarchy). Our learners keep a refinement finer than the minimal automaton (P237, P240) and carry a decaying history transient (P244). That is the opposite of slow-feature collapse: the next-symbol loss itself acts as the anti-collapse term. A hierarchical (two-time-scale) automaton task could test whether the coarse level forms only when an inverse-dynamics-like signal is present.
+- **Hayou (X post, status 2128591556206547110)**: NOT RETRIEVED. x.com returned HTTP 402, and a web search found no matching new paper. His 2026 work is on μP learning-rate transfer, LoRA rank scaling and "Disentangling Rich Dynamics from Feature Learning" (ICLR 2026). The last of these bears on our kernel-then-feature timing (P247), but it is not read here.
+- **Blass, "Cohomology Detects Failures of the Axiom of Choice", Trans. AMS 279 (1983) 257–** (JSTOR 1999384; ABSTRACT level only, from Crossref metadata and prior knowledge; the JSTOR page did not load).
+  - Failures of choice show up as non-vanishing sheaf/group cohomology in permutation and symmetric models.
+  - **What it changes here:** nothing in semplex. It is relevant to Synesism: in univalent foundations choice fails in general, and Blass's result is the classical counterpart of "AC fails exactly where a torsor has no global section". Flagged for the Synesism gap register.
+- **ContinuumCoder, Lean formalization of Example 4.1 of "Exceptional Hodge Classes on Mumford Fourfolds"** (README FULL; code not audited).
+  - Lean checks the example-level construction of rational codimension-2 cycles Z(μ), Z(μ²) on A×A from the classical results, which enter as **theorem parameters** (stated in `Mumford1969ClassicalTheory`, not proved). The marked split-corestriction representation is also an input.
+  - The README claims only the standard axioms (propext, Classical.choice, Quot.sound). The audit log was not inspected.
+  - **What it changes here:** nothing for semplex. As a method it matches our C1 Lean-bridge debt: prove the example from explicitly parametrised classical inputs, and keep the inputs visible. For Synesism it is a model of how to keep "assumed classical theorem" separate from "kernel-checked".
+- **Sheppard, Albalak, Lehman & Stanley, "Are UFOs Real? Introducing Unified Factored Organizers"** (`fl97inc/are-ufos-real`; README FULL, paper not read).
+  - An auxiliary network is trained to reconstruct the main network's (normalized) representations. The main network is penalized by reconstruction error, and the UFO is updated only on well-reconstructed examples.
+  - On modular division, grokking happens more than 10× sooner with weight decay, and more than 100× sooner without it.
+  - **What it changes here:** this is an explicit *compressibility-of-representation* pressure. It is close to our circuit-cost view (fewer, more regular units). It suggests a prospective test: does a UFO-style penalty move trained nets toward the minimum circuit (agreement with graded consensus up, active units down, cf. A9) faster than weight decay does? It is not pre-registered.
