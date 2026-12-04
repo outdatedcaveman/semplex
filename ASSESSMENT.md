@@ -20,17 +20,18 @@ Updated at the end of each work session. The newest entry is first. Numbers are 
 - **Universality:** strong. Shared codes and shared states hold up to rotation.
 - **Explanation:** now has a mechanism, empirically exact up to seed noise for two-layer nets on Boolean tasks. It is not yet a theorem. The circuit-selection law (C19′/C23) becomes a *consequence* to be derived from it: the stable configurations of the local residual-correlation flow on threshold targets.
 
+**Added in Spike 135 (P258):** on six real datasets the mechanism also predicts nets at the seed ceiling (5 of 6). It *explains* Breast Cancer and Diabetes, where the circuit majority had lost to the kernel. The "kernel-like" datasets are simply where the circuit majority is a poor approximation to the flow.
+
 **What is weak.**
 - No proof yet.
 - Width 8 and two layers only.
-- Real data: Breast Cancer and Diabetes stay unexplained (imbalance ruled out, P254).
 - Spike 128 (transformer + GRU layer) is still running.
 - Certification debt (D1 replications, C1 Lean bridge) is untouched.
 
 **New directions, ranked.**
 1. **Theorem.** Write the flow as an ODE on unit hyperplanes, and show that for two-unit threshold targets its stable fixed points with an exact readout are the minimum circuit's hyperplanes. Check candidate counterexamples numerically first.
 2. **Scale.** Test the reduced model prospectively at width ≥ 32, with ReLU, and with three layers, where the flow must be stated per layer.
-3. **Real data through the mechanism.** Run the reduced model on Spike 101's six datasets. If it predicts nets there at the ceiling too, the kernel-like datasets are explained by what the flow does on them.
+3. **Real data beyond binarised cells.** Run the flow on raw real-valued inputs.
 4. **Automata.** Derive why gated learners share the history trace from their Jacobians (P250). Finish Spike 128.
 5. **Certification:** D1 and C1.
 
