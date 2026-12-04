@@ -2,6 +2,28 @@
 
 Updated at the end of each work session. The newest entry is first. Numbers are on the status board (`STATUS.md`).
 
+## 2026-12-04 (late), after Spike 122
+
+**Goal scores:** E1 67%, E2 40%, E3 50%, E4 56% (unchanged).
+
+**What changed.**
+- The mechanism question (A3) narrowed again, in a useful direction. The Occam pull is **function-first** (P246): held-out outputs move toward the circuit majority during the exit from the kernel phase (steps 30–100), while the hidden units are still aligning.
+- Unit discovery does happen, staged, one hyperplane at a time, as saddle-to-saddle and AGF predict. But it comes *after* the pull and predicts the outcome only weakly.
+- So the favourite story, "nets find the circuit's units and the function follows", is refuted on the atlas.
+- In parallel, another session ran Spikes 120–121 (Synesism T4 bets, both refuted). Claim IDs were reconciled: this session's Spikes 118–119 are now P244 and P245.
+
+**Where the theory stands.**
+- Prediction (E1) is solid on clean tasks, and decent on real data and at n = 8.
+- The universality side is strong: a shared code up to rotation, biased toward the circuit, and for automata a shared state.
+- Explanation (E2) is still a list of exclusions: not noise, not the initial kernel, not the Fisher razor, not unit-first discovery. The exclusions now point at one place: the first non-kernel *function* update.
+
+**New directions, ranked.**
+1. **Function-level derivation of the pull.** Measure the direction of the function's change at the kernel-exit (steps 10–60), against the circuit majority, the kernel and other consistent completions. Then test whether a simple rule predicts that direction from the data alone, e.g. a second-order (beyond-NTK) term in the training dynamics, or the AGF utility of whole completions rather than units.
+2. **Derive the gated history trace** (from Spike 118) from the GRU/LSTM equations.
+3. **Depth intervention for transformers** (recurrent layer or scratch-pad).
+4. **Real data:** test class imbalance as the explanation for Breast Cancer; repeat Spike 101 at 8 bits.
+5. **Certification:** D1 replications; the Lean bridge (C1).
+
 ## 2026-12-04, after Spikes 100–119
 
 **Goal scores:** E1 Predicts 67%, E2 Explains 40%, E3 Scales 50%, E4 Certified 56%. A2 (real data) is closed; A9 (what the hidden layer represents) has moved from open to partial.
