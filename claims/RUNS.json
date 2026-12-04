@@ -3363,6 +3363,45 @@
    "claims": [
     "P256"
    ]
+  },
+  {
+   "spike": "134",
+   "date": "2026-12-04",
+   "commit": "(this commit)",
+   "question": "Does the reduced mechanism match the seed ceiling at n = 8 (prospective)?",
+   "overall": "HELD",
+   "verdicts": [
+    {
+     "id": "H134.1",
+     "verdict": "HELD",
+     "measured": "model/ceiling 0.996",
+     "bar": ">= 0.98"
+    },
+    {
+     "id": "H134.2",
+     "verdict": "HELD",
+     "measured": "model - graded +0.030",
+     "bar": ">= 0"
+    }
+   ],
+   "learned": "The reduced mechanism generalises prospectively to n = 8: 99.6% of the seed ceiling, above the graded circuit consensus.",
+   "gaps_moved": [
+    {
+     "gap": "A3",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Mechanism holds prospectively at n = 8 (P257)."
+    },
+    {
+     "gap": "A6",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Mechanism at n = 8 (P257)."
+    }
+   ],
+   "claims": [
+    "P257"
+   ]
   }
  ]
 }

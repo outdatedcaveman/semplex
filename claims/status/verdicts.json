@@ -2174,5 +2174,21 @@
   "verdict": "NEITHER",
   "measured": "full - no_residual +0.046",
   "bar": ">= +0.05"
+ },
+ {
+  "key": "134:H134.1",
+  "spike": "134",
+  "id": "H134.1",
+  "verdict": "HELD",
+  "measured": "model/ceiling 0.996",
+  "bar": ">= 0.98"
+ },
+ {
+  "key": "134:H134.2",
+  "spike": "134",
+  "id": "H134.2",
+  "verdict": "HELD",
+  "measured": "model - graded +0.030",
+  "bar": ">= 0"
  }
 ]

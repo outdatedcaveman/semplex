@@ -20,4 +20,20 @@ Anything else is *neither*.
 
 ## Results
 
-*(Pre-registered: nothing has been run.)*
+`experiments/results/spike134.json`: 100 tasks at n = 8; every model seed fits.
+
+| predictor of a trained net (held-out) | agreement |
+|---|---|
+| ceiling (majority of 5 other trained nets) | 0.942 |
+| **reduced mechanism** | **0.938** |
+| graded circuit consensus | 0.908 |
+| NTK | 0.857 |
+
+### Verdicts
+
+- **H134.1 HELD:** 0.996 of the ceiling.
+- **H134.2 HELD:** +0.030 over the graded consensus.
+
+### Reading
+
+The mechanism generalises prospectively to n = 8, with nothing retuned. The local residual-correlation flow with an exact readout predicts trained nets at 99.6% of the seed ceiling, and again better than the minimum-circuit consensus.

@@ -778,5 +778,15 @@
   "learned": "The reduced mechanism predicts a trained net exactly as well as five other trained nets do (ratio 1.000); locality is necessary (-0.058); residual feedback matters (-0.046). The mechanism of the Occam pull is the local residual-correlation flow of the first-layer units.",
   "moved": "A3: PARTIAL → PARTIAL (Mechanism reproduces nets to the seed ceiling (P256); a derivation (theorem) remains for CLOSED.); A4: PARTIAL → PARTIAL (Mechanistic predictor at the seed ceiling (P256).)",
   "claims": "P256"
+ },
+ {
+  "spike": "134",
+  "date": "2026-12-04",
+  "commit": "(this commit)",
+  "question": "Does the reduced mechanism match the seed ceiling at n = 8 (prospective)?",
+  "overall": "HELD",
+  "learned": "The reduced mechanism generalises prospectively to n = 8: 99.6% of the seed ceiling, above the graded circuit consensus.",
+  "moved": "A3: PARTIAL → PARTIAL (Mechanism holds prospectively at n = 8 (P257).); A6: PARTIAL → PARTIAL (Mechanism at n = 8 (P257).)",
+  "claims": "P257"
  }
 ]
