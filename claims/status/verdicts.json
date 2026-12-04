@@ -1982,5 +1982,29 @@
   "verdict": "NEITHER",
   "measured": "freeze@100 recovers 71%; freeze@0 7% (50/1000 fit)",
   "bar": ">= 80% and <= 20%"
+ },
+ {
+  "key": "124:H124.1",
+  "spike": "124",
+  "id": "H124.1",
+  "verdict": "BROKEN",
+  "measured": "one giant step recovery -0.10",
+  "bar": ">= 0.50"
+ },
+ {
+  "key": "124:H124.2",
+  "spike": "124",
+  "id": "H124.2",
+  "verdict": "HELD",
+  "measured": "cos(dW 0-30, local Chow) 0.80",
+  "bar": ">= 0.70"
+ },
+ {
+  "key": "124:H124.3",
+  "spike": "124",
+  "id": "H124.3",
+  "verdict": "HELD",
+  "measured": "+0.28 (control negative)",
+  "bar": ">= 0.20"
  }
 ]

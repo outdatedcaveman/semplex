@@ -3012,6 +3012,45 @@
    "claims": [
     "P247"
    ]
+  },
+  {
+   "spike": "124",
+   "date": "2026-12-04",
+   "commit": "(this commit)",
+   "question": "Is the early kernel adaptation one giant gradient step in the local Chow direction?",
+   "overall": "MIXED",
+   "verdicts": [
+    {
+     "id": "H124.1",
+     "verdict": "BROKEN",
+     "measured": "one giant step recovery -0.10",
+     "bar": ">= 0.50"
+    },
+    {
+     "id": "H124.2",
+     "verdict": "HELD",
+     "measured": "cos(dW 0-30, local Chow) 0.80",
+     "bar": ">= 0.70"
+    },
+    {
+     "id": "H124.3",
+     "verdict": "HELD",
+     "measured": "+0.28 (control negative)",
+     "bar": ">= 0.20"
+    }
+   ],
+   "learned": "The early first-layer update follows the local (sigma'-weighted) Chow direction (cos 0.80), but one or two giant steps carry none of the pull: the adaptation is an iterated, residual-driven local-Chow flow.",
+   "gaps_moved": [
+    {
+     "gap": "A3",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Direction of the adaptation identified; one-step account refuted (P248)."
+    }
+   ],
+   "claims": [
+    "P248"
+   ]
   }
  ]
 }

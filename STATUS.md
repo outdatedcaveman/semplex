@@ -45,7 +45,7 @@ Progress counts a closed gap as 1 and a partial one as ½. It measures the gap l
 | **A1** Other target classes | E1 | CLOSED | The Occam pull holds on three further clean classes at n = 6: cost-4 targets 0.72, symmetric functions 0.90, DNF 0.67 (Spike 45). The class where it weakens is characterized: label noise (0.58). | P128, P154 |
 | **A2** Real data: the theory currently fails there | E1 | CLOSED | Pre-registered test on four real datasets (Spike 45): the Occam pull holds only on Wine (0.74); it is broken on Breast Cancer (0.29) and Diabetes (0.45). The kernel predicts the net better than Occam on 3 of 4, and beats the trained net on 3 of 4. Spike 46: the simpler-circuit predictor beats the kernel on Wine only. Spike 101: with the graded consensus of 20 sampled minimum circuits (C23) instead of a 3-circuit vote, the circuit majority predicts trained nets better than the kernel on 4 of 6 real datasets (Wine, Digits, credit-g, Pima; the closing test, met narrowly) and seeds split where circuits split (rho 0.62-0.85). Still kernel-like: Breast Cancer, Diabetes. Exploratory: the nets themselves are less accurate than the kernel on 4 of 6. Spike 104: low epiplexity explains Diabetes but not Breast Cancer. | P155, P156, P225 |
 | **A8** Label noise: where the Occam pull breaks | E1 | PARTIAL | Dose–response measured (Spike 46): the pull is 0.83 with no flipped labels, 0.66 with 2 of 48, 0.57 with 5 or 8. The exact cost–error frontier is computed and certified. The 'one level simpler plus exceptions' predictor (C20′) is not supported. | P157, P158, P159 |
-| **A3** Mechanism: why feature learning finds small circuits | E2 | PARTIAL | Correlation (73–81%), one causal arm (lazy regime moves nets back to the kernel), and timing (kernel first, Occam from step ~30). Spike 47 removes one candidate mechanism: the representation does not become the minimum circuit. Spike 49: what nets follow is the consensus of minimum circuits, at a rate independent of n and sample size. Spike 50: training noise resolves exactly the ambiguity minimum circuits leave (seed disagreement tracks circuit disagreement, ρ ≈ 0.78). Spike 51: the nets' own consequence relation is approximately cumulative (≈95%) but violates Rational Monotony 15% of the time and is stubborn under counter-evidence. Spike 102: Langevin noise (the symmetry-entropy route of arXiv:2611.27889) does not strengthen the pull; it weakens it (Occam agreement 0.890 to 0.866) and turns units on (P226, broken). Spike 106 (P230): aligning the initial geometry to a random deep guide (CKA 0.51 -> 0.93) leaves Occam agreement unchanged (+0.001): the pull is not set by the initial kernel. Spike 122 (P246): the pull is function-first: held-out outputs move toward the circuit majority at steps 30-100 while units are still aligning (units lead in only 19-25% of nets); unit discovery is staged (88%) but only modestly greedy (62%). Spike 123 (P247): the pull is early kernel adaptation: the eNTK at step 100 predicts the circuit majority 0.811 vs 0.667 at init (80% of total adaptation by step 100); freezing the first layer at step 100 keeps 71% of the pull (89% at 300). | P129, P152, P226, P230, P246, P247 |
+| **A3** Mechanism: why feature learning finds small circuits | E2 | PARTIAL | Correlation (73–81%), one causal arm (lazy regime moves nets back to the kernel), and timing (kernel first, Occam from step ~30). Spike 47 removes one candidate mechanism: the representation does not become the minimum circuit. Spike 49: what nets follow is the consensus of minimum circuits, at a rate independent of n and sample size. Spike 50: training noise resolves exactly the ambiguity minimum circuits leave (seed disagreement tracks circuit disagreement, ρ ≈ 0.78). Spike 51: the nets' own consequence relation is approximately cumulative (≈95%) but violates Rational Monotony 15% of the time and is stubborn under counter-evidence. Spike 102: Langevin noise (the symmetry-entropy route of arXiv:2611.27889) does not strengthen the pull; it weakens it (Occam agreement 0.890 to 0.866) and turns units on (P226, broken). Spike 106 (P230): aligning the initial geometry to a random deep guide (CKA 0.51 -> 0.93) leaves Occam agreement unchanged (+0.001): the pull is not set by the initial kernel. Spike 122 (P246): the pull is function-first: held-out outputs move toward the circuit majority at steps 30-100 while units are still aligning (units lead in only 19-25% of nets); unit discovery is staged (88%) but only modestly greedy (62%). Spike 123 (P247): the pull is early kernel adaptation: the eNTK at step 100 predicts the circuit majority 0.811 vs 0.667 at init (80% of total adaptation by step 100); freezing the first layer at step 100 keeps 71% of the pull (89% at 300). Spike 124 (P248): the early first-layer update follows the local, sigma'-weighted Chow vector of the labels (cos 0.80), but one or two giant steps carry none of the pull: the adaptation is iterated. | P129, P152, P226, P230, P246, P247, P248 |
 | **A4** One predictor for the net's held-out outputs | E1 | PARTIAL | Graded consensus (Spike 50): the majority of minimum circuits agrees with a single net on 0.91–0.93 of held-out inputs (kernel 0.85–0.88), and the share of circuits per value tracks the share of seeds (ρ 0.76–0.79). Seeds themselves split on 15–18% of runs where circuits split evenly. Spike 101: the seed-circuit correspondence holds on six real datasets (rho 0.62-0.85). Spike 107 (P231): the Fisher razor of trained nets barely predicts which seeds follow the circuit (median rho -0.05; confidence-free variant -0.12, exploratory). | P173, P174, P231 |
 | **A5** Two-phase timing replicated | E2 | PARTIAL | One cell (n = 6, tanh, width 8); the first-step criterion fell short (0.77 vs 0.80). | P152 |
 | **A6** Scale: n ≥ 8 | E3 | PARTIAL | Run at n = 8 and 10 (Spike 48): the pull is 0.72 and 0.65 at 8 labels per dimension (0.80 at n = 6) and 0.94 with 75% of inputs seen at n = 8. Nets beat their kernel at both sizes. Spike 49 explains the decline: nets follow forced values at a constant 0.98–0.99, and the fraction of forced inputs is what falls (17–28% in sparse cells, 81% with 144 seen). Spike 115: the circuit bias of shared geometry holds at n = 8. | P129, P172, P173, P238 |
@@ -81,6 +81,20 @@ Progress counts a closed gap as 1 and a partial one as ½. It measures the gap l
 | **D3** Prior-art reading queue | E4 | CLOSED | Gemini G7 worked through the queue and eight further areas: 53 works, 24 read in full, 9 metadata only (paywalled). Verdicts per claim are in `charter/PRIOR_ART.md`. | P165 |
 
 ## 4. Run reports, newest first
+
+### Spike 124: Is the early kernel adaptation one giant gradient step in the local Chow direction?
+
+2026-12-04 · commit `(this commit)` · overall **MIXED** · report `experiments/SPIKE_124_REPORT.md` · claims P248
+
+| Hypothesis | Verdict | Measured | Criterion |
+|---|---|---|---|
+| H124.1 | **BROKEN** | one giant step recovery -0.10 | >= 0.50 |
+| H124.2 | **HELD** | cos(dW 0-30, local Chow) 0.80 | >= 0.70 |
+| H124.3 | **HELD** | +0.28 (control negative) | >= 0.20 |
+
+**Learned.** The early first-layer update follows the local (sigma'-weighted) Chow direction (cos 0.80), but one or two giant steps carry none of the pull: the adaptation is an iterated, residual-driven local-Chow flow.
+
+- Gap A3: PARTIAL → PARTIAL. Direction of the adaptation identified; one-step account refuted (P248)..
 
 ### Spike 123: Is the Occam pull kernel adaptation at the exit from the lazy phase (eNTK prediction; causal first-layer freeze)?
 
@@ -1142,9 +1156,9 @@ Progress counts a closed gap as 1 and a partial one as ½. It measures the gap l
 
 ## 6. Ledger health
 
-- Claims: 247. Empirical: 117; Proved in Lean: 32; Other: 28; Refuted: 23; Exploratory: 16; Proved on paper: 11; Kernel-checked: 6; Conjecture: 5; Method note: 5; Computed: 4.
+- Claims: 248. Empirical: 117; Proved in Lean: 32; Other: 29; Refuted: 23; Exploratory: 16; Proved on paper: 11; Kernel-checked: 6; Conjecture: 5; Method note: 5; Computed: 4.
 - Problems: 0. Claims stated stronger than their support: 46.
-- Frozen spike files (rule 2): 276.
+- Frozen spike files (rule 2): 278.
 
 Weakest links (fixing one lifts every note that rests on it):
 

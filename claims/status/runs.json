@@ -688,5 +688,15 @@
   "learned": "The Occam pull is early first-layer feature learning that adapts the kernel: the eNTK at step 100 predicts the circuit majority 0.667 -> 0.811 (80% of total adaptation); freezing the first layer at step 100 keeps 71% of the pull, at 300 keeps 89%.",
   "moved": "A3: OPEN → PARTIAL (Mechanism located: early kernel adaptation by the first layer carries most of the pull (P247).)",
   "claims": "P247"
+ },
+ {
+  "spike": "124",
+  "date": "2026-12-04",
+  "commit": "(this commit)",
+  "question": "Is the early kernel adaptation one giant gradient step in the local Chow direction?",
+  "overall": "MIXED",
+  "learned": "The early first-layer update follows the local (sigma'-weighted) Chow direction (cos 0.80), but one or two giant steps carry none of the pull: the adaptation is an iterated, residual-driven local-Chow flow.",
+  "moved": "A3: PARTIAL → PARTIAL (Direction of the adaptation identified; one-step account refuted (P248).)",
+  "claims": "P248"
  }
 ]

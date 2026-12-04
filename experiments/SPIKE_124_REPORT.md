@@ -38,4 +38,31 @@ Anything else is *neither*.
 
 ## Results
 
-*(Pre-registered: nothing has been run.)*
+`experiments/results/spike124.json`: 1,000 nets.
+
+| arm | seen-fit rate | agree circuit | pull (all nets) |
+|---|---|---|---|
+| full | 1.000 | 0.894 | +0.0955 |
+| giant_0.5 | 0.191 | 0.794 | -0.0134 |
+| giant_1.0 | 0.232 | 0.803 | -0.0097 |
+| giant_2.0 | 0.207 | 0.796 | -0.0092 |
+| giant_4.0 | 0.134 | 0.784 | -0.0161 |
+| two_giant_1.0 | 0.256 | 0.804 | +0.0024 |
+| global_chow | 0.000 | 0.809 | -0.0244 |
+
+- Selected ρ = 1.0 (highest seen-fit).
+- Recovery: one giant step -0.10, two +0.02, global Chow -0.26.
+- Median per-unit cosine between the first-layer change over steps 0–30 and the local Chow vector at initialisation: **0.80**.
+
+### Verdicts
+
+- **H124.1 BROKEN.**
+- **H124.2 HELD.**
+- **H124.3 HELD, formally:** +0.28. This margin comes from the global-Chow control being *negative*. Both giant-step arms are near zero, so the substantive reading is that neither carries the pull.
+
+### Reading
+
+- **The direction of the early update is the local Chow vector.** Each unit moves toward the label–input correlation weighted by its own sensitivity σ′ (cosine 0.80, despite Adam's coordinate-wise rescaling).
+- **One or two large steps in that direction do not produce the pull, or even fitting** (23–26% fit). The early kernel adaptation of P247 is *iterated*: over ~100 steps the residual (y − p) replaces (y − ½), and the units' sensitive regions move.
+- So the mechanism is not a one-shot spike (Ba et al.) but a **residual-driven, local-Chow flow**: each unit repeatedly tilts toward the label correlation that is *left unexplained*, inside its own slab. That is boosting-like, and it would also explain the staged unit discovery of P246.
+- **Next (Spike 125):** isolate the ingredients, i.e. residual feedback vs a fixed (y − ½) weighting, Adam vs plain gradient descent, and a trained vs frozen readout.
