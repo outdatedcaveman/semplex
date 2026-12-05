@@ -888,5 +888,15 @@
   "learned": "The kernel predicts where the flow misses (5x), not what it picks: misses are one cost level above the minimum, about one bit from it, and shared with nets. A theorem must let the kernel bias the endpoint.",
   "moved": "A3: PARTIAL → PARTIAL (Misses characterised (P267): kernel-flagged, one level up, shared with nets.)",
   "claims": "P267"
+ },
+ {
+  "spike": "144",
+  "date": "2026-12-05",
+  "commit": "(this commit)",
+  "question": "Is the flow's completion a fixed point of its own feature kernel?",
+  "overall": "BROKEN",
+  "learned": "A kernel-level fixed-point theorem is the wrong form: only 70% of completions equal their own final tangent-kernel ridge prediction. The condition must be stated for features plus logistic readout.",
+  "moved": "A3: PARTIAL → PARTIAL (Kernel-level fixed-point form refuted (P268); derivation must use features + logistic readout.)",
+  "claims": "P268"
  }
 ]

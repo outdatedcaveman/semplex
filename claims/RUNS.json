@@ -3798,6 +3798,45 @@
    "claims": [
     "P267"
    ]
+  },
+  {
+   "spike": "144",
+   "date": "2026-12-05",
+   "commit": "(this commit)",
+   "question": "Is the flow's completion a fixed point of its own feature kernel?",
+   "overall": "BROKEN",
+   "verdicts": [
+    {
+     "id": "H144.1",
+     "verdict": "BROKEN",
+     "measured": "self_300 = 0.697",
+     "bar": ">= 0.95"
+    },
+    {
+     "id": "H144.2",
+     "verdict": "NEITHER",
+     "measured": "self_100 = 0.676",
+     "bar": ">= 0.85"
+    },
+    {
+     "id": "H144.3",
+     "verdict": "HELD",
+     "measured": "self_0 = 0.249",
+     "bar": "<= 0.70"
+    }
+   ],
+   "learned": "A kernel-level fixed-point theorem is the wrong form: only 70% of completions equal their own final tangent-kernel ridge prediction. The condition must be stated for features plus logistic readout.",
+   "gaps_moved": [
+    {
+     "gap": "A3",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Kernel-level fixed-point form refuted (P268); derivation must use features + logistic readout."
+    }
+   ],
+   "claims": [
+    "P268"
+   ]
   }
  ]
 }

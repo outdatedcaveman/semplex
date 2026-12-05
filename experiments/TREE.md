@@ -141,5 +141,6 @@ Run in parallel by Gemini from the Spike 10c state; renumbered at the merge (ori
 ├ 138 lazy-regime boundary (alpha = 30)                                    frozen: H138.1-2 held; H138.3 broken (flow 0.931 of ceiling; eNTK not the account; P263)
 ├ 140 layer-wise flow at depth 3                                           frozen: H140.1-3 held (0.991 of ceiling; inner layer +0.087; P264)
 ├ 142 [basin switch, D1] H-D width-compression replication with null       frozen: H142.1-3 held (0.94 vs null 0.33; P265)
-└ 143 the n = 4 misses: kernel residue?                                    frozen: H143.1, H143.3 held; H143.2 broken (kernel flags, does not pick; P267)
+├ 143 the n = 4 misses: kernel residue?                                    frozen: H143.1, H143.3 held; H143.2 broken (kernel flags, does not pick; P267)
+└ 144 is the completion a fixed point of its own feature kernel?          frozen: H144.1 broken; H144.2 neither; H144.3 held (0.70; P268)
 ```

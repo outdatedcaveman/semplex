@@ -39,4 +39,26 @@ python -m experiments.spike144 analyse
 
 ## Results
 
-(to be filled after the run)
+`experiments/results/spike144.json`; raw outputs in `spike144_raw/rec.json`. 1,000 flow runs (200 tasks × 5 seeds), identical to Spike 139's: completions at t = 300 match in 100% of runs. All runs fit.
+
+| t | share of runs whose K_t prediction equals the final completion |
+|---|---|
+| 0 | 0.249 |
+| 30 | 0.398 |
+| 100 | 0.676 |
+| 300 | **0.697** |
+
+Exploratory: on the 128 runs whose completion is non-minimal, `self_300` = 0.594.
+
+### Verdicts
+
+- **H144.1 BROKEN.** Only 69.7% of completions equal what their own final tangent kernel predicts by ridge regression (bar ≥ 95%, broken < 80%).
+- **H144.2 NEITHER.** 67.6% at t = 100, between the bars (0.60 and 0.85).
+- **H144.3 HELD.** The initial kernel gives the final completion in only 24.9% of runs (bar ≤ 70%). The flow moves the completion away from where its initial kernel points.
+
+### What this means
+
+- **The completion is not a fixed point of "ridge regression with its own feature kernel".** Even at the end, three in ten completions differ from that prediction. The pre-stated reading applies: the logistic readout on the learned features carries information the tangent-kernel linearisation loses. The readout is refit exactly, and the features are saturated tanh units whose σ′ is small exactly where they are confident.
+- **The kernel converges toward the completion, but not all the way.** Agreement rises from 25% to 70%, and most of the rise comes before step 100. The features do become more consistent with the outcome, but a kernel-level fixed-point theorem would be the wrong form.
+- **For a derivation:** the fixed-point condition must be stated at the level of the *features and the logistic readout*. A candidate: the completion is the max-margin (logistic) classifier on the features the flow converges to, and the features are stationary under the residual flow for that classifier. The kernel shortcut does not hold.
+- **Limits.** Ridge with ±1 targets is one choice of kernel predictor. A kernel *logistic* regression with the final kernel was not part of the pre-registration and could close part of the gap.
