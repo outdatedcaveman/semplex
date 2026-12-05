@@ -958,5 +958,15 @@
   "learned": "The subspace code replicates (R2 0.98 at width 32); the single-unit decline does not: single units stay weak (~0.31-0.34) at every width. D1's last used Gemini result is dealt with.",
   "moved": "D1: PARTIAL → CLOSED (P131, P132 replicated; P150 replicated in its subspace part, single-unit decline dropped (P274).)",
   "claims": "P274"
+ },
+ {
+  "spike": "149",
+  "date": "2026-12-05",
+  "commit": "(this commit)",
+  "question": "Where does the flow-to-kernel crossover sit under GD, and is there an uncovered middle?",
+  "overall": "HELD",
+  "learned": "Under GD the map is monotone with no gap, but the kernel wins early (alpha ~1.4, 77% movement): the flow is the account for strongly feature-learning nets. The per-net linearisation vs task-level flow comparison favours the kernel; a seed-matched flow is needed.",
+  "moved": "A3: PARTIAL → PARTIAL (Regime map monotone, no gap, early crossover under GD (P276).)",
+  "claims": "P276"
  }
 ]

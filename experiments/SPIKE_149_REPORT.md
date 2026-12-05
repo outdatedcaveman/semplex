@@ -44,4 +44,26 @@ python -m experiments.spike149 analyse
 
 ## Results
 
-(to be filled after the run)
+`experiments/results/spike149.json`; raw outputs in `spike149_raw/` (α = 3, 10, 30); α = 1 and 100 are Spike 145's. Every net fit in every arm.
+
+| α | movement ratio | flow | own linearisation | seed ceiling | lin − flow |
+|---|---|---|---|---|---|
+| 1 | 1.000 | **0.931** | 0.906 | 0.955 | −0.024 |
+| 3 | 0.446 | 0.889 | **0.941** | 0.928 | +0.052 |
+| 10 | 0.152 | 0.864 | **0.975** | 0.918 | +0.112 |
+| 30 | 0.051 | 0.860 | **0.991** | 0.917 | +0.131 |
+| 100 | 0.015 | 0.860 | **0.997** | 0.917 | +0.138 |
+
+Crossover: α\* ≈ 1.42, at a movement ratio of ≈ 0.77.
+
+### Verdicts
+
+- **H149.1 HELD.** Agreement with the linearisation rises at every step, and agreement with the flow never rises (largest reversals 0.000 and −0.007).
+- **H149.2 NEITHER.** The crossover sits at a movement ratio of 0.77: outside the predicted [0.05, 0.5], inside the non-broken range [0.02, 0.8].
+- **H149.3 HELD.** At every α one account reaches at least 97.4% of the ceiling (lowest at α = 1).
+
+### What this means
+
+- **Under plain GD the regime map is monotone and has no uncovered middle.** The crossover comes much earlier than predicted. At α = 3 the first layer still moves 45% as far as at α = 1, yet the net is already closer to its own linearisation than to the flow.
+- So, with GD, the flow is the account only for nets that learn features strongly, near α = 1. Strongly feature-learning nets (AdamW, P256–P261) are where the flow sits at the ceiling.
+- **Caveat on the comparison.** The two predictors are not symmetric. The linearised prediction is computed *per net*, from that net's own initialisation. The flow and the ceiling predict only the *task-level majority* of other seeds. This is why `lin / ceiling` exceeds 1 for α ≥ 3, and it favours the kernel side of the crossover. A seed-matched flow (started from each net's own initialisation) would be the fair comparison. It was not part of this pre-registration, and the same caveat applies to P269.

@@ -4065,6 +4065,45 @@
    "claims": [
     "P274"
    ]
+  },
+  {
+   "spike": "149",
+   "date": "2026-12-05",
+   "commit": "(this commit)",
+   "question": "Where does the flow-to-kernel crossover sit under GD, and is there an uncovered middle?",
+   "overall": "HELD",
+   "verdicts": [
+    {
+     "id": "H149.1",
+     "verdict": "HELD",
+     "measured": "monotone (max reversal 0.000/-0.007)",
+     "bar": "<= 0.005"
+    },
+    {
+     "id": "H149.2",
+     "verdict": "NEITHER",
+     "measured": "crossover movement ratio 0.77",
+     "bar": "[0.05, 0.5]"
+    },
+    {
+     "id": "H149.3",
+     "verdict": "HELD",
+     "measured": "min cover 0.974",
+     "bar": ">= 0.95"
+    }
+   ],
+   "learned": "Under GD the map is monotone with no gap, but the kernel wins early (alpha ~1.4, 77% movement): the flow is the account for strongly feature-learning nets. The per-net linearisation vs task-level flow comparison favours the kernel; a seed-matched flow is needed.",
+   "gaps_moved": [
+    {
+     "gap": "A3",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Regime map monotone, no gap, early crossover under GD (P276)."
+    }
+   ],
+   "claims": [
+    "P276"
+   ]
   }
  ]
 }
