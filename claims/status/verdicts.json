@@ -2374,5 +2374,29 @@
   "verdict": "HELD",
   "measured": "0.938 vs null 0.333 (+0.605)",
   "bar": ">= +0.20"
+ },
+ {
+  "key": "141:H141.1",
+  "spike": "141",
+  "id": "H141.1",
+  "verdict": "HELD",
+  "measured": "14/16 fit >= 0.99",
+  "bar": ">= 14/16"
+ },
+ {
+  "key": "141:H141.2",
+  "spike": "141",
+  "id": "H141.2",
+  "verdict": "HELD",
+  "measured": "error 25-30 = 0.004",
+  "bar": "<= 0.01"
+ },
+ {
+  "key": "141:H141.3",
+  "spike": "141",
+  "id": "H141.3",
+  "verdict": "NEITHER",
+  "measured": "transfer 0.960",
+  "bar": "held <= 0.90, broken >= 0.97"
  }
 ]

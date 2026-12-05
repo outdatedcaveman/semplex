@@ -43,4 +43,26 @@ python -m experiments.spike141 analyse
 
 ## Results
 
-(to be filled after the run)
+`experiments/results/spike141.json`; raw outputs in `spike141_raw/`. 16 automata. `tf4` and `hybrid` come from Spike 128's frozen raw files.
+
+| arm | automata fit ≥ 0.99 | mean fit | error, positions 25–30 | transfer into the GRU recipient |
+|---|---|---|---|---|
+| tf4 | 5 / 16 | 0.959 | 0.088 | 0.794 |
+| hybrid (GRU top) | 16 / 16 | 1.000 | 0.000 | 0.998 |
+| hybrid_rnn (tanh-RNN top) | **14 / 16** | 0.996 | **0.004** | **0.960** |
+
+Per automaton, hybrid_rnn transfer ranges from 0.914 to 1.000. The lowest values are 0.914, 0.915 and 0.935 (automata 8, 331, 335).
+
+**Note on the run.** The run was interrupted after 9 automata when the session's worker restarted, and was resumed with the same per-automaton seeds. The completed automata were skipped, not rerun. An analysis of the first 9 was written before completion and set aside, uncommitted; its verdicts are superseded by these.
+
+### Verdicts
+
+- **H141.1 HELD.** The ungated hybrid fits 14 of 16 automata (bar 14). The two misses are near: fit 0.982 and 0.967.
+- **H141.2 HELD.** Error at positions 25–30 is 0.004 (bar ≤ 0.01).
+- **H141.3 NEITHER.** Pooled transfer into the GRU recipient is 0.960, between the bars (held ≤ 0.90, broken ≥ 0.97).
+
+### What this means
+
+- **Any recurrence removes the transformer's depth limit.** An ungated tanh-RNN layer on top does almost what the GRU layer does for fit and late-position error. The limit of P245 is about having no recurrent state, not about gating.
+- **The end state is mostly, but not fully, the shared one.** The ungated hybrid's state transfers into a GRU at 0.96, well above tf4 (0.79) but below the GRU-topped hybrid (0.998). Gating sharpens the agreement with the shared belief state without being required for most of it. Read with P244 (the ungated RNN does not share the GRU's history trace), gating matters most for *how* the state is encoded, and only a little for *which* state is reached.
+- **Limits.** One recipe; a single recurrent layer; transfer measured only into GRU recipients.

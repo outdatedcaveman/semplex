@@ -3720,6 +3720,45 @@
    "claims": [
     "P265"
    ]
+  },
+  {
+   "spike": "141",
+   "date": "2026-12-05",
+   "commit": "(this commit)",
+   "question": "Is gating what carries the shared state? An ungated tanh-RNN layer on the transformer.",
+   "overall": "MIXED",
+   "verdicts": [
+    {
+     "id": "H141.1",
+     "verdict": "HELD",
+     "measured": "14/16 fit >= 0.99",
+     "bar": ">= 14/16"
+    },
+    {
+     "id": "H141.2",
+     "verdict": "HELD",
+     "measured": "error 25-30 = 0.004",
+     "bar": "<= 0.01"
+    },
+    {
+     "id": "H141.3",
+     "verdict": "NEITHER",
+     "measured": "transfer 0.960",
+     "bar": "held <= 0.90, broken >= 0.97"
+    }
+   ],
+   "learned": "Any recurrence removes the transformer's depth limit; the ungated end state is mostly the shared one (0.96 vs gated 0.998, tf4 0.79): gating sharpens, but is not needed for, landing in the shared belief state.",
+   "gaps_moved": [
+    {
+     "gap": "A12",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Depth limit is about recurrence, not gating (P266)."
+    }
+   ],
+   "claims": [
+    "P266"
+   ]
   }
  ]
 }

@@ -868,5 +868,15 @@
   "learned": "P132 replicates on old and new elements, far above a random-LTF null: under compression the hidden layer is built from minimal determining sets' units; with spare width a third fold.",
   "moved": "D1: OPEN → PARTIAL (Width compression replicated (P265); real-data circuits item remains.); A9: PARTIAL → PARTIAL (Width-dependent positive account (P265).)",
   "claims": "P265"
+ },
+ {
+  "spike": "141",
+  "date": "2026-12-05",
+  "commit": "(this commit)",
+  "question": "Is gating what carries the shared state? An ungated tanh-RNN layer on the transformer.",
+  "overall": "MIXED",
+  "learned": "Any recurrence removes the transformer's depth limit; the ungated end state is mostly the shared one (0.96 vs gated 0.998, tf4 0.79): gating sharpens, but is not needed for, landing in the shared belief state.",
+  "moved": "A12: PARTIAL → PARTIAL (Depth limit is about recurrence, not gating (P266).)",
+  "claims": "P266"
  }
 ]

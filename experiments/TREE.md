@@ -121,6 +121,7 @@ Run in parallel by Gemini from the Spike 10c state; renumbered at the merge (ori
 ├ 118 refinement across GRU / LSTM / tanh-RNN; transient?                 frozen: H118.1, H118.3 held; H118.2 neither (gated learners share; P244)
 ├ 119 transformer state loss: depth vs training length                    frozen: H119.1 held; H119.2-3 neither (depth limit, saturates; P245)
 ├ 128 transformer + one GRU layer: removes the depth limit? shared state?   frozen: H128.1-3 held (16/16 fit, 0 late error, transfer 0.998; P260)
+├ 141 hybrid with an ungated tanh-RNN layer                                frozen: H141.1-2 held; H141.3 neither (14/16, transfer 0.960; P266)
 ├ 122 dynamics of the Occam pull: unit locking vs function pull           frozen: H122.1 broken; H122.2-3 neither (function-first; P246)
 ├ 123 MECHANISM: early kernel adaptation (eNTK; first-layer freeze)       frozen: H123.1-2 held; H123.3-4 neither (P247)
 ├ 124 one giant step vs local Chow direction                               frozen: H124.2-3 held; H124.1 broken (iterated, not one-shot; P248)
