@@ -3519,6 +3519,45 @@
    "claims": [
     "P260"
    ]
+  },
+  {
+   "spike": "137",
+   "date": "2026-12-05",
+   "commit": "(this commit)",
+   "question": "Does the reduced mechanism hold for wide nets (width 32, 128)?",
+   "overall": "HELD",
+   "verdicts": [
+    {
+     "id": "H137.1",
+     "verdict": "HELD",
+     "measured": "width 32: 0.997 of ceiling",
+     "bar": ">= 0.98"
+    },
+    {
+     "id": "H137.2",
+     "verdict": "HELD",
+     "measured": "width 128: 0.995 of ceiling",
+     "bar": ">= 0.98"
+    },
+    {
+     "id": "H137.3",
+     "verdict": "HELD",
+     "measured": "model - circuit: +0.049, +0.052",
+     "bar": ">= +0.01 both"
+    }
+   ],
+   "learned": "The mechanism is not tied to near-minimal width: at 4x and 16x the width it predicts trained nets at the seed ceiling; wider nets agree more with each other and the model rises with them, while the kernel barely moves.",
+   "gaps_moved": [
+    {
+     "gap": "A3",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Mechanism holds at width 32 and 128 (P261); remaining: depth and a derivation."
+    }
+   ],
+   "claims": [
+    "P261"
+   ]
   }
  ]
 }

@@ -49,4 +49,25 @@ python -m experiments.spike137 analyse
 
 ## Results
 
-(to be filled after the run)
+`experiments/results/spike137.json`; raw outputs in `spike137_raw/`. 300 tasks per width. Every net and every model seed fit (fit rate 1.0 at both widths).
+
+| width | model | seed ceiling | model / ceiling | circuit majority | kernel |
+|---|---|---|---|---|---|
+| 8 (Spike 133, for reference) | 0.943 | 0.942 | 1.000 | 0.903 | 0.799 |
+| 32 | 0.959 | 0.962 | **0.997** | 0.910 | 0.804 |
+| 128 | 0.963 | 0.967 | **0.995** | 0.911 | 0.808 |
+
+### Verdicts
+
+- **H137.1 HELD.** At width 32 the reduced model reaches 99.7% of the seed ceiling (bar 98%).
+- **H137.2 HELD.** At width 128 it reaches 99.5% (bar 98%).
+- **H137.3 HELD.** It stays ahead of the circuit majority by +0.049 (width 32) and +0.052 (width 128), against a bar of +0.01 at both.
+
+### What this means
+
+- The account is not tied to near-minimal width. With 4× and 16× more units than the width-8 tests, and 10–60× more than the minimum circuit, the unchanged flow still predicts trained nets at the seed ceiling.
+- Wider nets agree with each other more (the ceiling rises from 0.942 to 0.967), and the model rises with them. The kernel rises only slightly (0.799 → 0.808), so width does not move these nets toward the kernel in this recipe.
+- A3's remaining work is depth and a derivation.
+- **Limits.**
+  - Standard parameterisation with out-scale 0.5 and AdamW; no μP or lazy-scaled readout, which is where a kernel regime would be expected.
+  - n = 6, two layers, tanh.
