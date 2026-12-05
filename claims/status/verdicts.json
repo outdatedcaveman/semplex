@@ -2542,5 +2542,21 @@
   "verdict": "NO VERDICT",
   "measured": "4 trapped tasks (guard 10)",
   "bar": "ratio >= 3"
+ },
+ {
+  "key": "151:H151.1",
+  "spike": "151",
+  "id": "H151.1",
+  "verdict": "BROKEN",
+  "measured": "disputed bits linear 0.367",
+  "bar": ">= 0.70"
+ },
+ {
+  "key": "151:H151.2",
+  "spike": "151",
+  "id": "H151.2",
+  "verdict": "HELD",
+  "measured": "miss rate conflict 0.873 vs 0.085 (ratio 10.3)",
+  "bar": ">= 2x"
  }
 ]

@@ -938,5 +938,15 @@
   "learned": "The flow does not descend circuit cost: misses sit one bit from a cheaper completion, on the side that contradicts the seen neighbours (exploratory 96%). Cost-landscape theorem forms are refuted at n = 4; the mechanism's selection correlates with cost but is not cost descent.",
   "moved": "A3: PARTIAL → PARTIAL (Third theorem form refuted (P272); misses look like over-linear extrapolation.)",
   "claims": "P272"
+ },
+ {
+  "spike": "151",
+  "date": "2026-12-05",
+  "commit": "(this commit)",
+  "question": "Are the misses over-linear: do they follow a linear fit of the seen cells?",
+  "overall": "MIXED",
+  "learned": "A conflict between the seen cells' linear trend and every minimum-cost completion predicts where the flow misses (10x), but the miss is not the linear answer; the flow is more linear than the minimum circuit overall.",
+  "moved": "A3: PARTIAL → PARTIAL (Linear-circuit conflict predicts the misses (P273).)",
+  "claims": "P273"
  }
 ]

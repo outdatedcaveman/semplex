@@ -3993,6 +3993,39 @@
    "claims": [
     "P272"
    ]
+  },
+  {
+   "spike": "151",
+   "date": "2026-12-05",
+   "commit": "(this commit)",
+   "question": "Are the misses over-linear: do they follow a linear fit of the seen cells?",
+   "overall": "MIXED",
+   "verdicts": [
+    {
+     "id": "H151.1",
+     "verdict": "BROKEN",
+     "measured": "disputed bits linear 0.367",
+     "bar": ">= 0.70"
+    },
+    {
+     "id": "H151.2",
+     "verdict": "HELD",
+     "measured": "miss rate conflict 0.873 vs 0.085 (ratio 10.3)",
+     "bar": ">= 2x"
+    }
+   ],
+   "learned": "A conflict between the seen cells' linear trend and every minimum-cost completion predicts where the flow misses (10x), but the miss is not the linear answer; the flow is more linear than the minimum circuit overall.",
+   "gaps_moved": [
+    {
+     "gap": "A3",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Linear-circuit conflict predicts the misses (P273)."
+    }
+   ],
+   "claims": [
+    "P273"
+   ]
   }
  ]
 }
