@@ -2,6 +2,41 @@
 
 Updated at the end of each work session. The newest entry is first. Numbers are on the status board (`STATUS.md`).
 
+## 2026-12-05, after Spikes 136–137 and 128, and the 8-link literature batch
+
+**Goal scores:** see `STATUS.md` (no gap changed state; A3 and A12 gained evidence).
+
+**What changed.**
+- **The mechanism passed both of the tests that could have shown it to be generic or a width-8 artefact.**
+  - *Activation-specific (Spike 136, P259).* Run with ReLU's hard σ′ window, the flow predicts ReLU nets at their seed ceiling; run with tanh, it predicts tanh nets at theirs. Swapping costs 2–3 points. On the cells where tanh and ReLU nets disagree, each model sides with its own activation (59% vs 5%). So the flow is not "any smoother that fits the data": σ′ is where the activation's inductive bias enters. This is the mechanism-level reading of Teney et al. (2611.03756).
+  - *Width (Spike 137, P261).* At width 32 and 128, 10–60× the minimum circuit's size, the unchanged flow sits at 99.7% and 99.5% of the ceiling. Wider nets agree with each other more, and the model rises with them; the kernel does not.
+- **Automata (Spike 128, P260).** One GRU layer on top of the failing depth-4 transformer fits all 16 automata, removes the late-position error, and lands in the shared GRU belief state (transfer 0.998). Transformer failure is a depth limit on maintaining the state, not on finding it.
+- **Literature.** Of the 8 links, three bear on semplex:
+  - Teney et al.: the activation as inductive bias, now tested in Spike 136.
+  - H-JEPA: collapse of slow features, relevant to the state hierarchy (A12).
+  - UFO: representation-compressibility regularisation, a candidate push toward minimum circuits.
+  Three bear on Synesism rather than semplex: the HOD-dichotomy paper, Blass 1983 on cohomology and choice, and the Hodge Lean formalisation. They are flagged in the mind (memory 15723). The X post could not be retrieved.
+
+**Where the theory stands.**
+- **Prediction:** strong; now across n = 6 and 8, widths 8–128, tanh and ReLU, and real data.
+- **Universality:** strong.
+- **Explanation:** a mechanism that is empirically exact for two-layer nets in every regime tested so far, and that tracks architecture (the activation) the way nets do. What it lacks is the step from "simulates nets" to "explains why minimum-like circuits win": a derivation.
+  - Earlier results constrain the form a derivation can take. Units do not collapse onto circuit hyperplanes (P246, Spike 47). So the theorem must be stated at the function level: which completion the flow's fixed points select. A unit-level theorem would be false.
+
+**What is weak.**
+- **No theorem.**
+- **Depth.** Two layers only. A third layer forces a choice of what "residual" means for an inner layer, and the reduced flow then edges toward gradient descent itself. The test has to be designed so it can still fail.
+- **No lazy-regime control.** All nets use standard parameterisation. A lazy-scaled readout, where the kernel should win, would locate the boundary of the account.
+- **Basin concentration.** Spikes 122–137 are all on A3, apart from 126 and 128 on A12. That was deliberate: Bruno asked to focus on the mechanism. Still, rule 6 calls for a switch soon.
+- **Certification debt** (D1, C1) is untouched.
+
+**New directions, ranked.**
+1. **Function-level derivation.** In the exact-readout limit, write the flow as an ODE on the predicted function over unseen cells. Find its fixed points for two-unit threshold targets at small n, numerically and exhaustively, and see whether they coincide with the graded circuit consensus or with the flow's own completions.
+2. **Lazy boundary.** Run the same nets with a 1/m-scaled readout (lazy) against standard parameterisation, and ask whether the reduced model stops predicting exactly where the kernel takes over.
+3. **Depth 3**, with a falsifiable layer-wise flow: inner layers move by the local correlation with the *backpropagated* residual, without Adam and with an exact readout.
+4. **Basin switch:** D1 replications or the C1 Lean bridge, or the UFO-style compressibility penalty as an intervention on A9.
+5. **Automata:** ablate attention in the hybrid; derive gated sharing from Jacobians (P250).
+
 ## 2026-12-04 (night), after Spikes 123–134: the mechanism
 
 **Goal scores:** see `STATUS.md`. A3 (mechanism) has moved from open to partial; the closing criterion asks for a derivation.
