@@ -48,4 +48,26 @@ python -m experiments.spike142 analyse
 
 ## Results
 
-(to be filled after the run)
+`experiments/results/spike142.json`; raw outputs in `spike142_raw/`. 2 arms × 10 elements × 8 widths × 50 seeds.
+
+| arm | regime | active units | clean + coarsening | clean | folded | random-LTF null (clean + coarsening) | fit |
+|---|---|---|---|---|---|---|---|
+| A (Spike 37's elements) | H ≤ w* | 2,400 | **0.937** | 0.844 | 0.063 | 0.353 | 0.165 |
+| A | H > w* | 23,498 | 0.685 | 0.615 | 0.315 | 0.328 | 0.943 |
+| B (new elements) | H ≤ w* | 2,400 | **0.940** | 0.875 | 0.060 | 0.314 | 0.125 |
+| B | H > w* | 23,544 | 0.718 | 0.644 | 0.282 | 0.296 | 0.906 |
+
+### Verdicts
+
+- **H142.1 HELD.** Under compression (H ≤ w*), 93.7% (A) and 94.0% (B) of active units are clean members or exact coarsenings of a minimal determining set (bar 80% in both). This is higher than Spike 37's 85.8–88.6%.
+- **H142.2 HELD.** Folded units rise from 6.3% to 31.5% (A) and from 6.0% to 28.2% (B) once width exceeds w* (bar +0.10 in both).
+- **H142.3 HELD.** Pooled, trained units are clean or coarsened 0.605 above a random threshold unit (0.938 vs 0.333; bar +0.20).
+
+### What this means
+
+- **P132 replicates under pre-registration**, on its original elements and on new ones, with 2.5× the seeds. It is far above chance: a random linear threshold unit is clean or coarsened about a third of the time, trained units under compression 94% of the time.
+- So when width is scarce, the hidden layer *is* built from the minimal determining sets' units, or their coarsenings. With spare width, a third of the units fold.
+  - This fits A9's picture. The positive account of what the hidden layer represents is width-dependent: minimum-circuit units when width is scarce, a mixture when it is not. It also fits Spike 47 (no collapse at width 8): width 8 is far above w* here.
+- **Limits.**
+  - Under compression most nets do not fit (fit 12–17%). The unit classification counts all nets, as in Spike 37.
+  - n = 4, full truth tables, plain backprop at lr 0.05.

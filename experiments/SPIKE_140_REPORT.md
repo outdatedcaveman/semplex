@@ -57,4 +57,26 @@ python -m experiments.spike140 analyse
 
 ## Results
 
-(to be filled after the run)
+`experiments/results/spike140.json`; raw outputs in `spike140_raw/`. 300 tasks; nets fit 1.0, full flow 1.0, top-only flow 0.993.
+
+| predictor | agreement with depth-3 nets |
+|---|---|
+| seed ceiling | 0.945 |
+| layer-wise flow (full) | **0.936** (0.991 of ceiling) |
+| circuit majority | 0.899 |
+| top-only flow (inner layer frozen) | 0.849 |
+| kernel (two-layer NTK) | 0.816 |
+
+### Verdicts
+
+- **H140.1 HELD.** The layer-wise flow predicts depth-3 nets at 99.1% of the seed ceiling (bar 98%).
+- **H140.2 HELD.** Freezing the inner layer costs 0.087 (bar +0.02). The inner layer's own flow matters.
+- **H140.3 HELD.** The flow beats the circuit majority by +0.037 (bar +0.01).
+
+### What this means
+
+- **The mechanism is layer-wise.** Each layer moves by the σ′-weighted correlation with the residual it receives: directly for the top layer, backpropagated for the inner one. Run that way, the flow accounts for three-layer nets as it does for two-layer nets. The two-layer account composes.
+- **The inner layer is not a random feature map.** With it frozen, the prediction falls below the circuit majority (0.849).
+- **Limits.**
+  - With per-unit normalisation and an exact readout, the layer-wise flow is close to normalised gradient descent. What it removes is Adam, weight decay and the co-trained readout. So this shows that those three are not needed for the selection; it does not isolate a new principle beyond "local residual correlation, layer by layer".
+  - Two-unit threshold targets, which two layers already represent. Targets that need depth (gap A7) remain untested.

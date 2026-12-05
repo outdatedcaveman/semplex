@@ -46,4 +46,23 @@ python -m experiments.spike138 analyse
 
 ## Results
 
-(to be filled after the run)
+`experiments/results/spike138.json`; raw outputs in `spike138_raw/`. 300 tasks, 10 seeds per arm; every net fit (fit rate 1.0 in both arms).
+
+| α | first-layer movement (median) | reduced model | own eNTK | seed ceiling | model / ceiling |
+|---|---|---|---|---|---|
+| 1 | 1.455 | **0.947** | 0.758 | 0.959 | **0.987** |
+| 30 | 0.108 | 0.844 | 0.823 | 0.906 | **0.931** |
+
+### Verdicts
+
+- **H138.1 HELD** (manipulation check). First-layer movement at α = 30 is 0.074 of that at α = 1 (bar ≤ 0.2).
+- **H138.2 HELD.** The reduced model reaches 98.7% of the ceiling at α = 1, and only 93.1% at α = 30 (bars ≥ 0.98 and ≤ 0.95).
+- **H138.3 BROKEN.** In the lazy arm each net's own initial tangent kernel predicts it *worse* than the reduced model does (0.823 vs 0.844, bar +0.02 for the kernel).
+
+### What this means
+
+- **The account has a located boundary, and it can fail.** When features are held near initialisation, the flow's accuracy falls from the ceiling to 93% of it. So the flow's success elsewhere is evidence about feature learning, not a property of any learner that fits these cells.
+- **The lazy regime is not the kernel account here either.** The tangent-kernel ridge predictor improves sharply in the lazy arm (0.758 → 0.823), but it stays below the flow and well below the ceiling. Lazy nets also agree with each other less (ceiling 0.959 → 0.906).
+  - Two reasons are likely, and this spike does not separate them. First, Adam is not kernel gradient flow: its per-parameter normalisation changes the effective kernel. Second, a 10% first-layer movement still leaves some feature learning at α = 30.
+  - The prediction "past the boundary the tangent kernel takes over" is refuted as stated, for this recipe.
+- **Limits.** One lazy scale (α = 30), width 32, Adam. A plain gradient-descent lazy arm and larger α would be needed to reach the strict kernel limit.

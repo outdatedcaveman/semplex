@@ -2302,5 +2302,77 @@
   "verdict": "HELD",
   "measured": "stable 0.971",
   "bar": ">= 0.95"
+ },
+ {
+  "key": "138:H138.1",
+  "spike": "138",
+  "id": "H138.1",
+  "verdict": "HELD",
+  "measured": "movement ratio 0.074",
+  "bar": "<= 0.2"
+ },
+ {
+  "key": "138:H138.2",
+  "spike": "138",
+  "id": "H138.2",
+  "verdict": "HELD",
+  "measured": "model/ceiling 0.987 (a=1), 0.931 (a=30)",
+  "bar": ">= 0.98 and <= 0.95"
+ },
+ {
+  "key": "138:H138.3",
+  "spike": "138",
+  "id": "H138.3",
+  "verdict": "BROKEN",
+  "measured": "eNTK - model at a=30 = -0.020",
+  "bar": ">= +0.02"
+ },
+ {
+  "key": "140:H140.1",
+  "spike": "140",
+  "id": "H140.1",
+  "verdict": "HELD",
+  "measured": "0.991 of ceiling",
+  "bar": ">= 0.98"
+ },
+ {
+  "key": "140:H140.2",
+  "spike": "140",
+  "id": "H140.2",
+  "verdict": "HELD",
+  "measured": "full - top-only = +0.087",
+  "bar": ">= +0.02"
+ },
+ {
+  "key": "140:H140.3",
+  "spike": "140",
+  "id": "H140.3",
+  "verdict": "HELD",
+  "measured": "full - circuit = +0.037",
+  "bar": ">= +0.01"
+ },
+ {
+  "key": "142:H142.1",
+  "spike": "142",
+  "id": "H142.1",
+  "verdict": "HELD",
+  "measured": "clean+coarsening 0.937 (A), 0.940 (B)",
+  "bar": ">= 0.80 both"
+ },
+ {
+  "key": "142:H142.2",
+  "spike": "142",
+  "id": "H142.2",
+  "verdict": "HELD",
+  "measured": "folded rise +0.25 (A), +0.22 (B)",
+  "bar": ">= +0.10 both"
+ },
+ {
+  "key": "142:H142.3",
+  "spike": "142",
+  "id": "H142.3",
+  "verdict": "HELD",
+  "measured": "0.938 vs null 0.333 (+0.605)",
+  "bar": ">= +0.20"
  }
 ]

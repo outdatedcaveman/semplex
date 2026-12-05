@@ -838,5 +838,35 @@
   "learned": "With exact costs at n = 4, the flow's end states are minimum-cost completions at the nets' rate (0.87 vs 0.88, chance 0.54), and they are near-fixed points of the function-level flow: the mechanism-to-law link, verified exhaustively rather than derived.",
   "moved": "A3: PARTIAL → PARTIAL (Flow selects minimum-cost completions at the nets' rate, exhaustively at n = 4 (P262).)",
   "claims": "P262"
+ },
+ {
+  "spike": "138",
+  "date": "2026-12-05",
+  "commit": "(this commit)",
+  "question": "Does the reduced mechanism stop where training turns lazy, and does the tangent kernel take over?",
+  "overall": "MIXED",
+  "learned": "The flow has a located boundary: in a lazy arm it falls to 93% of the ceiling, so its success is evidence about feature learning. But the nets' own initial tangent kernel is not the account in the lazy arm either (Adam, residual feature movement).",
+  "moved": "A3: PARTIAL → PARTIAL (Boundary located; kernel-takeover refuted for Adam (P263).)",
+  "claims": "P263"
+ },
+ {
+  "spike": "140",
+  "date": "2026-12-05",
+  "commit": "(this commit)",
+  "question": "Does the mechanism extend to depth 3 as a layer-wise flow?",
+  "overall": "HELD",
+  "learned": "The mechanism composes layer-wise: each layer follows the local correlation with the residual it receives; the inner layer's flow matters (+0.087).",
+  "moved": "A3: PARTIAL → PARTIAL (Mechanism extends to depth 3 (P264).)",
+  "claims": "P264"
+ },
+ {
+  "spike": "142",
+  "date": "2026-12-05",
+  "commit": "(this commit)",
+  "question": "Does Gemini's width-compression result (P132) replicate under pre-registration, above chance?",
+  "overall": "HELD",
+  "learned": "P132 replicates on old and new elements, far above a random-LTF null: under compression the hidden layer is built from minimal determining sets' units; with spare width a third fold.",
+  "moved": "D1: OPEN → PARTIAL (Width compression replicated (P265); real-data circuits item remains.); A9: PARTIAL → PARTIAL (Width-dependent positive account (P265).)",
+  "claims": "P265"
  }
 ]
