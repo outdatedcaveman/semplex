@@ -2,6 +2,38 @@
 
 Updated at the end of each work session. The newest entry is first. Numbers are on the status board (`STATUS.md`).
 
+## 2026-12-05 (later), after Spikes 138–142
+
+**Goal scores:** see `STATUS.md`. D1 moved OPEN → PARTIAL. A3, A9 and A12 gained evidence without changing state.
+
+**What changed.**
+- **From mechanism toward law (Spike 139, P262).** At n = 4, where every completion's circuit cost is known exactly, the flow picks a minimum-cost completion 87% of the time. Nets do so 88% of the time and a random consistent completion 54%. The choice is a near-fixed point: 97% of runs keep it when the flow runs ten times longer. This is the first link between the mechanism and the Occam law that does not depend on sampling circuits. It is an exhaustive verification at small n, not a proof.
+- **The account can fail, and where (Spike 138, P263).** When training is made lazy, the flow drops to 93% of the seed ceiling. That is the first pre-registered failure of the reduced model, and it is the failure the feature-learning reading predicts. But the other half of the prediction broke: the nets' own initial tangent kernel does not take over. It predicts lazy Adam nets *worse* than the flow does.
+- **Depth (Spike 140, P264).** The mechanism composes layer-wise. At depth 3, each unit moving by its correlation with the residual it receives (backpropagated for inner units) reaches 99% of the ceiling, and the inner layer's flow matters (+9 points).
+- **Representation, replicated (Spike 142, P265).** This was the basin switch. Gemini's width-compression result replicates under pre-registration, with a chance level: 94% of compressed units are minimal-determining-set units or coarsenings of them, against 33% for random threshold units. With spare width a third fold.
+- **Automata (Spike 141, P266).** Any recurrence removes the transformer's depth limit. Gating only sharpens agreement with the shared state (0.96 → 0.998).
+
+**Where the theory stands.**
+- **Prediction and universality:** strong.
+- **Explanation:** a layer-wise mechanism with a located boundary. It selects minimum-cost completions at the nets' rate exhaustively at n = 4. The chain "local residual-correlation flow → stable completions → minimum circuit cost" is now verified link by link at small n.
+  - The missing piece is a proof of the middle-to-last step, and an account of the 12% where flow and nets both miss the minimum.
+  - The lazy regime remains unexplained for Adam.
+- **Representation (A9):** the hidden layer's content depends on width. Under compression it is the minimal circuit's units; with spare width it is a mixture. The function-level flow is what stays constant across both.
+
+**What is weak.**
+- No proof yet.
+- The layer-wise flow at depth 3 is close to normalised gradient descent, so it shows what is *not* needed (Adam, weight decay, a co-trained readout) more than it isolates a new principle.
+- H138.3 broke: the lazy side has no account.
+- Only two-unit threshold targets at depth 3.
+- C1 (Lean bridge) is untouched; D1 still has the real-data-circuit item.
+
+**New directions, ranked.**
+1. **The 12% misses.** At n = 4, characterise the tasks where the flow (and the nets) pick a non-minimal completion. If the misses have a structural signature (e.g. ties in a local correlation score), that signature is the condition a theorem needs.
+2. **Proof attempt.** In the exact-readout limit, write the condition for a completion to be a stable fixed point of the function-level flow. Check it against all 200 tasks of Spike 139.
+3. **Lazy side.** Add a plain-GD lazy arm and larger α, to separate "Adam is not kernel flow" from "residual feature learning".
+4. **Depth-requiring targets (A7):** parity-like functions at depth 3.
+5. **D1:** replicate the real-data circuit results; **C1:** the Lean bridge.
+
 ## 2026-12-05, after Spikes 136–137 and 128, and the 8-link literature batch
 
 **Goal scores:** see `STATUS.md` (no gap changed state; A3 and A12 gained evidence).
