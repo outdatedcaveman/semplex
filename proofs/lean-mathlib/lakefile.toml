@@ -1,6 +1,6 @@
 name = "CerpMathlib"
 version = "0.1.0"
-defaultTargets = ["CerpMathlib", "MasterPrinciple", "MasterPrincipleMech", "MasterPrincipleWindow", "MasterPrincipleHankel", "MasterPrincipleVariational", "MasterPrincipleGauge", "MasterPrincipleFreeEnergy", "MasterPrincipleBouquet", "MasterPrincipleGHSRT", "MasterPrincipleLieLyapunov", "MasterPrincipleClosure", "MasterPrincipleA5ERMoE", "MasterPrincipleFinalClosure", "MasterPrincipleSemigroup", "MasterPrincipleGrandClosure", "ContinuumKernelCovariance", "QuantitativeGaugeStability", "MasterPrincipleUniversalClosure", "MeasurableDobrushinContraction"]
+defaultTargets = ["CerpMathlib", "AdamWBridge", "MasterPrinciple", "MasterPrincipleMech", "MasterPrincipleWindow", "MasterPrincipleHankel", "MasterPrincipleVariational", "MasterPrincipleGauge", "MasterPrincipleFreeEnergy", "MasterPrincipleBouquet", "MasterPrincipleGHSRT", "MasterPrincipleLieLyapunov", "MasterPrincipleClosure", "MasterPrincipleA5ERMoE", "MasterPrincipleFinalClosure", "MasterPrincipleSemigroup", "MasterPrincipleGrandClosure", "ContinuumKernelCovariance", "QuantitativeGaugeStability", "MasterPrincipleUniversalClosure", "MeasurableDobrushinContraction"]
 
 [[require]]
 name = "mathlib"
@@ -78,3 +78,9 @@ name = "MeasurableDobrushinContraction"
 
 [[lean_lib]]
 name = "AuditMeasurableDobrushinContraction"
+
+[[lean_lib]]
+name = "AdamWBridge"
+
+[[lean_lib]]
+name = "AuditAdamWBridge"

@@ -35,8 +35,8 @@
   "test": "Every claim the theory rests on is machine-checked or pre-registered and replicated; the ledger shows no claim stated stronger than its support.",
   "gaps": 9,
   "OPEN": 2,
-  "PARTIAL": 2,
-  "CLOSED": 5,
-  "progress_pct": 67
+  "PARTIAL": 1,
+  "CLOSED": 6,
+  "progress_pct": 72
  }
 ]

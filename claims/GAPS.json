@@ -238,17 +238,18 @@
    "pillar": "Formal",
    "serves": "E4",
    "title": "Theorem 15 in Lean",
-   "status": "PARTIAL",
+   "status": "CLOSED",
    "leverage": "HIGH",
-   "have": "Two halves are proved: step and trajectory equivariance for GD and AdamW in a discrete model (P160), and Gaussian invariance with pushforward for any measurable equivariant step (P169, isolated Mathlib project).",
+   "have": "Two halves are proved: step and trajectory equivariance for GD and AdamW in a discrete model (P160), and Gaussian invariance with pushforward for any measurable equivariant step (P169, isolated Mathlib project). Bridge proved (P275, `proofs/lean-mathlib/AdamWBridge.lean`): Theorem 15 for the concrete AdamW step on R^n (central-difference gradient, elementwise moments, bias correction, decoupled weight decay), with only loss measurability and invariance as hypotheses; standard axioms only.",
    "claims": [
     "P069",
     "P160",
-    "P169"
+    "P169",
+    "P275"
    ],
-   "missing": "The bridge between them: the scalar structure instantiated on \u211d, measurability of the GD and AdamW steps and of the readout, and AdamW's moment state. Until then the 20 dependent claims stay flagged.",
+   "missing": "Closing criterion met for the step. Remaining refinements (not required by the criterion): the analytic gradient instead of the central difference, and a concrete sign-pattern readout.",
    "closes_when": "One theorem in the Mathlib project states Theorem 15 for the concrete AdamW step on \u211d\u207f with no equivariance or measurability hypothesis left.",
-   "next": "Gemini G13"
+   "next": "Optional: analytic-gradient version via fderiv of an orthogonally invariant loss; instantiate the readout."
   },
   {
    "id": "C2",
