@@ -142,5 +142,8 @@ Run in parallel by Gemini from the Spike 10c state; renumbered at the merge (ori
 ├ 140 layer-wise flow at depth 3                                           frozen: H140.1-3 held (0.991 of ceiling; inner layer +0.087; P264)
 ├ 142 [basin switch, D1] H-D width-compression replication with null       frozen: H142.1-3 held (0.94 vs null 0.33; P265)
 ├ 143 the n = 4 misses: kernel residue?                                    frozen: H143.1, H143.3 held; H143.2 broken (kernel flags, does not pick; P267)
-└ 144 is the completion a fixed point of its own feature kernel?          frozen: H144.1 broken; H144.2 neither; H144.3 held (0.70; P268)
+├ 144 is the completion a fixed point of its own feature kernel?          frozen: H144.1 broken; H144.2 neither; H144.3 held (0.70; P268)
+├ 145 lazy limit with plain GD: does the kernel take over?                 frozen: H145.1-3 held (nets = linearisation 0.997; P269)
+├ 146 parity at depth 3                                                    frozen: H146.1 held; H146.3 broken; H146.2 no verdict (P270)
+└ 147 [D1] isomer volume law (P131) replication with null                  frozen: H147.1-3 held (r 0.72 vs p95 0.57; P271)
 ```

@@ -51,4 +51,25 @@ python -m experiments.spike146 analyse
 
 ## Results
 
-(to be filled after the run)
+`experiments/results/spike146.json`; raw outputs in `spike146_raw/`. 102 tasks; depth-3 nets fit 1.000, depth-2 nets 0.986, both flows 1.000. The workers were restarted after the run had finished and been written.
+
+| | all | k = 3 | k = 4 | k = 5 |
+|---|---|---|---|---|
+| depth-3 nets vs depth-3 flow | **0.940** | 1.000 | 0.918 | 0.902 |
+| depth-3 nets vs two-layer flow | 0.934 | 1.000 | 0.903 | 0.900 |
+| depth-3 seed ceiling | 0.949 | 1.000 | 0.941 | 0.905 |
+
+- `cross` (depth-2 vs depth-3 net majorities): **0.977**.
+- Depth-3 flow over the ceiling: 0.991.
+
+### Verdicts
+
+- **H146.1 HELD.** The layer-wise flow predicts depth-3 nets on parity targets at 99.1% of the seed ceiling (bar 98%).
+- **H146.2 NO VERDICT.** The guard applies: the depth-2 and depth-3 net majorities agree on 97.7% of held-out inputs (≥ 97%), so there is no depth difference to explain. For the record, the depth-3 flow predicts depth-3 nets 0.006 better than the two-layer flow.
+- **H146.3 BROKEN.** Depth-2 and depth-3 nets complete these parity tasks almost identically (0.977, broken ≥ 0.97).
+
+### What this means
+
+- **On these parity targets depth does not change what nets do.** That extends P153 (no added Occam pull from depth) from two-unit threshold targets to 3- to 5-bit parities with 48 of 64 inputs seen. The layer-wise mechanism still accounts for depth-3 nets at the ceiling, but there is no depth effect for it to explain.
+- With k = 3 every predictor and every net agree perfectly, so the completion is forced. The informative cases are k = 4 and 5.
+- **Limits.** "Needs depth" was operationalised as parity. With 48 of 64 inputs seen the completions may be too constrained for depth to matter. Targets where depth-2 and depth-3 minimum circuits genuinely differ in cost would need a depth-3 circuit compiler (gap A7 stays open).

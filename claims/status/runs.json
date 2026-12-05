@@ -898,5 +898,35 @@
   "learned": "A kernel-level fixed-point theorem is the wrong form: only 70% of completions equal their own final tangent-kernel ridge prediction. The condition must be stated for features plus logistic readout.",
   "moved": "A3: PARTIAL → PARTIAL (Kernel-level fixed-point form refuted (P268); derivation must use features + logistic readout.)",
   "claims": "P268"
+ },
+ {
+  "spike": "145",
+  "date": "2026-12-05",
+  "commit": "(this commit)",
+  "question": "With plain GD in the lazy limit, does the tangent kernel take over?",
+  "overall": "HELD",
+  "learned": "The boundary is a genuine regime change: lazy GD nets are their linearisation (99.7%), feature-learning nets are the flow. Spike 138's kernel failure was an Adam effect.",
+  "moved": "A3: PARTIAL → PARTIAL (Both sides of the boundary accounted for (P269).)",
+  "claims": "P269"
+ },
+ {
+  "spike": "146",
+  "date": "2026-12-05",
+  "commit": "(this commit)",
+  "question": "On parity targets, does the layer-wise flow account for depth-3 nets, and does depth matter?",
+  "overall": "MIXED",
+  "learned": "On these parity tasks depth does not change completions (0.977), extending P153; the layer-wise flow still accounts for depth-3 nets at the ceiling.",
+  "moved": "A7: PARTIAL → PARTIAL (No depth effect on parity with 75% seen (P270); needs targets whose depth-2/3 minimum circuits differ.)",
+  "claims": "P270"
+ },
+ {
+  "spike": "147",
+  "date": "2026-12-05",
+  "commit": "(this commit)",
+  "question": "Does Gemini's volume law for isomers (P131) replicate under pre-registration, above a permutation null?",
+  "overall": "HELD",
+  "learned": "P131 replicates with 5x seeds: isomer choice follows weight-grid volume at n = 3 (p = 0.0045), on a small base.",
+  "moved": "D1: PARTIAL → PARTIAL (P131 replicated (P271); P150 remains.)",
+  "claims": "P271"
  }
 ]

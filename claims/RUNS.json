@@ -3837,6 +3837,123 @@
    "claims": [
     "P268"
    ]
+  },
+  {
+   "spike": "145",
+   "date": "2026-12-05",
+   "commit": "(this commit)",
+   "question": "With plain GD in the lazy limit, does the tangent kernel take over?",
+   "overall": "HELD",
+   "verdicts": [
+    {
+     "id": "H145.1",
+     "verdict": "HELD",
+     "measured": "movement ratio 0.015",
+     "bar": "<= 0.05"
+    },
+    {
+     "id": "H145.2",
+     "verdict": "HELD",
+     "measured": "agree_lin 0.997",
+     "bar": ">= 0.98"
+    },
+    {
+     "id": "H145.3",
+     "verdict": "HELD",
+     "measured": "lin - flow = +0.138",
+     "bar": ">= +0.02"
+    }
+   ],
+   "learned": "The boundary is a genuine regime change: lazy GD nets are their linearisation (99.7%), feature-learning nets are the flow. Spike 138's kernel failure was an Adam effect.",
+   "gaps_moved": [
+    {
+     "gap": "A3",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Both sides of the boundary accounted for (P269)."
+    }
+   ],
+   "claims": [
+    "P269"
+   ]
+  },
+  {
+   "spike": "146",
+   "date": "2026-12-05",
+   "commit": "(this commit)",
+   "question": "On parity targets, does the layer-wise flow account for depth-3 nets, and does depth matter?",
+   "overall": "MIXED",
+   "verdicts": [
+    {
+     "id": "H146.1",
+     "verdict": "HELD",
+     "measured": "0.991 of ceiling",
+     "bar": ">= 0.98"
+    },
+    {
+     "id": "H146.2",
+     "verdict": "NO VERDICT",
+     "measured": "guard: cross 0.977 >= 0.97 (flow3 - flow2 = +0.006)",
+     "bar": ">= +0.02"
+    },
+    {
+     "id": "H146.3",
+     "verdict": "BROKEN",
+     "measured": "cross 0.977",
+     "bar": "<= 0.90"
+    }
+   ],
+   "learned": "On these parity tasks depth does not change completions (0.977), extending P153; the layer-wise flow still accounts for depth-3 nets at the ceiling.",
+   "gaps_moved": [
+    {
+     "gap": "A7",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "No depth effect on parity with 75% seen (P270); needs targets whose depth-2/3 minimum circuits differ."
+    }
+   ],
+   "claims": [
+    "P270"
+   ]
+  },
+  {
+   "spike": "147",
+   "date": "2026-12-05",
+   "commit": "(this commit)",
+   "question": "Does Gemini's volume law for isomers (P131) replicate under pre-registration, above a permutation null?",
+   "overall": "HELD",
+   "verdicts": [
+    {
+     "id": "H147.1",
+     "verdict": "HELD",
+     "measured": "r 0.719",
+     "bar": ">= 0.50"
+    },
+    {
+     "id": "H147.2",
+     "verdict": "HELD",
+     "measured": "r > p95 0.568; r - median = 0.597",
+     "bar": "> p95 and >= +0.30"
+    },
+    {
+     "id": "H147.3",
+     "verdict": "HELD",
+     "measured": "top match 3/5",
+     "bar": ">= 60%"
+    }
+   ],
+   "learned": "P131 replicates with 5x seeds: isomer choice follows weight-grid volume at n = 3 (p = 0.0045), on a small base.",
+   "gaps_moved": [
+    {
+     "gap": "D1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "P131 replicated (P271); P150 remains."
+    }
+   ],
+   "claims": [
+    "P271"
+   ]
   }
  ]
 }

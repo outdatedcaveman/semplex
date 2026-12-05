@@ -2446,5 +2446,77 @@
   "verdict": "HELD",
   "measured": "self_0 = 0.249",
   "bar": "<= 0.70"
+ },
+ {
+  "key": "145:H145.1",
+  "spike": "145",
+  "id": "H145.1",
+  "verdict": "HELD",
+  "measured": "movement ratio 0.015",
+  "bar": "<= 0.05"
+ },
+ {
+  "key": "145:H145.2",
+  "spike": "145",
+  "id": "H145.2",
+  "verdict": "HELD",
+  "measured": "agree_lin 0.997",
+  "bar": ">= 0.98"
+ },
+ {
+  "key": "145:H145.3",
+  "spike": "145",
+  "id": "H145.3",
+  "verdict": "HELD",
+  "measured": "lin - flow = +0.138",
+  "bar": ">= +0.02"
+ },
+ {
+  "key": "146:H146.1",
+  "spike": "146",
+  "id": "H146.1",
+  "verdict": "HELD",
+  "measured": "0.991 of ceiling",
+  "bar": ">= 0.98"
+ },
+ {
+  "key": "146:H146.2",
+  "spike": "146",
+  "id": "H146.2",
+  "verdict": "NO VERDICT",
+  "measured": "guard: cross 0.977 >= 0.97 (flow3 - flow2 = +0.006)",
+  "bar": ">= +0.02"
+ },
+ {
+  "key": "146:H146.3",
+  "spike": "146",
+  "id": "H146.3",
+  "verdict": "BROKEN",
+  "measured": "cross 0.977",
+  "bar": "<= 0.90"
+ },
+ {
+  "key": "147:H147.1",
+  "spike": "147",
+  "id": "H147.1",
+  "verdict": "HELD",
+  "measured": "r 0.719",
+  "bar": ">= 0.50"
+ },
+ {
+  "key": "147:H147.2",
+  "spike": "147",
+  "id": "H147.2",
+  "verdict": "HELD",
+  "measured": "r > p95 0.568; r - median = 0.597",
+  "bar": "> p95 and >= +0.30"
+ },
+ {
+  "key": "147:H147.3",
+  "spike": "147",
+  "id": "H147.3",
+  "verdict": "HELD",
+  "measured": "top match 3/5",
+  "bar": ">= 60%"
  }
 ]

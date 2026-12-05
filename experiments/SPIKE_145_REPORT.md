@@ -47,4 +47,22 @@ python -m experiments.spike145 analyse
 
 ## Results
 
-(to be filled after the run)
+`experiments/results/spike145.json`; raw outputs in `spike145_raw/`. 300 tasks × 10 seeds per arm; every net fit in both arms. The workers were restarted after both arms had finished and been written; no rerun was needed.
+
+| α | first-layer movement | reduced flow | own linearised run | seed ceiling |
+|---|---|---|---|---|
+| 1 (GD) | 0.671 | **0.931** (0.974 of ceiling) | 0.906 | 0.955 |
+| 100 (GD) | 0.010 | 0.860 | **0.997** | 0.917 |
+
+### Verdicts
+
+- **H145.1 HELD** (manipulation check). Movement at α = 100 is 0.015 of that at α = 1 (bar ≤ 0.05).
+- **H145.2 HELD.** Each lazy net agrees with its own linearised kernel run on 99.7% of held-out inputs (bar ≥ 0.98).
+- **H145.3 HELD.** At α = 100 the linearised kernel beats the reduced flow by +0.138 (bar +0.02).
+
+### What this means
+
+- **The boundary is a genuine regime change.** With plain gradient descent in the lazy limit, a trained net *is* its linearisation (99.7%). There, the tangent kernel is the account and the feature-learning flow is not (0.860). In the feature-learning arm it is the other way round (flow 0.931, linearisation 0.906).
+- **Spike 138's broken H138.3 was an Adam effect.** Adam's per-parameter normalisation changes the effective kernel, so lazy *Adam* nets do not follow the plain tangent kernel. With GD they do, exactly.
+- **Exploratory.** At α = 1 with plain GD the flow reaches 97.4% of the ceiling, a little below the ≥ 98% it reached for AdamW nets (P256, P261). GD nets with this step learn features somewhat less (movement 0.67 vs 1.46 under Adam in Spike 138).
+- **Limits.** Width 32, one step size, 4,000 steps.

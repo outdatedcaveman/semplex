@@ -40,4 +40,24 @@ python -m experiments.spike147 analyse
 
 ## Results
 
-(to be filled after the run)
+`experiments/results/spike147.json`; raw outputs in `spike147_raw/rows.json`. 5 elements, 1,000 seeds each. The workers were restarted after the run had finished and been written.
+
+| measure | value |
+|---|---|
+| pooled Pearson r (grid volume vs trained frequency) | **0.719** (Spike 37: 0.666) |
+| pooled Spearman ρ | 0.490 (Spike 37: 0.391) |
+| permutation null: median / 95th percentile | 0.122 / 0.568 |
+| p (upper) | 0.0045 |
+| top-isomer match | 3 / 5 (Spike 37: 3 / 5) |
+
+### Verdicts
+
+- **H147.1 HELD.** r = 0.719 (bar 0.50).
+- **H147.2 HELD.** r is above the null's 95th percentile (0.568) and 0.597 above its median (bar 0.30).
+- **H147.3 HELD.** The most voluminous isomer is the most frequent in 3 of 5 elements (bar 60%).
+
+### What this means
+
+- **P131 replicates under pre-registration**, with 5× the seeds and a permutation null. At n = 3, which minimum circuit (isomer) AdamW lands on follows its weight-grid volume, moderately and above chance.
+- **The null is wide** (95th percentile 0.57) because only 5 elements with 2–12 isomers enter. The replication is statistically clear (p = 0.0045) but rests on a small base. The top-isomer match is only 3 of 5: volume is a tendency, not a rule.
+- **Limits.** n = 3 and a W = 1 grid; the n = 4 arm of Spike 37 had no data and is not replicated here.
