@@ -828,5 +828,15 @@
   "learned": "The mechanism is not tied to near-minimal width: at 4x and 16x the width it predicts trained nets at the seed ceiling; wider nets agree more with each other and the model rises with them, while the kernel barely moves.",
   "moved": "A3: PARTIAL → PARTIAL (Mechanism holds at width 32 and 128 (P261); remaining: depth and a derivation.)",
   "claims": "P261"
+ },
+ {
+  "spike": "139",
+  "date": "2026-12-05",
+  "commit": "(this commit)",
+  "question": "Does the reduced flow select minimum-cost completions, exhaustively at n = 4, at the nets' rate, and stably?",
+  "overall": "HELD",
+  "learned": "With exact costs at n = 4, the flow's end states are minimum-cost completions at the nets' rate (0.87 vs 0.88, chance 0.54), and they are near-fixed points of the function-level flow: the mechanism-to-law link, verified exhaustively rather than derived.",
+  "moved": "A3: PARTIAL → PARTIAL (Flow selects minimum-cost completions at the nets' rate, exhaustively at n = 4 (P262).)",
+  "claims": "P262"
  }
 ]

@@ -135,5 +135,6 @@ Run in parallel by Gemini from the Spike 10c state; renumbered at the merge (ori
 ├ 134 reduced mechanism at n = 8 (prospective)                            frozen: H134.1-2 held (99.6% of ceiling; P257)
 ├ 135 reduced mechanism on the six real datasets                           frozen: H135.1-2 held (ceiling 5/6; explains BC, Diabetes; P258)
 ├ 136 reduced mechanism across activations (tanh vs ReLU)                  frozen: H136.1-3 held (each sigma predicts its own nets at ceiling; P259)
-└ 137 reduced mechanism at width 32 and 128                               frozen: H137.1-3 held (0.997, 0.995 of ceiling; P261)
+├ 137 reduced mechanism at width 32 and 128                               frozen: H137.1-3 held (0.997, 0.995 of ceiling; P261)
+└ 139 does the flow select minimum-cost completions? exhaustive n = 4     frozen: H139.1-3 held (0.872 vs nets 0.883, chance 0.542; stable 0.971; P262)
 ```

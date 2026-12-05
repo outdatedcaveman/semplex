@@ -43,4 +43,34 @@ python -m experiments.spike139 analyse
 
 ## Results
 
-(to be filled after the run)
+`experiments/results/spike139.json`; raw outputs in `spike139_raw/runs.json`. 200 tasks (100 of cost 3, 100 of cost 4). Every net and every flow run fit (fit rate 1.0).
+
+| learner | share of runs at minimum cost | mean excess cost |
+|---|---|---|
+| random consistent completion (baseline) | 0.542 | — |
+| trained nets | 0.883 | 0.117 |
+| flow, 300 steps | **0.872** | 0.128 |
+| flow, 3,000 steps | 0.875 | 0.125 |
+
+- `stable` (the 300-step completion equals the 3,000-step completion): **0.971**.
+- Agreement of the flow majority with nets on held-out inputs: 0.889 (exploratory).
+
+**Exploratory split by target cost:**
+
+| target cost | baseline | flow | nets |
+|---|---|---|---|
+| 3 | 0.592 | 0.926 | 0.929 |
+| 4 | 0.492 | 0.818 | 0.837 |
+
+### Verdicts
+
+- **H139.1 HELD.** The flow picks a minimum-cost completion in 87.2% of runs, against 54.2% for a random consistent completion (+0.330; bar +0.30, so it clears narrowly).
+- **H139.2 HELD.** Nets do so in 88.3%; the gap is 0.011 (bar 0.05).
+- **H139.3 HELD.** 97.1% of flow runs keep their completion from step 300 to step 3,000 (bar 95%).
+
+### What this means
+
+- Exhaustively at n = 4, with exact circuit costs and no circuit sampling, the mechanism's end states are minimum-cost completions at the same rate as trained nets. The rate is matched within about one point overall and within two points at each target cost. This is the mechanism-to-law link gap E2 asks for, verified exhaustively at n = 4 rather than derived.
+- The selected completion is a near-fixed point of the function-level flow. Continuing the flow tenfold changes it in only 3% of runs. A derivation should therefore target the flow's stable completions, not a stopping time.
+- Neither the flow nor the nets are perfectly Occam: both miss the minimum in about 12% of runs, more often for cost-4 targets. Where they miss, they miss *together*, which fits the earlier finding that the circuit majority is an approximation to the flow (P255).
+- **Limits.** n = 4, width 8, tanh. Costs are from the exact atlas, with neuron counts 1, 3, 4 and 5.

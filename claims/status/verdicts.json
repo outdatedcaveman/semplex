@@ -2278,5 +2278,29 @@
   "verdict": "HELD",
   "measured": "model - circuit: +0.049, +0.052",
   "bar": ">= +0.01 both"
+ },
+ {
+  "key": "139:H139.1",
+  "spike": "139",
+  "id": "H139.1",
+  "verdict": "HELD",
+  "measured": "flow 0.872 vs baseline 0.542 (+0.330)",
+  "bar": ">= baseline + 0.30"
+ },
+ {
+  "key": "139:H139.2",
+  "spike": "139",
+  "id": "H139.2",
+  "verdict": "HELD",
+  "measured": "|flow - nets| = 0.011",
+  "bar": "<= 0.05"
+ },
+ {
+  "key": "139:H139.3",
+  "spike": "139",
+  "id": "H139.3",
+  "verdict": "HELD",
+  "measured": "stable 0.971",
+  "bar": ">= 0.95"
  }
 ]
