@@ -2230,5 +2230,29 @@
   "verdict": "HELD",
   "measured": "model majorities differ on 7.7% vs nets 6.7%",
   "bar": ">= 0.5 x nets"
+ },
+ {
+  "key": "128:H128.1",
+  "spike": "128",
+  "id": "H128.1",
+  "verdict": "HELD",
+  "measured": "hybrid fits 16/16 (tf4 5/16)",
+  "bar": ">= 14/16"
+ },
+ {
+  "key": "128:H128.2",
+  "spike": "128",
+  "id": "H128.2",
+  "verdict": "HELD",
+  "measured": "error at 25-30: 0.000 (tf4 0.088)",
+  "bar": "<= 0.01"
+ },
+ {
+  "key": "128:H128.3",
+  "spike": "128",
+  "id": "H128.3",
+  "verdict": "HELD",
+  "measured": "transfer 0.998 (tf4 0.794)",
+  "bar": ">= 0.95"
  }
 ]

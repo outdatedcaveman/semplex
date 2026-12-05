@@ -367,6 +367,7 @@ Using explicit finite rational/real discrete distributions over `Fin n`:
 - **Spikes 118–119.**
   - The refinement is a decaying trace of the last few letters in every recurrent learner. Gated learners (GRU, LSTM) carry the *same* trace up to rotation; the ungated tanh-RNN does not (P244).
   - Transformer failure is a composition-depth limit: error saturates near 10% after about 25 letters, whatever the training length or NextLat (P245).
+  - One GRU layer on top of the depth-4 transformer removes the limit: the hybrid fits all 16 automata with zero late-position error, and its state transfers into a separately trained GRU at 0.998 (Spike 128, P260). The failure is architectural; gated recurrence is what maintains the shared state.
 
 - **The Occam pull is function-first (Spike 122, P246).** Outputs move toward the circuit majority during the exit from the kernel phase (steps 30–100), before hidden units align with the circuit's hyperplanes. Unit discovery is staged, one hyperplane at a time, but comes after. A derivation of the pull must work at the level of the function update, not unit discovery.
 

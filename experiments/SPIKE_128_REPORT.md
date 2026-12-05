@@ -22,4 +22,22 @@ Anything else is *neither*.
 
 ## Results
 
-*(Pre-registered: nothing has been run.)*
+`experiments/results/spike128.json`; raw outputs in `spike128_raw/` (one file per automaton). 16 automata.
+
+| Arm | automata fit ≥ 0.99 | mean fit | mean error, positions 25–30 | transfer into the GRU recipient |
+|---|---|---|---|---|
+| tf4 | 5 / 16 | 0.959 | 0.088 | 0.794 |
+| hybrid (tf4 + one GRU layer) | **16 / 16** | 1.000 | **0.000** | **0.998** |
+
+### Verdicts
+
+- **H128.1 HELD.** The hybrid fits every automaton (16 of 16, bar 14); tf4 fits 5.
+- **H128.2 HELD.** The hybrid's error at positions 25–30 is 0.000 (bar ≤ 0.01), against 0.088 for tf4.
+- **H128.3 HELD.** The hybrid's final state transfers into the saved GRU recipient at 0.998 (bar 0.95), against 0.794 for tf4.
+
+### What this means
+
+- One recurrent layer on top of a depth-4 transformer removes both the learning failure and the composition-depth limit of P245. It also brings the learned state into the same shared belief state the GRUs carry (P233), up to rotation.
+- So the transformer's failure on these automata is architectural, a depth limit on composing the transition, and not a failure to find the state: attention already reaches it (P241).
+- Read with P244, gated recurrence is what carries the shared state; the attention stack contributes features but not their maintenance.
+- **Limits.** One recipe, length 30, 16 small automata. The hybrid's GRU layer could be doing all the work; an attention-free GRU control was not part of this spike (Spike 109's GRUs already fit these automata).

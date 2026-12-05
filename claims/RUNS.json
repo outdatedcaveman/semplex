@@ -3480,6 +3480,45 @@
    "claims": [
     "P259"
    ]
+  },
+  {
+   "spike": "128",
+   "date": "2026-12-05",
+   "commit": "(this commit)",
+   "question": "Does one recurrent layer remove the transformer's depth limit while keeping the shared state?",
+   "overall": "HELD",
+   "verdicts": [
+    {
+     "id": "H128.1",
+     "verdict": "HELD",
+     "measured": "hybrid fits 16/16 (tf4 5/16)",
+     "bar": ">= 14/16"
+    },
+    {
+     "id": "H128.2",
+     "verdict": "HELD",
+     "measured": "error at 25-30: 0.000 (tf4 0.088)",
+     "bar": "<= 0.01"
+    },
+    {
+     "id": "H128.3",
+     "verdict": "HELD",
+     "measured": "transfer 0.998 (tf4 0.794)",
+     "bar": ">= 0.95"
+    }
+   ],
+   "learned": "One GRU layer on a depth-4 transformer removes both the learning failure and the composition-depth limit, and its state is the shared GRU belief state (transfer 0.998). The transformer failure is architectural (depth), not a failure to find the state.",
+   "gaps_moved": [
+    {
+     "gap": "A12",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Recurrence removes the transformer depth limit and reaches the shared state (P260)."
+    }
+   ],
+   "claims": [
+    "P260"
+   ]
   }
  ]
 }
