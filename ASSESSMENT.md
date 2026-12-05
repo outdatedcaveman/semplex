@@ -2,6 +2,42 @@
 
 Updated at the end of each work session. The newest entry is first. Numbers are on the status board (`STATUS.md`).
 
+## 2026-12-05 (night), after Spikes 148–151 and the C1 proof
+
+**Goal scores:** E1 67%, E2 50%, E3 50%, **E4 72%** (from 61%). **D1 and C1 closed.**
+
+**What changed.**
+- **Certification debt is paid.**
+  - *C1 (P275).* Theorem 15 is now proved in Lean for the concrete AdamW step on ℝⁿ: central-difference gradient, elementwise moments, bias correction and decoupled weight decay. The step's measurability and equivariance are theorems, not hypotheses. For any measurable loss with the task's signed-permutation symmetry, k AdamW steps from a Gaussian initialisation give a symmetric parameter law. The audit shows only standard axioms.
+  - *D1 (P274).* The last used Gemini result is dealt with. P150's subspace code replicates (R² 0.98); its single-unit decline does not, and is dropped.
+- **The search for a theorem form narrowed further, by refutation.**
+  - *Spike 148 (P272):* the flow does not descend circuit cost. Its misses are usually not even local minima of cost.
+  - *Spike 151 (P273):* what predicts the misses is a **conflict between the seen cells' linear trend and every minimum-cost circuit**. There the flow misses 87% of the time, against 8.5% elsewhere. The flow is more linear than the minimum circuit overall.
+  - The working picture: the flow starts from the first-order (Chow / linear) structure and moves toward circuit structure. Where the two agree it ends at a minimum-cost completion. Where they conflict, it resolves the conflict in a third way that neither predicts.
+- **Regime map (Spike 149, P276).** Under GD, the map from flow to kernel is monotone with no uncovered middle. But the crossover comes early, at about 77% of full feature movement. One caveat applies to Spikes 145 and 149: the kernel is compared per net, the flow per task. A seed-matched flow is needed to make that fair.
+
+**Where the theory stands.**
+- **Prediction and universality:** strong.
+- **Certification:** much stronger. The symmetry theorem is fully mechanised for concrete AdamW, and every borrowed result is replicated or dropped.
+- **Explanation:** an exact mechanism and a complete, monotone regime map. But the *law* it implements is not circuit-cost minimisation. Four theorem forms are refuted at n = 4:
+  - unconditional minimum cost;
+  - a kernel fixed point;
+  - local descent in cost;
+  - linear extrapolation on the disputed bits.
+  The empirical rule that survives is "minimum cost unless the linear trend conflicts". That rule identifies where the flow fails, not what it does there.
+  - This is a real change in how the programme should frame its central claim. The Occam pull toward minimum circuits is a strong *correlate* of the mechanism (87–88% at n = 4), not its objective.
+
+**What is weak.**
+- No theorem, and the right objective is still unknown.
+- The regime comparison is asymmetric.
+- No target where depth matters.
+
+**New directions, ranked.**
+1. **Find the flow's objective.** On the n = 4 conflict tasks, enumerate the 16 completions and score each by candidate objectives: margin of the best width-8 tanh fit, path norm, the minimum number of units with bounded weights, and a linear-plus-circuit mixture. Ask which one picks the flow's completion on both the agreeing and the conflicting tasks.
+2. **A seed-matched flow,** started from each net's own initialisation, to make the regime comparison symmetric and to test per-seed prediction.
+3. **A depth-3 compiler** (A7).
+4. **Analytic-gradient Theorem 15** (`fderiv` of an orthogonally invariant loss) and a concrete sign-pattern readout. These are optional refinements of C1.
+
 ## 2026-12-05 (evening), after Spikes 143–147 and 2507.22394
 
 **Goal scores:** E1 67%, E2 50%, E3 50%, E4 61% (no gap changed state; A3, A7, D1 gained evidence).
