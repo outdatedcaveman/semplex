@@ -11,19 +11,19 @@
      "id": "H43.1",
      "verdict": "NEITHER",
      "measured": "A_K(1) = 0.767",
-     "bar": "held ≥ 0.80, broken < 0.65"
+     "bar": "held \u2265 0.80, broken < 0.65"
     },
     {
      "id": "H43.2",
      "verdict": "HELD",
      "measured": "S(1) = 0.395",
-     "bar": "held ≤ 0.40, broken ≥ 0.55"
+     "bar": "held \u2264 0.40, broken \u2265 0.55"
     },
     {
      "id": "H43.3",
      "verdict": "HELD",
-     "measured": "S(3000) − S(1) = +0.326",
-     "bar": "held ≥ +0.15, broken ≤ +0.05"
+     "measured": "S(3000) \u2212 S(1) = +0.326",
+     "bar": "held \u2265 +0.15, broken \u2264 +0.05"
     }
    ],
    "learned": "The move toward the minimum circuit is a later phase: kernel-like change for about 10 steps, Occam from step ~30. Plain gradient descent shows the same shape.",
@@ -55,20 +55,20 @@
     {
      "id": "H44.1",
      "verdict": "BROKEN",
-     "measured": "−0.003 (n = 5), −0.007 (n = 6)",
-     "bar": "held ≥ +0.02 at both, broken ≤ 0 at either"
+     "measured": "\u22120.003 (n = 5), \u22120.007 (n = 6)",
+     "bar": "held \u2265 +0.02 at both, broken \u2264 0 at either"
     },
     {
      "id": "H44.2",
      "verdict": "BROKEN",
-     "measured": "−0.015, −0.019",
-     "bar": "held ≥ +0.03 at both, broken < 0 at both"
+     "measured": "\u22120.015, \u22120.019",
+     "bar": "held \u2265 +0.03 at both, broken < 0 at both"
     },
     {
      "id": "H44.3",
      "verdict": "NEITHER",
-     "measured": "−0.009, −0.005",
-     "bar": "held ≥ 0 at both, broken ≤ −0.01 at both"
+     "measured": "\u22120.009, \u22120.005",
+     "bar": "held \u2265 0 at both, broken \u2264 \u22120.01 at both"
     }
    ],
    "learned": "For targets two layers can represent, a third layer adds no pull toward the minimum circuit; three-layer nets stay closer to their kernel.",
@@ -95,25 +95,25 @@
      "id": "H45.1",
      "verdict": "HELD",
      "measured": "cost-4 0.72, symmetric 0.90, DNF 0.67 held; noisy 0.58 neither",
-     "bar": "held if ≥ 0.65 in ≥ 3 of 4 classes; broken if ≤ 0.50 in ≥ 2"
+     "bar": "held if \u2265 0.65 in \u2265 3 of 4 classes; broken if \u2264 0.50 in \u2265 2"
     },
     {
      "id": "H45.2",
      "verdict": "BROKEN",
      "measured": "Breast Cancer 0.29, Diabetes 0.45 broken; Digits 0.56 neither; Wine 0.74 held",
-     "bar": "held if ≥ 0.60 in ≥ 3 of 4 datasets; broken if ≤ 0.50 in ≥ 2"
+     "bar": "held if \u2265 0.60 in \u2265 3 of 4 datasets; broken if \u2264 0.50 in \u2265 2"
     },
     {
      "id": "H45.3",
      "verdict": "BROKEN",
-     "measured": "Occam minus kernel agreement ≤ 0 in 4 of 8 cells (DNF, Breast Cancer, Digits, Diabetes)",
-     "bar": "held if ≥ +0.02 in ≥ 6 of 8; broken if ≤ 0 in ≥ 4"
+     "measured": "Occam minus kernel agreement \u2264 0 in 4 of 8 cells (DNF, Breast Cancer, Digits, Diabetes)",
+     "bar": "held if \u2265 +0.02 in \u2265 6 of 8; broken if \u2264 0 in \u2265 4"
     },
     {
      "id": "H45.4",
      "verdict": "BROKEN",
-     "measured": "net minus kernel accuracy: Breast Cancer +0.07, Wine −0.07, Digits −0.03, Diabetes −0.04",
-     "bar": "held if ≥ +0.01 in ≥ 3 of 4; broken if ≤ 0 in ≥ 3"
+     "measured": "net minus kernel accuracy: Breast Cancer +0.07, Wine \u22120.07, Digits \u22120.03, Diabetes \u22120.04",
+     "bar": "held if \u2265 +0.01 in \u2265 3 of 4; broken if \u2264 0 in \u2265 3"
     }
    ],
    "learned": "The theory holds for clean, structured targets, including classes it was not built on, and fails on real data. Label noise is the likely boundary: the noisy synthetic class is the weakest, real cell labels are noisy, and the exact-fit minimum circuit generalizes worst on all four real datasets. On real tasks the kernel also beats the trained net on 3 of 4.",
@@ -147,41 +147,41 @@
    "spike": "46",
    "date": "2026-11-14",
    "commit": "e670ebe",
-   "question": "Under label noise, do nets follow a simpler circuit plus memorized exceptions? (C20′, exact cost–error frontier)",
+   "question": "Under label noise, do nets follow a simpler circuit plus memorized exceptions? (C20\u2032, exact cost\u2013error frontier)",
    "overall": "NEITHER",
    "verdicts": [
     {
      "id": "H46.1",
      "verdict": "HELD",
      "measured": "pull 0.83 (no flips), 0.66 (2), 0.57 (5), 0.57 (8); drop 0.27",
-     "bar": "held if drop from 0 to 8 flips ≥ 0.10; broken if ≤ 0.02"
+     "bar": "held if drop from 0 to 8 flips \u2265 0.10; broken if \u2264 0.02"
     },
     {
      "id": "H46.2",
      "verdict": "NEITHER",
-     "measured": "agree(simpler) − agree(exact): −0.004 at 0 flips, +0.006 at 8",
-     "bar": "held if ≤ −0.02 at 0 and ≥ +0.02 at 8; broken if ≤ 0 at 8"
+     "measured": "agree(simpler) \u2212 agree(exact): \u22120.004 at 0 flips, +0.006 at 8",
+     "bar": "held if \u2264 \u22120.02 at 0 and \u2265 +0.02 at 8; broken if \u2264 0 at 8"
     },
     {
      "id": "H46.3",
      "verdict": "NEITHER",
-     "measured": "simpler minus kernel agreement: Wine +0.05, Digits −0.02, Diabetes −0.01; Breast Cancer no verdict",
-     "bar": "held if > 0 in ≥ 3 of 4; broken if ≤ 0 in ≥ 3"
+     "measured": "simpler minus kernel agreement: Wine +0.05, Digits \u22120.02, Diabetes \u22120.01; Breast Cancer no verdict",
+     "bar": "held if > 0 in \u2265 3 of 4; broken if \u2264 0 in \u2265 3"
     },
     {
      "id": "H46.4",
      "verdict": "NEITHER",
      "measured": "accuracy of simpler minus exact: +0.042 at 5 flips, +0.014 at 8",
-     "bar": "held if ≥ +0.02 at both; broken if ≤ 0 at both"
+     "bar": "held if \u2265 +0.02 at both; broken if \u2264 0 at both"
     }
    ],
-   "learned": "Label noise removes the pull toward the minimum circuit quickly: two flipped labels in 48 take it from 0.83 to 0.66. Noise does not move the net to a simpler circuit; it makes the net less like any circuit (best agreement 0.89 → 0.75). Exploratory: a two-part-code circuit from the compiler generalizes better than the trained net under noise.",
+   "learned": "Label noise removes the pull toward the minimum circuit quickly: two flipped labels in 48 take it from 0.83 to 0.66. Noise does not move the net to a simpler circuit; it makes the net less like any circuit (best agreement 0.89 \u2192 0.75). Exploratory: a two-part-code circuit from the compiler generalizes better than the trained net under noise.",
    "gaps_moved": [
     {
      "gap": "A8",
      "from": "OPEN",
      "to": "PARTIAL",
-     "why": "Dose–response established; the proposed predictor is not supported"
+     "why": "Dose\u2013response established; the proposed predictor is not supported"
     },
     {
      "gap": "A2",
@@ -206,20 +206,20 @@
     {
      "id": "H47.1",
      "verdict": "BROKEN",
-     "measured": "0.08% of nets have CR_min ≥ 0.90 (median 0.56)",
-     "bar": "held if ≥ 70% of nets; broken if < 40%"
+     "measured": "0.08% of nets have CR_min \u2265 0.90 (median 0.56)",
+     "bar": "held if \u2265 70% of nets; broken if < 40%"
     },
     {
      "id": "H47.2",
      "verdict": "BROKEN",
      "measured": "top partition is a minimum circuit in 5.9% of nets (chance 0.009%)",
-     "bar": "held if ≥ 60%; broken if < 30%"
+     "bar": "held if \u2265 60%; broken if < 30%"
     },
     {
      "id": "H47.3",
      "verdict": "NEITHER",
      "measured": "median CR_min rises +0.035 from step 100 to 3,000",
-     "bar": "held if ≥ +0.10; broken if ≤ +0.02"
+     "bar": "held if \u2265 +0.10; broken if \u2264 +0.02"
     }
    ],
    "learned": "A width-8 hidden layer does not reduce to a minimum circuit: the best one explains 56% of the representation, and even the best two-hyperplane partition of any kind explains 73%. Minimum circuits are strongly over-represented but sit inside a richer representation. The function-level pull toward the minimum circuit does not come from the representation becoming that circuit.",
@@ -252,19 +252,19 @@
      "id": "H48.1",
      "verdict": "NEITHER",
      "measured": "pull 0.716 at n = 8, 0.649 at n = 10",
-     "bar": "held if ≥ 0.65 in both; broken if ≤ 0.50 in either"
+     "bar": "held if \u2265 0.65 in both; broken if \u2264 0.50 in either"
     },
     {
      "id": "H48.2",
      "verdict": "NEITHER",
      "measured": "Occam minus kernel agreement: +0.039 at n = 8, +0.010 at n = 10",
-     "bar": "held if ≥ +0.02 in both; broken if ≤ 0 in either"
+     "bar": "held if \u2265 +0.02 in both; broken if \u2264 0 in either"
     },
     {
      "id": "H48.3",
      "verdict": "HELD",
      "measured": "net minus kernel accuracy: +0.060 at n = 8, +0.037 at n = 10",
-     "bar": "held if ≥ +0.02 in both; broken if ≤ 0 in either"
+     "bar": "held if \u2265 +0.02 in both; broken if \u2264 0 in either"
     }
    ],
    "learned": "The effect is not an artifact of small inputs, and it is not constant: at a fixed number of labels per dimension it shrinks from 0.80 (6 inputs) to 0.72 (8) to 0.65 (10). With three quarters of the inputs seen at 8 inputs it is 0.94. The pull appears to track how well the seen data pin down the minimum circuit.",
@@ -290,35 +290,35 @@
     {
      "id": "H49.1",
      "verdict": "HELD",
-     "measured": "adherence 0.979–0.991 in the four cells",
-     "bar": "held if ≥ 0.95 in every cell; broken if < 0.90 in any"
+     "measured": "adherence 0.979\u20130.991 in the four cells",
+     "bar": "held if \u2265 0.95 in every cell; broken if < 0.90 in any"
     },
     {
      "id": "H49.2",
      "verdict": "HELD",
      "measured": "spread across cells 0.011",
-     "bar": "held if ≤ 0.04; broken if > 0.08"
+     "bar": "held if \u2264 0.04; broken if > 0.08"
     },
     {
      "id": "H49.3",
      "verdict": "HELD",
-     "measured": "on forced inputs where the net leaves the kernel: 0.816–0.947",
-     "bar": "held if ≥ 0.80 in every cell; broken if < 0.65 in any"
+     "measured": "on forced inputs where the net leaves the kernel: 0.816\u20130.947",
+     "bar": "held if \u2265 0.80 in every cell; broken if < 0.65 in any"
     },
     {
      "id": "H49.4",
      "verdict": "NEITHER",
      "measured": "net minus kernel adherence: +0.029, +0.059, +0.119, +0.020",
-     "bar": "held if ≥ +0.05 in every cell; broken if ≤ 0 in any"
+     "bar": "held if \u2265 +0.05 in every cell; broken if \u2264 0 in any"
     }
    ],
-   "learned": "Nets contradict the consensus of minimum circuits about 2% of the time, the same at 8 and 10 inputs and from 48 to 144 seen inputs. The shrinking pull of Spike 48 is a shrinking share of forced inputs (17% to 81%), not weaker adherence. Caveat: forced inputs are mostly the easy ones, where the kernel is also right 87–97% of the time.",
+   "learned": "Nets contradict the consensus of minimum circuits about 2% of the time, the same at 8 and 10 inputs and from 48 to 144 seen inputs. The shrinking pull of Spike 48 is a shrinking share of forced inputs (17% to 81%), not weaker adherence. Caveat: forced inputs are mostly the easy ones, where the kernel is also right 87\u201397% of the time.",
    "gaps_moved": [
     {
      "gap": "A4",
      "from": "OPEN",
      "to": "PARTIAL",
-     "why": "A predictor that reaches 0.98–0.99 on the forced share of inputs"
+     "why": "A predictor that reaches 0.98\u20130.99 on the forced share of inputs"
     },
     {
      "gap": "A6",
@@ -342,28 +342,28 @@
      "id": "H50.1",
      "verdict": "NEITHER",
      "measured": "agreement with a single net 0.908, 0.933, 0.908",
-     "bar": "held if ≥ 0.93 in every cell; broken if < 0.88 in any"
+     "bar": "held if \u2265 0.93 in every cell; broken if < 0.88 in any"
     },
     {
      "id": "H50.2",
      "verdict": "NEITHER",
      "measured": "minus kernel: +0.051, +0.084, +0.028",
-     "bar": "held if ≥ +0.03 in every cell; broken if ≤ 0 in any"
+     "bar": "held if \u2265 +0.03 in every cell; broken if \u2264 0 in any"
     },
     {
      "id": "H50.3",
      "verdict": "HELD",
      "measured": "Spearman 0.770, 0.762, 0.794",
-     "bar": "held if ≥ 0.40 in every cell; broken if ≤ 0.10 in any"
+     "bar": "held if \u2265 0.40 in every cell; broken if \u2264 0.10 in any"
     },
     {
      "id": "H50.4",
      "verdict": "HELD",
-     "measured": "seed split 0.15–0.18 where circuits split evenly vs 0.014–0.019 where they agree",
-     "bar": "held if difference ≥ 0.10 in every cell; broken if ≤ 0 in any"
+     "measured": "seed split 0.15\u20130.18 where circuits split evenly vs 0.014\u20130.019 where they agree",
+     "bar": "held if difference \u2265 0.10 in every cell; broken if \u2264 0 in any"
     }
    ],
-   "learned": "Where minimum circuits disagree is where independently trained nets disagree: training noise resolves the ambiguity the minimum circuits leave. The majority of minimum circuits predicts a single net at 0.91–0.93 and generalizes better than any one net.",
+   "learned": "Where minimum circuits disagree is where independently trained nets disagree: training noise resolves the ambiguity the minimum circuits leave. The majority of minimum circuits predicts a single net at 0.91\u20130.93 and generalizes better than any one net.",
    "gaps_moved": [
     {
      "gap": "A4",
@@ -387,25 +387,25 @@
      "id": "H51.1",
      "verdict": "HELD",
      "measured": "Cautious Monotony violated in 4.3% (93 of 2,159)",
-     "bar": "held if ≤ 0.05; broken if > 0.15"
+     "bar": "held if \u2264 0.05; broken if > 0.15"
     },
     {
      "id": "H51.2",
      "verdict": "NEITHER",
      "measured": "Cut violated in 5.9% (130 of 2,196)",
-     "bar": "held if ≤ 0.05; broken if > 0.15"
+     "bar": "held if \u2264 0.05; broken if > 0.15"
     },
     {
      "id": "H51.3",
      "verdict": "NEITHER",
      "measured": "Rational Monotony violated in 15.0% (124 of 824)",
-     "bar": "held if ≤ 0.10; broken if > 0.25"
+     "bar": "held if \u2264 0.10; broken if > 0.25"
     },
     {
      "id": "H51.4",
      "verdict": "NEITHER",
      "measured": "retraction 35%; recall of the logic's retractions 48%, precision 96%",
-     "bar": "held if retraction ≥ 0.10 and recall ≥ 0.50; broken if retraction < 0.03"
+     "bar": "held if retraction \u2265 0.10 and recall \u2265 0.50; broken if retraction < 0.03"
     }
    ],
    "learned": "Nets are approximately cumulative but not rational, and stubborn: under counter-evidence they retract in the logic's direction but only about half as much. The kernel reasons as lawfully, so rationality is not what separates nets from kernels; which conclusions they draw is.",
@@ -515,7 +515,7 @@
      "gap": "A11",
      "from": "new",
      "to": "OPEN",
-     "why": "Spike 53 opens the concept-geometry front: cyclic and taxonomic rows supported, tensor row refuted, shared brain–model grain finer than the taxonomy"
+     "why": "Spike 53 opens the concept-geometry front: cyclic and taxonomic rows supported, tensor row refuted, shared brain\u2013model grain finer than the taxonomy"
     }
    ],
    "claims": [
@@ -651,7 +651,7 @@
    "spike": "57",
    "date": "2026-11-16",
    "commit": "48984fb",
-   "question": "Do trained networks build the minimal automaton, in the geometry of its Krohn–Rhodes parts? (C31 economy, C32 closure)",
+   "question": "Do trained networks build the minimal automaton, in the geometry of its Krohn\u2013Rhodes parts? (C31 economy, C32 closure)",
    "overall": "MIXED",
    "verdicts": [
     {
@@ -685,7 +685,7 @@
      "bar": "PROD <= 0.30 and CASC >= 0.60 in >= 80%; broken if CASC median <= PROD median"
     }
    ],
-   "learned": "Recurrent nets build each Krohn–Rhodes part in a recognisable geometry (simplex for a reset, a 2-D representation for S3, ordered circles for cyclic groups) and keep a product as a sum. Every cascade carries more interaction than its product, but far less than a linear fibred representation needs. The minimal automaton is present exactly, as a linearly readable, deterministic coarse-graining of a richer microstate, not as clusters: Plato's form as Aristotle's macrostate.",
+   "learned": "Recurrent nets build each Krohn\u2013Rhodes part in a recognisable geometry (simplex for a reset, a 2-D representation for S3, ordered circles for cyclic groups) and keep a product as a sum. Every cascade carries more interaction than its product, but far less than a linear fibred representation needs. The minimal automaton is present exactly, as a linearly readable, deterministic coarse-graining of a richer microstate, not as clusters: Plato's form as Aristotle's macrostate.",
    "gaps_moved": [
     {
      "gap": "A12",
@@ -2849,6 +2849,1110 @@
    ],
    "claims": [
     "P243"
+   ]
+  },
+  {
+   "spike": "118",
+   "date": "2026-12-04",
+   "commit": "(this commit)",
+   "question": "Is the stable history refinement a transient, and shared across GRU, LSTM, tanh-RNN?",
+   "overall": "MIXED",
+   "verdicts": [
+    {
+     "id": "H118.1",
+     "verdict": "HELD",
+     "measured": "collapse GRU 0.38, LSTM 0.33, RNN 0.68",
+     "bar": ">= 0.15 all"
+    },
+    {
+     "id": "H118.2",
+     "verdict": "NEITHER",
+     "measured": "shared with GRU: LSTM 0.59, RNN 0.08",
+     "bar": "min >= 0.40"
+    },
+    {
+     "id": "H118.3",
+     "verdict": "HELD",
+     "measured": "GRU last-letter share 0.53",
+     "bar": ">= 0.50"
+    }
+   ],
+   "learned": "The refinement is a decaying history transient (last 1/2/3 letters explain ~55/73/82%) in every recurrent architecture; GRU and LSTM share it (R2 0.59), the ungated tanh-RNN keeps a larger, unshared one (0.08): gating makes it learner-invariant.",
+   "gaps_moved": [
+    {
+     "gap": "A12",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "The shared refinement is a gating-shaped history transient (P244)."
+    }
+   ],
+   "claims": [
+    "P244"
+   ]
+  },
+  {
+   "spike": "119",
+   "date": "2026-12-04",
+   "commit": "(this commit)",
+   "question": "Is the transformer's state loss about composition depth or training length?",
+   "overall": "MIXED",
+   "verdicts": [
+    {
+     "id": "H119.1",
+     "verdict": "HELD",
+     "measured": "len60/len30 error at t=25-30: 1.18",
+     "bar": ">= 0.8"
+    },
+    {
+     "id": "H119.2",
+     "verdict": "NEITHER",
+     "measured": "growth x1.14",
+     "bar": ">= 1.5"
+    },
+    {
+     "id": "H119.3",
+     "verdict": "NEITHER",
+     "measured": "NextLat reduction 0.002",
+     "bar": ">= 0.20"
+    }
+   ],
+   "learned": "Transformer state loss is a composition-depth limit; error saturates near 10% after ~25 letters (resynchronising resets); NextLat does not change the curve.",
+   "gaps_moved": [
+    {
+     "gap": "A12",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Transformer failure is depth-bounded and saturating (P245)."
+    }
+   ],
+   "claims": [
+    "P245"
+   ]
+  },
+  {
+   "spike": "122",
+   "date": "2026-12-04",
+   "commit": "(this commit)",
+   "question": "Do hidden units lock onto the minimum circuit's hyperplanes before the Occam pull, in a staged, greedy order?",
+   "overall": "BROKEN (1), NEITHER (2)",
+   "verdicts": [
+    {
+     "id": "H122.1",
+     "verdict": "BROKEN",
+     "measured": "lock before pull in 19%",
+     "bar": ">= 70%"
+    },
+    {
+     "id": "H122.2",
+     "verdict": "NEITHER",
+     "measured": "staged x2 88%; greedy order 62%",
+     "bar": "staged >= 60% and greedy >= 65%"
+    },
+    {
+     "id": "H122.3",
+     "verdict": "NEITHER",
+     "measured": "rho 0.18",
+     "bar": ">= 0.30"
+    }
+   ],
+   "learned": "The function moves to the minimum circuit (steps 30-100) before the hidden units align with its hyperplanes; unit discovery is staged (88%) but only modestly ordered by label utility (62%). The Occam pull is a function-level selection, not unit discovery.",
+   "gaps_moved": [
+    {
+     "gap": "A3",
+     "from": "OPEN",
+     "to": "OPEN",
+     "why": "Unit-discovery account of the pull refuted; the pull is function-first (P246)."
+    }
+   ],
+   "claims": [
+    "P246"
+   ]
+  },
+  {
+   "spike": "123",
+   "date": "2026-12-04",
+   "commit": "(this commit)",
+   "question": "Is the Occam pull kernel adaptation at the exit from the lazy phase (eNTK prediction; causal first-layer freeze)?",
+   "overall": "HELD (2), NEITHER (2)",
+   "verdicts": [
+    {
+     "id": "H123.1",
+     "verdict": "HELD",
+     "measured": "+0.157",
+     "bar": ">= +0.05"
+    },
+    {
+     "id": "H123.2",
+     "verdict": "HELD",
+     "measured": "+0.144",
+     "bar": ">= +0.05"
+    },
+    {
+     "id": "H123.3",
+     "verdict": "NEITHER",
+     "measured": "80% by step 100",
+     "bar": ">= 90%"
+    },
+    {
+     "id": "H123.4",
+     "verdict": "NEITHER",
+     "measured": "freeze@100 recovers 71%; freeze@0 7% (50/1000 fit)",
+     "bar": ">= 80% and <= 20%"
+    }
+   ],
+   "learned": "The Occam pull is early first-layer feature learning that adapts the kernel: the eNTK at step 100 predicts the circuit majority 0.667 -> 0.811 (80% of total adaptation); freezing the first layer at step 100 keeps 71% of the pull, at 300 keeps 89%.",
+   "gaps_moved": [
+    {
+     "gap": "A3",
+     "from": "OPEN",
+     "to": "PARTIAL",
+     "why": "Mechanism located: early kernel adaptation by the first layer carries most of the pull (P247)."
+    }
+   ],
+   "claims": [
+    "P247"
+   ]
+  },
+  {
+   "spike": "124",
+   "date": "2026-12-04",
+   "commit": "(this commit)",
+   "question": "Is the early kernel adaptation one giant gradient step in the local Chow direction?",
+   "overall": "MIXED",
+   "verdicts": [
+    {
+     "id": "H124.1",
+     "verdict": "BROKEN",
+     "measured": "one giant step recovery -0.10",
+     "bar": ">= 0.50"
+    },
+    {
+     "id": "H124.2",
+     "verdict": "HELD",
+     "measured": "cos(dW 0-30, local Chow) 0.80",
+     "bar": ">= 0.70"
+    },
+    {
+     "id": "H124.3",
+     "verdict": "HELD",
+     "measured": "+0.28 (control negative)",
+     "bar": ">= 0.20"
+    }
+   ],
+   "learned": "The early first-layer update follows the local (sigma'-weighted) Chow direction (cos 0.80), but one or two giant steps carry none of the pull: the adaptation is an iterated, residual-driven local-Chow flow.",
+   "gaps_moved": [
+    {
+     "gap": "A3",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Direction of the adaptation identified; one-step account refuted (P248)."
+    }
+   ],
+   "claims": [
+    "P248"
+   ]
+  },
+  {
+   "spike": "125",
+   "date": "2026-12-04",
+   "commit": "(this commit)",
+   "question": "Which ingredients produce the early kernel adaptation: residual feedback, Adam, the readout?",
+   "overall": "MIXED",
+   "verdicts": [
+    {
+     "id": "H125.1",
+     "verdict": "BROKEN",
+     "measured": "fixed/residual pull ratio 1.49 (17% fit)",
+     "bar": "<= 0.5"
+    },
+    {
+     "id": "H125.2",
+     "verdict": "HELD",
+     "measured": "GD/Adam 0.86",
+     "bar": ">= 0.7"
+    },
+    {
+     "id": "H125.3",
+     "verdict": "NEITHER",
+     "measured": "frozen-readout/full 0.68 (42% fit)",
+     "bar": ">= 0.7"
+    }
+   ],
+   "learned": "The circuit bias is carried by the iterated local label-correlation (local Chow) flow of the first layer itself; residual feedback is needed to fit, not to bias; optimiser-independent; first-layer driven.",
+   "gaps_moved": [
+    {
+     "gap": "A3",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Mechanism reduced to the iterated local-Chow flow of the first layer (P249)."
+    }
+   ],
+   "claims": [
+    "P249"
+   ]
+  },
+  {
+   "spike": "126",
+   "date": "2026-12-04",
+   "commit": "(this commit)",
+   "question": "Is the history refinement the automaton's edge, and does the GRU's linearised update derive it?",
+   "overall": "MIXED",
+   "verdicts": [
+    {
+     "id": "H126.1",
+     "verdict": "NEITHER",
+     "measured": "edge share GRU 0.65, LSTM 0.73",
+     "bar": ">= 0.80"
+    },
+    {
+     "id": "H126.2",
+     "verdict": "HELD",
+     "measured": "linearised R2 0.91",
+     "bar": ">= 0.70"
+    },
+    {
+     "id": "H126.3",
+     "verdict": "BROKEN",
+     "measured": "RNN edge share 0.75 (higher)",
+     "bar": "gated - RNN >= 0.10"
+    }
+   ],
+   "learned": "The GRU's own linearised update derives 91% of the within-state refinement; the edge account does not explain why gated learners share it (the tanh-RNN is more edge-determined).",
+   "gaps_moved": [
+    {
+     "gap": "A12",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Refinement derived from the update equations (P250)."
+    }
+   ],
+   "claims": [
+    "P250"
+   ]
+  },
+  {
+   "spike": "127",
+   "date": "2026-12-04",
+   "commit": "(this commit)",
+   "question": "Are the fixed points of the pure local-Chow flow the minimum circuit's hyperplanes?",
+   "overall": "BROKEN",
+   "verdicts": [
+    {
+     "id": "H127.1",
+     "verdict": "BROKEN",
+     "measured": "lock 0.51 -> 0.59",
+     "bar": ">= 0.85"
+    },
+    {
+     "id": "H127.2",
+     "verdict": "NEITHER",
+     "measured": "specificity 0.11",
+     "bar": ">= 0.15"
+    },
+    {
+     "id": "H127.3",
+     "verdict": "NO VERDICT",
+     "measured": "0.1% fit",
+     "bar": ">= 100 fitted"
+    }
+   ],
+   "learned": "The pure fixed-weight local-Chow flow does not converge to the circuit and destroys fitting capacity; residual feedback is what spreads units over different hyperplanes. The mechanism is the residual-driven (boosting-like) local-Chow flow.",
+   "gaps_moved": [
+    {
+     "gap": "A3",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Mechanism refined: residual feedback is essential over long runs (P251)."
+    }
+   ],
+   "claims": [
+    "P251"
+   ]
+  },
+  {
+   "spike": "130",
+   "date": "2026-12-04",
+   "commit": "(this commit)",
+   "question": "Does greedy residual boosting over threshold units predict trained nets as well as the circuit majority?",
+   "overall": "HELD (1), NEITHER (1)",
+   "verdicts": [
+    {
+     "id": "H130.1",
+     "verdict": "NEITHER",
+     "measured": "greedy 0.861 vs circuit 0.903",
+     "bar": ">= circuit - 0.01"
+    },
+    {
+     "id": "H130.2",
+     "verdict": "HELD",
+     "measured": "greedy - kernel +0.062",
+     "bar": ">= +0.05"
+    }
+   ],
+   "learned": "Greedy residual boosting over threshold units, with no circuit search or training, recovers 60% of the kernel-to-circuit gap in predicting trained nets: the residual-driven mechanism generates most of the Occam pull.",
+   "gaps_moved": [
+    {
+     "gap": "A3",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "A mechanistic predictor generates most of the pull (P252)."
+    },
+    {
+     "gap": "A4",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "A training-free mechanistic predictor of nets (P252)."
+    }
+   ],
+   "claims": [
+    "P252"
+   ]
+  },
+  {
+   "spike": "131",
+   "date": "2026-12-04",
+   "commit": "(this commit)",
+   "question": "Does back-fitting the greedy boosting model close the gap to the circuit majority?",
+   "overall": "NEITHER",
+   "verdicts": [
+    {
+     "id": "H131.1",
+     "verdict": "NEITHER",
+     "measured": "back-fit 0.864 vs greedy 0.861, circuit 0.903",
+     "bar": ">= circuit - 0.01"
+    },
+    {
+     "id": "H131.2",
+     "verdict": "NEITHER",
+     "measured": "fits seen 37%",
+     "bar": ">= 70%"
+    }
+   ],
+   "learned": "Coordinate-wise back-fitting over the global threshold-unit bank does not close the gap (+0.003): the remainder of the pull lies in locality (sigma'-weighted correlation around each unit's position) and cooperation among units, not in more global greedy selection.",
+   "gaps_moved": [
+    {
+     "gap": "A3",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Global greedy selection saturates at ~63% of the gap (P253)."
+    }
+   ],
+   "claims": [
+    "P253"
+   ]
+  },
+  {
+   "spike": "129",
+   "date": "2026-12-04",
+   "commit": "(this commit)",
+   "question": "Is Breast Cancer's (and Diabetes') kernel-likeness a class-imbalance effect?",
+   "overall": "BROKEN",
+   "verdicts": [
+    {
+     "id": "H129.1",
+     "verdict": "BROKEN",
+     "measured": "BC -0.064",
+     "bar": ">= +0.01"
+    },
+    {
+     "id": "H129.2",
+     "verdict": "BROKEN",
+     "measured": "Diabetes -0.042",
+     "bar": ">= +0.01"
+    },
+    {
+     "id": "H129.3",
+     "verdict": "NEITHER",
+     "measured": "4/6",
+     "bar": ">= 5/6"
+    }
+   ],
+   "learned": "Class-balanced training leaves all datasets where they were; imbalance does not explain the kernel-like datasets.",
+   "gaps_moved": [
+    {
+     "gap": "A2",
+     "from": "CLOSED",
+     "to": "CLOSED",
+     "why": "Imbalance ruled out for Breast Cancer and Diabetes (P254)."
+    }
+   ],
+   "claims": [
+    "P254"
+   ]
+  },
+  {
+   "spike": "132",
+   "date": "2026-12-04",
+   "commit": "(this commit)",
+   "question": "Does a reduced model (local residual-correlation flow, exact readout) predict trained nets as well as the circuit majority?",
+   "overall": "HELD",
+   "verdicts": [
+    {
+     "id": "H132.1",
+     "verdict": "HELD",
+     "measured": "model 0.943 vs circuit 0.903",
+     "bar": ">= circuit - 0.01"
+    },
+    {
+     "id": "H132.2",
+     "verdict": "HELD",
+     "measured": "model - greedy +0.082",
+     "bar": ">= +0.02"
+    }
+   ],
+   "learned": "A reduced mechanistic model (units move by their local residual correlation; readout refit exactly; no optimiser, no co-training) predicts trained nets at 0.943, better than the circuit majority (0.903): the mechanism reproduces the nets' behaviour.",
+   "gaps_moved": [
+    {
+     "gap": "A3",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "A reduced mechanistic model reproduces nets better than the circuit theory (P255); ceiling and ablations pending (Spike 133)."
+    },
+    {
+     "gap": "A4",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Mechanistic predictor of a single net at 0.943 (P255)."
+    }
+   ],
+   "claims": [
+    "P255"
+   ]
+  },
+  {
+   "spike": "133",
+   "date": "2026-12-04",
+   "commit": "(this commit)",
+   "question": "Ceiling and ablations for the reduced mechanism",
+   "overall": "HELD (2), NEITHER (1)",
+   "verdicts": [
+    {
+     "id": "H133.1",
+     "verdict": "HELD",
+     "measured": "full/ceiling 1.000",
+     "bar": ">= 0.98"
+    },
+    {
+     "id": "H133.2",
+     "verdict": "HELD",
+     "measured": "full - no_local +0.058",
+     "bar": ">= +0.02"
+    },
+    {
+     "id": "H133.3",
+     "verdict": "NEITHER",
+     "measured": "full - no_residual +0.046",
+     "bar": ">= +0.05"
+    }
+   ],
+   "learned": "The reduced mechanism predicts a trained net exactly as well as five other trained nets do (ratio 1.000); locality is necessary (-0.058); residual feedback matters (-0.046). The mechanism of the Occam pull is the local residual-correlation flow of the first-layer units.",
+   "gaps_moved": [
+    {
+     "gap": "A3",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Mechanism reproduces nets to the seed ceiling (P256); a derivation (theorem) remains for CLOSED."
+    },
+    {
+     "gap": "A4",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Mechanistic predictor at the seed ceiling (P256)."
+    }
+   ],
+   "claims": [
+    "P256"
+   ]
+  },
+  {
+   "spike": "134",
+   "date": "2026-12-04",
+   "commit": "(this commit)",
+   "question": "Does the reduced mechanism match the seed ceiling at n = 8 (prospective)?",
+   "overall": "HELD",
+   "verdicts": [
+    {
+     "id": "H134.1",
+     "verdict": "HELD",
+     "measured": "model/ceiling 0.996",
+     "bar": ">= 0.98"
+    },
+    {
+     "id": "H134.2",
+     "verdict": "HELD",
+     "measured": "model - graded +0.030",
+     "bar": ">= 0"
+    }
+   ],
+   "learned": "The reduced mechanism generalises prospectively to n = 8: 99.6% of the seed ceiling, above the graded circuit consensus.",
+   "gaps_moved": [
+    {
+     "gap": "A3",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Mechanism holds prospectively at n = 8 (P257)."
+    },
+    {
+     "gap": "A6",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Mechanism at n = 8 (P257)."
+    }
+   ],
+   "claims": [
+    "P257"
+   ]
+  },
+  {
+   "spike": "135",
+   "date": "2026-12-04",
+   "commit": "(this commit)",
+   "question": "Does the reduced mechanism predict real-data nets at the seed ceiling, including the kernel-like datasets?",
+   "overall": "HELD",
+   "verdicts": [
+    {
+     "id": "H135.1",
+     "verdict": "HELD",
+     "measured": "5/6 at >= 0.98 of ceiling (Diabetes 0.972)",
+     "bar": ">= 5/6"
+    },
+    {
+     "id": "H135.2",
+     "verdict": "HELD",
+     "measured": "BC +0.085, Diabetes +0.037 over max(circuit, kernel)",
+     "bar": ">= +0.01 both"
+    }
+   ],
+   "learned": "On six real datasets the reduced mechanism predicts trained nets at the seed ceiling (5/6) and explains the kernel-like datasets, beating both circuit majority and kernel there: the circuit majority is an approximation, the mechanism is the account.",
+   "gaps_moved": [
+    {
+     "gap": "A2",
+     "from": "CLOSED",
+     "to": "CLOSED",
+     "why": "Mechanism explains the kernel-like datasets (P258)."
+    },
+    {
+     "gap": "A3",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Mechanism holds on real data (P258)."
+    }
+   ],
+   "claims": [
+    "P258"
+   ]
+  },
+  {
+   "spike": "136",
+   "date": "2026-12-04",
+   "commit": "(this commit)",
+   "question": "Is the reduced mechanism activation-specific: does the model run with sigma predict sigma-nets better than with another activation?",
+   "overall": "HELD",
+   "verdicts": [
+    {
+     "id": "H136.1",
+     "verdict": "HELD",
+     "measured": "matched - mismatched: tanh nets +0.031, ReLU nets +0.024",
+     "bar": ">= +0.01 for both"
+    },
+    {
+     "id": "H136.2",
+     "verdict": "HELD",
+     "measured": "ReLU model / ReLU ceiling = 1.004",
+     "bar": ">= 0.98"
+    },
+    {
+     "id": "H136.3",
+     "verdict": "HELD",
+     "measured": "model majorities differ on 7.7% vs nets 6.7%",
+     "bar": ">= 0.5 x nets"
+    }
+   ],
+   "learned": "The flow tracks the activation: each activation's model sits at its own nets' seed ceiling and cross-predictions lose 2-3 points; on cells where tanh and ReLU nets disagree, models side with their own activation 59% vs 5% swapped. sigma' carries the activation's inductive bias.",
+   "gaps_moved": [
+    {
+     "gap": "A3",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Mechanism is activation-specific and extends to ReLU (P259)."
+    }
+   ],
+   "claims": [
+    "P259"
+   ]
+  },
+  {
+   "spike": "128",
+   "date": "2026-12-05",
+   "commit": "(this commit)",
+   "question": "Does one recurrent layer remove the transformer's depth limit while keeping the shared state?",
+   "overall": "HELD",
+   "verdicts": [
+    {
+     "id": "H128.1",
+     "verdict": "HELD",
+     "measured": "hybrid fits 16/16 (tf4 5/16)",
+     "bar": ">= 14/16"
+    },
+    {
+     "id": "H128.2",
+     "verdict": "HELD",
+     "measured": "error at 25-30: 0.000 (tf4 0.088)",
+     "bar": "<= 0.01"
+    },
+    {
+     "id": "H128.3",
+     "verdict": "HELD",
+     "measured": "transfer 0.998 (tf4 0.794)",
+     "bar": ">= 0.95"
+    }
+   ],
+   "learned": "One GRU layer on a depth-4 transformer removes both the learning failure and the composition-depth limit, and its state is the shared GRU belief state (transfer 0.998). The transformer failure is architectural (depth), not a failure to find the state.",
+   "gaps_moved": [
+    {
+     "gap": "A12",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Recurrence removes the transformer depth limit and reaches the shared state (P260)."
+    }
+   ],
+   "claims": [
+    "P260"
+   ]
+  },
+  {
+   "spike": "137",
+   "date": "2026-12-05",
+   "commit": "(this commit)",
+   "question": "Does the reduced mechanism hold for wide nets (width 32, 128)?",
+   "overall": "HELD",
+   "verdicts": [
+    {
+     "id": "H137.1",
+     "verdict": "HELD",
+     "measured": "width 32: 0.997 of ceiling",
+     "bar": ">= 0.98"
+    },
+    {
+     "id": "H137.2",
+     "verdict": "HELD",
+     "measured": "width 128: 0.995 of ceiling",
+     "bar": ">= 0.98"
+    },
+    {
+     "id": "H137.3",
+     "verdict": "HELD",
+     "measured": "model - circuit: +0.049, +0.052",
+     "bar": ">= +0.01 both"
+    }
+   ],
+   "learned": "The mechanism is not tied to near-minimal width: at 4x and 16x the width it predicts trained nets at the seed ceiling; wider nets agree more with each other and the model rises with them, while the kernel barely moves.",
+   "gaps_moved": [
+    {
+     "gap": "A3",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Mechanism holds at width 32 and 128 (P261); remaining: depth and a derivation."
+    }
+   ],
+   "claims": [
+    "P261"
+   ]
+  },
+  {
+   "spike": "139",
+   "date": "2026-12-05",
+   "commit": "(this commit)",
+   "question": "Does the reduced flow select minimum-cost completions, exhaustively at n = 4, at the nets' rate, and stably?",
+   "overall": "HELD",
+   "verdicts": [
+    {
+     "id": "H139.1",
+     "verdict": "HELD",
+     "measured": "flow 0.872 vs baseline 0.542 (+0.330)",
+     "bar": ">= baseline + 0.30"
+    },
+    {
+     "id": "H139.2",
+     "verdict": "HELD",
+     "measured": "|flow - nets| = 0.011",
+     "bar": "<= 0.05"
+    },
+    {
+     "id": "H139.3",
+     "verdict": "HELD",
+     "measured": "stable 0.971",
+     "bar": ">= 0.95"
+    }
+   ],
+   "learned": "With exact costs at n = 4, the flow's end states are minimum-cost completions at the nets' rate (0.87 vs 0.88, chance 0.54), and they are near-fixed points of the function-level flow: the mechanism-to-law link, verified exhaustively rather than derived.",
+   "gaps_moved": [
+    {
+     "gap": "A3",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Flow selects minimum-cost completions at the nets' rate, exhaustively at n = 4 (P262)."
+    }
+   ],
+   "claims": [
+    "P262"
+   ]
+  },
+  {
+   "spike": "138",
+   "date": "2026-12-05",
+   "commit": "(this commit)",
+   "question": "Does the reduced mechanism stop where training turns lazy, and does the tangent kernel take over?",
+   "overall": "MIXED",
+   "verdicts": [
+    {
+     "id": "H138.1",
+     "verdict": "HELD",
+     "measured": "movement ratio 0.074",
+     "bar": "<= 0.2"
+    },
+    {
+     "id": "H138.2",
+     "verdict": "HELD",
+     "measured": "model/ceiling 0.987 (a=1), 0.931 (a=30)",
+     "bar": ">= 0.98 and <= 0.95"
+    },
+    {
+     "id": "H138.3",
+     "verdict": "BROKEN",
+     "measured": "eNTK - model at a=30 = -0.020",
+     "bar": ">= +0.02"
+    }
+   ],
+   "learned": "The flow has a located boundary: in a lazy arm it falls to 93% of the ceiling, so its success is evidence about feature learning. But the nets' own initial tangent kernel is not the account in the lazy arm either (Adam, residual feature movement).",
+   "gaps_moved": [
+    {
+     "gap": "A3",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Boundary located; kernel-takeover refuted for Adam (P263)."
+    }
+   ],
+   "claims": [
+    "P263"
+   ]
+  },
+  {
+   "spike": "140",
+   "date": "2026-12-05",
+   "commit": "(this commit)",
+   "question": "Does the mechanism extend to depth 3 as a layer-wise flow?",
+   "overall": "HELD",
+   "verdicts": [
+    {
+     "id": "H140.1",
+     "verdict": "HELD",
+     "measured": "0.991 of ceiling",
+     "bar": ">= 0.98"
+    },
+    {
+     "id": "H140.2",
+     "verdict": "HELD",
+     "measured": "full - top-only = +0.087",
+     "bar": ">= +0.02"
+    },
+    {
+     "id": "H140.3",
+     "verdict": "HELD",
+     "measured": "full - circuit = +0.037",
+     "bar": ">= +0.01"
+    }
+   ],
+   "learned": "The mechanism composes layer-wise: each layer follows the local correlation with the residual it receives; the inner layer's flow matters (+0.087).",
+   "gaps_moved": [
+    {
+     "gap": "A3",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Mechanism extends to depth 3 (P264)."
+    }
+   ],
+   "claims": [
+    "P264"
+   ]
+  },
+  {
+   "spike": "142",
+   "date": "2026-12-05",
+   "commit": "(this commit)",
+   "question": "Does Gemini's width-compression result (P132) replicate under pre-registration, above chance?",
+   "overall": "HELD",
+   "verdicts": [
+    {
+     "id": "H142.1",
+     "verdict": "HELD",
+     "measured": "clean+coarsening 0.937 (A), 0.940 (B)",
+     "bar": ">= 0.80 both"
+    },
+    {
+     "id": "H142.2",
+     "verdict": "HELD",
+     "measured": "folded rise +0.25 (A), +0.22 (B)",
+     "bar": ">= +0.10 both"
+    },
+    {
+     "id": "H142.3",
+     "verdict": "HELD",
+     "measured": "0.938 vs null 0.333 (+0.605)",
+     "bar": ">= +0.20"
+    }
+   ],
+   "learned": "P132 replicates on old and new elements, far above a random-LTF null: under compression the hidden layer is built from minimal determining sets' units; with spare width a third fold.",
+   "gaps_moved": [
+    {
+     "gap": "D1",
+     "from": "OPEN",
+     "to": "PARTIAL",
+     "why": "Width compression replicated (P265); real-data circuits item remains."
+    },
+    {
+     "gap": "A9",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Width-dependent positive account (P265)."
+    }
+   ],
+   "claims": [
+    "P265"
+   ]
+  },
+  {
+   "spike": "141",
+   "date": "2026-12-05",
+   "commit": "(this commit)",
+   "question": "Is gating what carries the shared state? An ungated tanh-RNN layer on the transformer.",
+   "overall": "MIXED",
+   "verdicts": [
+    {
+     "id": "H141.1",
+     "verdict": "HELD",
+     "measured": "14/16 fit >= 0.99",
+     "bar": ">= 14/16"
+    },
+    {
+     "id": "H141.2",
+     "verdict": "HELD",
+     "measured": "error 25-30 = 0.004",
+     "bar": "<= 0.01"
+    },
+    {
+     "id": "H141.3",
+     "verdict": "NEITHER",
+     "measured": "transfer 0.960",
+     "bar": "held <= 0.90, broken >= 0.97"
+    }
+   ],
+   "learned": "Any recurrence removes the transformer's depth limit; the ungated end state is mostly the shared one (0.96 vs gated 0.998, tf4 0.79): gating sharpens, but is not needed for, landing in the shared belief state.",
+   "gaps_moved": [
+    {
+     "gap": "A12",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Depth limit is about recurrence, not gating (P266)."
+    }
+   ],
+   "claims": [
+    "P266"
+   ]
+  },
+  {
+   "spike": "143",
+   "date": "2026-12-05",
+   "commit": "(this commit)",
+   "question": "What are the non-minimal completions at n = 4: kernel residue?",
+   "overall": "MIXED",
+   "verdicts": [
+    {
+     "id": "H143.1",
+     "verdict": "HELD",
+     "measured": "rho 0.768",
+     "bar": ">= 0.6"
+    },
+    {
+     "id": "H143.2",
+     "verdict": "BROKEN",
+     "measured": "share kernel 0.039 (chance 0.091)",
+     "bar": ">= 0.5"
+    },
+    {
+     "id": "H143.3",
+     "verdict": "HELD",
+     "measured": "miss ratio 5.04",
+     "bar": ">= 3"
+    }
+   ],
+   "learned": "The kernel predicts where the flow misses (5x), not what it picks: misses are one cost level above the minimum, about one bit from it, and shared with nets. A theorem must let the kernel bias the endpoint.",
+   "gaps_moved": [
+    {
+     "gap": "A3",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Misses characterised (P267): kernel-flagged, one level up, shared with nets."
+    }
+   ],
+   "claims": [
+    "P267"
+   ]
+  },
+  {
+   "spike": "144",
+   "date": "2026-12-05",
+   "commit": "(this commit)",
+   "question": "Is the flow's completion a fixed point of its own feature kernel?",
+   "overall": "BROKEN",
+   "verdicts": [
+    {
+     "id": "H144.1",
+     "verdict": "BROKEN",
+     "measured": "self_300 = 0.697",
+     "bar": ">= 0.95"
+    },
+    {
+     "id": "H144.2",
+     "verdict": "NEITHER",
+     "measured": "self_100 = 0.676",
+     "bar": ">= 0.85"
+    },
+    {
+     "id": "H144.3",
+     "verdict": "HELD",
+     "measured": "self_0 = 0.249",
+     "bar": "<= 0.70"
+    }
+   ],
+   "learned": "A kernel-level fixed-point theorem is the wrong form: only 70% of completions equal their own final tangent-kernel ridge prediction. The condition must be stated for features plus logistic readout.",
+   "gaps_moved": [
+    {
+     "gap": "A3",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Kernel-level fixed-point form refuted (P268); derivation must use features + logistic readout."
+    }
+   ],
+   "claims": [
+    "P268"
+   ]
+  },
+  {
+   "spike": "145",
+   "date": "2026-12-05",
+   "commit": "(this commit)",
+   "question": "With plain GD in the lazy limit, does the tangent kernel take over?",
+   "overall": "HELD",
+   "verdicts": [
+    {
+     "id": "H145.1",
+     "verdict": "HELD",
+     "measured": "movement ratio 0.015",
+     "bar": "<= 0.05"
+    },
+    {
+     "id": "H145.2",
+     "verdict": "HELD",
+     "measured": "agree_lin 0.997",
+     "bar": ">= 0.98"
+    },
+    {
+     "id": "H145.3",
+     "verdict": "HELD",
+     "measured": "lin - flow = +0.138",
+     "bar": ">= +0.02"
+    }
+   ],
+   "learned": "The boundary is a genuine regime change: lazy GD nets are their linearisation (99.7%), feature-learning nets are the flow. Spike 138's kernel failure was an Adam effect.",
+   "gaps_moved": [
+    {
+     "gap": "A3",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Both sides of the boundary accounted for (P269)."
+    }
+   ],
+   "claims": [
+    "P269"
+   ]
+  },
+  {
+   "spike": "146",
+   "date": "2026-12-05",
+   "commit": "(this commit)",
+   "question": "On parity targets, does the layer-wise flow account for depth-3 nets, and does depth matter?",
+   "overall": "MIXED",
+   "verdicts": [
+    {
+     "id": "H146.1",
+     "verdict": "HELD",
+     "measured": "0.991 of ceiling",
+     "bar": ">= 0.98"
+    },
+    {
+     "id": "H146.2",
+     "verdict": "NO VERDICT",
+     "measured": "guard: cross 0.977 >= 0.97 (flow3 - flow2 = +0.006)",
+     "bar": ">= +0.02"
+    },
+    {
+     "id": "H146.3",
+     "verdict": "BROKEN",
+     "measured": "cross 0.977",
+     "bar": "<= 0.90"
+    }
+   ],
+   "learned": "On these parity tasks depth does not change completions (0.977), extending P153; the layer-wise flow still accounts for depth-3 nets at the ceiling.",
+   "gaps_moved": [
+    {
+     "gap": "A7",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "No depth effect on parity with 75% seen (P270); needs targets whose depth-2/3 minimum circuits differ."
+    }
+   ],
+   "claims": [
+    "P270"
+   ]
+  },
+  {
+   "spike": "147",
+   "date": "2026-12-05",
+   "commit": "(this commit)",
+   "question": "Does Gemini's volume law for isomers (P131) replicate under pre-registration, above a permutation null?",
+   "overall": "HELD",
+   "verdicts": [
+    {
+     "id": "H147.1",
+     "verdict": "HELD",
+     "measured": "r 0.719",
+     "bar": ">= 0.50"
+    },
+    {
+     "id": "H147.2",
+     "verdict": "HELD",
+     "measured": "r > p95 0.568; r - median = 0.597",
+     "bar": "> p95 and >= +0.30"
+    },
+    {
+     "id": "H147.3",
+     "verdict": "HELD",
+     "measured": "top match 3/5",
+     "bar": ">= 60%"
+    }
+   ],
+   "learned": "P131 replicates with 5x seeds: isomer choice follows weight-grid volume at n = 3 (p = 0.0045), on a small base.",
+   "gaps_moved": [
+    {
+     "gap": "D1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "P131 replicated (P271); P150 remains."
+    }
+   ],
+   "claims": [
+    "P271"
    ]
   }
  ]

@@ -363,3 +363,50 @@ Using explicit finite rational/real discrete distributions over `Fin n`:
 - **Spikes 116–117.**
   - The shared refinement of the minimal automaton is stable under longer training and weight decay, and stays learner-invariant (P240). The minimal automaton is a coarse-graining of what networks learn, not its endpoint.
   - Transformers that fail an automaton lose the state as the sequence lengthens; they do not misread it (P241). Attention reaches the shared state but does not maintain it.
+
+- **Spikes 118–119.**
+  - The refinement is a decaying trace of the last few letters in every recurrent learner. Gated learners (GRU, LSTM) carry the *same* trace up to rotation; the ungated tanh-RNN does not (P244).
+  - Transformer failure is a composition-depth limit: error saturates near 10% after about 25 letters, whatever the training length or NextLat (P245).
+  - One GRU layer on top of the depth-4 transformer removes the limit: the hybrid fits all 16 automata with zero late-position error, and its state transfers into a separately trained GRU at 0.998 (Spike 128, P260). The failure is architectural; gated recurrence is what maintains the shared state.
+  - An ungated tanh-RNN layer does nearly the same (Spike 141, P266): 14 of 16 automata fit, late error 0.004, transfer into a GRU 0.96. The depth limit is about having no recurrent state, not about gating; gating sharpens agreement with the shared state (0.998).
+
+- **The Occam pull is function-first (Spike 122, P246).** Outputs move toward the circuit majority during the exit from the kernel phase (steps 30–100), before hidden units align with the circuit's hyperplanes. Unit discovery is staged, one hyperplane at a time, but comes after. A derivation of the pull must work at the level of the function update, not unit discovery.
+
+- **Mechanism located: early kernel adaptation (Spike 123, P247).** Within the first 100 steps the first layer reshapes the network's tangent kernel. Kernel regression with the adapted kernel completes the minimum circuit (0.81 vs 0.67 at initialisation). Freezing the first layer after step 100 keeps 71% of the pull. The Occam pull is the kernel the first layer learns at the exit from the lazy phase. The open question is why that update favours small circuits.
+
+- **Mechanism of the Occam pull, as of Spikes 123–125 (P247–P249).**
+  - In the first ~100 steps, each hidden unit is repeatedly tilted toward the label–input correlation inside its own sensitive slab: the local Chow vector, sign(W2_j) Σ (y − ½) σ′(w_j·x + b_j)[x; 1].
+  - Iterating this flow, with no residual feedback needed, yields a kernel whose regression completes the minimum circuit.
+  - It is optimiser-independent and first-layer driven. A single giant step is not enough.
+  - The analytic task left: show that the fixed points of the iterated local-Chow flow are the minimum circuit's hyperplanes for threshold-circuit targets.
+
+- **Spikes 126–127.**
+  - The GRU history refinement is derived by the GRU's own linearised update (R² 0.91; P250).
+  - The mechanism of the Occam pull is the *residual-driven* local-Chow flow (P251):
+    - the local label correlation starts each unit toward the circuit;
+    - residual feedback spreads the units over the circuit's different hyperplanes, one at a time (staged, P246).
+
+    Without residual feedback the flow collapses and cannot fit.
+
+- **A mechanistic predictor (Spike 130, P252).** Greedy residual boosting over threshold units, with no circuit search and no training, predicts trained nets with agreement 0.86 against the circuit majority's 0.90 and the kernel's 0.80. That is 60% of the kernel-to-circuit gap. The residual-driven mechanism generates most of the Occam pull. Joint refinement is the candidate for the remainder.
+
+- **A reduced mechanism reproduces the nets (Spike 132, P255).** Units moving only by their local correlation with the label residual, with an exact readout, predict trained nets at 0.943. That is better than the minimum-circuit majority (0.903). The Occam pull is a consequence of this local residual-correlation dynamic. Ceiling and ablations: Spike 133.
+
+- **THE MECHANISM OF THE OCCAM PULL (Spikes 122–133, P246–P256).**
+  - For two-layer nets on Boolean tasks, the pull is produced by a **local, residual-driven correlation flow of the first-layer units**: each unit moves along sign(a_j) Σ (y − p) σ′(w_j·x + b_j)[x; 1].
+  - A reduced model with only this flow and an exact readout predicts a trained net as well as other trained nets do (0.943, ratio 1.000). The minimum-circuit majority (0.903) approximates what this dynamic computes.
+  - Locality (σ′) is necessary; residual feedback spreads units over different hyperplanes.
+  - Excluded along the way: noise, the initial kernel, the Fisher razor, unit-first discovery, a single giant step, fixed-weight flow, and global greedy selection.
+  - Open: a theorem on the flow's fixed points for threshold-circuit targets, and prospective tests at n = 8, width 32, and depth.
+
+- **The mechanism on real data (Spike 135, P258).** On six real datasets the reduced mechanism predicts trained nets at the seed ceiling (5 of 6). It explains Breast Cancer and Diabetes, where the circuit majority had lost to the kernel. The circuit majority is an approximation; the local residual-correlation flow is the account.
+- **The mechanism tracks the activation (Spike 136, P259).** With ReLU's hard window σ′ the reduced flow predicts ReLU nets at their seed ceiling, and with tanh's σ′ it predicts tanh nets at theirs. The matched model beats the mismatched one by 2–3 points, and on cells where the two activations' nets disagree, each model sides with its own activation (59% vs 5%). The locality window σ′ is where the activation's inductive bias enters.
+- **The mechanism holds for wide nets (Spike 137, P261).** Unchanged except for width, the flow predicts width-32 and width-128 nets at 99.7% and 99.5% of the seed ceiling. Wider nets agree with each other more (ceiling 0.942 → 0.967), and the model rises with them; the kernel barely moves. The account is not tied to near-minimal width.
+- **The mechanism selects minimum-cost completions (Spike 139, P262).** Exhaustively at n = 4, with exact circuit costs, the flow's completions are minimum-cost in 87% of runs, matching trained nets (88%) against chance (54%). The selected completion is a near-fixed point of the flow (97% unchanged after a tenfold longer run). This is the mechanism-to-law link, verified exhaustively but not yet proved. The 13% misses are structured (Spike 143, P267). They occur five times as often where the initial kernel favours a non-minimal completion, yet almost never at the kernel's own completion. Every miss is one cost level above the minimum, about one bit away, and nets make the same miss. An unconditional 'stable completions are minimum-cost' theorem is false at n = 4; the kernel biases the endpoint.
+- **Not a kernel fixed point (Spike 144, P268).** The completion equals what ridge regression with its own final tangent kernel predicts in only 70% of runs (25% for the initial kernel). A derivation has to work with the features and the logistic readout, not with a linearised kernel.
+- **Both sides of the boundary (Spike 145, P269).** With plain gradient descent in the lazy limit, nets *are* their linearisation (99.7%), and the kernel beats the flow by 14 points. In the feature-learning regime the flow beats the linearisation. Spike 138's lazy-arm failure of the kernel was an Adam effect. The theory now has a regime map: kernel when lazy, local residual-correlation flow when features learn.
+- **Depth on parity (Spike 146, P270).** On 3- to 5-bit parity, depth-2 and depth-3 nets complete held-out inputs almost identically (98%). The layer-wise flow still predicts depth-3 nets at the ceiling, but these targets show no depth effect to explain.
+- **Isomer volume law replicated (Spike 147, P271).** Which minimum circuit a net lands on follows its weight-space volume at n = 3 (r = 0.72, p = 0.005), on five elements.
+- **The mechanism has a boundary (Spike 138, P263).** When training is made lazy (first-layer movement cut to 7%), the flow falls to 93% of the seed ceiling. So its success is evidence about feature learning. But the nets' own initial tangent kernel does not take over in the lazy arm: it predicts them worse than the flow. The lazy side of the boundary, with Adam, is not yet accounted for.
+- **The mechanism is layer-wise (Spike 140, P264).** At depth 3, each hidden unit moving by its σ′-weighted correlation with the residual it receives (backpropagated for the inner layer) predicts trained nets at 99% of the ceiling. Freezing the inner layer costs 9 points.
+- **Width compression replicates (Spike 142, P265).** Under pre-registration, and against a random-unit null (33%), 94% of units in width-compressed nets are minimal-determining-set units or their coarsenings. With spare width about 30% fold. What the hidden layer represents depends on width (A9).

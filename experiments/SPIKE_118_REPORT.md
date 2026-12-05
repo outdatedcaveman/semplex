@@ -24,4 +24,21 @@ Anything else is *neither*.
 
 ## Results
 
-*(Pre-registered: nothing has been run.)*
+`experiments/results/spike118.json`: 16 automata. Fit: GRU 1.00, LSTM 1.00, tanh-RNN 0.998 (15 fitted).
+
+| | collapse (within-state share) | last 1 letter | last 2 | last 3 | residual shared with the GRU (R²) |
+|---|---|---|---|---|---|
+| GRU | 0.377 | 0.532 | 0.714 | 0.800 | — |
+| LSTM | 0.332 | 0.556 | 0.736 | 0.810 | **0.588** |
+| tanh-RNN | 0.681 | 0.609 | 0.826 | 0.886 | 0.076 |
+
+**Verdicts.**
+- H118.1 HELD: every architecture keeps a refinement (≥ 0.33).
+- H118.2 NEITHER: LSTM 0.59, tanh-RNN 0.08.
+- H118.3 HELD: last letter 0.53 for the GRU.
+
+**Reading.**
+- The refinement is a **decaying history transient**. The last letter explains about half of it, the last two about 71–83%, the last three 80–89%, in every architecture. It is the trace of recent inputs fading from the state.
+- The two **gated** architectures (GRU, LSTM) share the *same* transient up to a rotation (R² 0.59, close to the GRU-seed level of 0.74).
+- The ungated tanh-RNN keeps a *larger* one (68% of variance within states) that is *not* shared (0.08).
+- So the shared state of P233/P237 is: the minimal automaton, plus a gating-shaped history transient common to gated learners. Gating, not recurrence as such, makes the transient learner-invariant.

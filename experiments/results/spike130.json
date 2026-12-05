@@ -1,0 +1,18 @@
+{
+ "n_tasks": 300,
+ "bank": 61361,
+ "agree_greedy": 0.8611134259259259,
+ "agree_occam": 0.902775462962963,
+ "agree_kernel": 0.7986226851851851,
+ "greedy_fits_seen_rate": 0.36,
+ "greedy_vs_occam": 0.86375,
+ "fitted_subset": {
+  "n": 108,
+  "agree_greedy": 0.9043402777777777,
+  "agree_occam": 0.9234375
+ },
+ "verdicts": {
+  "H130.1": "NEITHER",
+  "H130.2": "HELD"
+ }
+}

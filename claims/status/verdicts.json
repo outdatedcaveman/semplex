@@ -1878,5 +1878,645 @@
   "verdict": "NEITHER",
   "measured": "+0.051",
   "bar": "held gap >= 0.15 and T_u - C_u <= 0.05; broken gap <= 0"
+ },
+ {
+  "key": "118:H118.1",
+  "spike": "118",
+  "id": "H118.1",
+  "verdict": "HELD",
+  "measured": "collapse GRU 0.38, LSTM 0.33, RNN 0.68",
+  "bar": ">= 0.15 all"
+ },
+ {
+  "key": "118:H118.2",
+  "spike": "118",
+  "id": "H118.2",
+  "verdict": "NEITHER",
+  "measured": "shared with GRU: LSTM 0.59, RNN 0.08",
+  "bar": "min >= 0.40"
+ },
+ {
+  "key": "118:H118.3",
+  "spike": "118",
+  "id": "H118.3",
+  "verdict": "HELD",
+  "measured": "GRU last-letter share 0.53",
+  "bar": ">= 0.50"
+ },
+ {
+  "key": "119:H119.1",
+  "spike": "119",
+  "id": "H119.1",
+  "verdict": "HELD",
+  "measured": "len60/len30 error at t=25-30: 1.18",
+  "bar": ">= 0.8"
+ },
+ {
+  "key": "119:H119.2",
+  "spike": "119",
+  "id": "H119.2",
+  "verdict": "NEITHER",
+  "measured": "growth x1.14",
+  "bar": ">= 1.5"
+ },
+ {
+  "key": "119:H119.3",
+  "spike": "119",
+  "id": "H119.3",
+  "verdict": "NEITHER",
+  "measured": "NextLat reduction 0.002",
+  "bar": ">= 0.20"
+ },
+ {
+  "key": "122:H122.1",
+  "spike": "122",
+  "id": "H122.1",
+  "verdict": "BROKEN",
+  "measured": "lock before pull in 19%",
+  "bar": ">= 70%"
+ },
+ {
+  "key": "122:H122.2",
+  "spike": "122",
+  "id": "H122.2",
+  "verdict": "NEITHER",
+  "measured": "staged x2 88%; greedy order 62%",
+  "bar": "staged >= 60% and greedy >= 65%"
+ },
+ {
+  "key": "122:H122.3",
+  "spike": "122",
+  "id": "H122.3",
+  "verdict": "NEITHER",
+  "measured": "rho 0.18",
+  "bar": ">= 0.30"
+ },
+ {
+  "key": "123:H123.1",
+  "spike": "123",
+  "id": "H123.1",
+  "verdict": "HELD",
+  "measured": "+0.157",
+  "bar": ">= +0.05"
+ },
+ {
+  "key": "123:H123.2",
+  "spike": "123",
+  "id": "H123.2",
+  "verdict": "HELD",
+  "measured": "+0.144",
+  "bar": ">= +0.05"
+ },
+ {
+  "key": "123:H123.3",
+  "spike": "123",
+  "id": "H123.3",
+  "verdict": "NEITHER",
+  "measured": "80% by step 100",
+  "bar": ">= 90%"
+ },
+ {
+  "key": "123:H123.4",
+  "spike": "123",
+  "id": "H123.4",
+  "verdict": "NEITHER",
+  "measured": "freeze@100 recovers 71%; freeze@0 7% (50/1000 fit)",
+  "bar": ">= 80% and <= 20%"
+ },
+ {
+  "key": "124:H124.1",
+  "spike": "124",
+  "id": "H124.1",
+  "verdict": "BROKEN",
+  "measured": "one giant step recovery -0.10",
+  "bar": ">= 0.50"
+ },
+ {
+  "key": "124:H124.2",
+  "spike": "124",
+  "id": "H124.2",
+  "verdict": "HELD",
+  "measured": "cos(dW 0-30, local Chow) 0.80",
+  "bar": ">= 0.70"
+ },
+ {
+  "key": "124:H124.3",
+  "spike": "124",
+  "id": "H124.3",
+  "verdict": "HELD",
+  "measured": "+0.28 (control negative)",
+  "bar": ">= 0.20"
+ },
+ {
+  "key": "125:H125.1",
+  "spike": "125",
+  "id": "H125.1",
+  "verdict": "BROKEN",
+  "measured": "fixed/residual pull ratio 1.49 (17% fit)",
+  "bar": "<= 0.5"
+ },
+ {
+  "key": "125:H125.2",
+  "spike": "125",
+  "id": "H125.2",
+  "verdict": "HELD",
+  "measured": "GD/Adam 0.86",
+  "bar": ">= 0.7"
+ },
+ {
+  "key": "125:H125.3",
+  "spike": "125",
+  "id": "H125.3",
+  "verdict": "NEITHER",
+  "measured": "frozen-readout/full 0.68 (42% fit)",
+  "bar": ">= 0.7"
+ },
+ {
+  "key": "126:H126.1",
+  "spike": "126",
+  "id": "H126.1",
+  "verdict": "NEITHER",
+  "measured": "edge share GRU 0.65, LSTM 0.73",
+  "bar": ">= 0.80"
+ },
+ {
+  "key": "126:H126.2",
+  "spike": "126",
+  "id": "H126.2",
+  "verdict": "HELD",
+  "measured": "linearised R2 0.91",
+  "bar": ">= 0.70"
+ },
+ {
+  "key": "126:H126.3",
+  "spike": "126",
+  "id": "H126.3",
+  "verdict": "BROKEN",
+  "measured": "RNN edge share 0.75 (higher)",
+  "bar": "gated - RNN >= 0.10"
+ },
+ {
+  "key": "127:H127.1",
+  "spike": "127",
+  "id": "H127.1",
+  "verdict": "BROKEN",
+  "measured": "lock 0.51 -> 0.59",
+  "bar": ">= 0.85"
+ },
+ {
+  "key": "127:H127.2",
+  "spike": "127",
+  "id": "H127.2",
+  "verdict": "NEITHER",
+  "measured": "specificity 0.11",
+  "bar": ">= 0.15"
+ },
+ {
+  "key": "127:H127.3",
+  "spike": "127",
+  "id": "H127.3",
+  "verdict": "NO VERDICT",
+  "measured": "0.1% fit",
+  "bar": ">= 100 fitted"
+ },
+ {
+  "key": "130:H130.1",
+  "spike": "130",
+  "id": "H130.1",
+  "verdict": "NEITHER",
+  "measured": "greedy 0.861 vs circuit 0.903",
+  "bar": ">= circuit - 0.01"
+ },
+ {
+  "key": "130:H130.2",
+  "spike": "130",
+  "id": "H130.2",
+  "verdict": "HELD",
+  "measured": "greedy - kernel +0.062",
+  "bar": ">= +0.05"
+ },
+ {
+  "key": "131:H131.1",
+  "spike": "131",
+  "id": "H131.1",
+  "verdict": "NEITHER",
+  "measured": "back-fit 0.864 vs greedy 0.861, circuit 0.903",
+  "bar": ">= circuit - 0.01"
+ },
+ {
+  "key": "131:H131.2",
+  "spike": "131",
+  "id": "H131.2",
+  "verdict": "NEITHER",
+  "measured": "fits seen 37%",
+  "bar": ">= 70%"
+ },
+ {
+  "key": "129:H129.1",
+  "spike": "129",
+  "id": "H129.1",
+  "verdict": "BROKEN",
+  "measured": "BC -0.064",
+  "bar": ">= +0.01"
+ },
+ {
+  "key": "129:H129.2",
+  "spike": "129",
+  "id": "H129.2",
+  "verdict": "BROKEN",
+  "measured": "Diabetes -0.042",
+  "bar": ">= +0.01"
+ },
+ {
+  "key": "129:H129.3",
+  "spike": "129",
+  "id": "H129.3",
+  "verdict": "NEITHER",
+  "measured": "4/6",
+  "bar": ">= 5/6"
+ },
+ {
+  "key": "132:H132.1",
+  "spike": "132",
+  "id": "H132.1",
+  "verdict": "HELD",
+  "measured": "model 0.943 vs circuit 0.903",
+  "bar": ">= circuit - 0.01"
+ },
+ {
+  "key": "132:H132.2",
+  "spike": "132",
+  "id": "H132.2",
+  "verdict": "HELD",
+  "measured": "model - greedy +0.082",
+  "bar": ">= +0.02"
+ },
+ {
+  "key": "133:H133.1",
+  "spike": "133",
+  "id": "H133.1",
+  "verdict": "HELD",
+  "measured": "full/ceiling 1.000",
+  "bar": ">= 0.98"
+ },
+ {
+  "key": "133:H133.2",
+  "spike": "133",
+  "id": "H133.2",
+  "verdict": "HELD",
+  "measured": "full - no_local +0.058",
+  "bar": ">= +0.02"
+ },
+ {
+  "key": "133:H133.3",
+  "spike": "133",
+  "id": "H133.3",
+  "verdict": "NEITHER",
+  "measured": "full - no_residual +0.046",
+  "bar": ">= +0.05"
+ },
+ {
+  "key": "134:H134.1",
+  "spike": "134",
+  "id": "H134.1",
+  "verdict": "HELD",
+  "measured": "model/ceiling 0.996",
+  "bar": ">= 0.98"
+ },
+ {
+  "key": "134:H134.2",
+  "spike": "134",
+  "id": "H134.2",
+  "verdict": "HELD",
+  "measured": "model - graded +0.030",
+  "bar": ">= 0"
+ },
+ {
+  "key": "135:H135.1",
+  "spike": "135",
+  "id": "H135.1",
+  "verdict": "HELD",
+  "measured": "5/6 at >= 0.98 of ceiling (Diabetes 0.972)",
+  "bar": ">= 5/6"
+ },
+ {
+  "key": "135:H135.2",
+  "spike": "135",
+  "id": "H135.2",
+  "verdict": "HELD",
+  "measured": "BC +0.085, Diabetes +0.037 over max(circuit, kernel)",
+  "bar": ">= +0.01 both"
+ },
+ {
+  "key": "136:H136.1",
+  "spike": "136",
+  "id": "H136.1",
+  "verdict": "HELD",
+  "measured": "matched - mismatched: tanh nets +0.031, ReLU nets +0.024",
+  "bar": ">= +0.01 for both"
+ },
+ {
+  "key": "136:H136.2",
+  "spike": "136",
+  "id": "H136.2",
+  "verdict": "HELD",
+  "measured": "ReLU model / ReLU ceiling = 1.004",
+  "bar": ">= 0.98"
+ },
+ {
+  "key": "136:H136.3",
+  "spike": "136",
+  "id": "H136.3",
+  "verdict": "HELD",
+  "measured": "model majorities differ on 7.7% vs nets 6.7%",
+  "bar": ">= 0.5 x nets"
+ },
+ {
+  "key": "128:H128.1",
+  "spike": "128",
+  "id": "H128.1",
+  "verdict": "HELD",
+  "measured": "hybrid fits 16/16 (tf4 5/16)",
+  "bar": ">= 14/16"
+ },
+ {
+  "key": "128:H128.2",
+  "spike": "128",
+  "id": "H128.2",
+  "verdict": "HELD",
+  "measured": "error at 25-30: 0.000 (tf4 0.088)",
+  "bar": "<= 0.01"
+ },
+ {
+  "key": "128:H128.3",
+  "spike": "128",
+  "id": "H128.3",
+  "verdict": "HELD",
+  "measured": "transfer 0.998 (tf4 0.794)",
+  "bar": ">= 0.95"
+ },
+ {
+  "key": "137:H137.1",
+  "spike": "137",
+  "id": "H137.1",
+  "verdict": "HELD",
+  "measured": "width 32: 0.997 of ceiling",
+  "bar": ">= 0.98"
+ },
+ {
+  "key": "137:H137.2",
+  "spike": "137",
+  "id": "H137.2",
+  "verdict": "HELD",
+  "measured": "width 128: 0.995 of ceiling",
+  "bar": ">= 0.98"
+ },
+ {
+  "key": "137:H137.3",
+  "spike": "137",
+  "id": "H137.3",
+  "verdict": "HELD",
+  "measured": "model - circuit: +0.049, +0.052",
+  "bar": ">= +0.01 both"
+ },
+ {
+  "key": "139:H139.1",
+  "spike": "139",
+  "id": "H139.1",
+  "verdict": "HELD",
+  "measured": "flow 0.872 vs baseline 0.542 (+0.330)",
+  "bar": ">= baseline + 0.30"
+ },
+ {
+  "key": "139:H139.2",
+  "spike": "139",
+  "id": "H139.2",
+  "verdict": "HELD",
+  "measured": "|flow - nets| = 0.011",
+  "bar": "<= 0.05"
+ },
+ {
+  "key": "139:H139.3",
+  "spike": "139",
+  "id": "H139.3",
+  "verdict": "HELD",
+  "measured": "stable 0.971",
+  "bar": ">= 0.95"
+ },
+ {
+  "key": "138:H138.1",
+  "spike": "138",
+  "id": "H138.1",
+  "verdict": "HELD",
+  "measured": "movement ratio 0.074",
+  "bar": "<= 0.2"
+ },
+ {
+  "key": "138:H138.2",
+  "spike": "138",
+  "id": "H138.2",
+  "verdict": "HELD",
+  "measured": "model/ceiling 0.987 (a=1), 0.931 (a=30)",
+  "bar": ">= 0.98 and <= 0.95"
+ },
+ {
+  "key": "138:H138.3",
+  "spike": "138",
+  "id": "H138.3",
+  "verdict": "BROKEN",
+  "measured": "eNTK - model at a=30 = -0.020",
+  "bar": ">= +0.02"
+ },
+ {
+  "key": "140:H140.1",
+  "spike": "140",
+  "id": "H140.1",
+  "verdict": "HELD",
+  "measured": "0.991 of ceiling",
+  "bar": ">= 0.98"
+ },
+ {
+  "key": "140:H140.2",
+  "spike": "140",
+  "id": "H140.2",
+  "verdict": "HELD",
+  "measured": "full - top-only = +0.087",
+  "bar": ">= +0.02"
+ },
+ {
+  "key": "140:H140.3",
+  "spike": "140",
+  "id": "H140.3",
+  "verdict": "HELD",
+  "measured": "full - circuit = +0.037",
+  "bar": ">= +0.01"
+ },
+ {
+  "key": "142:H142.1",
+  "spike": "142",
+  "id": "H142.1",
+  "verdict": "HELD",
+  "measured": "clean+coarsening 0.937 (A), 0.940 (B)",
+  "bar": ">= 0.80 both"
+ },
+ {
+  "key": "142:H142.2",
+  "spike": "142",
+  "id": "H142.2",
+  "verdict": "HELD",
+  "measured": "folded rise +0.25 (A), +0.22 (B)",
+  "bar": ">= +0.10 both"
+ },
+ {
+  "key": "142:H142.3",
+  "spike": "142",
+  "id": "H142.3",
+  "verdict": "HELD",
+  "measured": "0.938 vs null 0.333 (+0.605)",
+  "bar": ">= +0.20"
+ },
+ {
+  "key": "141:H141.1",
+  "spike": "141",
+  "id": "H141.1",
+  "verdict": "HELD",
+  "measured": "14/16 fit >= 0.99",
+  "bar": ">= 14/16"
+ },
+ {
+  "key": "141:H141.2",
+  "spike": "141",
+  "id": "H141.2",
+  "verdict": "HELD",
+  "measured": "error 25-30 = 0.004",
+  "bar": "<= 0.01"
+ },
+ {
+  "key": "141:H141.3",
+  "spike": "141",
+  "id": "H141.3",
+  "verdict": "NEITHER",
+  "measured": "transfer 0.960",
+  "bar": "held <= 0.90, broken >= 0.97"
+ },
+ {
+  "key": "143:H143.1",
+  "spike": "143",
+  "id": "H143.1",
+  "verdict": "HELD",
+  "measured": "rho 0.768",
+  "bar": ">= 0.6"
+ },
+ {
+  "key": "143:H143.2",
+  "spike": "143",
+  "id": "H143.2",
+  "verdict": "BROKEN",
+  "measured": "share kernel 0.039 (chance 0.091)",
+  "bar": ">= 0.5"
+ },
+ {
+  "key": "143:H143.3",
+  "spike": "143",
+  "id": "H143.3",
+  "verdict": "HELD",
+  "measured": "miss ratio 5.04",
+  "bar": ">= 3"
+ },
+ {
+  "key": "144:H144.1",
+  "spike": "144",
+  "id": "H144.1",
+  "verdict": "BROKEN",
+  "measured": "self_300 = 0.697",
+  "bar": ">= 0.95"
+ },
+ {
+  "key": "144:H144.2",
+  "spike": "144",
+  "id": "H144.2",
+  "verdict": "NEITHER",
+  "measured": "self_100 = 0.676",
+  "bar": ">= 0.85"
+ },
+ {
+  "key": "144:H144.3",
+  "spike": "144",
+  "id": "H144.3",
+  "verdict": "HELD",
+  "measured": "self_0 = 0.249",
+  "bar": "<= 0.70"
+ },
+ {
+  "key": "145:H145.1",
+  "spike": "145",
+  "id": "H145.1",
+  "verdict": "HELD",
+  "measured": "movement ratio 0.015",
+  "bar": "<= 0.05"
+ },
+ {
+  "key": "145:H145.2",
+  "spike": "145",
+  "id": "H145.2",
+  "verdict": "HELD",
+  "measured": "agree_lin 0.997",
+  "bar": ">= 0.98"
+ },
+ {
+  "key": "145:H145.3",
+  "spike": "145",
+  "id": "H145.3",
+  "verdict": "HELD",
+  "measured": "lin - flow = +0.138",
+  "bar": ">= +0.02"
+ },
+ {
+  "key": "146:H146.1",
+  "spike": "146",
+  "id": "H146.1",
+  "verdict": "HELD",
+  "measured": "0.991 of ceiling",
+  "bar": ">= 0.98"
+ },
+ {
+  "key": "146:H146.2",
+  "spike": "146",
+  "id": "H146.2",
+  "verdict": "NO VERDICT",
+  "measured": "guard: cross 0.977 >= 0.97 (flow3 - flow2 = +0.006)",
+  "bar": ">= +0.02"
+ },
+ {
+  "key": "146:H146.3",
+  "spike": "146",
+  "id": "H146.3",
+  "verdict": "BROKEN",
+  "measured": "cross 0.977",
+  "bar": "<= 0.90"
+ },
+ {
+  "key": "147:H147.1",
+  "spike": "147",
+  "id": "H147.1",
+  "verdict": "HELD",
+  "measured": "r 0.719",
+  "bar": ">= 0.50"
+ },
+ {
+  "key": "147:H147.2",
+  "spike": "147",
+  "id": "H147.2",
+  "verdict": "HELD",
+  "measured": "r > p95 0.568; r - median = 0.597",
+  "bar": "> p95 and >= +0.30"
+ },
+ {
+  "key": "147:H147.3",
+  "spike": "147",
+  "id": "H147.3",
+  "verdict": "HELD",
+  "measured": "top match 3/5",
+  "bar": ">= 60%"
  }
 ]

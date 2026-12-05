@@ -1,0 +1,16 @@
+{
+ "n_tasks": 300,
+ "ceiling": 0.9424166666666668,
+ "full": 0.9428171296296296,
+ "no_local": 0.8846679687500001,
+ "no_residual": 0.8968459595959597,
+ "full_fitshare": 1.0,
+ "no_local_fitshare": 0.3746666666666667,
+ "no_residual_fitshare": 0.7273333333333333,
+ "full_over_ceiling": 1.0004249319617609,
+ "verdicts": {
+  "H133.1": "HELD",
+  "H133.2": "HELD",
+  "H133.3": "NEITHER"
+ }
+}
