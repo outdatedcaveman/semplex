@@ -2,6 +2,37 @@
 
 Updated at the end of each work session. The newest entry is first. Numbers are on the status board (`STATUS.md`).
 
+## 2026-12-05 (evening), after Spikes 143–147 and 2507.22394
+
+**Goal scores:** E1 67%, E2 50%, E3 50%, E4 61% (no gap changed state; A3, A7, D1 gained evidence).
+
+**What changed.**
+- **The regime map is complete on both sides (Spike 145, P269).** With plain gradient descent in the lazy limit, a net *is* its linearisation (99.7% agreement), and the tangent kernel beats the flow by 14 points. In the feature-learning regime the flow beats the linearisation. Spike 138's puzzling lazy-arm result was an Adam effect. The theory can now say *which* account applies when: kernel when lazy, local residual-correlation flow when features learn.
+- **Two candidate theorem forms were refuted. That is progress, because it rules them out.**
+  - *Unconditional minimum cost* (Spike 143, P267). The 13% of n = 4 runs that miss the minimum are structured. They happen five times as often where the initial kernel favours a non-minimal completion, yet almost never *at* the kernel's completion. Every miss is exactly one cost level above the minimum, about one bit away, and nets make the same miss.
+  - *Kernel-level fixed point* (Spike 144, P268). The completion matches ridge regression with its own final tangent kernel in only 70% of runs. The fixed point lives at the level of features plus logistic readout, not in a linearisation.
+- **Depth.** On 3- to 5-bit parities, depth-2 and depth-3 nets complete held-out inputs identically (98%; Spike 146, P270). The layer-wise flow still sits at the ceiling. A target that *needs* depth has not been found yet; that requires a depth-3 circuit compiler.
+- **Certification (D1).** Gemini's isomer volume law (P131) replicates under pre-registration (r = 0.72, p = 0.005; Spike 147, P271). Together with Spike 142, two of D1's three used results are now replicated; only P150 remains.
+- **Literature.** I read 2507.22394 (sequential circuits as generalized symmetry) in part: introduction, Section II and Outlook, not the proofs. It is relevant to Synesism's physical face (non-invertible, fusion-categorical symmetry from a local sequential process). For semplex it is only an analogy: the minimal automaton is a non-invertible coarse-graining of a sequentially computed state.
+
+**Where the theory stands.**
+- **Prediction:** strong.
+- **Universality:** strong.
+- **Explanation:** a mechanism with a complete regime map, quantitatively exact on both sides, and verified exhaustively at n = 4 to produce minimum-cost completions at the nets' rate. What a theorem must look like is now much sharper:
+  - (i) it is stated for features and logistic readout, not a kernel;
+  - (ii) its conclusion is "minimum cost unless the initial kernel points to a non-minimal completion, in which case one level above". The second clause is falsifiable, and it is what the 13% misses look like.
+- **What is weak:**
+  - still no proof;
+  - no target where depth matters;
+  - C1 (the Lean bridge) is untouched this session;
+  - P150 is unreplicated.
+
+**New directions, ranked.**
+1. **Theorem, revised form.** At n = 4, test the conjecture "the endpoint is a local minimum of cost under single-bit changes on held-out inputs, reached from the kernel's completion". Check it exhaustively against Spike 139's 1,000 runs, misses included. If it holds, try to prove it for two-unit targets.
+2. **The α crossover.** Interpolate α between 1 and 100 under GD, and test whether the flow-to-kernel transition is sharp and where it sits relative to first-layer movement.
+3. **A depth-3 compiler** in `netsolve`, to find targets whose minimum circuit is cheaper at depth 3. Then rerun Spike 146 on them.
+4. **D1:** replicate P150. **C1:** start the Lean bridge (the scalar structure on ℝ and the measurability of the GD step).
+
 ## 2026-12-05 (later), after Spikes 138–142
 
 **Goal scores:** see `STATUS.md`. D1 moved OPEN → PARTIAL. A3, A9 and A12 gained evidence without changing state.
