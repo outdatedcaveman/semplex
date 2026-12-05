@@ -3759,6 +3759,45 @@
    "claims": [
     "P266"
    ]
+  },
+  {
+   "spike": "143",
+   "date": "2026-12-05",
+   "commit": "(this commit)",
+   "question": "What are the non-minimal completions at n = 4: kernel residue?",
+   "overall": "MIXED",
+   "verdicts": [
+    {
+     "id": "H143.1",
+     "verdict": "HELD",
+     "measured": "rho 0.768",
+     "bar": ">= 0.6"
+    },
+    {
+     "id": "H143.2",
+     "verdict": "BROKEN",
+     "measured": "share kernel 0.039 (chance 0.091)",
+     "bar": ">= 0.5"
+    },
+    {
+     "id": "H143.3",
+     "verdict": "HELD",
+     "measured": "miss ratio 5.04",
+     "bar": ">= 3"
+    }
+   ],
+   "learned": "The kernel predicts where the flow misses (5x), not what it picks: misses are one cost level above the minimum, about one bit from it, and shared with nets. A theorem must let the kernel bias the endpoint.",
+   "gaps_moved": [
+    {
+     "gap": "A3",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Misses characterised (P267): kernel-flagged, one level up, shared with nets."
+    }
+   ],
+   "claims": [
+    "P267"
+   ]
   }
  ]
 }

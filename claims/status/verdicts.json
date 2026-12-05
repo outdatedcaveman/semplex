@@ -2398,5 +2398,29 @@
   "verdict": "NEITHER",
   "measured": "transfer 0.960",
   "bar": "held <= 0.90, broken >= 0.97"
+ },
+ {
+  "key": "143:H143.1",
+  "spike": "143",
+  "id": "H143.1",
+  "verdict": "HELD",
+  "measured": "rho 0.768",
+  "bar": ">= 0.6"
+ },
+ {
+  "key": "143:H143.2",
+  "spike": "143",
+  "id": "H143.2",
+  "verdict": "BROKEN",
+  "measured": "share kernel 0.039 (chance 0.091)",
+  "bar": ">= 0.5"
+ },
+ {
+  "key": "143:H143.3",
+  "spike": "143",
+  "id": "H143.3",
+  "verdict": "HELD",
+  "measured": "miss ratio 5.04",
+  "bar": ">= 3"
  }
 ]

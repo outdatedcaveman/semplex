@@ -39,4 +39,32 @@ python -m experiments.spike143 analyse
 
 ## Results
 
-(to be filled after the run)
+`experiments/results/spike143.json` (no raw files: computed from Spike 139's frozen runs).
+
+| measure | value |
+|---|---|
+| flow runs that miss the minimum | 128 of 1,000 |
+| Spearman ρ, task miss rate flow vs nets | **0.768** |
+| missed flow runs whose completion *is* the kernel completion | **0.039** (chance 0.091; nets 0.120) |
+| tasks whose kernel completion is non-minimal | 29 of 200 |
+| flow miss rate: kernel non-minimal vs minimal | 0.407 vs 0.081 (ratio **5.04**) |
+| nets miss rate: kernel non-minimal vs minimal | 0.407 vs 0.068 |
+
+**Exploratory (not pre-registered), on the 128 missed flow runs:**
+- every one costs exactly one level above the minimum (`m*` + 1);
+- the mean Hamming distance over held-out bits to the nearest minimum-cost completion is 1.24;
+- the distance to the kernel completion is 1.71, against 2.19 for a random non-minimal completion;
+- on average 40% of the trained nets on the same task pick the *identical* non-minimal completion.
+
+### Verdicts
+
+- **H143.1 HELD.** The flow and the nets miss on the same tasks (ρ = 0.77, bar 0.6).
+- **H143.2 BROKEN.** Missed runs land on the kernel's completion in only 3.9% of cases, *below* chance (9.1%, bar ≥ 0.5). The misses are not kernel residue in the literal sense.
+- **H143.3 HELD.** Tasks whose kernel completion is non-minimal are missed five times as often (0.41 vs 0.08, bar ratio 3).
+
+### What this means
+
+- **The kernel predicts *where* the flow misses, not *what* it picks.** When the initial kernel favours a non-minimal completion, the flow is pulled away from it. Two in five times it stops one cost level short, about one bit from a minimum-cost completion. Nets stop at the *same* wrong completion.
+- So the misses are a shared, structured outcome of the dynamics, not noise. They sit between the kernel's completion and the circuit: closer to the circuit, and nearer the kernel than chance.
+- **For a theorem:** "the flow's stable completions are minimum-cost" is false as an unconditional statement at n = 4. The correct form must allow the kernel to bias the endpoint. One candidate: the flow reaches a completion that is locally minimal in cost under single-bit changes, starting from the kernel's completion.
+- The pre-stated reading for H143.2 broken said the misses could be "cost ties broken another way or a finer complexity". The exploratory numbers do not support ties: every miss is strictly one level higher.

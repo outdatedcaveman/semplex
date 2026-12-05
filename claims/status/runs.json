@@ -878,5 +878,15 @@
   "learned": "Any recurrence removes the transformer's depth limit; the ungated end state is mostly the shared one (0.96 vs gated 0.998, tf4 0.79): gating sharpens, but is not needed for, landing in the shared belief state.",
   "moved": "A12: PARTIAL → PARTIAL (Depth limit is about recurrence, not gating (P266).)",
   "claims": "P266"
+ },
+ {
+  "spike": "143",
+  "date": "2026-12-05",
+  "commit": "(this commit)",
+  "question": "What are the non-minimal completions at n = 4: kernel residue?",
+  "overall": "MIXED",
+  "learned": "The kernel predicts where the flow misses (5x), not what it picks: misses are one cost level above the minimum, about one bit from it, and shared with nets. A theorem must let the kernel bias the endpoint.",
+  "moved": "A3: PARTIAL → PARTIAL (Misses characterised (P267): kernel-flagged, one level up, shared with nets.)",
+  "claims": "P267"
  }
 ]
