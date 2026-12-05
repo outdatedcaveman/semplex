@@ -2518,5 +2518,29 @@
   "verdict": "HELD",
   "measured": "top match 3/5",
   "bar": ">= 60%"
+ },
+ {
+  "key": "148:H148.1",
+  "spike": "148",
+  "id": "H148.1",
+  "verdict": "BROKEN",
+  "measured": "missed local-min 0.188 (chance 0.352)",
+  "bar": ">= 0.90"
+ },
+ {
+  "key": "148:H148.2",
+  "spike": "148",
+  "id": "H148.2",
+  "verdict": "BROKEN",
+  "measured": "missed in R(kernel) 0.023",
+  "bar": ">= 0.70"
+ },
+ {
+  "key": "148:H148.3",
+  "spike": "148",
+  "id": "H148.3",
+  "verdict": "NO VERDICT",
+  "measured": "4 trapped tasks (guard 10)",
+  "bar": "ratio >= 3"
  }
 ]

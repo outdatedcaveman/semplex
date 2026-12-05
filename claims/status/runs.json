@@ -928,5 +928,15 @@
   "learned": "P131 replicates with 5x seeds: isomer choice follows weight-grid volume at n = 3 (p = 0.0045), on a small base.",
   "moved": "D1: PARTIAL → PARTIAL (P131 replicated (P271); P150 remains.)",
   "claims": "P271"
+ },
+ {
+  "spike": "148",
+  "date": "2026-12-05",
+  "commit": "(this commit)",
+  "question": "Are flow endpoints local minima of circuit cost, downhill from the kernel's completion?",
+  "overall": "BROKEN",
+  "learned": "The flow does not descend circuit cost: misses sit one bit from a cheaper completion, on the side that contradicts the seen neighbours (exploratory 96%). Cost-landscape theorem forms are refuted at n = 4; the mechanism's selection correlates with cost but is not cost descent.",
+  "moved": "A3: PARTIAL → PARTIAL (Third theorem form refuted (P272); misses look like over-linear extrapolation.)",
+  "claims": "P272"
  }
 ]

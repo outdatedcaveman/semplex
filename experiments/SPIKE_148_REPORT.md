@@ -42,4 +42,31 @@ python -m experiments.spike148 analyse
 
 ## Results
 
-(to be filled after the run)
+`experiments/results/spike148.json` (computed from Spike 139's frozen runs; no raw files).
+
+| measure | value | chance |
+|---|---|---|
+| missed flow runs | 128 | |
+| missed runs ending at a local minimum of cost | **0.188** | 0.352 |
+| missed nets ending at a local minimum | 0.184 | |
+| missed runs in the downhill set of the kernel completion | **0.023** | 0.009 |
+| kernel-trapped tasks | 4 of 200 | |
+| miss rate: trapped vs other tasks | 0.85 vs 0.11 (ratio 7.5) | |
+
+**Exploratory (not pre-registered).** For each missed run and each held-out bit where a single change gives a cheaper completion, the miss's value is compared with the majority label of the bit's *seen* Hamming neighbours. Over 105 such bits (23 ties excluded), the miss takes the value **against** the neighbour majority 96.2% of the time; the cheaper completion follows it.
+
+### Verdicts
+
+- **H148.1 BROKEN.** Only 18.8% of missed runs end at a local minimum of circuit cost, *below* chance (35.2%). Nets: 18.4%.
+- **H148.2 BROKEN.** 2.3% of misses lie downhill from the kernel's completion (bar 0.70, broken ≤ 0.30).
+- **H148.3 NO VERDICT.** Only 4 tasks are kernel-trapped (guard: 10). On those 4 the miss rate is 0.85, against 0.11 elsewhere.
+
+### What this means
+
+- **The misses are not local minima of cost.** Four in five sit one bit away from a cheaper completion, more often than a random non-minimal completion would. The flow does not descend circuit cost, locally or from the kernel. Its 87% minimum-cost rate (P262) is a correlation between what the flow selects and circuit cost, not a descent on cost.
+- **Exploratory:** the bit that would make a miss cheaper is the bit where the miss *disagrees* with the seen neighbours. The flow's errors are therefore not local-smoothness (kernel-like) errors. They override the local neighbourhood, which fits a global, threshold-like extrapolation of the seen data that the cheaper circuit does not share.
+- **For a theorem:** the pre-stated reading applies, and the cost landscape over completions is the wrong frame for the misses. Three forms are now refuted at n = 4:
+  - unconditional minimum cost (P267);
+  - a kernel fixed point (P268);
+  - local descent in cost from the kernel (this spike).
+- The surviving description is the mechanism itself: residual-driven local correlation of threshold-like units, whose completions coincide with minimum cost 87% of the time. The misses look like *over-linear* extrapolations. The next test is whether the miss value matches the best single threshold unit fitted to the seen cells.

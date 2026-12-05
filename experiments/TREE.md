@@ -145,5 +145,6 @@ Run in parallel by Gemini from the Spike 10c state; renumbered at the merge (ori
 ├ 144 is the completion a fixed point of its own feature kernel?          frozen: H144.1 broken; H144.2 neither; H144.3 held (0.70; P268)
 ├ 145 lazy limit with plain GD: does the kernel take over?                 frozen: H145.1-3 held (nets = linearisation 0.997; P269)
 ├ 146 parity at depth 3                                                    frozen: H146.1 held; H146.3 broken; H146.2 no verdict (P270)
-└ 147 [D1] isomer volume law (P131) replication with null                  frozen: H147.1-3 held (r 0.72 vs p95 0.57; P271)
+├ 147 [D1] isomer volume law (P131) replication with null                  frozen: H147.1-3 held (r 0.72 vs p95 0.57; P271)
+└ 148 local-minimum / downhill-from-kernel theorem form                    frozen: H148.1-2 broken; H148.3 no verdict (not cost descent; P272)
 ```

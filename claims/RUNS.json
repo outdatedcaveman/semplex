@@ -3954,6 +3954,45 @@
    "claims": [
     "P271"
    ]
+  },
+  {
+   "spike": "148",
+   "date": "2026-12-05",
+   "commit": "(this commit)",
+   "question": "Are flow endpoints local minima of circuit cost, downhill from the kernel's completion?",
+   "overall": "BROKEN",
+   "verdicts": [
+    {
+     "id": "H148.1",
+     "verdict": "BROKEN",
+     "measured": "missed local-min 0.188 (chance 0.352)",
+     "bar": ">= 0.90"
+    },
+    {
+     "id": "H148.2",
+     "verdict": "BROKEN",
+     "measured": "missed in R(kernel) 0.023",
+     "bar": ">= 0.70"
+    },
+    {
+     "id": "H148.3",
+     "verdict": "NO VERDICT",
+     "measured": "4 trapped tasks (guard 10)",
+     "bar": "ratio >= 3"
+    }
+   ],
+   "learned": "The flow does not descend circuit cost: misses sit one bit from a cheaper completion, on the side that contradicts the seen neighbours (exploratory 96%). Cost-landscape theorem forms are refuted at n = 4; the mechanism's selection correlates with cost but is not cost descent.",
+   "gaps_moved": [
+    {
+     "gap": "A3",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Third theorem form refuted (P272); misses look like over-linear extrapolation."
+    }
+   ],
+   "claims": [
+    "P272"
+   ]
   }
  ]
 }
