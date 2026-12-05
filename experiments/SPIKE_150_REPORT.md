@@ -44,4 +44,29 @@ python -m experiments.spike150 analyse
 
 ## Results
 
-(to be filled after the run)
+`experiments/results/spike150.json`; raw outputs in `spike150_raw/rows.json`. 20 seeds per width.
+
+| width | accuracy | max single-unit \|corr\| | probe R² | probe R² at init |
+|---|---|---|---|---|
+| 4 | 0.786 | 0.128 | 0.166 | 0.000 |
+| 8 | 0.958 | 0.317 | 0.573 | 0.000 |
+| 16 | 1.000 | 0.336 | 0.902 | 0.000 |
+| 32 | 1.000 | 0.312 | **0.981** | 0.000 |
+
+Spike 42 had: unit 0.371 / 0.346 / 0.306 and R² 0.691 / 0.903 / 0.985 at widths 8 / 16 / 32.
+
+### Verdicts
+
+- **H150.1 NEITHER.** Single-unit alignment barely falls from width 8 to 32 (0.317 → 0.312, −0.005; bar −0.03). It peaks at width 16. The "steady degradation" of P150 does not replicate.
+- **H150.2 HELD.** The subspace probe reaches R² = 0.981 at width 32, up 0.408 from width 8 (bar ≥ 0.90 and +0.15).
+- **H150.3 HELD.** The untrained hidden layer gives R² = 0.000 at every width (bar: learned − init ≥ 0.20).
+
+### What this means
+
+- **The subspace half of P150 replicates.** Wide nets carry the code bit c = x₀⊕x₁⊕x₂⊕x₃ almost perfectly in a linear subspace of the hidden layer, and the subspace code grows with width.
+- **The single-unit half does not.** No single unit ever carries the code bit well (|corr| ≈ 0.31–0.34 from width 8 up), but it does not get *worse* with width either. The bifurcation story ("monosemanticity degrades as the subspace rises") is replaced by: single units stay weak, the subspace becomes strong.
+- **Caveat on the null.** The init R² is exactly zero by symmetry, not by chance. Biases start at 0 and tanh is odd, so every initial hidden unit is an odd function of x, while the 4-bit parity code is even. The null therefore shows that training must break this symmetry (move the biases) before the code can appear at all. It is a structural baseline, not a chance level for the probe.
+- With this, all three used Gemini results are dealt with:
+  - P131 replicated (P271);
+  - P132 replicated (P265);
+  - P150 replicated in its subspace part, with the single-unit decline dropped from use.

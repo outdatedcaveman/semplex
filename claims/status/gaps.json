@@ -214,14 +214,14 @@
   "pillar": "Process",
   "serves": "E4",
   "title": "Replicate Gemini's unregistered results",
-  "status": "PARTIAL",
+  "status": "CLOSED",
   "leverage": "MEDIUM",
-  "have": "Six spikes run without pre-registration; their claims are held as exploratory. The real-data question was re-run under pre-registration in Spike 45. Spike 142 (P265): width compression (P132) replicated under pre-registration on old and new elements, 0.94 vs random-LTF null 0.33. Spike 147 (P271): P131 (isomer volume law) replicated, r = 0.72 vs null p95 0.57.",
-  "missing": "Pre-registered replication of P150 (subspace vs unit alignment at n = 8), the last used Gemini result.",
+  "have": "Six spikes run without pre-registration; their claims are held as exploratory. The real-data question was re-run under pre-registration in Spike 45. Spike 142 (P265): width compression (P132) replicated under pre-registration on old and new elements, 0.94 vs random-LTF null 0.33. Spike 147 (P271): P131 (isomer volume law) replicated, r = 0.72 vs null p95 0.57. Spike 150 (P274): P150's subspace part replicated (R2 0.98); its single-unit decline did not and is dropped from use.",
+  "missing": "Nothing for the used results. The single-unit decline in P150 is dropped.",
   "closes_when": "Each used result is replicated under rule 1 or dropped.",
-  "next": "Replicate P150 or drop it from use.",
+  "next": "None.",
   "blocked_by": "",
-  "claims": "P131 P132 P150 P265 P271"
+  "claims": "P131 P132 P150 P265 P271 P274"
  },
  {
   "id": "D2",

@@ -948,5 +948,15 @@
   "learned": "A conflict between the seen cells' linear trend and every minimum-cost completion predicts where the flow misses (10x), but the miss is not the linear answer; the flow is more linear than the minimum circuit overall.",
   "moved": "A3: PARTIAL → PARTIAL (Linear-circuit conflict predicts the misses (P273).)",
   "claims": "P273"
+ },
+ {
+  "spike": "150",
+  "date": "2026-12-05",
+  "commit": "(this commit)",
+  "question": "Does P150 (wide nets carry the code bit in a subspace, not a unit) replicate?",
+  "overall": "MIXED",
+  "learned": "The subspace code replicates (R2 0.98 at width 32); the single-unit decline does not: single units stay weak (~0.31-0.34) at every width. D1's last used Gemini result is dealt with.",
+  "moved": "D1: PARTIAL → CLOSED (P131, P132 replicated; P150 replicated in its subspace part, single-unit decline dropped (P274).)",
+  "claims": "P274"
  }
 ]

@@ -2558,5 +2558,29 @@
   "verdict": "HELD",
   "measured": "miss rate conflict 0.873 vs 0.085 (ratio 10.3)",
   "bar": ">= 2x"
+ },
+ {
+  "key": "150:H150.1",
+  "spike": "150",
+  "id": "H150.1",
+  "verdict": "NEITHER",
+  "measured": "unit 0.317 -> 0.312",
+  "bar": "<= -0.03"
+ },
+ {
+  "key": "150:H150.2",
+  "spike": "150",
+  "id": "H150.2",
+  "verdict": "HELD",
+  "measured": "R2(32) 0.981, +0.408 over width 8",
+  "bar": ">= 0.90 and +0.15"
+ },
+ {
+  "key": "150:H150.3",
+  "spike": "150",
+  "id": "H150.3",
+  "verdict": "HELD",
+  "measured": "R2 init 0.000 (structural: odd symmetry)",
+  "bar": "learned - init >= 0.20"
  }
 ]
