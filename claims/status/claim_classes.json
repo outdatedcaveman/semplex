@@ -4,24 +4,24 @@
   "claims": 117
  },
  {
-  "class": "Proved in Lean",
-  "claims": 32
+  "class": "Other",
+  "claims": 59
  },
  {
-  "class": "Other",
-  "claims": 25
+  "class": "Proved in Lean",
+  "claims": 35
  },
  {
   "class": "Refuted",
-  "claims": 22
+  "claims": 30
  },
  {
   "class": "Exploratory",
-  "claims": 16
+  "claims": 18
  },
  {
   "class": "Proved on paper",
-  "claims": 11
+  "claims": 12
  },
  {
   "class": "Kernel-checked",

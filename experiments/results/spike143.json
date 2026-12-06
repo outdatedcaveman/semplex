@@ -1,0 +1,20 @@
+{
+ "n_tasks": 200,
+ "flow_miss_runs": 128,
+ "rho_task_miss": 0.7675775526575838,
+ "share_kernel": 0.0390625,
+ "share_kernel_chance": 0.09110245223526472,
+ "nets_share_kernel": 0.11965811965811966,
+ "nets_miss_runs": 234,
+ "n_tasks_kernel_nonminimal": 29,
+ "miss_rate_kernel_nonminimal": 0.40689655172413797,
+ "miss_rate_kernel_minimal": 0.08070175438596491,
+ "miss_ratio": 5.041979010494753,
+ "nets_miss_rate_kernel_nonminimal": 0.40689655172413797,
+ "nets_miss_rate_kernel_minimal": 0.06783625730994153,
+ "verdicts": {
+  "H143.1": "HELD",
+  "H143.2": "BROKEN",
+  "H143.3": "HELD"
+ }
+}

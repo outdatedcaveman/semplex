@@ -1,0 +1,154 @@
+{
+ "n_functions": 20,
+ "advantaged": [],
+ "undecided": [],
+ "cost2_hist": {
+  "2": 16,
+  "3": 4
+ },
+ "functions": {
+  "131079": {
+   "cost2": 2,
+   "certain": true,
+   "sat3": [],
+   "unknown3": [],
+   "advantaged": false
+  },
+  "83953414": {
+   "cost2": 2,
+   "certain": true,
+   "sat3": [],
+   "unknown3": [],
+   "advantaged": false
+  },
+  "2364797939": {
+   "cost2": 2,
+   "certain": true,
+   "sat3": [],
+   "unknown3": [],
+   "advantaged": false
+  },
+  "72175095": {
+   "cost2": 2,
+   "certain": true,
+   "sat3": [],
+   "unknown3": [],
+   "advantaged": false
+  },
+  "202157732": {
+   "cost2": 2,
+   "certain": true,
+   "sat3": [],
+   "unknown3": [],
+   "advantaged": false
+  },
+  "1904049144": {
+   "cost2": 3,
+   "certain": true,
+   "sat3": [],
+   "unknown3": [],
+   "advantaged": false
+  },
+  "1694498816": {
+   "cost2": 2,
+   "certain": true,
+   "sat3": [],
+   "unknown3": [],
+   "advantaged": false
+  },
+  "4273924184": {
+   "cost2": 3,
+   "certain": true,
+   "sat3": [],
+   "unknown3": [],
+   "advantaged": false
+  },
+  "1288230108": {
+   "cost2": 2,
+   "certain": true,
+   "sat3": [],
+   "unknown3": [],
+   "advantaged": false
+  },
+  "3174775587": {
+   "cost2": 2,
+   "certain": true,
+   "sat3": [],
+   "unknown3": [],
+   "advantaged": false
+  },
+  "3205230399": {
+   "cost2": 2,
+   "certain": true,
+   "sat3": [],
+   "unknown3": [],
+   "advantaged": false
+  },
+  "4289668512": {
+   "cost2": 2,
+   "certain": true,
+   "sat3": [],
+   "unknown3": [],
+   "advantaged": false
+  },
+  "1471933056": {
+   "cost2": 3,
+   "certain": true,
+   "sat3": [],
+   "unknown3": [],
+   "advantaged": false
+  },
+  "1030828048": {
+   "cost2": 3,
+   "certain": true,
+   "sat3": [],
+   "unknown3": [],
+   "advantaged": false
+  },
+  "4204855166": {
+   "cost2": 2,
+   "certain": true,
+   "sat3": [],
+   "unknown3": [],
+   "advantaged": false
+  },
+  "2952465315": {
+   "cost2": 2,
+   "certain": true,
+   "sat3": [],
+   "unknown3": [],
+   "advantaged": false
+  },
+  "1459737856": {
+   "cost2": 2,
+   "certain": true,
+   "sat3": [],
+   "unknown3": [],
+   "advantaged": false
+  },
+  "3633381116": {
+   "cost2": 2,
+   "certain": true,
+   "sat3": [],
+   "unknown3": [],
+   "advantaged": false
+  },
+  "67406344": {
+   "cost2": 2,
+   "certain": true,
+   "sat3": [],
+   "unknown3": [],
+   "advantaged": false
+  },
+  "856912753": {
+   "cost2": 2,
+   "certain": true,
+   "sat3": [],
+   "unknown3": [],
+   "advantaged": false
+  }
+ },
+ "verdicts": {
+  "H162.1": "BROKEN"
+ }
+}

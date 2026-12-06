@@ -648,5 +648,445 @@
   "learned": "The shared geometry carries a net's held-out answers whether or not the task's symmetry fixes them: rotated keys transfer equally on inputs whose symmetry partner was or was not labelled.",
   "moved": "A11: PARTIAL → PARTIAL (Plato's-Key transfer does not track symmetry partnership (P243).)",
   "claims": "P243"
+ },
+ {
+  "spike": "118",
+  "date": "2026-12-04",
+  "commit": "(this commit)",
+  "question": "Is the stable history refinement a transient, and shared across GRU, LSTM, tanh-RNN?",
+  "overall": "MIXED",
+  "learned": "The refinement is a decaying history transient (last 1/2/3 letters explain ~55/73/82%) in every recurrent architecture; GRU and LSTM share it (R2 0.59), the ungated tanh-RNN keeps a larger, unshared one (0.08): gating makes it learner-invariant.",
+  "moved": "A12: PARTIAL → PARTIAL (The shared refinement is a gating-shaped history transient (P244).)",
+  "claims": "P244"
+ },
+ {
+  "spike": "119",
+  "date": "2026-12-04",
+  "commit": "(this commit)",
+  "question": "Is the transformer's state loss about composition depth or training length?",
+  "overall": "MIXED",
+  "learned": "Transformer state loss is a composition-depth limit; error saturates near 10% after ~25 letters (resynchronising resets); NextLat does not change the curve.",
+  "moved": "A12: PARTIAL → PARTIAL (Transformer failure is depth-bounded and saturating (P245).)",
+  "claims": "P245"
+ },
+ {
+  "spike": "122",
+  "date": "2026-12-04",
+  "commit": "(this commit)",
+  "question": "Do hidden units lock onto the minimum circuit's hyperplanes before the Occam pull, in a staged, greedy order?",
+  "overall": "BROKEN (1), NEITHER (2)",
+  "learned": "The function moves to the minimum circuit (steps 30-100) before the hidden units align with its hyperplanes; unit discovery is staged (88%) but only modestly ordered by label utility (62%). The Occam pull is a function-level selection, not unit discovery.",
+  "moved": "A3: OPEN → OPEN (Unit-discovery account of the pull refuted; the pull is function-first (P246).)",
+  "claims": "P246"
+ },
+ {
+  "spike": "123",
+  "date": "2026-12-04",
+  "commit": "(this commit)",
+  "question": "Is the Occam pull kernel adaptation at the exit from the lazy phase (eNTK prediction; causal first-layer freeze)?",
+  "overall": "HELD (2), NEITHER (2)",
+  "learned": "The Occam pull is early first-layer feature learning that adapts the kernel: the eNTK at step 100 predicts the circuit majority 0.667 -> 0.811 (80% of total adaptation); freezing the first layer at step 100 keeps 71% of the pull, at 300 keeps 89%.",
+  "moved": "A3: OPEN → PARTIAL (Mechanism located: early kernel adaptation by the first layer carries most of the pull (P247).)",
+  "claims": "P247"
+ },
+ {
+  "spike": "124",
+  "date": "2026-12-04",
+  "commit": "(this commit)",
+  "question": "Is the early kernel adaptation one giant gradient step in the local Chow direction?",
+  "overall": "MIXED",
+  "learned": "The early first-layer update follows the local (sigma'-weighted) Chow direction (cos 0.80), but one or two giant steps carry none of the pull: the adaptation is an iterated, residual-driven local-Chow flow.",
+  "moved": "A3: PARTIAL → PARTIAL (Direction of the adaptation identified; one-step account refuted (P248).)",
+  "claims": "P248"
+ },
+ {
+  "spike": "125",
+  "date": "2026-12-04",
+  "commit": "(this commit)",
+  "question": "Which ingredients produce the early kernel adaptation: residual feedback, Adam, the readout?",
+  "overall": "MIXED",
+  "learned": "The circuit bias is carried by the iterated local label-correlation (local Chow) flow of the first layer itself; residual feedback is needed to fit, not to bias; optimiser-independent; first-layer driven.",
+  "moved": "A3: PARTIAL → PARTIAL (Mechanism reduced to the iterated local-Chow flow of the first layer (P249).)",
+  "claims": "P249"
+ },
+ {
+  "spike": "126",
+  "date": "2026-12-04",
+  "commit": "(this commit)",
+  "question": "Is the history refinement the automaton's edge, and does the GRU's linearised update derive it?",
+  "overall": "MIXED",
+  "learned": "The GRU's own linearised update derives 91% of the within-state refinement; the edge account does not explain why gated learners share it (the tanh-RNN is more edge-determined).",
+  "moved": "A12: PARTIAL → PARTIAL (Refinement derived from the update equations (P250).)",
+  "claims": "P250"
+ },
+ {
+  "spike": "127",
+  "date": "2026-12-04",
+  "commit": "(this commit)",
+  "question": "Are the fixed points of the pure local-Chow flow the minimum circuit's hyperplanes?",
+  "overall": "BROKEN",
+  "learned": "The pure fixed-weight local-Chow flow does not converge to the circuit and destroys fitting capacity; residual feedback is what spreads units over different hyperplanes. The mechanism is the residual-driven (boosting-like) local-Chow flow.",
+  "moved": "A3: PARTIAL → PARTIAL (Mechanism refined: residual feedback is essential over long runs (P251).)",
+  "claims": "P251"
+ },
+ {
+  "spike": "130",
+  "date": "2026-12-04",
+  "commit": "(this commit)",
+  "question": "Does greedy residual boosting over threshold units predict trained nets as well as the circuit majority?",
+  "overall": "HELD (1), NEITHER (1)",
+  "learned": "Greedy residual boosting over threshold units, with no circuit search or training, recovers 60% of the kernel-to-circuit gap in predicting trained nets: the residual-driven mechanism generates most of the Occam pull.",
+  "moved": "A3: PARTIAL → PARTIAL (A mechanistic predictor generates most of the pull (P252).); A4: PARTIAL → PARTIAL (A training-free mechanistic predictor of nets (P252).)",
+  "claims": "P252"
+ },
+ {
+  "spike": "131",
+  "date": "2026-12-04",
+  "commit": "(this commit)",
+  "question": "Does back-fitting the greedy boosting model close the gap to the circuit majority?",
+  "overall": "NEITHER",
+  "learned": "Coordinate-wise back-fitting over the global threshold-unit bank does not close the gap (+0.003): the remainder of the pull lies in locality (sigma'-weighted correlation around each unit's position) and cooperation among units, not in more global greedy selection.",
+  "moved": "A3: PARTIAL → PARTIAL (Global greedy selection saturates at ~63% of the gap (P253).)",
+  "claims": "P253"
+ },
+ {
+  "spike": "129",
+  "date": "2026-12-04",
+  "commit": "(this commit)",
+  "question": "Is Breast Cancer's (and Diabetes') kernel-likeness a class-imbalance effect?",
+  "overall": "BROKEN",
+  "learned": "Class-balanced training leaves all datasets where they were; imbalance does not explain the kernel-like datasets.",
+  "moved": "A2: CLOSED → CLOSED (Imbalance ruled out for Breast Cancer and Diabetes (P254).)",
+  "claims": "P254"
+ },
+ {
+  "spike": "132",
+  "date": "2026-12-04",
+  "commit": "(this commit)",
+  "question": "Does a reduced model (local residual-correlation flow, exact readout) predict trained nets as well as the circuit majority?",
+  "overall": "HELD",
+  "learned": "A reduced mechanistic model (units move by their local residual correlation; readout refit exactly; no optimiser, no co-training) predicts trained nets at 0.943, better than the circuit majority (0.903): the mechanism reproduces the nets' behaviour.",
+  "moved": "A3: PARTIAL → PARTIAL (A reduced mechanistic model reproduces nets better than the circuit theory (P255); ceiling and ablations pending (Spike 133).); A4: PARTIAL → PARTIAL (Mechanistic predictor of a single net at 0.943 (P255).)",
+  "claims": "P255"
+ },
+ {
+  "spike": "133",
+  "date": "2026-12-04",
+  "commit": "(this commit)",
+  "question": "Ceiling and ablations for the reduced mechanism",
+  "overall": "HELD (2), NEITHER (1)",
+  "learned": "The reduced mechanism predicts a trained net exactly as well as five other trained nets do (ratio 1.000); locality is necessary (-0.058); residual feedback matters (-0.046). The mechanism of the Occam pull is the local residual-correlation flow of the first-layer units.",
+  "moved": "A3: PARTIAL → PARTIAL (Mechanism reproduces nets to the seed ceiling (P256); a derivation (theorem) remains for CLOSED.); A4: PARTIAL → PARTIAL (Mechanistic predictor at the seed ceiling (P256).)",
+  "claims": "P256"
+ },
+ {
+  "spike": "134",
+  "date": "2026-12-04",
+  "commit": "(this commit)",
+  "question": "Does the reduced mechanism match the seed ceiling at n = 8 (prospective)?",
+  "overall": "HELD",
+  "learned": "The reduced mechanism generalises prospectively to n = 8: 99.6% of the seed ceiling, above the graded circuit consensus.",
+  "moved": "A3: PARTIAL → PARTIAL (Mechanism holds prospectively at n = 8 (P257).); A6: PARTIAL → PARTIAL (Mechanism at n = 8 (P257).)",
+  "claims": "P257"
+ },
+ {
+  "spike": "135",
+  "date": "2026-12-04",
+  "commit": "(this commit)",
+  "question": "Does the reduced mechanism predict real-data nets at the seed ceiling, including the kernel-like datasets?",
+  "overall": "HELD",
+  "learned": "On six real datasets the reduced mechanism predicts trained nets at the seed ceiling (5/6) and explains the kernel-like datasets, beating both circuit majority and kernel there: the circuit majority is an approximation, the mechanism is the account.",
+  "moved": "A2: CLOSED → CLOSED (Mechanism explains the kernel-like datasets (P258).); A3: PARTIAL → PARTIAL (Mechanism holds on real data (P258).)",
+  "claims": "P258"
+ },
+ {
+  "spike": "136",
+  "date": "2026-12-04",
+  "commit": "(this commit)",
+  "question": "Is the reduced mechanism activation-specific: does the model run with sigma predict sigma-nets better than with another activation?",
+  "overall": "HELD",
+  "learned": "The flow tracks the activation: each activation's model sits at its own nets' seed ceiling and cross-predictions lose 2-3 points; on cells where tanh and ReLU nets disagree, models side with their own activation 59% vs 5% swapped. sigma' carries the activation's inductive bias.",
+  "moved": "A3: PARTIAL → PARTIAL (Mechanism is activation-specific and extends to ReLU (P259).)",
+  "claims": "P259"
+ },
+ {
+  "spike": "128",
+  "date": "2026-12-05",
+  "commit": "(this commit)",
+  "question": "Does one recurrent layer remove the transformer's depth limit while keeping the shared state?",
+  "overall": "HELD",
+  "learned": "One GRU layer on a depth-4 transformer removes both the learning failure and the composition-depth limit, and its state is the shared GRU belief state (transfer 0.998). The transformer failure is architectural (depth), not a failure to find the state.",
+  "moved": "A12: PARTIAL → PARTIAL (Recurrence removes the transformer depth limit and reaches the shared state (P260).)",
+  "claims": "P260"
+ },
+ {
+  "spike": "137",
+  "date": "2026-12-05",
+  "commit": "(this commit)",
+  "question": "Does the reduced mechanism hold for wide nets (width 32, 128)?",
+  "overall": "HELD",
+  "learned": "The mechanism is not tied to near-minimal width: at 4x and 16x the width it predicts trained nets at the seed ceiling; wider nets agree more with each other and the model rises with them, while the kernel barely moves.",
+  "moved": "A3: PARTIAL → PARTIAL (Mechanism holds at width 32 and 128 (P261); remaining: depth and a derivation.)",
+  "claims": "P261"
+ },
+ {
+  "spike": "139",
+  "date": "2026-12-05",
+  "commit": "(this commit)",
+  "question": "Does the reduced flow select minimum-cost completions, exhaustively at n = 4, at the nets' rate, and stably?",
+  "overall": "HELD",
+  "learned": "With exact costs at n = 4, the flow's end states are minimum-cost completions at the nets' rate (0.87 vs 0.88, chance 0.54), and they are near-fixed points of the function-level flow: the mechanism-to-law link, verified exhaustively rather than derived.",
+  "moved": "A3: PARTIAL → PARTIAL (Flow selects minimum-cost completions at the nets' rate, exhaustively at n = 4 (P262).)",
+  "claims": "P262"
+ },
+ {
+  "spike": "138",
+  "date": "2026-12-05",
+  "commit": "(this commit)",
+  "question": "Does the reduced mechanism stop where training turns lazy, and does the tangent kernel take over?",
+  "overall": "MIXED",
+  "learned": "The flow has a located boundary: in a lazy arm it falls to 93% of the ceiling, so its success is evidence about feature learning. But the nets' own initial tangent kernel is not the account in the lazy arm either (Adam, residual feature movement).",
+  "moved": "A3: PARTIAL → PARTIAL (Boundary located; kernel-takeover refuted for Adam (P263).)",
+  "claims": "P263"
+ },
+ {
+  "spike": "140",
+  "date": "2026-12-05",
+  "commit": "(this commit)",
+  "question": "Does the mechanism extend to depth 3 as a layer-wise flow?",
+  "overall": "HELD",
+  "learned": "The mechanism composes layer-wise: each layer follows the local correlation with the residual it receives; the inner layer's flow matters (+0.087).",
+  "moved": "A3: PARTIAL → PARTIAL (Mechanism extends to depth 3 (P264).)",
+  "claims": "P264"
+ },
+ {
+  "spike": "142",
+  "date": "2026-12-05",
+  "commit": "(this commit)",
+  "question": "Does Gemini's width-compression result (P132) replicate under pre-registration, above chance?",
+  "overall": "HELD",
+  "learned": "P132 replicates on old and new elements, far above a random-LTF null: under compression the hidden layer is built from minimal determining sets' units; with spare width a third fold.",
+  "moved": "D1: OPEN → PARTIAL (Width compression replicated (P265); real-data circuits item remains.); A9: PARTIAL → PARTIAL (Width-dependent positive account (P265).)",
+  "claims": "P265"
+ },
+ {
+  "spike": "141",
+  "date": "2026-12-05",
+  "commit": "(this commit)",
+  "question": "Is gating what carries the shared state? An ungated tanh-RNN layer on the transformer.",
+  "overall": "MIXED",
+  "learned": "Any recurrence removes the transformer's depth limit; the ungated end state is mostly the shared one (0.96 vs gated 0.998, tf4 0.79): gating sharpens, but is not needed for, landing in the shared belief state.",
+  "moved": "A12: PARTIAL → PARTIAL (Depth limit is about recurrence, not gating (P266).)",
+  "claims": "P266"
+ },
+ {
+  "spike": "143",
+  "date": "2026-12-05",
+  "commit": "(this commit)",
+  "question": "What are the non-minimal completions at n = 4: kernel residue?",
+  "overall": "MIXED",
+  "learned": "The kernel predicts where the flow misses (5x), not what it picks: misses are one cost level above the minimum, about one bit from it, and shared with nets. A theorem must let the kernel bias the endpoint.",
+  "moved": "A3: PARTIAL → PARTIAL (Misses characterised (P267): kernel-flagged, one level up, shared with nets.)",
+  "claims": "P267"
+ },
+ {
+  "spike": "144",
+  "date": "2026-12-05",
+  "commit": "(this commit)",
+  "question": "Is the flow's completion a fixed point of its own feature kernel?",
+  "overall": "BROKEN",
+  "learned": "A kernel-level fixed-point theorem is the wrong form: only 70% of completions equal their own final tangent-kernel ridge prediction. The condition must be stated for features plus logistic readout.",
+  "moved": "A3: PARTIAL → PARTIAL (Kernel-level fixed-point form refuted (P268); derivation must use features + logistic readout.)",
+  "claims": "P268"
+ },
+ {
+  "spike": "145",
+  "date": "2026-12-05",
+  "commit": "(this commit)",
+  "question": "With plain GD in the lazy limit, does the tangent kernel take over?",
+  "overall": "HELD",
+  "learned": "The boundary is a genuine regime change: lazy GD nets are their linearisation (99.7%), feature-learning nets are the flow. Spike 138's kernel failure was an Adam effect.",
+  "moved": "A3: PARTIAL → PARTIAL (Both sides of the boundary accounted for (P269).)",
+  "claims": "P269"
+ },
+ {
+  "spike": "146",
+  "date": "2026-12-05",
+  "commit": "(this commit)",
+  "question": "On parity targets, does the layer-wise flow account for depth-3 nets, and does depth matter?",
+  "overall": "MIXED",
+  "learned": "On these parity tasks depth does not change completions (0.977), extending P153; the layer-wise flow still accounts for depth-3 nets at the ceiling.",
+  "moved": "A7: PARTIAL → PARTIAL (No depth effect on parity with 75% seen (P270); needs targets whose depth-2/3 minimum circuits differ.)",
+  "claims": "P270"
+ },
+ {
+  "spike": "147",
+  "date": "2026-12-05",
+  "commit": "(this commit)",
+  "question": "Does Gemini's volume law for isomers (P131) replicate under pre-registration, above a permutation null?",
+  "overall": "HELD",
+  "learned": "P131 replicates with 5x seeds: isomer choice follows weight-grid volume at n = 3 (p = 0.0045), on a small base.",
+  "moved": "D1: PARTIAL → PARTIAL (P131 replicated (P271); P150 remains.)",
+  "claims": "P271"
+ },
+ {
+  "spike": "148",
+  "date": "2026-12-05",
+  "commit": "(this commit)",
+  "question": "Are flow endpoints local minima of circuit cost, downhill from the kernel's completion?",
+  "overall": "BROKEN",
+  "learned": "The flow does not descend circuit cost: misses sit one bit from a cheaper completion, on the side that contradicts the seen neighbours (exploratory 96%). Cost-landscape theorem forms are refuted at n = 4; the mechanism's selection correlates with cost but is not cost descent.",
+  "moved": "A3: PARTIAL → PARTIAL (Third theorem form refuted (P272); misses look like over-linear extrapolation.)",
+  "claims": "P272"
+ },
+ {
+  "spike": "151",
+  "date": "2026-12-05",
+  "commit": "(this commit)",
+  "question": "Are the misses over-linear: do they follow a linear fit of the seen cells?",
+  "overall": "MIXED",
+  "learned": "A conflict between the seen cells' linear trend and every minimum-cost completion predicts where the flow misses (10x), but the miss is not the linear answer; the flow is more linear than the minimum circuit overall.",
+  "moved": "A3: PARTIAL → PARTIAL (Linear-circuit conflict predicts the misses (P273).)",
+  "claims": "P273"
+ },
+ {
+  "spike": "150",
+  "date": "2026-12-05",
+  "commit": "(this commit)",
+  "question": "Does P150 (wide nets carry the code bit in a subspace, not a unit) replicate?",
+  "overall": "MIXED",
+  "learned": "The subspace code replicates (R2 0.98 at width 32); the single-unit decline does not: single units stay weak (~0.31-0.34) at every width. D1's last used Gemini result is dealt with.",
+  "moved": "D1: PARTIAL → CLOSED (P131, P132 replicated; P150 replicated in its subspace part, single-unit decline dropped (P274).)",
+  "claims": "P274"
+ },
+ {
+  "spike": "149",
+  "date": "2026-12-05",
+  "commit": "(this commit)",
+  "question": "Where does the flow-to-kernel crossover sit under GD, and is there an uncovered middle?",
+  "overall": "HELD",
+  "learned": "Under GD the map is monotone with no gap, but the kernel wins early (alpha ~1.4, 77% movement): the flow is the account for strongly feature-learning nets. The per-net linearisation vs task-level flow comparison favours the kernel; a seed-matched flow is needed.",
+  "moved": "A3: PARTIAL → PARTIAL (Regime map monotone, no gap, early crossover under GD (P276).)",
+  "claims": "P276"
+ },
+ {
+  "spike": "154",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Does the unchanged flow predict nets on raw real-valued inputs (digits)?",
+  "overall": "MIXED",
+  "learned": "The mechanism carries to raw real-valued 64-d inputs at the seed ceiling (first strong E3 result outside the atlas), but on near-linearly-separable digits the kernel is almost as good, so the data do not separate the accounts.",
+  "moved": "A3: PARTIAL → PARTIAL (Flow holds on continuous inputs (P279).)",
+  "claims": "P279"
+ },
+ {
+  "spike": "152",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Which objective predicts the flow's completion: speed prior, circuit cost, weight norm or kernel norm?",
+  "overall": "MIXED",
+  "learned": "Not a speed prior. Minimum weight norm of a fitted net picks the nets' completion 2 times in 3 (4x circuit cost with tie credit): cost picks the class, norm picks the member.",
+  "moved": "A3: PARTIAL → PARTIAL (Weight norm is the best objective found (P280).)",
+  "claims": "P280"
+ },
+ {
+  "spike": "153",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Does the flow started from each net's own initialisation predict that individual net?",
+  "overall": "MIXED",
+  "learned": "The flow predicts the distribution of feature-learning nets, not individual seeds; lazy nets are individually predictable from their linearisation. The regimes differ in kind.",
+  "moved": "A3: PARTIAL → PARTIAL (Distribution-level law, not per-seed (P281).)",
+  "claims": "P281"
+ },
+ {
+  "spike": "155",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Is the flow's objective the l1 path norm? Exact LP completions at n = 4.",
+  "overall": "MIXED",
+  "learned": "A training-free LP for minimum l1 path norm predicts nets' completions 3 in 4 and their bits nearly as well as the mechanism; it reproduces the Occam correlate (89%). Objective approx l1 path norm; derivation via steepest descent in block-linf geometry.",
+  "moved": "A3: PARTIAL → PARTIAL (l1 path norm is the best objective (P282).)",
+  "claims": "P282"
+ },
+ {
+  "spike": "156",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Does the flow beat the kernel on sparse XOR in noise?",
+  "overall": "MIXED",
+  "learned": "The flow tracks nets at the ceiling even when nets fail to learn; the separation test needs more samples.",
+  "moved": "A3: PARTIAL → PARTIAL (Flow at ceiling on a hard real-valued task (P283).)",
+  "claims": "P283"
+ },
+ {
+  "spike": "157",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Does depth lower threshold-circuit cost for symmetric functions at n = 5?",
+  "overall": "NEITHER",
+  "learned": "No depth advantage for symmetric functions at n = 5 under |w| <= 4; with P278, depth-requiring targets lie beyond the atlas sizes.",
+  "moved": "A7: PARTIAL → PARTIAL (No depth advantage at n = 5 symmetric (P284).)",
+  "claims": "P284"
+ },
+ {
+  "spike": "158",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Sparse XOR where nets learn and the kernel does not: flow vs kernel",
+  "overall": "NEITHER",
+  "learned": "In the hardest regime (partial feature learning, heavy seed disagreement) the flow falls to 94.5% of the ceiling but matches the nets' generalisation gain exactly; first clear weakening of the account with features being learned.",
+  "moved": "A3: PARTIAL → PARTIAL (Account weakens in noisy feature learning (P285).)",
+  "claims": "P285"
+ },
+ {
+  "spike": "159",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Does the path-norm LP converge to nets with a finer dictionary and wider nets?",
+  "overall": "BROKEN",
+  "learned": "The path norm explains ~3/4 of completion choices and this does not improve with refinement or width: a real ceiling; another term is needed.",
+  "moved": "A3: PARTIAL → PARTIAL (Path-norm ceiling ~76% (P286).)",
+  "claims": "P286"
+ },
+ {
+  "spike": "160",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Is the path-norm gap saturation, Adam geometry or margin?",
+  "overall": "BROKEN",
+  "learned": "The remaining quarter is not a static objective; finite-time partial-data dynamics decide it. The l1 path norm is the best static description; the flow is the complete one.",
+  "moved": "A3: PARTIAL → PARTIAL (No static refinement closes the gap (P287).)",
+  "claims": "P287"
+ },
+ {
+  "spike": "161",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Which ingredient repairs the flow on sparse XOR?",
+  "overall": "HELD",
+  "learned": "Adam scaling or a co-trained readout on the same local residual-correlation direction restores the ceiling in the hardest regime; the mechanism's core stands.",
+  "moved": "A3: PARTIAL → PARTIAL (Flow repaired in noisy feature learning (P288).)",
+  "claims": "P288"
+ },
+ {
+  "spike": "162",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Is any XOR of two halfspaces at n = 5 cheaper at depth 3?",
+  "overall": "BROKEN",
+  "learned": "No depth advantage in neuron count at n <= 5 for the families tested; A7 needs larger n or another cost.",
+  "moved": "A7: PARTIAL → PARTIAL (No depth advantage for XOR-of-halfspaces at n = 5 (P289).)",
+  "claims": "P289"
+ },
+ {
+  "spike": "164",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Is the path-dependent quarter decided early in the flow?",
+  "overall": "MIXED",
+  "learned": "The quarter the static norm misses is decided in steps 30-100, not at init; the reduced flow captures about half of it.",
+  "moved": "A3: PARTIAL → PARTIAL (Path-dependent choices decided in the early window (P290); step 1 of the derivation proved (P291).)",
+  "claims": "P290 P291"
  }
 ]

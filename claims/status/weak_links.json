@@ -42,9 +42,9 @@
   "statement": "Model lexicons share a shape but not a basis: over 6,163 words in 14 open models' input embeddings, independently learne"
  },
  {
-  "claim": "P001",
-  "notes": 1,
-  "status": "PROVED (literature)",
-  "statement": "ROBDD under a fixed order is a normal form for F0 (idempotent; equal iff extensionally equivalent)"
+  "claim": "P216",
+  "notes": 2,
+  "status": "REFUTED (generalised C43; pre-registered H81.1–H81.3 broken)",
+  "statement": "The selection rule does not extend, as generalised (modes = eigenvectors of the predictive kernel, value = eigenvalue sh"
  }
 ]

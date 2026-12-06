@@ -1,0 +1,22 @@
+{
+ "n_tasks": 200,
+ "baseline": 0.541875,
+ "occ_nets": 0.8830000000000001,
+ "occ_flow300": 0.8719999999999999,
+ "occ_flow3000": 0.875,
+ "excess_nets": 0.11699999999999999,
+ "excess_flow300": 0.128,
+ "excess_flow3000": 0.125,
+ "stable": 0.971,
+ "agree_flow_nets": 0.889,
+ "fit": {
+  "nets": 1.0,
+  "flow300": 1.0,
+  "flow3000": 1.0
+ },
+ "verdicts": {
+  "H139.1": "HELD",
+  "H139.2": "HELD",
+  "H139.3": "HELD"
+ }
+}

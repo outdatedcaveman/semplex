@@ -1,0 +1,19 @@
+{
+ "n_valid": 20,
+ "flow": 0.7146375,
+ "kernel": 0.6993375000000001,
+ "ceiling": 0.756275,
+ "net_acc": 0.7291125,
+ "flow_acc": 0.7295,
+ "kernel_acc": 0.657,
+ "net_fit": 1.0,
+ "flow_fit": 0.9299999999999999,
+ "flow_over_ceiling": 0.9449001252615741,
+ "flow_minus_kernel": 0.015300000000000013,
+ "share_flow_gt_kernel": 0.7,
+ "verdicts": {
+  "H158.1": "NEITHER",
+  "H158.2": "NEITHER",
+  "H158.3": "NEITHER"
+ }
+}
