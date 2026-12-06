@@ -2,6 +2,39 @@
 
 Updated at the end of each work session. The newest entry is first. Numbers are on the status board (`STATUS.md`).
 
+## 2026-12-06 (end of day), after Spikes 174–176, P303, and the disk cleanup
+
+**Goal scores:** E1 67%, E2 50%, E3 50%, E4 72%.
+
+**What changed.**
+- **Why learners place states by Nerode depth: a proved bound, nearly saturated.**
+  - P303 (Lean): with Λ-Lipschitz letter updates, an L-Lipschitz readout and output margin m, states first separable after k letters are at least 2m/(LΛᵏ) apart.
+  - Spike 174 (P304): trained GRUs sit about 1.9× above this minimum, with distance decaying 1.18 per depth step against Λ ≈ 1.20.
+  - The graded semantic geometry is the *least* separation the learner's dynamics permit, set by the shortest separating word. That explains P297 (worst-case, not average) and the decay with depth.
+- **Real LMs (Spike 175, P305).** Across Olmicro 275M and 810M and every layer, the semantic margin tracks in-context competence (ρ 0.91), and scale makes the geometry more semantic in every automaton. Layers become Nerode-organised only where the model infers the process exactly. Semantic geometry is the signature of understanding.
+- **Selection when syntax = semantics (Spike 176, P306).** Learners complete a never-observed state toward fewer meanings (76%), not toward the truth (24%). This is confounded with a majority-output default: in the 10 discriminating cases, the split is 50/50.
+- **Infrastructure.** The session's fixed disk allowance had been eaten by caches. Clearing re-downloadable model and dataset weights and the pip cache restored 3.5 GB → 14 GB. Pip caching is off, spikes now delete downloaded weights, and the lesson is in the mind.
+
+**Where the theory stands.** The unification line now has a *mechanistic* core:
+1. representations of a grasped process are semantic (P294–P298);
+2. that geometry is the near-minimal geometry allowed by a proved Lipschitz–margin bound in terms of Nerode depth (P303, P304);
+3. semantics is what learners share, identifiable without pairs, with symmetry-breaking guaranteed by minimality (P299, P300);
+4. it forms first (P301);
+5. it is the signature of understanding in a general LM across scale and layers (P302, P305).
+
+Selection remains the open side: syntactic norms for Boolean completion (P280–P287), and an Occam-like but confounded preference for automata completion (P306).
+
+**What is weak.**
+- No *upper* bound: near-saturation of P303 is observed, not proved.
+- P305's contrast rests on one perfectly inferred automaton.
+- P306 cannot separate meaning-minimisation from frequency.
+- Step 2 of the path-norm derivation is still open.
+
+**Next.**
+1. **Prove near-saturation**, or an upper bound under minimal-norm training. Combined with P303, that would make the graded Myhill–Nerode geometry a two-sided theorem.
+2. **Construct automata where minimality and majority conflict** in many cases, to settle whether selection follows meaning (P306).
+3. **Give the LM more automata it can infer exactly** (longer contexts, the 1.4B and 2.7B sizes within the disk budget), to test P305's contrast beyond one automaton.
+
 ## 2026-12-06 (late night), after Spikes 168–173, P296, P300
 
 **Goal scores:** E1 67%, E2 50%, E3 50%, E4 72%.
