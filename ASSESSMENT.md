@@ -2,6 +2,45 @@
 
 Updated at the end of each work session. The newest entry is first. Numbers are on the status board (`STATUS.md`).
 
+## 2026-12-06, after Spikes 152–154, the analytic Theorem 15 and the n = 4 depth proof
+
+**Goal scores:** E1 67%, E2 50%, E3 50%, E4 72%. C1 is now proved for the analytic gradient too.
+
+**What changed.**
+- **The objective question has a first positive answer (Spike 152, P280).** Over the 16 completions of each n = 4 task, the completion a net can fit with the **smallest weight norm** is the nets' choice two times in three. Circuit cost, crediting ties, gets one in six; the kernel norm about one in four. A speed prior is refuted (38%). The picture now has two levels:
+  - circuit cost selects the *class* of completions (87%, P262);
+  - weight norm selects the *member*.
+  This is a minimum-norm implicit bias, with circuit cost as its coarse shadow.
+- **The mechanism is a law of distributions (Spike 153, P281).** Starting the flow from a net's own initialisation predicts that net no better than any flow run does. Feature-learning nets are predictable as a population, not seed by seed. Lazy nets are individually predictable from their linearisation (above the seed ceiling). So the two regimes differ in kind, not only in degree.
+- **Scale outside the atlas (Spike 154, P279).** On raw 64-dimensional handwritten digits the unchanged flow is at 98.6% of the seed ceiling. The kernel is almost as close on this easy data.
+- **Formal.**
+  - Theorem 15 holds for AdamW with the true partial-derivative gradient of any continuous invariant loss (P277). There is also a general version for any measurable equivariant gradient.
+  - A paper proof (P278) shows depth cannot lower threshold-circuit cost at n = 4. Depth questions need n ≥ 5.
+
+**Where the theory stands.**
+- **Prediction:** strong, now including continuous inputs.
+- **Certification:** strong. Theorem 15 is mechanised for concrete AdamW with both gradients.
+- **Explanation:** the account has become layered and honest:
+  - a mechanism (the local residual-correlation flow);
+  - a regime map (flow vs kernel, distribution vs individual);
+  - a best-so-far objective (minimum weight norm, 2/3 at n = 4);
+  - circuit cost as its coarse correlate.
+
+  The central claim of the programme should now read: *trained nets implement a minimum-norm-like completion through a local residual-correlation flow, and that completion has minimum circuit cost 87% of the time*. That replaces "nets find minimum circuits".
+
+**What is weak.**
+- No theorem.
+- The norm objective is measured by training with weight decay on full data, so it is itself a proxy, and it misses one choice in three.
+- No depth-advantaged targets exist below n = 5.
+- The digits data cannot separate the flow from the kernel.
+
+**Next round: ambitious.**
+1. **Exact minimum-norm completions.** For each n = 4 task, solve directly for the minimum ℓ₂ (or path) norm two-layer net fitting each completion, by convex relaxation (the infinite-width ℓ₁-path-norm problem is a convex program over the finite set of threshold units at n = 4). Test whether the *exact* minimum-norm completion predicts the nets' choice ≥ 90%. If yes, that is the theorem statement, and it is provable at n = 4 by enumeration.
+2. **A proof attempt.** In the infinite-width, small-step limit, relate the local residual-correlation flow to mirror descent on the ℓ₁ path norm (the known implicit bias of two-layer nets on separable data). The flow's σ′ locality and normalised steps suggest exactly that geometry. If it goes through, P255–P262 and P280 become consequences of one theorem.
+3. **Depth at n = 5.** Sample n = 5 functions and search for depth-3 circuits cheaper than depth-2 ones, with a SAT or exhaustive search over small layer widths. Then run the Spike 146 protocol on real depth-advantaged targets.
+4. **A harder real-valued dataset**, where nets and kernel disagree (e.g. sparse parities embedded in noise, or CIFAR-like patches), to separate flow from kernel off the atlas.
+5. **A per-seed simulator:** a flow that also tracks the readout initialisation and Adam state, aimed at predicting individual seeds.
+
 ## 2026-12-05 (night), after Spikes 148–151 and the C1 proof
 
 **Goal scores:** E1 67%, E2 50%, E3 50%, **E4 72%** (from 61%). **D1 and C1 closed.**
