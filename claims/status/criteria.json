@@ -25,9 +25,9 @@
   "test": "The same result holds at n ≥ 8 inputs and beyond width 8, with compiler-computed completions.",
   "gaps": 2,
   "OPEN": 0,
-  "PARTIAL": 2,
-  "CLOSED": 0,
-  "progress_pct": 50
+  "PARTIAL": 1,
+  "CLOSED": 1,
+  "progress_pct": 75
  },
  {
   "id": "E4",

@@ -176,5 +176,6 @@ Run in parallel by Gemini from the Spike 10c state; renumbered at the merge (ori
 ├ 176 [unification] completing a hidden automaton state                   frozen: H176.1 held; H176.2 neither (76% Occam, confounded; P306)
 ├ 177 [A3/A5] flow law prospective; two phases in four cells           frozen: H177.2 held; H177.1 neither; H177.3 broken (P309, P310)
 ├ 180 [applications] automaton extraction by Nerode refinement           frozen: H180.1, H180.3 held; H180.2 neither (27 vs 9 of 32; P307)
-└ 181 [applications] length repair; K-stability certificate            frozen: H181.2 held; H181.1 no verdict (P308)
+├ 181 [applications] length repair; K-stability certificate            frozen: H181.2 held; H181.1 no verdict (P308)
+└ 179 [A6] consensus law at width 32 and cost-4 n = 8                     frozen: H179.1-3 held (A6 closed; P311)
 ```

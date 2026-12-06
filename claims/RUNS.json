@@ -5138,6 +5138,45 @@
    "claims": [
     "P308"
    ]
+  },
+  {
+   "spike": "179",
+   "date": "2026-12-06",
+   "commit": "(this commit)",
+   "question": "Does the consensus law hold at width 32 and on cost-4 targets at n = 8?",
+   "overall": "SUPPORTED",
+   "verdicts": [
+    {
+     "id": "H179.1",
+     "verdict": "HELD",
+     "measured": "+0.079, rho 0.73 (3,865 mixed)",
+     "bar": ">= +0.03 and rho >= 0.40"
+    },
+    {
+     "id": "H179.2",
+     "verdict": "HELD",
+     "measured": "+0.038, rho 0.78 (1,535 mixed)",
+     "bar": ">= +0.03 and rho >= 0.40"
+    },
+    {
+     "id": "H179.3",
+     "verdict": "HELD",
+     "measured": "+0.037, rho 0.76",
+     "bar": ">= +0.03 and rho >= 0.40"
+    }
+   ],
+   "learned": "Graded minimum-circuit consensus beats the kernel at width 32 and on three-unit targets; its margin over the kernel halves at cost 4 but the seed-share correlation does not weaken.",
+   "gaps_moved": [
+    {
+     "gap": "A6",
+     "from": "PARTIAL",
+     "to": "CLOSED",
+     "why": "Closing criterion met (P311)"
+    }
+   ],
+   "claims": [
+    "P311"
+   ]
   }
  ]
 }

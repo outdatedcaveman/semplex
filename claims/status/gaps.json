@@ -88,14 +88,14 @@
   "pillar": "Theory",
   "serves": "E3",
   "title": "Scale: n ≥ 8",
-  "status": "PARTIAL",
+  "status": "CLOSED",
   "leverage": "HIGH",
-  "have": "Run at n = 8 and 10 (Spike 48): the pull is 0.72 and 0.65 at 8 labels per dimension (0.80 at n = 6) and 0.94 with 75% of inputs seen at n = 8. Nets beat their kernel at both sizes. Spike 49 explains the decline: nets follow forced values at a constant 0.98–0.99, and the fraction of forced inputs is what falls (17–28% in sparse cells, 81% with 144 seen). Spike 115: the circuit bias of shared geometry holds at n = 8.",
-  "missing": "Widths beyond 8 in the feature-learning regime, and target classes other than two-unit ones at n ≥ 8.",
+  "have": "Run at n = 8 and 10 (Spike 48): the pull is 0.72 and 0.65 at 8 labels per dimension (0.80 at n = 6) and 0.94 with 75% of inputs seen at n = 8. Nets beat their kernel at both sizes. Spike 49 explains the decline: nets follow forced values at a constant 0.98–0.99, and the fraction of forced inputs is what falls (17–28% in sparse cells, 81% with 144 seen). Spike 115: the circuit bias of shared geometry holds at n = 8. Spike 179 (P311): the consensus law holds at width 32 (graded 0.939 vs kernel 0.860) and on cost-4 targets at widths 8 and 32 (+0.038, +0.037; rho 0.76-0.78). Closing criterion met.",
+  "missing": "Cost 5 and n = 10 remain untested (not required for closing).",
   "closes_when": "The consensus law re-measured at width ≥ 32 and on cost-4 targets at n = 8.",
-  "next": "Unscheduled",
+  "next": "Closed.",
   "blocked_by": "",
-  "claims": "P129 P172 P173 P238 P257"
+  "claims": "P129 P172 P173 P238 P257 P311"
  },
  {
   "id": "A7",

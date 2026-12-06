@@ -3214,5 +3214,29 @@
   "verdict": "HELD",
   "measured": "agreement 29/32; 24/24 stable exact",
   "bar": ">= 28 and precision >= 0.95"
+ },
+ {
+  "key": "179:H179.1",
+  "spike": "179",
+  "id": "H179.1",
+  "verdict": "HELD",
+  "measured": "+0.079, rho 0.73 (3,865 mixed)",
+  "bar": ">= +0.03 and rho >= 0.40"
+ },
+ {
+  "key": "179:H179.2",
+  "spike": "179",
+  "id": "H179.2",
+  "verdict": "HELD",
+  "measured": "+0.038, rho 0.78 (1,535 mixed)",
+  "bar": ">= +0.03 and rho >= 0.40"
+ },
+ {
+  "key": "179:H179.3",
+  "spike": "179",
+  "id": "H179.3",
+  "verdict": "HELD",
+  "measured": "+0.037, rho 0.76",
+  "bar": ">= +0.03 and rho >= 0.40"
  }
 ]

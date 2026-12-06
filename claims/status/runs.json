@@ -1238,5 +1238,15 @@
   "learned": "Stability across quantisation resolution certifies extraction without labels; fully trained GRUs need no length repair.",
   "moved": "F1: PARTIAL → PARTIAL (Label-free certificate (P308))",
   "claims": "P308"
+ },
+ {
+  "spike": "179",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Does the consensus law hold at width 32 and on cost-4 targets at n = 8?",
+  "overall": "SUPPORTED",
+  "learned": "Graded minimum-circuit consensus beats the kernel at width 32 and on three-unit targets; its margin over the kernel halves at cost 4 but the seed-share correlation does not weaken.",
+  "moved": "A6: PARTIAL → CLOSED (Closing criterion met (P311))",
+  "claims": "P311"
  }
 ]
