@@ -41,3 +41,9 @@ Anything else is *neither*. λ, ε and the suffix design are fixed here and not 
 python -m experiments.spike187 run K/N
 python -m experiments.spike187 analyse
 ```
+
+## Pre-verdict fix (measurement bug)
+
+The first launch defined equivalence as a *mean* absolute behaviour difference < 0.1 over all suffix positions. Outputs forget the start state within a few letters, so almost all pairs counted as equivalent. The *nerode* and *random* arms then pulled nearly the same pairs and gave identical accuracies (first 2 runs). The run was stopped, and its outputs were kept outside the repository.
+
+Equivalence is now the probe version of Nerode equivalence: the network's predicted signs agree at **every** probe position (4 suffixes × 6 letters). This removes ε. Nothing else changed, and no verdict had been computed.
