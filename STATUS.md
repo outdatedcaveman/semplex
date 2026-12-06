@@ -65,7 +65,7 @@ Progress counts a closed gap as 1 and a partial one as ½. It measures the gap l
 
 | Gap | Serves | State | What we have | Claims |
 |---|---|---|---|---|
-| **C1** Theorem 15 in Lean | E4 | CLOSED | Two halves are proved: step and trajectory equivariance for GD and AdamW in a discrete model (P160), and Gaussian invariance with pushforward for any measurable equivariant step (P169, isolated Mathlib project). Bridge proved (P275, `proofs/lean-mathlib/AdamWBridge.lean`): Theorem 15 for the concrete AdamW step on R^n (central-difference gradient, elementwise moments, bias correction, decoupled weight decay), with only loss measurability and invariance as hypotheses; standard axioms only. | P069, P160, P169, P275 |
+| **C1** Theorem 15 in Lean | E4 | CLOSED | Two halves are proved: step and trajectory equivariance for GD and AdamW in a discrete model (P160), and Gaussian invariance with pushforward for any measurable equivariant step (P169, isolated Mathlib project). Bridge proved (P275, `proofs/lean-mathlib/AdamWBridge.lean`): Theorem 15 for the concrete AdamW step on R^n (central-difference gradient, elementwise moments, bias correction, decoupled weight decay), with only loss measurability and invariance as hypotheses; standard axioms only. Analytic-gradient version proved (P277, `AdamWAnalytic.lean`): partial-derivative gradient of any continuous invariant loss, no differentiability assumed; plus a general theorem for any measurable equivariant gradient map. | P069, P160, P169, P275, P277 |
 | **C2** No-transfer lemma in Lean | E4 | CLOSED | Proved in Lean (Gemini G4), with a correction: the lemma needs an invariance hypothesis, and a Lean counterexample shows it fails without one. P077 is restated. | P077, P161 |
 | **C3** Statistical lift (C1) with real probability | E4 | OPEN | Arithmetic scaffolding in Lean; 0/48 false rejections in an exploratory run. | P139, P137 |
 | **C4** C4 converse and C3 rank bound | E4 | OPEN | One inclusion of C4; a lower bound for C3. | P134, P136 |
@@ -1532,7 +1532,7 @@ Progress counts a closed gap as 1 and a partial one as ½. It measures the gap l
 
 ## 6. Ledger health
 
-- Claims: 276. Empirical: 117; Other: 50; Proved in Lean: 33; Refuted: 27; Exploratory: 18; Proved on paper: 11; Kernel-checked: 6; Conjecture: 5; Method note: 5; Computed: 4.
+- Claims: 277. Empirical: 117; Other: 50; Proved in Lean: 34; Refuted: 27; Exploratory: 18; Proved on paper: 11; Kernel-checked: 6; Conjecture: 5; Method note: 5; Computed: 4.
 - Problems: 0. Claims stated stronger than their support: 46.
 - Frozen spike files (rule 2): 384.
 

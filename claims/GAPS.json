@@ -241,16 +241,17 @@
    "title": "Theorem 15 in Lean",
    "status": "CLOSED",
    "leverage": "HIGH",
-   "have": "Two halves are proved: step and trajectory equivariance for GD and AdamW in a discrete model (P160), and Gaussian invariance with pushforward for any measurable equivariant step (P169, isolated Mathlib project). Bridge proved (P275, `proofs/lean-mathlib/AdamWBridge.lean`): Theorem 15 for the concrete AdamW step on R^n (central-difference gradient, elementwise moments, bias correction, decoupled weight decay), with only loss measurability and invariance as hypotheses; standard axioms only.",
+   "have": "Two halves are proved: step and trajectory equivariance for GD and AdamW in a discrete model (P160), and Gaussian invariance with pushforward for any measurable equivariant step (P169, isolated Mathlib project). Bridge proved (P275, `proofs/lean-mathlib/AdamWBridge.lean`): Theorem 15 for the concrete AdamW step on R^n (central-difference gradient, elementwise moments, bias correction, decoupled weight decay), with only loss measurability and invariance as hypotheses; standard axioms only. Analytic-gradient version proved (P277, `AdamWAnalytic.lean`): partial-derivative gradient of any continuous invariant loss, no differentiability assumed; plus a general theorem for any measurable equivariant gradient map.",
    "claims": [
     "P069",
     "P160",
     "P169",
-    "P275"
+    "P275",
+    "P277"
    ],
-   "missing": "Closing criterion met for the step. Remaining refinements (not required by the criterion): the analytic gradient instead of the central difference, and a concrete sign-pattern readout.",
+   "missing": "Nothing for the closing criterion. Optional: a concrete sign-pattern readout.",
    "closes_when": "One theorem in the Mathlib project states Theorem 15 for the concrete AdamW step on \u211d\u207f with no equivariance or measurability hypothesis left.",
-   "next": "Optional: analytic-gradient version via fderiv of an orthogonally invariant loss; instantiate the readout."
+   "next": "Optional: instantiate the readout."
   },
   {
    "id": "C2",
