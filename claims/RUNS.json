@@ -4515,6 +4515,46 @@
    "claims": [
     "P289"
    ]
+  },
+  {
+   "spike": "164",
+   "date": "2026-12-06",
+   "commit": "(this commit)",
+   "question": "Is the path-dependent quarter decided early in the flow?",
+   "overall": "MIXED",
+   "verdicts": [
+    {
+     "id": "H164.1",
+     "verdict": "NEITHER",
+     "measured": "t300 0.489",
+     "bar": ">= 0.60"
+    },
+    {
+     "id": "H164.2",
+     "verdict": "BROKEN",
+     "measured": "t30 0.191",
+     "bar": ">= 0.50"
+    },
+    {
+     "id": "H164.3",
+     "verdict": "HELD",
+     "measured": "t0 0.191 vs t300 0.489",
+     "bar": "<= t300 - 0.20"
+    }
+   ],
+   "learned": "The quarter the static norm misses is decided in steps 30-100, not at init; the reduced flow captures about half of it.",
+   "gaps_moved": [
+    {
+     "gap": "A3",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Path-dependent choices decided in the early window (P290); step 1 of the derivation proved (P291)."
+    }
+   ],
+   "claims": [
+    "P290",
+    "P291"
+   ]
   }
  ]
 }

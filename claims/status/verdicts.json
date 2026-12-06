@@ -2846,5 +2846,29 @@
   "verdict": "BROKEN",
   "measured": "0 of 20 advantaged; all decided",
   "bar": ">= 1"
+ },
+ {
+  "key": "164:H164.1",
+  "spike": "164",
+  "id": "H164.1",
+  "verdict": "NEITHER",
+  "measured": "t300 0.489",
+  "bar": ">= 0.60"
+ },
+ {
+  "key": "164:H164.2",
+  "spike": "164",
+  "id": "H164.2",
+  "verdict": "BROKEN",
+  "measured": "t30 0.191",
+  "bar": ">= 0.50"
+ },
+ {
+  "key": "164:H164.3",
+  "spike": "164",
+  "id": "H164.3",
+  "verdict": "HELD",
+  "measured": "t0 0.191 vs t300 0.489",
+  "bar": "<= t300 - 0.20"
  }
 ]

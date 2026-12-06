@@ -1078,5 +1078,15 @@
   "learned": "No depth advantage in neuron count at n <= 5 for the families tested; A7 needs larger n or another cost.",
   "moved": "A7: PARTIAL → PARTIAL (No depth advantage for XOR-of-halfspaces at n = 5 (P289).)",
   "claims": "P289"
+ },
+ {
+  "spike": "164",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Is the path-dependent quarter decided early in the flow?",
+  "overall": "MIXED",
+  "learned": "The quarter the static norm misses is decided in steps 30-100, not at init; the reduced flow captures about half of it.",
+  "moved": "A3: PARTIAL → PARTIAL (Path-dependent choices decided in the early window (P290); step 1 of the derivation proved (P291).)",
+  "claims": "P290 P291"
  }
 ]

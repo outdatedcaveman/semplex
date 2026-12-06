@@ -43,4 +43,25 @@ python -m experiments.spike164 analyse
 
 ## Results
 
-(to be filled after the run)
+`experiments/results/spike164.json` (computed from frozen raw outputs of Spikes 139, 144 and 155).
+
+47 of 200 tasks are LP-miss tasks.
+
+| t | flow majority = nets' mode, LP-miss tasks | LP-hit tasks |
+|---|---|---|
+| 0 | 0.191 | 0.425 |
+| 30 | 0.191 | 0.549 |
+| 100 | **0.489** | 0.876 |
+| 300 | **0.489** | 0.948 |
+
+### Verdicts
+
+- **H164.1 NEITHER.** On the tasks the path norm misses, the final flow matches the nets' choice 48.9% of the time (held ≥ 0.60, broken ≤ 0.30).
+- **H164.2 BROKEN.** At t = 30 the flow matches only 19.1% (bar 0.50). The choice is not made that early.
+- **H164.3 HELD.** At initialisation the flow matches only 19.1%, 0.30 below its final value. The information is not in the initial kernel.
+
+### What this means
+
+- **The path-dependent quarter is decided between steps 30 and 100.** On LP-miss tasks the flow's agreement with the nets jumps from 0.19 to 0.49 in that window, then stays. This is the early feature-learning phase in which outputs first move toward the circuit majority (P246, P247).
+- **The flow carries about half of the information the static norm lacks.** The other half of the LP-miss tasks is decided by ingredients the reduced flow omits. P288 suggests Adam scaling or a co-trained readout.
+- A dynamic theory of the remainder must therefore model the 30–100-step window. Neither the initial kernel nor the end-point objective is enough.
