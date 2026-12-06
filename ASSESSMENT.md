@@ -2,6 +2,39 @@
 
 Updated at the end of each work session. The newest entry is first. Numbers are on the status board (`STATUS.md`).
 
+## 2026-12-06 (later), after Spikes 155–159
+
+**Goal scores:** E1 67%, E2 50%, E3 50%, E4 72% (unchanged; A3 and A7 gained evidence).
+
+**What changed.**
+- **A derived objective, tested exactly (Spike 155, P282).** The flow normalises each unit's step separately. That makes it steepest descent in a block-ℓ∞ geometry, and for logistic loss such descent tends toward maximum margin in the dual norm, the **ℓ₁ path norm**. A linear program for the minimum-path-norm completion, which knows nothing about training, predicts the nets' choice on 76.5% of n = 4 tasks and their held-out bits at 0.870 (the flow itself 0.889). It has minimum circuit cost 89% of the time. This is the first objective in the programme that is both *derived* and *predictive*.
+- **Its ceiling (Spike 159, P286).** Neither a finer convex problem nor wider nets push it past about 76%. The path norm is the dominant bias, and a quarter of choices need another term.
+- **Where the mechanism weakens (Spike 158, P285).** On sparse XOR with 400 samples in 16 dimensions, nets partly learn the features and disagree heavily. There the flow is at 94.5% of the ceiling, the first clear drop while features are being learned. It still reproduces exactly *how well* the nets generalise (0.730 vs 0.729, kernel 0.657), but not *which* points each net gets wrong.
+- **Spike 156 (P283):** when nets fail to learn, the flow still tracks them at 99%.
+- **Depth (Spike 157, P284):** no symmetric n = 5 function is cheaper at depth 3. With P278, depth-requiring targets lie beyond what the atlas reaches.
+
+**Where the theory stands.** The explanation now has a clear and honest three-level form:
+1. **mechanism:** the local residual-correlation flow, exact at the seed ceiling in most regimes tested, weaker (94.5%) in noisy feature learning;
+2. **objective:** approximately minimum ℓ₁ path norm, derived from the flow's geometry and right three times in four;
+3. **coarse correlate:** minimum circuit cost (87–89%).
+
+The programme's original claim, "nets find minimum circuits", is now a corollary of levels 1–2, not the law itself.
+
+**What is weak.**
+- The missing quarter of the objective.
+- The steepest-descent derivation is heuristic, not proved.
+- No depth-requiring targets at accessible sizes.
+- The flow drops in the noisiest feature-learning regime.
+
+**Next, ranked.**
+1. **The missing term.** On the n = 4 tasks where nets and the path-norm LP disagree, test candidates:
+   - finite-time logistic dynamics (LP at finite margin versus the max-margin limit);
+   - tanh saturation (an LP over ReLU units, where the path norm is exact);
+   - Adam geometry (a sign-descent / ℓ∞ variant).
+2. **Prove the steepest-descent transfer** for the block-normalised flow at least in a simplified model (fixed readout signs, homogeneous units), possibly in Lean.
+3. **Repair the flow in noisy feature learning:** add a co-trained readout or Adam scaling, and see which restores the ceiling on Spike 158's tasks.
+4. **Depth:** non-symmetric n = 5 functions, or n = 6.
+
 ## 2026-12-06, after Spikes 152–154, the analytic Theorem 15 and the n = 4 depth proof
 
 **Goal scores:** E1 67%, E2 50%, E3 50%, E4 72%. C1 is now proved for the analytic gradient too.
