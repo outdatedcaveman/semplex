@@ -2,6 +2,36 @@
 
 Updated at the end of each work session. The newest entry is first. Numbers are on the status board (`STATUS.md`).
 
+## 2026-12-06 (night), after Spikes 164–167, P291, and the turn to syntax–semantics unification
+
+**Goal scores:** E1 67%, E2 50%, E3 50%, E4 72%.
+
+**What changed.**
+- **A new axis: the unification thesis, made testable.** The programme's founding position is that syntax and semantics are logically connected, not independent. The work so far was almost entirely syntactic (circuits, norms, weights). Two first tests:
+  - **Learned representations are graded Myhill–Nerode structures (Spike 167, P294).** In GRUs trained on automata, the distance between learned states is set by *meaning*: how soon some continuation separates two states, i.e. graded Nerode distance (median ρ 0.81). Surface recency barely matters (0.19), and this holds in 16 of 16 automata. Within a single meaning, the geometry is syntactic (ρ 0.47: the history trace). So semantics organises the representation's metric and syntax fills in where semantics is silent. Myhill–Nerode says states *are* semantic classes; this result says the learned *distances* respect semantic distance as well. As far as the sources read here go, that is a new, graded form of the classical theorem, observed in learners.
+  - **Selection is syntactic but semantically grounded (Spike 166, P293).** The ℓ₁ path norm that nets minimise correlates with the semantic stability of the completed function (total influence, ρ 0.58 within tasks). Semantics alone is a weak predictor (26%), and combining it adds nothing. Nets choose by the syntactic face of a connected pair.
+- **The mechanism is uniform (Spike 165, P292).** The Adam-scaled local residual-correlation flow is at the seed ceiling in every regime tested: Boolean widths 8 and 32, and noisy sparse XOR.
+- **The path-dependent quarter (Spike 164, P290).** Choices the static norm misses are decided in steps 30–100, not at initialisation. The reduced flow captures about half of them.
+- **Proof progress (P291).** Step 1 of the path-norm derivation is proved in Lean: the flow's update is exactly block steepest descent, with dual value Σⱼ rⱼ‖gⱼ‖.
+- **Olmicro** is recorded as an open testbed for doing all of this on real language models (hybrid recurrent/attention, 1,707 checkpoints).
+
+**Where the theory stands.** Two arrangements of syntax and semantics are now measured:
+- **representations:** semantics is the metric, syntax is the residue (P294);
+- **selection:** a syntactic norm is the operative variable, correlated with semantic stability (P293).
+
+The unification thesis therefore survives its first tests. The two levels are connected in both settings, but asymmetrically: what is *represented* is organised semantically, and what is *chosen* is governed by a syntactic norm. That asymmetry is itself a substantive, falsifiable refinement of the thesis.
+
+**What is weak.**
+- P294 rests on GRUs and small automata.
+- P293's semantic measures were chosen a priori. The *right* semantic quantity for completion might be a different one, e.g. continuation-based (Nerode-like) for functions too.
+- Steps 2–3 of the derivation remain unproved.
+
+**New directions, ranked (ambitious).**
+1. **A graded Myhill–Nerode theorem for learners.** Why should gradient learners embed the Nerode metric? Candidate argument: the next-symbol loss makes the readout gradient of a state a sum over continuations weighted by 2^(−depth), so states separable only by long continuations receive exponentially smaller push apart. Test the quantitative prediction: hidden distance ∝ 2^(−k)? Then fit and prove it in a linear-RNN model.
+2. **Across learners and scale:** LSTM, tanh-RNN (which lacks the shared trace, P244), the transformer+GRU hybrid. Then Olmicro checkpoints on synthetic automata prompts: does a real LM's state geometry follow Nerode distance, and when during training does it appear?
+3. **A semantic objective for completion that mirrors Nerode.** For a partial Boolean function, define the semantic distance between inputs by how soon a restriction separates them, and ask whether nets' completions follow it. This makes the Boolean side match the automata side.
+4. **Proof of steps 2–3** of the path-norm derivation (adapting Lyu & Li).
+
 ## 2026-12-06 (evening), after Spikes 160–162 and the derivation note
 
 **Goal scores:** E1 67%, E2 50%, E3 50%, E4 72%.
