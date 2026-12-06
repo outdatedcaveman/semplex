@@ -691,3 +691,21 @@ Read levels: ABSTRACT or PAGE (the project or blog page) unless stated.
 - **Capucci, Gavranović, Hedges & Rischel, arXiv 2105.06332, "Towards Foundations of Categorical Cybernetics"** (ABSTRACT). A categorical framework (parametrised lenses / optics) for processes in bidirectional exchange with an environment and a controller, covering open learners with gradient descent as controller, and open games.
 - **Spivak, arXiv 2602.17917, "Interactions that reshape the interfaces of the interacting parties"** (ABSTRACT). Polynomial trees (coinductive trees of polynomials): a monoidal closed category PolyTr and a bicategory OrgTr generalising Org, in which interaction changes a system's interface (e.g. a network growing its output resolution).
   - **What both change here:** they give a categorical language in which a learner's forward pass (syntax: what is computed) and its backward pass (semantics: what the error means for the parameters) are two halves of one lens. That is a formal home for the unification thesis and a natural bridge to Synesism's categorical side. Flagged for Synesism.
+
+### Sources read on 2026-12-06, fourth batch (user-supplied)
+
+- **Lee, arXiv 2610.12871, "ROSETTA: Rotation Subspace Estimation for Training-free Transmodal Alignment"** (read: abstract, introduction, limitations, conclusion; methods and experiment sections skimmed via the section map only).
+  - Claim: after whitening, the map between two independently trained encoders is locally a rotation in SO(K). The rotation varies across inputs with white-noise "angular velocity", so no single global rotation aligns them.
+  - The cross-covariance has low effective rank, so local alignment from a few correspondences is tractable. A training-free local soft-EM Procrustes beats learned alternatives across LiDAR, camera, thermal and event encoders.
+  - They propose the angular velocity ‖Ω‖ as a diagnostic of representational convergence.
+  - **What it changes here:** it corroborates the alignment line (P233, P299) and qualifies it.
+    - Our exact-GW alignment of automaton representations succeeds globally because a minimal automaton has no symmetry (P300, Nerode rigidity) and the shared structure is finite and discrete.
+    - ROSETTA's non-stationarity is what one expects when the shared structure is only low-rank and the rest is modality-specific. A prediction: global alignment succeeds exactly when the shared semantic quotient is rigid and carries most of the variance. Not tested.
+- **Chu et al., arXiv 2611.22820, "Pixel is All You Need"** (read: abstract, introduction including the summary of results, §5 scaling-law heading and fit description, conclusion).
+  - Current image, video and unified generators cannot reason over text written on the canvas; they succeed only when a text module already supplies the answer.
+  - Pixel-only generative models trained from scratch, with no text pathway, learn to read, reason and write on the canvas:
+    - per-step error follows a power law from 7.6M to 458M parameters (0.174 → 0.037; a fit up to 130M predicts 458M within 2%);
+    - frame-by-frame intermediate steps beat direct answers (98.1% vs 29.2% on one task at 130M);
+    - RL post-training helps further.
+  - **What it changes here:** evidence for the unification thesis that symbolic competence is not tied to a symbolic (token) syntax. The same semantics is learned from a radically different surface form, as long as training asks the model to *use* the content rather than render it. This parallels P298: latent prediction, not reconstruction, purifies semantic geometry.
+  - It also bears on the "meaning from form" debate. Here form is pixels, and what was learned is a computation, not a distribution over glyphs.
