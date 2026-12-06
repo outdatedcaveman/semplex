@@ -48,4 +48,39 @@ python -m experiments.spike173 analyse
 
 ## Results
 
-(to be filled after the run)
+`experiments/results/spike173.json`; raw outputs in `spike173_raw/` (40 cells: 8 automata × 5 revisions).
+
+Medians over the 8 automata, middle layer:
+
+| revision | ρ_sem > ρ_syn | median ρ_sem | median ρ_syn | median in-context accuracy |
+|---|---|---|---|---|
+| initialisation | 0/8 | 0.099 | 0.482 | 0.457 |
+| step 2,000 | 0/8 | 0.119 | 0.512 | 0.717 |
+| step 10,000 | 0/8 | 0.123 | 0.490 | 0.780 |
+| end of stage 1 | 0/8 | 0.140 | 0.417 | 0.824 |
+| final (`main`) | **0/8** | 0.154 | 0.398 | 0.836 |
+
+Spearman over the 40 cells, between the semantic margin (ρ_sem − ρ_syn) and in-context accuracy: **0.725**.
+
+**Exploratory (not pre-registered), last layer at `main`.** Where in-context prediction is perfect or near-perfect, the last layer *is* semantic:
+- automaton 205: accuracy 1.00, ρ_sem 0.81 vs ρ_syn 0.28;
+- automaton 254: accuracy 0.945, ρ_sem 0.51 vs ρ_syn 0.45.
+
+Everywhere else the last layer is syntactic (ρ_sem 0.07–0.18 vs ρ_syn 0.43–0.46).
+
+### Verdicts
+
+- **H173.1 BROKEN.** At the final checkpoint the middle layer is semantic in 0 of 8 automata (broken ≤ 2).
+- **H173.2 NEITHER.** Initialisation is syntactic (0/8), as predicted, but so is the final model at this layer.
+- **H173.3 HELD.** The semantic margin tracks in-context competence across automata and checkpoints (ρ = 0.725, bar 0.5).
+
+### What this means
+
+- **A pretrained LM inferring an unseen process in context does not, in general, organise its states by meaning.** Its default code for these letter/output streams is surface recency. Pretraining slowly shifts the balance toward semantics: median ρ_sem rises from 0.10 to 0.15 and ρ_syn falls from 0.48 to 0.40, alongside in-context accuracy rising from 0.46 to 0.84. But it never crosses over at the middle layer.
+- **Semantic geometry is the signature of competence.** Across automata and checkpoints, the more semantic the geometry, the better the model infers the process (ρ 0.72). Where it infers the process perfectly, the last layer is organised by Nerode distance just as the trained GRUs are (0.81 vs 0.28). Much of the 0.84 median accuracy is plausibly achieved by recency heuristics; for most of these automata the output is largely predictable from the last letters.
+- **For the unification thesis** this sharpens the claim. A sequence model's representation becomes semantic *to the extent that it has grasped the process*. Meaning-organised geometry and genuine inference go together, and surface organisation is what remains when inference is partial. This holds both for learners trained on the process (P294–P301) and, here, for a general LM in context.
+- **Limits.**
+  - One small model (275M) on CPU, 8 automata, 16 prompts each.
+  - Middle layer fixed in advance.
+  - Recurrent-dominant hybrid architecture.
+  - The last-layer semantic cases are two automata, and exploratory.

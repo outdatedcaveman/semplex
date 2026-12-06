@@ -4869,6 +4869,45 @@
    "claims": [
     "P301"
    ]
+  },
+  {
+   "spike": "173",
+   "date": "2026-12-06",
+   "commit": "(this commit)",
+   "question": "Does a pretrained LM (Olmicro) build Nerode geometry in context for unseen automata, over pretraining?",
+   "overall": "MIXED",
+   "verdicts": [
+    {
+     "id": "H173.1",
+     "verdict": "BROKEN",
+     "measured": "0/8 semantic at main (mid layer)",
+     "bar": ">= 5/8"
+    },
+    {
+     "id": "H173.2",
+     "verdict": "NEITHER",
+     "measured": "init 0/8, main 0/8",
+     "bar": "init <= 2 and main >= init + 3"
+    },
+    {
+     "id": "H173.3",
+     "verdict": "HELD",
+     "measured": "rho(margin, ICL acc) 0.725",
+     "bar": ">= 0.5"
+    }
+   ],
+   "learned": "In context, a pretrained LM's default code is surface recency; semantic geometry appears to the extent it grasps the process (rho 0.72), and fully where in-context inference is perfect (last layer).",
+   "gaps_moved": [
+    {
+     "gap": "A12",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Real LM: semantic geometry tracks competence (P302)."
+    }
+   ],
+   "claims": [
+    "P302"
+   ]
   }
  ]
 }

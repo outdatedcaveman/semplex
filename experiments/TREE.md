@@ -169,5 +169,6 @@ Run in parallel by Gemini from the Spike 10c state; renumbered at the merge (ori
 ├ 168 [unification] shortest-separation vs probabilistic Nerode metric      frozen: H168.1, H168.3 broken; H168.2 neither (worst-case metric; P297)
 ├ 169 [unification] across learners: LSTM, tanh-RNN, NextLat               frozen: H169.1-3 held (gating carries; latent prediction purifies; P298)
 ├ 171 [unification] unpaired alignment by semantic geometry               frozen: H171.1-2 held; H171.3 no verdict (16/16 perfect; P299, P300)
-└ 172 [unification] emergence over training: meaning first?               frozen: H172.1, H172.3 held; H172.2 neither (P301)
+├ 172 [unification] emergence over training: meaning first?               frozen: H172.1, H172.3 held; H172.2 neither (P301)
+└ 173 [unification] Olmicro-275M in context, over pretraining             frozen: H173.3 held; H173.1 broken; H173.2 neither (semantics tracks competence; P302)
 ```

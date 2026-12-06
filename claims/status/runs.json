@@ -1168,5 +1168,15 @@
   "learned": "The semantic frame forms in the first few hundred steps and is shared across learners from step 100; the syntactic residue is present from the start, not a later refinement.",
   "moved": "A12: PARTIAL → PARTIAL (Developmental order: meaning first (P301).)",
   "claims": "P301"
+ },
+ {
+  "spike": "173",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Does a pretrained LM (Olmicro) build Nerode geometry in context for unseen automata, over pretraining?",
+  "overall": "MIXED",
+  "learned": "In context, a pretrained LM's default code is surface recency; semantic geometry appears to the extent it grasps the process (rho 0.72), and fully where in-context inference is perfect (last layer).",
+  "moved": "A12: PARTIAL → PARTIAL (Real LM: semantic geometry tracks competence (P302).)",
+  "claims": "P302"
  }
 ]

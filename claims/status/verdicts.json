@@ -3062,5 +3062,29 @@
   "verdict": "HELD",
   "measured": "alignment 1.00 at step 100 and 1000",
   "bar": ">= 0.8x final"
+ },
+ {
+  "key": "173:H173.1",
+  "spike": "173",
+  "id": "H173.1",
+  "verdict": "BROKEN",
+  "measured": "0/8 semantic at main (mid layer)",
+  "bar": ">= 5/8"
+ },
+ {
+  "key": "173:H173.2",
+  "spike": "173",
+  "id": "H173.2",
+  "verdict": "NEITHER",
+  "measured": "init 0/8, main 0/8",
+  "bar": "init <= 2 and main >= init + 3"
+ },
+ {
+  "key": "173:H173.3",
+  "spike": "173",
+  "id": "H173.3",
+  "verdict": "HELD",
+  "measured": "rho(margin, ICL acc) 0.725",
+  "bar": ">= 0.5"
  }
 ]
