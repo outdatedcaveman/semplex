@@ -4332,6 +4332,84 @@
    "claims": [
     "P284"
    ]
+  },
+  {
+   "spike": "158",
+   "date": "2026-12-06",
+   "commit": "(this commit)",
+   "question": "Sparse XOR where nets learn and the kernel does not: flow vs kernel",
+   "overall": "NEITHER",
+   "verdicts": [
+    {
+     "id": "H158.1",
+     "verdict": "NEITHER",
+     "measured": "0.945 of ceiling",
+     "bar": ">= 0.98"
+    },
+    {
+     "id": "H158.2",
+     "verdict": "NEITHER",
+     "measured": "flow - kernel +0.015",
+     "bar": ">= +0.05"
+    },
+    {
+     "id": "H158.3",
+     "verdict": "NEITHER",
+     "measured": "70% of tasks",
+     "bar": ">= 80%"
+    }
+   ],
+   "learned": "In the hardest regime (partial feature learning, heavy seed disagreement) the flow falls to 94.5% of the ceiling but matches the nets' generalisation gain exactly; first clear weakening of the account with features being learned.",
+   "gaps_moved": [
+    {
+     "gap": "A3",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Account weakens in noisy feature learning (P285)."
+    }
+   ],
+   "claims": [
+    "P285"
+   ]
+  },
+  {
+   "spike": "159",
+   "date": "2026-12-06",
+   "commit": "(this commit)",
+   "question": "Does the path-norm LP converge to nets with a finer dictionary and wider nets?",
+   "overall": "BROKEN",
+   "verdicts": [
+    {
+     "id": "H159.1",
+     "verdict": "BROKEN",
+     "measured": "fine 0.750 vs coarse 0.765",
+     "bar": "+0.03"
+    },
+    {
+     "id": "H159.2",
+     "verdict": "NEITHER",
+     "measured": "w32 0.765 vs w8 0.750",
+     "bar": "+0.03"
+    },
+    {
+     "id": "H159.3",
+     "verdict": "BROKEN",
+     "measured": "best 0.765",
+     "bar": ">= 0.85"
+    }
+   ],
+   "learned": "The path norm explains ~3/4 of completion choices and this does not improve with refinement or width: a real ceiling; another term is needed.",
+   "gaps_moved": [
+    {
+     "gap": "A3",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Path-norm ceiling ~76% (P286)."
+    }
+   ],
+   "claims": [
+    "P286"
+   ]
   }
  ]
 }

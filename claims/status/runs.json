@@ -1028,5 +1028,25 @@
   "learned": "No depth advantage for symmetric functions at n = 5 under |w| <= 4; with P278, depth-requiring targets lie beyond the atlas sizes.",
   "moved": "A7: PARTIAL → PARTIAL (No depth advantage at n = 5 symmetric (P284).)",
   "claims": "P284"
+ },
+ {
+  "spike": "158",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Sparse XOR where nets learn and the kernel does not: flow vs kernel",
+  "overall": "NEITHER",
+  "learned": "In the hardest regime (partial feature learning, heavy seed disagreement) the flow falls to 94.5% of the ceiling but matches the nets' generalisation gain exactly; first clear weakening of the account with features being learned.",
+  "moved": "A3: PARTIAL → PARTIAL (Account weakens in noisy feature learning (P285).)",
+  "claims": "P285"
+ },
+ {
+  "spike": "159",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Does the path-norm LP converge to nets with a finer dictionary and wider nets?",
+  "overall": "BROKEN",
+  "learned": "The path norm explains ~3/4 of completion choices and this does not improve with refinement or width: a real ceiling; another term is needed.",
+  "moved": "A3: PARTIAL → PARTIAL (Path-norm ceiling ~76% (P286).)",
+  "claims": "P286"
  }
 ]

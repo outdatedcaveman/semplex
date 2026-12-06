@@ -35,4 +35,26 @@ python -m experiments.spike158 analyse
 
 ## Results
 
-(to be filled after the run)
+`experiments/results/spike158.json`; raw outputs in `spike158_raw/rows.json`. 20 tasks; nets fit 1.00, flow seeds 0.93.
+
+| | flow | kernel | seed ceiling | test accuracy: net / flow majority / kernel |
+|---|---|---|---|---|
+| 20 tasks | 0.715 | 0.699 | 0.756 | **0.729 / 0.730 / 0.657** |
+
+- Flow / ceiling: 0.945.
+- Flow − kernel: +0.015.
+- Flow > kernel on 70% of tasks.
+
+The guard passes: the nets beat the kernel's test accuracy by +0.072.
+
+### Verdicts
+
+- **H158.1 NEITHER.** The flow reaches 94.5% of the seed ceiling (bar 98%, broken ≤ 93%).
+- **H158.2 NEITHER.** The flow beats the kernel at predicting nets by +0.015 (bar +0.05).
+- **H158.3 NEITHER.** Flow > kernel on 70% of tasks (bar 80%, broken ≤ 50%).
+
+### What this means
+
+- **This is the hardest regime tested, and the account weakens there.** With 400 samples in 16 dimensions the nets partly learn the sparse XOR (73% test accuracy against 66% for the kernel) while disagreeing heavily with each other (ceiling 0.756). Here the flow is at 94.5% of the ceiling: still above the kernel, but no longer exact.
+- **Exploratory:** the flow captures the nets' *generalisation gain* exactly. The flow majority classifies test points at 0.730, the nets at 0.729 and the kernel at 0.657. The flow learns what the nets learn; what it reproduces less exactly is *which* test points each net gets wrong.
+- Of all settings tested, this is the first where the reduced flow drops clearly below 98% of the ceiling with features being learned, so it marks where a refinement of the mechanism is needed. Candidates: the co-trained readout, Adam's per-parameter scaling, or finite-sample noise in the flow's exact readout.

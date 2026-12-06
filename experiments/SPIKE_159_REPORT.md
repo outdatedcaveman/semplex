@@ -45,4 +45,24 @@ python -m experiments.spike159 analyse
 
 ## Results
 
-(to be filled after the run)
+`experiments/results/spike159.json`; raw outputs in `spike159_raw/` (fine-dictionary LP solutions; width-32 nets, fit 1.0).
+
+| LP dictionary \ nets | width 8 | width 32 |
+|---|---|---|
+| coarse (4,000 × 4) | 0.765 | 0.720 |
+| fine (16,000 × 6) | 0.750 | 0.765 |
+
+### Verdicts
+
+- **H159.1 BROKEN.** The finer dictionary does not move the LP toward width-8 nets (0.750 vs 0.765).
+- **H159.2 NEITHER.** Width-32 nets match the fine LP at 0.765, against 0.750 for width 8 (+0.015, bar +0.03).
+- **H159.3 BROKEN.** The best pairing reaches 0.765 (bar 0.85, broken ≤ 0.78).
+
+### What this means
+
+- **The path-norm description has a real ceiling near 76%.** Neither refining the convex problem nor widening the nets closes the gap. The ℓ₁ path norm explains about three quarters of the nets' completion choices at n = 4; the remaining quarter needs another term.
+- This bounds the steepest-descent derivation: it captures the dominant bias but not all of it. Candidates for the rest:
+  - the logistic loss at *finite* time, where nets are far from the max-margin limit the LP describes;
+  - the tanh nonlinearity's saturation (the path norm is exact for homogeneous units, and tanh is not);
+  - the specific Adam geometry.
+- **For the theory:** "nets select the minimum-path-norm completion" is a strong approximation (76%, against 16% for circuit cost and 28% for the kernel norm), not an exact law.

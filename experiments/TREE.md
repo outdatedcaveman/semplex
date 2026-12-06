@@ -155,5 +155,7 @@ Run in parallel by Gemini from the Spike 10c state; renumbered at the merge (ori
 ├ 153 seed-matched flow: individual seeds?                                 frozen: H153.1-2 neither; H153.3 broken (distribution law; P281)
 ├ 155 exact min-l1-path-norm completions (LP)                              frozen: H155.3 held; H155.1-2 neither (0.765 mode, 0.870 bits; P282)
 ├ 156 sparse XOR in Gaussian noise                                         frozen: H156.1 held; H156.2-3 no verdict (nets did not learn; P283)
-└ 157 depth at n = 5, symmetric functions                                  frozen: H157.1-2 neither (no advantage in substance; P284)
+├ 157 depth at n = 5, symmetric functions                                  frozen: H157.1-2 neither (no advantage in substance; P284)
+├ 158 sparse XOR, d = 16, 400 samples                                      frozen: H158.1-3 neither (0.945 of ceiling; P285)
+└ 159 LP convergence: finer dictionary, width 32                           frozen: H159.1, H159.3 broken; H159.2 neither (~76% ceiling; P286)
 ```

@@ -2742,5 +2742,53 @@
   "verdict": "NEITHER",
   "measured": "parity: all depth-3 with <= 4 hidden unsat",
   "bar": "advantaged"
+ },
+ {
+  "key": "158:H158.1",
+  "spike": "158",
+  "id": "H158.1",
+  "verdict": "NEITHER",
+  "measured": "0.945 of ceiling",
+  "bar": ">= 0.98"
+ },
+ {
+  "key": "158:H158.2",
+  "spike": "158",
+  "id": "H158.2",
+  "verdict": "NEITHER",
+  "measured": "flow - kernel +0.015",
+  "bar": ">= +0.05"
+ },
+ {
+  "key": "158:H158.3",
+  "spike": "158",
+  "id": "H158.3",
+  "verdict": "NEITHER",
+  "measured": "70% of tasks",
+  "bar": ">= 80%"
+ },
+ {
+  "key": "159:H159.1",
+  "spike": "159",
+  "id": "H159.1",
+  "verdict": "BROKEN",
+  "measured": "fine 0.750 vs coarse 0.765",
+  "bar": "+0.03"
+ },
+ {
+  "key": "159:H159.2",
+  "spike": "159",
+  "id": "H159.2",
+  "verdict": "NEITHER",
+  "measured": "w32 0.765 vs w8 0.750",
+  "bar": "+0.03"
+ },
+ {
+  "key": "159:H159.3",
+  "spike": "159",
+  "id": "H159.3",
+  "verdict": "BROKEN",
+  "measured": "best 0.765",
+  "bar": ">= 0.85"
  }
 ]
