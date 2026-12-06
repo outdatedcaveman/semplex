@@ -709,3 +709,14 @@ Read levels: ABSTRACT or PAGE (the project or blog page) unless stated.
     - RL post-training helps further.
   - **What it changes here:** evidence for the unification thesis that symbolic competence is not tied to a symbolic (token) syntax. The same semantics is learned from a radically different surface form, as long as training asks the model to *use* the content rather than render it. This parallels P298: latent prediction, not reconstruction, purifies semantic geometry.
   - It also bears on the "meaning from form" debate. Here form is pixels, and what was learned is a computation, not a distribution over glyphs.
+- **Dravid, Bahri, Efros & Gandelsman, "Neuron Populations Exhibit Divergent Selectivity with Scale" (NeurIPS 2026; arXiv 2606.03990), via the blog "Scaling Laws for Rosetta Neurons" (avdravid.github.io, 2026-12-05)** (read: the full blog post; not the paper).
+  - **Method.** Rosetta neurons are MLP units matched across independently trained models by mutual nearest neighbours of activation correlation (k = 1).
+  - **Findings:**
+    - Their count grows as a power law in neuron count with exponent 0.5–0.7 (R² ≈ 0.99), across Pythia, GPT-2, OPT, Qwen-2.5 (to ~30B), and DINOv2, OpenCLIP and DiTs (to ~5B).
+    - They become more selective with scale ("polarisation"), while the remaining units stay polysemantic.
+    - Ablating them hurts far more than ablating random units, and they specialise in code and math.
+    - Untrained and shuffled controls show no trend.
+  - **Theory.** A water-filling model: superposition plus power-law feature importance (β > 1) gives R ∝ N^(1/β).
+  - **What it changes here.**
+    - It is the large-model counterpart of our cross-seed canonicity results (P227, P242: partial, not concentrated in task-symmetric units) and of P226 (nets keep more units than the minimum circuit).
+    - Our atlas knows the true features, so the claim "Rosetta = minimal mechanism" can be tested exactly. Spike 189 pre-registers the paper's three claims (sublinear count, polarisation, ablation) on Boolean nets at widths 8–128.
