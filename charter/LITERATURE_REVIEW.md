@@ -656,3 +656,38 @@ Read levels: FULL, PARTIAL (sections named), ABSTRACT, NOT RETRIEVED.
   - Reducible loss ∝ C^−0.176 on fresh data (Chinchilla: C^−0.154). The compute-optimal data size grows as about N^0.49, so the method is data-efficient.
   - Test loss correlates with downstream image, video and robotics tasks.
   - **What it changes here:** JEPA predicts *representations* of the future rather than surface tokens, i.e. a latent-semantic rather than a syntactic target. Spike 169 tests the unification-motivated prediction that latent-prediction learners (NextLat GRUs) carry a smaller syntactic residue within each meaning.
+
+### Sources read on 2026-12-06, third batch (user-supplied, 11 links)
+
+Read levels: ABSTRACT or PAGE (the project or blog page) unless stated.
+
+- **Kim, "Plato's Key Over Training"** (ryankim.me/blog/plato-key; PAGE). On Pythia-160M/410M and Olmicro-275M checkpoints:
+  - a *shared* fact key (a subject-token hidden state, transferable by rotation plus scale) appears early, at 2.6–8.4B tokens; transfer into a model's own final checkpoint rises from 0.57 to 0.97;
+  - each model then *refines its own* key: cross-family transfer plateaus at 0.54–0.63, while self-similarity keeps rising.
+  - **What it changes here:** this is independent corroboration, on real LMs, of the programme's shared-state-plus-learner-specific-refinement pattern (P233, P237, P244, P294). It directly prompts Spike 172 (does the semantic metric form before the syntactic residue?). Code is public (`RyanKim17920/platos-key-over-training`).
+- **Syrota, Lopez I Serrano, Franck & Hauberg, arXiv 2611.11460, "Identifiable alignment of unpaired representations"** (NeurIPS 2026; ABSTRACT).
+  - Under a manifold hypothesis, the pullback of the data metric is a distance shared by any two models of one data-generating process.
+  - Unpaired alignment is identifiable iff the data distribution breaks every symmetry of the manifold. It is then the unique Gromov–Wasserstein optimum (NGMA).
+  - **What it changes here:** the learned state geometry of gated learners *is* a shared semantic metric (P294, P297, P298), so unpaired alignment should succeed, and fail exactly for automata with automorphisms. Tested in Spike 171. This links the unification line to Theorem 15: circuits are determined only up to task symmetry.
+- **Ye, Ghai, Qin, Song & Kong, "Agentic Verified Optimization" / Aqueduct** (aqueduct.verina.io; PAGE).
+  - Agents rewrite programs to run faster and prove the rewrite equal to the original in Lean, using the original implementation as the specification, which avoids autoformalization.
+  - 156 of 189 functions got proved faster rewrites (1.85× geometric mean). Aqueduct ports C, C++, Go and Rust programs to Lean, checked by differential testing.
+- **Tacit Research, "Proved faster machine code"** (blog; PAGE).
+  - Agent-generated Arm64 machine-code rewrites, each proved equivalent in Lean to the original binary's behaviour (results, memory, calls, security protections), plus a separately proved constant-time checker.
+  - About 1.33× whole-program speedups on unzip, ICU and libsignal.
+  - **What both change here:** they are methodological. *Equivalence as specification* is a syntax-changing, semantics-preserving transformation certified by proof: exactly the relation between a function and its many circuits (isomers, P271). It is a template for certifying that two of our circuits, or a compiled net and a circuit, compute the same function. It is also relevant to Egon's agent tooling.
+- **PreTrainBench paper 1123-192759-70e0, "ApexLM-5.4B-A1B…"** (PAGE): an AI agent (Gemini 4 Neon) pretrained a 5.4B MoE in 24 hours on 16 H100s with ablations (Muon, value residuals, ReLU²). Relevant to the Egon/meta programme (autonomous research agents), not to semplex's theory.
+- **Ergodis** (tavisrudd.github.io/ergodis; PAGE). An exact Rust solver (MILP, CP, Datalog, SAT/SMT, algebraic domains):
+  - it compiles symmetries and structure before search;
+  - it separates proposing shortcuts from checking them;
+  - it returns certificates verifiable without the solver.
+  - **What it changes here:** a possible replacement for CP-SAT in the depth and circuit searches (Spikes 157, 162), with certificates instead of unchecked UNSAT. It also embodies "compile structure before flattening", which parallels the programme's view that flattening erases meaning. Not tried yet.
+- **NoteBank** (nanboli.github.io/notebank-page; PAGE).
+  - A training-free sparse episodic memory for linear-attention / Gated DeltaNet models: write selected text, address it with the backbone's own features, replay it.
+  - RULER 1M-token retrieval rises from 1.7% to 70.3% at small cost.
+  - Relevant to A12: a fixed recurrent state need not store everything. That is a design counterpart to our finding that recurrent state carries meaning plus a decaying syntactic trace (P244).
+- **Tsuchida & Nielsen, arXiv 2604.24047, "Generalising maximum mean discrepancy: kernelised functional Bregman divergences"** (ABSTRACT). Functional Bregman divergences on RKHS via kernel mean embeddings, generalising MMD. Possible use: comparing distributions of trained nets' functions (P281 is a distribution-level law). Not used yet.
+- **Hsieh, Band, Ma & Hashimoto, arXiv 2612.05253, "Thoughtful Prediction for Data-Efficient Pretraining" (TRIP)** (ABSTRACT; the user's link was a typo for arxiv.org). Alternating reasoning RL with continued pretraining matches standard CPT with about 1.94× fewer tokens. Not relevant to semplex's mechanism; noted for Egon.
+- **Capucci, Gavranović, Hedges & Rischel, arXiv 2105.06332, "Towards Foundations of Categorical Cybernetics"** (ABSTRACT). A categorical framework (parametrised lenses / optics) for processes in bidirectional exchange with an environment and a controller, covering open learners with gradient descent as controller, and open games.
+- **Spivak, arXiv 2602.17917, "Interactions that reshape the interfaces of the interacting parties"** (ABSTRACT). Polynomial trees (coinductive trees of polynomials): a monoidal closed category PolyTr and a bicategory OrgTr generalising Org, in which interaction changes a system's interface (e.g. a network growing its output resolution).
+  - **What both change here:** they give a categorical language in which a learner's forward pass (syntax: what is computed) and its backward pass (semantics: what the error means for the parameters) are two halves of one lens. That is a formal home for the unification thesis and a natural bridge to Synesism's categorical side. Flagged for Synesism.
