@@ -1248,5 +1248,35 @@
   "learned": "Graded minimum-circuit consensus beats the kernel at width 32 and on three-unit targets; its margin over the kernel halves at cost 4 but the seed-share correlation does not weaken.",
   "moved": "A6: PARTIAL → CLOSED (Closing criterion met (P311))",
   "claims": "P311"
+ },
+ {
+  "spike": "178",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Does a width/weight-decay law predict how many hyperplanes the hidden layer uses?",
+  "overall": "REFUTED",
+  "learned": "Weight decay does not pull small nets toward the minimum circuit; wide nets shed about a third of their patterns and plateau.",
+  "moved": "A9: PARTIAL → PARTIAL (Sign-pattern count law refuted (P314))",
+  "claims": "P314"
+ },
+ {
+  "spike": "182",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Does Nerode-minimising a low-data network's behaviour improve held-out accuracy?",
+  "overall": "REFUTED",
+  "learned": "A low-data net is not a noisy copy of a small automaton; exact minimisation of its behaviour discards useful information.",
+  "moved": "F2: OPEN → OPEN (First training-application test refuted (P312))",
+  "claims": "P312"
+ },
+ {
+  "spike": "183",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Does completion minimise meanings when that goes against the majority output?",
+  "overall": "SUPPORTED",
+  "learned": "Meaning-minimisation is a selection principle for these learners, not a frequency default: it beats a 60-85% majority and the unobserved truth.",
+  "moved": "F3: PARTIAL → PARTIAL (Occam over meanings separated from frequency (P313)); A12: PARTIAL → PARTIAL (Selection is semantic when syntax = semantics (P313))",
+  "claims": "P313"
  }
 ]

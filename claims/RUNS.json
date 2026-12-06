@@ -5177,6 +5177,111 @@
    "claims": [
     "P311"
    ]
+  },
+  {
+   "spike": "178",
+   "date": "2026-12-06",
+   "commit": "(this commit)",
+   "question": "Does a width/weight-decay law predict how many hyperplanes the hidden layer uses?",
+   "overall": "REFUTED",
+   "verdicts": [
+    {
+     "id": "H178.1",
+     "verdict": "BROKEN",
+     "measured": "errors 0.5-3.0; 5 cells > 2",
+     "bar": "all 8 within 1"
+    },
+    {
+     "id": "H178.2",
+     "verdict": "BROKEN",
+     "measured": "width 8: 7.25 -> 7.26",
+     "bar": "monotone decrease"
+    },
+    {
+     "id": "H178.3",
+     "verdict": "BROKEN",
+     "measured": "median 8",
+     "bar": "<= 3"
+    }
+   ],
+   "learned": "Weight decay does not pull small nets toward the minimum circuit; wide nets shed about a third of their patterns and plateau.",
+   "gaps_moved": [
+    {
+     "gap": "A9",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Sign-pattern count law refuted (P314)"
+    }
+   ],
+   "claims": [
+    "P314"
+   ]
+  },
+  {
+   "spike": "182",
+   "date": "2026-12-06",
+   "commit": "(this commit)",
+   "question": "Does Nerode-minimising a low-data network's behaviour improve held-out accuracy?",
+   "overall": "REFUTED",
+   "verdicts": [
+    {
+     "id": "H182.1",
+     "verdict": "BROKEN",
+     "measured": "mean gap -0.018 (46% >= 0)",
+     "bar": ">= +0.01 and 70%"
+    },
+    {
+     "id": "H182.2",
+     "verdict": "BROKEN",
+     "measured": "mean gap -0.010",
+     "bar": ">= +0.02"
+    }
+   ],
+   "learned": "A low-data net is not a noisy copy of a small automaton; exact minimisation of its behaviour discards useful information.",
+   "gaps_moved": [
+    {
+     "gap": "F2",
+     "from": "OPEN",
+     "to": "OPEN",
+     "why": "First training-application test refuted (P312)"
+    }
+   ],
+   "claims": [
+    "P312"
+   ]
+  },
+  {
+   "spike": "183",
+   "date": "2026-12-06",
+   "commit": "(this commit)",
+   "question": "Does completion minimise meanings when that goes against the majority output?",
+   "overall": "SUPPORTED",
+   "verdicts": [
+    {
+     "id": "H183.1",
+     "verdict": "HELD",
+     "measured": "0.70 of 60 case-seeds",
+     "bar": ">= 0.65"
+    }
+   ],
+   "learned": "Meaning-minimisation is a selection principle for these learners, not a frequency default: it beats a 60-85% majority and the unobserved truth.",
+   "gaps_moved": [
+    {
+     "gap": "F3",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Occam over meanings separated from frequency (P313)"
+    },
+    {
+     "gap": "A12",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Selection is semantic when syntax = semantics (P313)"
+    }
+   ],
+   "claims": [
+    "P313"
+   ]
   }
  ]
 }

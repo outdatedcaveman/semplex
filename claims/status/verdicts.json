@@ -3238,5 +3238,53 @@
   "verdict": "HELD",
   "measured": "+0.037, rho 0.76",
   "bar": ">= +0.03 and rho >= 0.40"
+ },
+ {
+  "key": "178:H178.1",
+  "spike": "178",
+  "id": "H178.1",
+  "verdict": "BROKEN",
+  "measured": "errors 0.5-3.0; 5 cells > 2",
+  "bar": "all 8 within 1"
+ },
+ {
+  "key": "178:H178.2",
+  "spike": "178",
+  "id": "H178.2",
+  "verdict": "BROKEN",
+  "measured": "width 8: 7.25 -> 7.26",
+  "bar": "monotone decrease"
+ },
+ {
+  "key": "178:H178.3",
+  "spike": "178",
+  "id": "H178.3",
+  "verdict": "BROKEN",
+  "measured": "median 8",
+  "bar": "<= 3"
+ },
+ {
+  "key": "182:H182.1",
+  "spike": "182",
+  "id": "H182.1",
+  "verdict": "BROKEN",
+  "measured": "mean gap -0.018 (46% >= 0)",
+  "bar": ">= +0.01 and 70%"
+ },
+ {
+  "key": "182:H182.2",
+  "spike": "182",
+  "id": "H182.2",
+  "verdict": "BROKEN",
+  "measured": "mean gap -0.010",
+  "bar": ">= +0.02"
+ },
+ {
+  "key": "183:H183.1",
+  "spike": "183",
+  "id": "H183.1",
+  "verdict": "HELD",
+  "measured": "0.70 of 60 case-seeds",
+  "bar": ">= 0.65"
  }
 ]
