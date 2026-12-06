@@ -1,0 +1,43 @@
+# Spike 187: A soft Nerode-consistency regulariser for low-data sequence learning
+
+**Date:** 2026-12-06 · **Status:** pre-registered (this commit, before any run) · **Follows:** Spike 182 (P312: *exact* minimisation of a low-data GRU's behaviour lowers its accuracy, −0.018) and Spike 183 (P313: learners prefer fewer meanings). **Front:** applications, F2 (training). **Gaps:** F2.
+
+## Why this test
+
+Spike 182 projected a trained network onto its minimal quotient after training, and lost information. Spike 183 shows the learner's own preference for fewer meanings is real but soft. So the next step pushes *softly, during training*, in the learner's own terms.
+
+On unlabelled strings, find pairs of hidden states that the network itself currently treats as equivalent, meaning its predicted outputs on random continuations nearly agree. Then pull those pairs together in hidden space. This is a differentiable, label-free Myhill–Nerode merge. By P303, it should sharpen the semantic geometry and stop off-support states from drifting between meanings.
+
+## Design
+
+- **Setting.** Spike 182's: 16 automata, N ∈ {8, 32} labelled strings of length 30, 2 seeds, GRU-64, Adam 0.003 with cosine schedule, 1,500 full-batch steps. The seeds are identical to Spike 182's.
+- **Arms.**
+  - *plain:* Spike 182's training.
+  - *nerode:* plain + λ·L_N, with λ = 0.5. At each step:
+    1. Take 48 unlabelled strings, a random cut t ∈ [5, 29], and the hidden states h at t.
+    2. Compute each state's behaviour: the network's output probabilities on 4 random suffixes of length 6 (no gradient).
+    3. Pairs whose mean absolute behaviour difference is < 0.1 are *equivalent*.
+    4. L_N is the mean squared hidden distance over equivalent pairs, divided by the mean over all pairs (scale-free, so the loss cannot be lowered by shrinking the whole space).
+  - *random (control):* the same loss and λ on the same number of *random* pairs. This controls for any generic contraction effect.
+- **Score.** Per-position accuracy on 300 fresh strings at T = 30 and T = 120.
+
+## Hypotheses and kill criteria
+
+| ID | Hypothesis | Held if | Broken if |
+|---|---|---|---|
+| H187.1 | Soft Nerode merging improves low-data generalisation | mean(nerode − plain) at T = 30 ≥ +0.02, with nerode > plain in ≥ 60% of the 64 runs | mean ≤ 0 |
+| H187.2 | …because of *which* states are merged, not contraction per se | mean(nerode − random) at T = 30 ≥ +0.01 | ≤ 0 |
+
+Anything else is *neither*. λ, ε and the suffix design are fixed here and not tuned.
+
+**Pre-stated reading.**
+- **Both held:** a theory-derived, label-free regulariser improves training at low data. That is a first positive for F2.
+- **H187.1 held, H187.2 broken:** any contraction helps. The Nerode selection adds nothing.
+- **H187.1 broken:** merging the network's *own* current equivalences reinforces its early mistakes. The soft Occam bias needs a source of meaning beyond the net itself.
+
+## Commands
+
+```
+python -m experiments.spike187 run K/N
+python -m experiments.spike187 analyse
+```
