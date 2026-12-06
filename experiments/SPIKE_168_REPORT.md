@@ -48,4 +48,26 @@ python -m experiments.spike168 analyse
 
 ## Results
 
-(to be filled after the run)
+`experiments/results/spike168.json`; raw outputs in `spike168_raw/rows.json`. 15 automata with ≥ 4 visited states. The run finished before a worker restart, and the analysis was made afterwards from the saved raw file.
+
+| candidate semantic distance | median Spearman with learned centroid distance |
+|---|---|
+| **2^(−k)** (shortest separation) | **0.767** |
+| 1/(1 + k) | 0.767 |
+| D₁₀ (expected disagreements over 10 random letters) | 0.457 |
+
+- D₁₀ beats 2^(−k) in 1 of 15 automata.
+- Strictly monotone decay over k levels in 9 of 15 (0.60).
+
+### Verdicts
+
+- **H168.1 BROKEN.** The probabilistic divergence D₁₀ beats shortest separation in only 1 of 15 automata.
+- **H168.2 NEITHER.** Learned distance decreases strictly with separation depth in 60% of automata (held ≥ 80%, broken ≤ 50%).
+- **H168.3 BROKEN.** The median ρ for D₁₀ is 0.457 (broken ≤ 0.6).
+
+### What this means
+
+- **The learned metric is worst-case semantic, not average semantic.** States are placed by *how soon some* continuation separates them, i.e. the classical Nerode depth. *How often* random continuations separate them, the statistic training samples, matters far less. That is a surprising and sharp form of the graded Myhill–Nerode result (P294). The geometry tracks the logical structure of distinguishability, not its statistics.
+- 2^(−k) and 1/(1 + k) tie because only the *order* of k matters for Spearman. What learners encode is the ordinal depth of separation.
+- **Monotonicity is common but not universal** (9/15). In the remaining automata a deeper level sometimes sits farther apart than a shallower one, so the grading is ordinal on average, not exact.
+- **For a theorem:** the quantity to explain is the shortest-separation depth. A purely statistical argument (gradient magnitudes weighted by continuation frequency, i.e. the D_H picture I had proposed) predicts the wrong metric. The candidate mechanism must be one in which *any* separating continuation of length k forces a separation, as exact fitting of the next-symbol targets does.

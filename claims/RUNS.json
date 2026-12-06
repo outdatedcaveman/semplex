@@ -4712,6 +4712,84 @@
     "P295",
     "P296"
    ]
+  },
+  {
+   "spike": "168",
+   "date": "2026-12-06",
+   "commit": "(this commit)",
+   "question": "Does learned geometry follow shortest-separation or probabilistic Nerode distance?",
+   "overall": "BROKEN",
+   "verdicts": [
+    {
+     "id": "H168.1",
+     "verdict": "BROKEN",
+     "measured": "D10 wins 1/15",
+     "bar": ">= 2/3"
+    },
+    {
+     "id": "H168.2",
+     "verdict": "NEITHER",
+     "measured": "monotone 0.60",
+     "bar": ">= 0.80"
+    },
+    {
+     "id": "H168.3",
+     "verdict": "BROKEN",
+     "measured": "median rho D10 0.457",
+     "bar": ">= 0.85"
+    }
+   ],
+   "learned": "The learned metric is the worst-case (shortest-separation) Nerode depth, not average separation statistics.",
+   "gaps_moved": [
+    {
+     "gap": "A12",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Metric is shortest-separation depth (P297)."
+    }
+   ],
+   "claims": [
+    "P297"
+   ]
+  },
+  {
+   "spike": "169",
+   "date": "2026-12-06",
+   "commit": "(this commit)",
+   "question": "Is graded Myhill-Nerode geometry universal across learners; does gating carry it; does latent prediction purify it?",
+   "overall": "HELD",
+   "verdicts": [
+    {
+     "id": "H169.1",
+     "verdict": "HELD",
+     "measured": "LSTM 16/16, NextLat 13/16",
+     "bar": ">= 12/16 both"
+    },
+    {
+     "id": "H169.2",
+     "verdict": "HELD",
+     "measured": "rnn rho_sem 0.385 vs GRU 0.813",
+     "bar": "<= GRU - 0.10"
+    },
+    {
+     "id": "H169.3",
+     "verdict": "HELD",
+     "measured": "NextLat within 0.195 vs GRU 0.467",
+     "bar": "<= GRU - 0.10"
+    }
+   ],
+   "learned": "Gated learners embed the Nerode metric universally; gating carries it; latent prediction purifies semantics (less syntactic residue).",
+   "gaps_moved": [
+    {
+     "gap": "A12",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Universality across gated learners; gating and latent prediction as handles (P298)."
+    }
+   ],
+   "claims": [
+    "P298"
+   ]
   }
  ]
 }

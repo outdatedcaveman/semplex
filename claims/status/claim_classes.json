@@ -5,7 +5,7 @@
  },
  {
   "class": "Other",
-  "claims": 63
+  "claims": 64
  },
  {
   "class": "Proved in Lean",
@@ -13,7 +13,7 @@
  },
  {
   "class": "Refuted",
-  "claims": 30
+  "claims": 31
  },
  {
   "class": "Exploratory",

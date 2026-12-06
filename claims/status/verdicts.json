@@ -2966,5 +2966,53 @@
   "verdict": "HELD",
   "measured": "+0.081 over OBDD",
   "bar": ">= +0.05"
+ },
+ {
+  "key": "168:H168.1",
+  "spike": "168",
+  "id": "H168.1",
+  "verdict": "BROKEN",
+  "measured": "D10 wins 1/15",
+  "bar": ">= 2/3"
+ },
+ {
+  "key": "168:H168.2",
+  "spike": "168",
+  "id": "H168.2",
+  "verdict": "NEITHER",
+  "measured": "monotone 0.60",
+  "bar": ">= 0.80"
+ },
+ {
+  "key": "168:H168.3",
+  "spike": "168",
+  "id": "H168.3",
+  "verdict": "BROKEN",
+  "measured": "median rho D10 0.457",
+  "bar": ">= 0.85"
+ },
+ {
+  "key": "169:H169.1",
+  "spike": "169",
+  "id": "H169.1",
+  "verdict": "HELD",
+  "measured": "LSTM 16/16, NextLat 13/16",
+  "bar": ">= 12/16 both"
+ },
+ {
+  "key": "169:H169.2",
+  "spike": "169",
+  "id": "H169.2",
+  "verdict": "HELD",
+  "measured": "rnn rho_sem 0.385 vs GRU 0.813",
+  "bar": "<= GRU - 0.10"
+ },
+ {
+  "key": "169:H169.3",
+  "spike": "169",
+  "id": "H169.3",
+  "verdict": "HELD",
+  "measured": "NextLat within 0.195 vs GRU 0.467",
+  "bar": "<= GRU - 0.10"
  }
 ]

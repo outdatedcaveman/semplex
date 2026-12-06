@@ -165,5 +165,7 @@ Run in parallel by Gemini from the Spike 10c state; renumbered at the merge (ori
 ├ 165 Adam-scaled flow on the Boolean settings                             frozen: H165.1-3 held (1.002, 0.997; P292)
 ├ 166 [unification] semantic vs syntactic complexity of completions         frozen: H166.3 held; H166.2 broken; H166.1 neither (P293)
 ├ 167 [unification] graded Myhill-Nerode geometry of learned states         frozen: H167.1-3 held (sem 0.81 vs syn 0.19, 16/16; P294)
-└ 170 [unification] order-free Nerode count of completions                frozen: H170.2-3 held; H170.1 neither (0.317; rho 0.61; P295)
+├ 170 [unification] order-free Nerode count of completions                frozen: H170.2-3 held; H170.1 neither (0.317; rho 0.61; P295)
+├ 168 [unification] shortest-separation vs probabilistic Nerode metric      frozen: H168.1, H168.3 broken; H168.2 neither (worst-case metric; P297)
+└ 169 [unification] across learners: LSTM, tanh-RNN, NextLat               frozen: H169.1-3 held (gating carries; latent prediction purifies; P298)
 ```

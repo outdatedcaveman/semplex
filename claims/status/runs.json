@@ -1128,5 +1128,25 @@
   "learned": "The order-free Nerode count is the best semantic predictor and the closest to the syntactic norm (rho 0.61), but selection still follows syntax.",
   "moved": "A3: PARTIAL → PARTIAL (Semantic Nerode count tied to path norm (P295); rescaling identity proved (P296).)",
   "claims": "P295 P296"
+ },
+ {
+  "spike": "168",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Does learned geometry follow shortest-separation or probabilistic Nerode distance?",
+  "overall": "BROKEN",
+  "learned": "The learned metric is the worst-case (shortest-separation) Nerode depth, not average separation statistics.",
+  "moved": "A12: PARTIAL → PARTIAL (Metric is shortest-separation depth (P297).)",
+  "claims": "P297"
+ },
+ {
+  "spike": "169",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Is graded Myhill-Nerode geometry universal across learners; does gating carry it; does latent prediction purify it?",
+  "overall": "HELD",
+  "learned": "Gated learners embed the Nerode metric universally; gating carries it; latent prediction purifies semantics (less syntactic residue).",
+  "moved": "A12: PARTIAL → PARTIAL (Universality across gated learners; gating and latent prediction as handles (P298).)",
+  "claims": "P298"
  }
 ]

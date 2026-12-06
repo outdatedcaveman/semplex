@@ -1,0 +1,29 @@
+{
+ "n_automata": 16,
+ "lstm": {
+  "sem_gt_syn": 16,
+  "median_rho_sem": 0.790381539603763,
+  "median_rho_syn": 0.18305821314381196,
+  "median_rho_within": 0.4818710209203356,
+  "mean_fit": 1.0
+ },
+ "rnn": {
+  "sem_gt_syn": 7,
+  "median_rho_sem": 0.3846410189270828,
+  "median_rho_syn": 0.38386477884556747,
+  "median_rho_within": 0.5713525369084106,
+  "mean_fit": 0.9981416687369347
+ },
+ "nextlat": {
+  "sem_gt_syn": 13,
+  "median_rho_sem": 0.4466053651867912,
+  "median_rho_syn": 0.16243997776082647,
+  "median_rho_within": 0.19452256594243916,
+  "mean_fit": 0.9340916723012924
+ },
+ "verdicts": {
+  "H169.1": "HELD",
+  "H169.2": "HELD",
+  "H169.3": "HELD"
+ }
+}
