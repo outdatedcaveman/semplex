@@ -2,6 +2,36 @@
 
 Updated at the end of each work session. The newest entry is first. Numbers are on the status board (`STATUS.md`).
 
+## 2026-12-06 (evening), after Spikes 160–162 and the derivation note
+
+**Goal scores:** E1 67%, E2 50%, E3 50%, E4 72%.
+
+**What changed.**
+- **The mechanism is whole again (Spike 161, P288).** Its one clear weakness (94.5% of the ceiling on noisy sparse XOR, P285) came from the reduced flow's simplifications. Give the same local residual-correlation update Adam's per-coordinate scaling, or co-train the readout, and the flow is back at the seed ceiling (1.006 / 0.995). Across every regime tested, the account is:
+  - each unit follows the σ′-weighted correlation between its input and the label residual;
+  - the step's scaling and the readout's fitting are details.
+- **The static objective has a hard ceiling (Spike 160, P287).** None of tanh saturation, optimiser geometry or margin explains the quarter of choices the ℓ₁ path norm misses. The rest is path-dependent: decided by finite-time dynamics on partial data, not by any end-point norm tested.
+  - That is a real limit on what a static theorem can say. A "minimum-norm" theorem can account for about 3/4 of the selection; the full selection needs the dynamics.
+- **The derivation is written down** (`research/FLOW_PATH_NORM_DERIVATION.md`). The flow's update *is* steepest descent in a block-ℓ∞ geometry (exact), and the dual of that geometry is the ℓ₁ path norm. The transfer from linear models is heuristic, and the note names the four points where rigour is missing. A proof would adapt Lyu & Li's analysis of homogeneous nets to this geometry.
+- **Depth (Spike 162, P289).** No family tested at n ≤ 5 is cheaper at depth 3. A7 is deprioritised: depth-requiring targets lie beyond the atlas's reach.
+
+**Where the theory stands.** The explanation is now stable in form:
+1. **Mechanism:** the local residual-correlation flow. It is complete and exact at the seed ceiling in every regime tested, once Adam scaling or readout co-training is included where needed.
+2. **Static objective:** approximately the minimum ℓ₁ path norm, derived from the mechanism's geometry. It explains about 3/4 of the selection.
+3. **Coarse correlate:** minimum circuit cost.
+4. **Regimes:** feature learning (mechanism; distribution-level) vs lazy (kernel; per-seed).
+5. **Certified:** the symmetry theorem for concrete AdamW, with either gradient.
+
+**What is weak.**
+- The proof of level 2 (the steepest-descent transfer).
+- The quarter left to the dynamics.
+- The flow is still a simulation, not a closed form.
+
+**Next.**
+1. **Proof work.** Formalise the block-geometry argument for two-layer homogeneous nets: KKT conditions of the ℓ₁-path max-margin problem as limit points of the block-normalised flow. First on paper, then the finite-dimensional core in Lean.
+2. **The path-dependent quarter.** Characterise it at n = 4 by early-time quantities, e.g. which units are recruited first (P246's staged discovery). Ask whether an early-time statistic predicts the choice where the norm fails.
+3. **Re-test earlier settings with the Adam-scaled flow** (real data, n = 8, width 128). A uniformly exact simulator across all settings would make E1 essentially complete.
+
 ## 2026-12-06 (later), after Spikes 155–159
 
 **Goal scores:** E1 67%, E2 50%, E3 50%, E4 72% (unchanged; A3 and A7 gained evidence).
