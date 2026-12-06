@@ -4143,6 +4143,84 @@
    "claims": [
     "P279"
    ]
+  },
+  {
+   "spike": "152",
+   "date": "2026-12-06",
+   "commit": "(this commit)",
+   "question": "Which objective predicts the flow's completion: speed prior, circuit cost, weight norm or kernel norm?",
+   "overall": "MIXED",
+   "verdicts": [
+    {
+     "id": "H152.1",
+     "verdict": "BROKEN",
+     "measured": "speed prior 0.379",
+     "bar": ">= 0.80"
+    },
+    {
+     "id": "H152.2",
+     "verdict": "NEITHER",
+     "measured": "conflict O2 - O1 = +0.079",
+     "bar": ">= +0.30"
+    },
+    {
+     "id": "H152.3",
+     "verdict": "HELD",
+     "measured": "norm 0.665 vs cost 0.156 (nets mode)",
+     "bar": ">= cost + 0.03"
+    }
+   ],
+   "learned": "Not a speed prior. Minimum weight norm of a fitted net picks the nets' completion 2 times in 3 (4x circuit cost with tie credit): cost picks the class, norm picks the member.",
+   "gaps_moved": [
+    {
+     "gap": "A3",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Weight norm is the best objective found (P280)."
+    }
+   ],
+   "claims": [
+    "P280"
+   ]
+  },
+  {
+   "spike": "153",
+   "date": "2026-12-06",
+   "commit": "(this commit)",
+   "question": "Does the flow started from each net's own initialisation predict that individual net?",
+   "overall": "MIXED",
+   "verdicts": [
+    {
+     "id": "H153.1",
+     "verdict": "NEITHER",
+     "measured": "matched 0.933 vs unmatched 0.932, ceiling 0.944",
+     "bar": ">= ceiling + 0.01"
+    },
+    {
+     "id": "H153.2",
+     "verdict": "NEITHER",
+     "measured": "dissent 0.347",
+     "bar": ">= 0.50"
+    },
+    {
+     "id": "H153.3",
+     "verdict": "BROKEN",
+     "measured": "alpha 3: lin 0.941 vs matched 0.891",
+     "bar": "matched >= lin - 0.01"
+    }
+   ],
+   "learned": "The flow predicts the distribution of feature-learning nets, not individual seeds; lazy nets are individually predictable from their linearisation. The regimes differ in kind.",
+   "gaps_moved": [
+    {
+     "gap": "A3",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Distribution-level law, not per-seed (P281)."
+    }
+   ],
+   "claims": [
+    "P281"
+   ]
   }
  ]
 }

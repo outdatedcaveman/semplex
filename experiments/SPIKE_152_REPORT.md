@@ -45,4 +45,30 @@ python -m experiments.spike152 analyse
 
 ## Results
 
-(to be filled after the run)
+`experiments/results/spike152.json`; raw outputs in `spike152_raw/` (speed losses for 16,000 flows; final weight norms for 9,600 nets).
+
+| objective | accuracy vs each flow run | accuracy vs nets' modal completion |
+|---|---|---|
+| O1 circuit cost (tie credit) | 0.155 | 0.156 |
+| O2 speed prior (own init, 30 steps on full data) | 0.379 | — |
+| **O3 weight norm of a fitted width-8 net** | **0.619** | **0.665** |
+| O4 kernel (NTK) norm | 0.285 | 0.275 |
+
+On the 55 runs of the 11 linear-conflict tasks: O1 0.048, O2 0.127.
+
+O1's low accuracy reflects ties. Most tasks have several minimum-cost completions, and cost cannot say which one a run picks (P262's 87% counts any minimum-cost completion).
+
+### Verdicts
+
+- **H152.1 BROKEN.** The speed prior predicts each run's completion only 37.9% of the time (bar ≥ 0.80, broken ≤ 0.50).
+- **H152.2 NEITHER.** On conflict tasks the speed prior beats cost by +0.079 (bar +0.30).
+- **H152.3 HELD.** The weight norm of a fitted width-8 net predicts the nets' modal completion 66.5% of the time, against 15.6% for circuit cost (+0.509, bar +0.03).
+
+### What this means
+
+- **The flow is not a speed prior.** Which completion is learned fastest from a run's own start, given all labels, does not determine that run's choice (38%). The choice is made by the partial-data dynamics.
+- **Weight norm is the best objective found.** Among the 16 completions, the one that a width-8 tanh net can fit with the smallest weight norm (under AdamW with weight decay) is the nets' choice two times in three. That is 4× better than circuit cost at resolving ties, and well above the kernel norm (28%). This fits the minimum-norm reading of implicit bias, and it refines the Occam picture:
+  - minimum circuit cost picks the right *class* of completions 87% of the time (P262);
+  - minimum weight norm picks the right *member* two times in three.
+- **Not a full objective yet.** One run in three still differs from the norm minimiser. The norm here is measured with weight decay on the full data, which is itself a proxy.
+- **Limits.** n = 4, width 8; norms from 3 seeds per completion.

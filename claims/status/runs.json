@@ -978,5 +978,25 @@
   "learned": "The mechanism carries to raw real-valued 64-d inputs at the seed ceiling (first strong E3 result outside the atlas), but on near-linearly-separable digits the kernel is almost as good, so the data do not separate the accounts.",
   "moved": "A3: PARTIAL → PARTIAL (Flow holds on continuous inputs (P279).)",
   "claims": "P279"
+ },
+ {
+  "spike": "152",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Which objective predicts the flow's completion: speed prior, circuit cost, weight norm or kernel norm?",
+  "overall": "MIXED",
+  "learned": "Not a speed prior. Minimum weight norm of a fitted net picks the nets' completion 2 times in 3 (4x circuit cost with tie credit): cost picks the class, norm picks the member.",
+  "moved": "A3: PARTIAL → PARTIAL (Weight norm is the best objective found (P280).)",
+  "claims": "P280"
+ },
+ {
+  "spike": "153",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Does the flow started from each net's own initialisation predict that individual net?",
+  "overall": "MIXED",
+  "learned": "The flow predicts the distribution of feature-learning nets, not individual seeds; lazy nets are individually predictable from their linearisation. The regimes differ in kind.",
+  "moved": "A3: PARTIAL → PARTIAL (Distribution-level law, not per-seed (P281).)",
+  "claims": "P281"
  }
 ]

@@ -50,4 +50,27 @@ python -m experiments.spike153 analyse
 
 ## Results
 
-(to be filled after the run)
+`experiments/results/spike153.json`; raw outputs in `spike153_raw/` (flows started from 3,000 + 3,000 + 3,000 nets' own initialisations).
+
+| part | matched | unmatched | seed ceiling | dissent | own linearisation |
+|---|---|---|---|---|---|
+| A: AdamW, width 8 | 0.933 | 0.932 | 0.944 | 0.347 | — |
+| B: GD α = 1, width 32 | 0.932 | 0.930 | 0.954 | 0.387 | 0.906 |
+| B: GD α = 3, width 32 | 0.891 | 0.889 | 0.931 | 0.400 | **0.941** |
+
+`dissent` is measured over 1,456 / 1,454 / 1,900 nets with at least one dissenting input.
+
+### Verdicts
+
+- **H153.1 NEITHER.** Started from a net's own initialisation, the flow predicts that net at 0.933. That is barely above a flow started from another seed (0.932) and below the seed ceiling (0.944). Bar: ceiling + 0.01; broken if ≤ unmatched, which it misses by 0.001.
+- **H153.2 NEITHER.** Where a net dissents from the other seeds, the matched flow sides with it 34.7% of the time (bars 0.50 and 0.30).
+- **H153.3 BROKEN.** At α = 3 under GD the net's own linearisation still wins, 0.941 against 0.891 for the seed-matched flow.
+
+### What this means
+
+- **The flow is a law of the *distribution* of trained nets, not of each net.** Knowing a net's initial first-layer weights does not let the flow predict that net's idiosyncratic choices. Matched and unmatched flows are equally good, and on dissenting inputs the matched flow is closer to the majority than to the seed. What makes an individual AdamW seed break ties lies in details the flow abstracts away: Adam's moment state, the co-trained readout and its initialisation, and weight decay.
+- **In the lazy regime the opposite holds.** The per-net linearisation predicts individual seeds above the seed ceiling (0.941 vs 0.931 at α = 3), because lazy training is deterministic given the initialisation. So the two regimes differ in kind, not only in which account is closer:
+  - lazy nets are individually predictable from their initial kernel;
+  - feature-learning nets are predictable only as a distribution.
+- **Spike 149's early crossover stands** with a seed-matched comparison.
+- **Limits.** The flow's readout is refit exactly and its readout initialisation is not matched. A flow that also tracks the net's readout initialisation and Adam's state would be the next, closer, simulation.

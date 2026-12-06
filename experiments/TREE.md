@@ -150,5 +150,7 @@ Run in parallel by Gemini from the Spike 10c state; renumbered at the merge (ori
 ├ 151 misses vs a linear fit of the seen cells                             frozen: H151.2 held; H151.1 broken (conflict predicts misses 10x; P273)
 ├ 150 [D1] P150 replication: subspace vs unit code                          frozen: H150.2-3 held; H150.1 neither (subspace yes, unit decline no; P274)
 ├ 149 alpha sweep under GD: crossover and gap                              frozen: H149.1, H149.3 held; H149.2 neither (early crossover; P276)
-└ 154 the flow on raw digits (64-d, real-valued)                           frozen: H154.1 held; H154.2-3 neither (0.986 of ceiling; kernel close; P279)
+├ 154 the flow on raw digits (64-d, real-valued)                           frozen: H154.1 held; H154.2-3 neither (0.986 of ceiling; kernel close; P279)
+├ 152 the flow's objective: speed vs cost vs norm vs kernel norm            frozen: H152.3 held; H152.1 broken; H152.2 neither (norm 0.665; P280)
+└ 153 seed-matched flow: individual seeds?                                 frozen: H153.1-2 neither; H153.3 broken (distribution law; P281)
 ```

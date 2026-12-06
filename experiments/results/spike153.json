@@ -1,0 +1,30 @@
+{
+ "A_adamw": {
+  "matched": 0.9331235411803934,
+  "unmatched": 0.9317480826942314,
+  "ceiling": 0.9435020006668889,
+  "dissent": 0.34678178963893247,
+  "n_dissent_nets": 1456
+ },
+ "B_gd_alpha1": {
+  "matched": 0.9316875,
+  "unmatched": 0.9301458333333333,
+  "ceiling": 0.954375,
+  "dissent": 0.38697681273334633,
+  "lin": 0.9063958333333333,
+  "n_dissent_nets": 1454
+ },
+ "B_gd_alpha3": {
+  "matched": 0.8905416666666667,
+  "unmatched": 0.8894166666666666,
+  "ceiling": 0.9306666666666666,
+  "dissent": 0.39964536340852125,
+  "lin": 0.9407916666666667,
+  "n_dissent_nets": 1900
+ },
+ "verdicts": {
+  "H153.1": "NEITHER",
+  "H153.2": "NEITHER",
+  "H153.3": "BROKEN"
+ }
+}
