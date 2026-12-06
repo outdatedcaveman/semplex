@@ -50,4 +50,32 @@ python -m experiments.spike160 analyse
 
 ## Results
 
-(to be filled after the run)
+`experiments/results/spike160.json`; raw outputs in `spike160_raw/`. New ReLU nets fit 0.991; new GD tanh nets fit 1.000.
+
+| variant | LP | nets | `mode_match` |
+|---|---|---|---|
+| reference (P282) | tanh, ℓ₂ path, margin 1 | tanh AdamW | 0.765 |
+| S (saturation) | ReLU, ℓ₂ path | ReLU AdamW | **0.705** |
+| A (Adam geometry) | tanh, ℓ₁-within-unit path | tanh AdamW | 0.745 |
+| G (plain gradient) | tanh, ℓ₂ path | tanh GD | 0.730 |
+| M (margin 0.25) | tanh, ℓ₂ path | tanh AdamW | 0.765 |
+| M (margin 4) | tanh, ℓ₂ path | tanh AdamW | 0.765 |
+
+Cross-checks (exploratory):
+- ReLU LP vs tanh nets: 0.420.
+- tanh LP vs ReLU nets: 0.500.
+
+### Verdicts
+
+- **H160.1 BROKEN.** With ReLU units on both sides, where the path norm is exact for homogeneous units, agreement *falls* to 0.705.
+- **H160.2 BROKEN.** Neither the Adam-geometry norm (0.745) nor plain-GD nets (0.730) beat the reference.
+- **H160.3 BROKEN.** The margin does not matter (0.765 at 0.25, 1 and 4).
+
+### What this means
+
+- **The missing quarter is not a better static objective.**
+  - Saturation is not the issue: removing it makes things worse.
+  - Neither optimiser geometry nor margin changes anything.
+- The pre-stated reading for "all broken" applies: what decides the remaining quarter is the **finite-time dynamics on partial data**. Which completion a net reaches depends on the path, not only on the end-point objective.
+- The ℓ₁ path norm stands as the best static description (about 3/4). The mechanism (the flow) is the complete one.
+- **Exploratory:** the matched activation matters a lot. A ReLU LP predicts tanh nets at only 0.42, and a tanh LP predicts ReLU nets at 0.50. The objective's *dictionary* must match the network's units, consistent with P259 (the mechanism is activation-specific).

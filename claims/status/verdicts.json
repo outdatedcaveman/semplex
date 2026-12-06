@@ -2790,5 +2790,61 @@
   "verdict": "BROKEN",
   "measured": "best 0.765",
   "bar": ">= 0.85"
+ },
+ {
+  "key": "160:H160.1",
+  "spike": "160",
+  "id": "H160.1",
+  "verdict": "BROKEN",
+  "measured": "ReLU 0.705",
+  "bar": ">= 0.85"
+ },
+ {
+  "key": "160:H160.2",
+  "spike": "160",
+  "id": "H160.2",
+  "verdict": "BROKEN",
+  "measured": "l1-within 0.745, GD 0.730",
+  "bar": ">= 0.815"
+ },
+ {
+  "key": "160:H160.3",
+  "spike": "160",
+  "id": "H160.3",
+  "verdict": "BROKEN",
+  "measured": "0.765 at both margins",
+  "bar": ">= 0.815"
+ },
+ {
+  "key": "161:H161.1",
+  "spike": "161",
+  "id": "H161.1",
+  "verdict": "HELD",
+  "measured": "adam 1.006, cotrain 0.995",
+  "bar": ">= 0.98"
+ },
+ {
+  "key": "161:H161.2",
+  "spike": "161",
+  "id": "H161.2",
+  "verdict": "HELD",
+  "measured": "cotrain +0.045",
+  "bar": ">= +0.02"
+ },
+ {
+  "key": "161:H161.3",
+  "spike": "161",
+  "id": "H161.3",
+  "verdict": "HELD",
+  "measured": "adam +0.056",
+  "bar": ">= +0.02"
+ },
+ {
+  "key": "162:H162.1",
+  "spike": "162",
+  "id": "H162.1",
+  "verdict": "BROKEN",
+  "measured": "0 of 20 advantaged; all decided",
+  "bar": ">= 1"
  }
 ]

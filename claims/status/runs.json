@@ -1048,5 +1048,35 @@
   "learned": "The path norm explains ~3/4 of completion choices and this does not improve with refinement or width: a real ceiling; another term is needed.",
   "moved": "A3: PARTIAL → PARTIAL (Path-norm ceiling ~76% (P286).)",
   "claims": "P286"
+ },
+ {
+  "spike": "160",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Is the path-norm gap saturation, Adam geometry or margin?",
+  "overall": "BROKEN",
+  "learned": "The remaining quarter is not a static objective; finite-time partial-data dynamics decide it. The l1 path norm is the best static description; the flow is the complete one.",
+  "moved": "A3: PARTIAL → PARTIAL (No static refinement closes the gap (P287).)",
+  "claims": "P287"
+ },
+ {
+  "spike": "161",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Which ingredient repairs the flow on sparse XOR?",
+  "overall": "HELD",
+  "learned": "Adam scaling or a co-trained readout on the same local residual-correlation direction restores the ceiling in the hardest regime; the mechanism's core stands.",
+  "moved": "A3: PARTIAL → PARTIAL (Flow repaired in noisy feature learning (P288).)",
+  "claims": "P288"
+ },
+ {
+  "spike": "162",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Is any XOR of two halfspaces at n = 5 cheaper at depth 3?",
+  "overall": "BROKEN",
+  "learned": "No depth advantage in neuron count at n <= 5 for the families tested; A7 needs larger n or another cost.",
+  "moved": "A7: PARTIAL → PARTIAL (No depth advantage for XOR-of-halfspaces at n = 5 (P289).)",
+  "claims": "P289"
  }
 ]

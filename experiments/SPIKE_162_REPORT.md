@@ -33,4 +33,16 @@ python -m experiments.spike162 analyse
 
 ## Results
 
-(to be filled after the run)
+`experiments/results/spike162.json`; raw solver statuses in `spike162_raw/results.json`. 20 functions, all decided.
+
+- Depth-2 cost: 2 hidden units for 16 functions, 3 for 4.
+- For every function, every cheaper depth-3 architecture is `unsat`.
+
+### Verdicts
+
+- **H162.1 BROKEN.** No XOR of two halfspaces at n = 5 is cheaper at depth 3.
+
+### What this means
+
+- XOR of two halfspaces, the family with the most obvious depth-3 circuit, is computed by depth-2 circuits with only 2–3 hidden units at n = 5. Depth never wins.
+- With P278 (all of n = 4) and P284 (all symmetric functions at n = 5), threshold circuits at these sizes show no depth advantage in neuron count. Gap A7's "targets that need depth" does not exist in the atlas's reach. It requires n well above 5 or a different cost measure (e.g. weight size). This is a finding about the atlas, and it closes the depth question at small n.

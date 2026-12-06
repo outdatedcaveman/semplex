@@ -40,4 +40,23 @@ python -m experiments.spike161 analyse
 
 ## Results
 
-(to be filled after the run)
+`experiments/results/spike161.json`; raw outputs in `spike161_raw/rows.json`. 20 tasks; nets identical to Spike 158's.
+
+| flow variant | mean agree / ceiling | fit |
+|---|---|---|
+| base (Spike 154's flow) | 0.950 | 0.98 |
+| long (1,000 steps) | 0.979 | 1.00 |
+| cotrain (AdamW-trained readout, 3,000 steps) | **0.995** | 1.00 |
+| adam (Adam on the local residual-correlation direction) | **1.006** | 1.00 |
+
+### Verdicts
+
+- **H161.1 HELD.** Two single ingredients restore the ceiling: Adam scaling (1.006) and a co-trained readout (0.995). Bar 0.98.
+- **H161.2 HELD.** The co-trained readout improves on the base flow by +0.045 (bar +0.02).
+- **H161.3 HELD.** Adam's per-coordinate scaling improves it by +0.056 (bar +0.02).
+
+### What this means
+
+- **The weakening in P285 was an artefact of the reduced flow's simplifications, not a failure of the mechanism.** Keep the *direction* of the update, the local residual correlation, and give it Adam's per-coordinate scaling or a co-trained readout. The flow then predicts the nets at (or slightly above) the seed ceiling even in the hardest regime tested.
+- A longer run alone recovers most of the gap (0.979). So the base flow was also simply under-converged here: 300 steps were too few for 400 samples in 16 dimensions.
+- **The mechanism's core stands:** each unit follows the local correlation between its σ′-weighted input and the label residual. How the step is scaled and how the readout is fitted are details that matter only in the hardest regime.

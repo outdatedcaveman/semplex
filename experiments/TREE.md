@@ -157,5 +157,8 @@ Run in parallel by Gemini from the Spike 10c state; renumbered at the merge (ori
 ├ 156 sparse XOR in Gaussian noise                                         frozen: H156.1 held; H156.2-3 no verdict (nets did not learn; P283)
 ├ 157 depth at n = 5, symmetric functions                                  frozen: H157.1-2 neither (no advantage in substance; P284)
 ├ 158 sparse XOR, d = 16, 400 samples                                      frozen: H158.1-3 neither (0.945 of ceiling; P285)
-└ 159 LP convergence: finer dictionary, width 32                           frozen: H159.1, H159.3 broken; H159.2 neither (~76% ceiling; P286)
+├ 159 LP convergence: finer dictionary, width 32                           frozen: H159.1, H159.3 broken; H159.2 neither (~76% ceiling; P286)
+├ 160 the missing quarter: saturation / Adam geometry / margin             frozen: H160.1-3 broken (no static refinement; P287)
+├ 161 repairing the flow on sparse XOR                                     frozen: H161.1-3 held (adam 1.006, cotrain 0.995; P288)
+└ 162 depth for XOR-of-halfspaces at n = 5                                 frozen: H162.1 broken (P289)
 ```
