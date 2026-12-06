@@ -1178,5 +1178,15 @@
   "learned": "In context, a pretrained LM's default code is surface recency; semantic geometry appears to the extent it grasps the process (rho 0.72), and fully where in-context inference is perfect (last layer).",
   "moved": "A12: PARTIAL → PARTIAL (Real LM: semantic geometry tracks competence (P302).)",
   "claims": "P302"
+ },
+ {
+  "spike": "174",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Do trained GRUs satisfy and saturate the graded Nerode lower bound?",
+  "overall": "HELD",
+  "learned": "Learners place states within ~2x of the proved minimum distance 2m/(L Lambda^k): the graded Myhill-Nerode geometry is a nearly saturated Lipschitz-margin bound.",
+  "moved": "A12: PARTIAL → PARTIAL (Why Nerode depth: proved bound nearly saturated (P303, P304).)",
+  "claims": "P303 P304"
  }
 ]

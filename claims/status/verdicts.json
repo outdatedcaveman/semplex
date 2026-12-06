@@ -3086,5 +3086,29 @@
   "verdict": "HELD",
   "measured": "rho(margin, ICL acc) 0.725",
   "bar": ">= 0.5"
+ },
+ {
+  "key": "174:H174.1",
+  "spike": "174",
+  "id": "H174.1",
+  "verdict": "HELD",
+  "measured": "valid 1.000 (median)",
+  "bar": ">= 0.95"
+ },
+ {
+  "key": "174:H174.2",
+  "spike": "174",
+  "id": "H174.2",
+  "verdict": "HELD",
+  "measured": "dist/bound 1.90",
+  "bar": "<= 3"
+ },
+ {
+  "key": "174:H174.3",
+  "spike": "174",
+  "id": "H174.3",
+  "verdict": "NEITHER",
+  "measured": "rho(log b, log Lambda) 0.335 (medians 1.18 vs 1.20)",
+  "bar": ">= 0.5"
  }
 ]

@@ -4908,6 +4908,46 @@
    "claims": [
     "P302"
    ]
+  },
+  {
+   "spike": "174",
+   "date": "2026-12-06",
+   "commit": "(this commit)",
+   "question": "Do trained GRUs satisfy and saturate the graded Nerode lower bound?",
+   "overall": "HELD",
+   "verdicts": [
+    {
+     "id": "H174.1",
+     "verdict": "HELD",
+     "measured": "valid 1.000 (median)",
+     "bar": ">= 0.95"
+    },
+    {
+     "id": "H174.2",
+     "verdict": "HELD",
+     "measured": "dist/bound 1.90",
+     "bar": "<= 3"
+    },
+    {
+     "id": "H174.3",
+     "verdict": "NEITHER",
+     "measured": "rho(log b, log Lambda) 0.335 (medians 1.18 vs 1.20)",
+     "bar": ">= 0.5"
+    }
+   ],
+   "learned": "Learners place states within ~2x of the proved minimum distance 2m/(L Lambda^k): the graded Myhill-Nerode geometry is a nearly saturated Lipschitz-margin bound.",
+   "gaps_moved": [
+    {
+     "gap": "A12",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Why Nerode depth: proved bound nearly saturated (P303, P304)."
+    }
+   ],
+   "claims": [
+    "P303",
+    "P304"
+   ]
   }
  ]
 }
