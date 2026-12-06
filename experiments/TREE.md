@@ -167,5 +167,6 @@ Run in parallel by Gemini from the Spike 10c state; renumbered at the merge (ori
 ├ 167 [unification] graded Myhill-Nerode geometry of learned states         frozen: H167.1-3 held (sem 0.81 vs syn 0.19, 16/16; P294)
 ├ 170 [unification] order-free Nerode count of completions                frozen: H170.2-3 held; H170.1 neither (0.317; rho 0.61; P295)
 ├ 168 [unification] shortest-separation vs probabilistic Nerode metric      frozen: H168.1, H168.3 broken; H168.2 neither (worst-case metric; P297)
-└ 169 [unification] across learners: LSTM, tanh-RNN, NextLat               frozen: H169.1-3 held (gating carries; latent prediction purifies; P298)
+├ 169 [unification] across learners: LSTM, tanh-RNN, NextLat               frozen: H169.1-3 held (gating carries; latent prediction purifies; P298)
+└ 171 [unification] unpaired alignment by semantic geometry               frozen: H171.1-2 held; H171.3 no verdict (16/16 perfect; P299, P300)
 ```

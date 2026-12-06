@@ -1148,5 +1148,15 @@
   "learned": "Gated learners embed the Nerode metric universally; gating carries it; latent prediction purifies semantics (less syntactic residue).",
   "moved": "A12: PARTIAL → PARTIAL (Universality across gated learners; gating and latent prediction as handles (P298).)",
   "claims": "P298"
+ },
+ {
+  "spike": "171",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Can two learners be aligned without pairs from their semantic geometry; does symmetry block it?",
+  "overall": "HELD",
+  "learned": "Unpaired alignment by semantic geometry is perfect (16/16); semantic minimality guarantees the symmetry-breaking identifiability needs (Nerode rigidity, proved).",
+  "moved": "A12: PARTIAL → PARTIAL (Unpaired alignment perfect (P299); Nerode rigidity proved (P300).)",
+  "claims": "P299 P300"
  }
 ]

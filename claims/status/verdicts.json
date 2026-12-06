@@ -3014,5 +3014,29 @@
   "verdict": "HELD",
   "measured": "NextLat within 0.195 vs GRU 0.467",
   "bar": "<= GRU - 0.10"
+ },
+ {
+  "key": "171:H171.1",
+  "spike": "171",
+  "id": "H171.1",
+  "verdict": "HELD",
+  "measured": "median acc 1.00",
+  "bar": ">= 0.90"
+ },
+ {
+  "key": "171:H171.2",
+  "spike": "171",
+  "id": "H171.2",
+  "verdict": "HELD",
+  "measured": "acc - chance +0.815",
+  "bar": ">= +0.40"
+ },
+ {
+  "key": "171:H171.3",
+  "spike": "171",
+  "id": "H171.3",
+  "verdict": "NO VERDICT",
+  "measured": "0 symmetric automata (P300: impossible for minimal automata)",
+  "bar": "guard"
  }
 ]

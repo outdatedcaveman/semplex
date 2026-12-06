@@ -4790,6 +4790,46 @@
    "claims": [
     "P298"
    ]
+  },
+  {
+   "spike": "171",
+   "date": "2026-12-06",
+   "commit": "(this commit)",
+   "question": "Can two learners be aligned without pairs from their semantic geometry; does symmetry block it?",
+   "overall": "HELD",
+   "verdicts": [
+    {
+     "id": "H171.1",
+     "verdict": "HELD",
+     "measured": "median acc 1.00",
+     "bar": ">= 0.90"
+    },
+    {
+     "id": "H171.2",
+     "verdict": "HELD",
+     "measured": "acc - chance +0.815",
+     "bar": ">= +0.40"
+    },
+    {
+     "id": "H171.3",
+     "verdict": "NO VERDICT",
+     "measured": "0 symmetric automata (P300: impossible for minimal automata)",
+     "bar": "guard"
+    }
+   ],
+   "learned": "Unpaired alignment by semantic geometry is perfect (16/16); semantic minimality guarantees the symmetry-breaking identifiability needs (Nerode rigidity, proved).",
+   "gaps_moved": [
+    {
+     "gap": "A12",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Unpaired alignment perfect (P299); Nerode rigidity proved (P300)."
+    }
+   ],
+   "claims": [
+    "P299",
+    "P300"
+   ]
   }
  ]
 }

@@ -47,4 +47,28 @@ python -m experiments.spike171 analyse
 
 ## Results
 
-(to be filled after the run)
+`experiments/results/spike171.json`; raw outputs in `spike171_raw/rows.json`. 16 automata, 3–9 common states.
+
+| measure | value |
+|---|---|
+| unpaired alignment accuracy (exact Gromov–Wasserstein, no pairs) | **1.000 in all 16 automata** |
+| mean chance (1/m) | 0.185 |
+| automata with a nontrivial automorphism | **0** |
+| ambiguous optima (second best within 5%) | 0 / 16 |
+
+The second-best permutation's cost is 1.1–7× the best (the closest case, automaton 223, is 8% worse).
+
+### Verdicts
+
+- **H171.1 HELD.** Median accuracy over asymmetric automata is 1.00 (bar 0.90).
+- **H171.2 HELD.** Mean accuracy exceeds chance by +0.815 (bar +0.40).
+- **H171.3 NO VERDICT.** The guard applies: no automaton has a nontrivial automorphism.
+
+### What this means
+
+- **Learners can be aligned from meaning alone, perfectly.** Two GRUs trained from different seeds are run on *different* random sequences, and only their state-centroid distance matrices are compared, with no shared inputs and no labels. Exact Gromov–Wasserstein matching then recovers the correspondence of every state in every automaton. The shared object between learners is the semantic metric itself. The rotation of Plato's Key (P233) is a consequence of sharing it.
+- **Why no automaton was symmetric is a theorem, not an accident (P300).** In a Nerode-minimal automaton, any output-preserving, transition-commuting permutation of states is the identity. A symmetry would map a state to one with identical futures, which minimality forbids. Syrota et al.'s identifiability condition (the data must break every symmetry) is therefore *guaranteed by semantic minimality*: the semantics of a minimal automaton breaks all symmetries by itself.
+- **Unification reading.** Meaning (the Nerode structure) both organises each learner's geometry (P294) and makes that geometry rigid enough to identify across learners (here). Two learners agree on syntax, i.e. which hidden state is which, *because* they agree on semantics.
+- **Limits.**
+  - Gated GRUs only (the tanh-RNN, whose geometry is half syntactic (P298), is untested here).
+  - The symmetric case can only arise for non-minimal automata or for symmetries of the *data distribution* rather than the automaton. It is untested.
