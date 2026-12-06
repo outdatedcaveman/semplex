@@ -1,0 +1,19 @@
+{
+ "w8": {
+  "n_tasks": 300,
+  "over_ceiling": 1.0023432566694874,
+  "fit": 1.0,
+  "base_ref": 1.0
+ },
+ "w32": {
+  "n_tasks": 300,
+  "over_ceiling": 0.9973230181624135,
+  "fit": 1.0,
+  "base_ref": 0.997
+ },
+ "verdicts": {
+  "H165.1": "HELD",
+  "H165.2": "HELD",
+  "H165.3": "HELD"
+ }
+}

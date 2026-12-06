@@ -4555,6 +4555,123 @@
     "P290",
     "P291"
    ]
+  },
+  {
+   "spike": "165",
+   "date": "2026-12-06",
+   "commit": "(this commit)",
+   "question": "Is the Adam-scaled flow at the ceiling on the earlier Boolean settings?",
+   "overall": "HELD",
+   "verdicts": [
+    {
+     "id": "H165.1",
+     "verdict": "HELD",
+     "measured": "w8 1.002",
+     "bar": ">= 0.99"
+    },
+    {
+     "id": "H165.2",
+     "verdict": "HELD",
+     "measured": "w32 0.997",
+     "bar": ">= 0.99"
+    },
+    {
+     "id": "H165.3",
+     "verdict": "HELD",
+     "measured": "+0.002 / +0.000 vs base",
+     "bar": "within 0.01"
+    }
+   ],
+   "learned": "One simulator (Adam-scaled local residual-correlation flow) is at the seed ceiling in every regime tested.",
+   "gaps_moved": [
+    {
+     "gap": "A3",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Uniform simulator (P292)."
+    }
+   ],
+   "claims": [
+    "P292"
+   ]
+  },
+  {
+   "spike": "166",
+   "date": "2026-12-06",
+   "commit": "(this commit)",
+   "question": "Do semantic complexity measures predict nets' completions, and do they agree with syntactic ones?",
+   "overall": "MIXED",
+   "verdicts": [
+    {
+     "id": "H166.1",
+     "verdict": "NEITHER",
+     "measured": "best semantic 0.259",
+     "bar": ">= 0.50"
+    },
+    {
+     "id": "H166.2",
+     "verdict": "BROKEN",
+     "measured": "best combination 0.700",
+     "bar": ">= 0.80"
+    },
+    {
+     "id": "H166.3",
+     "verdict": "HELD",
+     "measured": "rho(pn, I) 0.584",
+     "bar": ">= 0.5"
+    }
+   ],
+   "learned": "Path norm and total influence are connected (rho 0.58), but nets choose by the syntactic face; semantics alone is weak.",
+   "gaps_moved": [
+    {
+     "gap": "A3",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Syntax-semantics connection measured (P293)."
+    }
+   ],
+   "claims": [
+    "P293"
+   ]
+  },
+  {
+   "spike": "167",
+   "date": "2026-12-06",
+   "commit": "(this commit)",
+   "question": "Is learned state geometry semantic (Nerode distance) or syntactic (recency)?",
+   "overall": "HELD",
+   "verdicts": [
+    {
+     "id": "H167.1",
+     "verdict": "HELD",
+     "measured": "80% centroid rho >= 0.5",
+     "bar": ">= 60%"
+    },
+    {
+     "id": "H167.2",
+     "verdict": "HELD",
+     "measured": "16/16 sem > syn (0.81 vs 0.19)",
+     "bar": ">= 12/16"
+    },
+    {
+     "id": "H167.3",
+     "verdict": "HELD",
+     "measured": "within rho 0.467",
+     "bar": ">= 0.3"
+    }
+   ],
+   "learned": "Learned representations are graded Myhill-Nerode structures: semantic distance sets the metric between meanings, syntactic recency the fine structure within a meaning.",
+   "gaps_moved": [
+    {
+     "gap": "A12",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Graded Myhill-Nerode geometry (P294)."
+    }
+   ],
+   "claims": [
+    "P294"
+   ]
   }
  ]
 }

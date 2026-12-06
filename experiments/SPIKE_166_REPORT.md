@@ -45,4 +45,30 @@ python -m experiments.spike166 analyse
 
 ## Results
 
-(to be filled after the run)
+`experiments/results/spike166.json`; raw measures in `spike166_raw/measures.json` (3,200 full-data path-norm LPs and three semantic measures for every completion).
+
+| predictor | completion = nets' mode |
+|---|---|
+| circuit cost (tie credit) | 0.156 |
+| **path norm of the full completion** (1% ties) | **0.721** |
+| total influence I (semantic) | 0.259 |
+| minimal OBDD size (syntactic size = semantic residual count) | 0.236 |
+| junta size J (semantic) | 0.131 |
+| path norm, then I | 0.700 |
+| I, then path norm | 0.465 |
+
+Mean within-task Spearman ρ(path norm, total influence) over the 16 completions: **0.584**.
+
+### Verdicts
+
+- **H166.1 NEITHER.** The best semantic measure (total influence) predicts the nets' choice 25.9% of the time. That is above circuit cost (0.156) but just at the broken bar's neighbourhood (0.256), far below the 0.50 target.
+- **H166.2 BROKEN.** Neither lexicographic combination beats the path norm alone (0.700 and 0.465 vs 0.765, Spike 155).
+- **H166.3 HELD.** Within a task, the completions with small path norm are the ones with small total influence (ρ = 0.584, bar 0.5).
+
+### What this means
+
+- **Syntax and semantics are connected here, but not interchangeable.** The syntactic objective the nets follow (the ℓ₁ path norm of a realising network) is substantially correlated with a purely semantic property of the function: its total influence, i.e. how stable its meaning is under single-input changes. They are two faces of a related preference, as the unification thesis holds.
+- **The nets choose by the syntactic face.** Total influence alone is a weak predictor (26%), and adding it to the path norm does not help. Where the two disagree, nets follow the path norm.
+- **The Myhill–Nerode-type quantity (minimal OBDD size, a syntactic size equal to a semantic count) is not the nets' objective (24%).** The nets' syntax is a *weighted, continuous* one (norms of real-valued units), not the combinatorial syntax of decision diagrams.
+- So for static Boolean completion the unification holds as a **correlation between levels**, with the dynamics acting on the syntactic level. The automata experiment (Spike 167) shows the converse arrangement for learned representations.
+- **Note.** The path norm here is that of each *full* completion (argmin with 1% tolerance), 0.721, slightly below the partial-data LP of Spike 155 (0.765).

@@ -48,4 +48,31 @@ python -m experiments.spike167 analyse
 
 ## Results
 
-(to be filled after the run)
+`experiments/results/spike167.json`; raw outputs in `spike167_raw/rows.json`. 16 automata; 15 have at least 4 visited states.
+
+| measure | value |
+|---|---|
+| centroid distance vs semantic (Nerode) distance: share of automata with ρ ≥ 0.5 | **0.80** (median ρ 0.744) |
+| hidden distance vs semantic distance, median ρ_sem | **0.813** |
+| hidden distance vs syntactic recency, median ρ_syn | 0.193 |
+| automata where ρ_sem > ρ_syn | **16 / 16** |
+| within one meaning: hidden distance vs recency, median ρ_within | **0.467** |
+
+### Verdicts
+
+- **H167.1 HELD.** In 80% of automata, the distances between learned state centroids follow the graded Nerode distance (ρ ≥ 0.5; median 0.744).
+- **H167.2 HELD.** In every automaton, semantic distance predicts hidden-state distance far better than syntactic recency (median 0.81 vs 0.19).
+- **H167.3 HELD.** Within a single meaning (same minimal state), hidden distance follows syntactic recency (median ρ 0.47).
+
+### What this means
+
+- **The learned representation is a graded Myhill–Nerode structure.** How far apart two learned states are is set by *how soon their meanings can be told apart*: the length of the shortest continuation that separates them. Their surface form barely matters (ρ 0.19).
+  - This is a quantitative, graded extension of the Myhill–Nerode theorem to what learners actually build. Myhill–Nerode identifies states with semantic classes; the learned *metric* also respects the semantic *distance* between classes.
+- **Syntax lives inside meaning.** Within a semantic class, the residual geometry is syntactic: the recency trace of P244. The representation is hierarchical:
+  - semantics fixes the coarse metric;
+  - syntax fills in the fine structure within each meaning.
+  This is the unification thesis in measurable form. Syntax and semantics are not independent levels: the syntactic code is organised *by* the semantic metric, and carries syntactic detail only where semantics is silent.
+- **This is new relative to the literature tested here.** The probing and belief-state literature (P233, NextLat) asks whether the semantic state can be *read out*. This result says the semantic metric *organises* the geometry, and puts the syntactic remainder in its place.
+- **Limits.**
+  - GRU-64 learners only; Spike 87's 16 small automata.
+  - Semantic distance graded by 2^(−k).

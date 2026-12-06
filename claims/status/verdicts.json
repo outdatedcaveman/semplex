@@ -2870,5 +2870,77 @@
   "verdict": "HELD",
   "measured": "t0 0.191 vs t300 0.489",
   "bar": "<= t300 - 0.20"
+ },
+ {
+  "key": "165:H165.1",
+  "spike": "165",
+  "id": "H165.1",
+  "verdict": "HELD",
+  "measured": "w8 1.002",
+  "bar": ">= 0.99"
+ },
+ {
+  "key": "165:H165.2",
+  "spike": "165",
+  "id": "H165.2",
+  "verdict": "HELD",
+  "measured": "w32 0.997",
+  "bar": ">= 0.99"
+ },
+ {
+  "key": "165:H165.3",
+  "spike": "165",
+  "id": "H165.3",
+  "verdict": "HELD",
+  "measured": "+0.002 / +0.000 vs base",
+  "bar": "within 0.01"
+ },
+ {
+  "key": "166:H166.1",
+  "spike": "166",
+  "id": "H166.1",
+  "verdict": "NEITHER",
+  "measured": "best semantic 0.259",
+  "bar": ">= 0.50"
+ },
+ {
+  "key": "166:H166.2",
+  "spike": "166",
+  "id": "H166.2",
+  "verdict": "BROKEN",
+  "measured": "best combination 0.700",
+  "bar": ">= 0.80"
+ },
+ {
+  "key": "166:H166.3",
+  "spike": "166",
+  "id": "H166.3",
+  "verdict": "HELD",
+  "measured": "rho(pn, I) 0.584",
+  "bar": ">= 0.5"
+ },
+ {
+  "key": "167:H167.1",
+  "spike": "167",
+  "id": "H167.1",
+  "verdict": "HELD",
+  "measured": "80% centroid rho >= 0.5",
+  "bar": ">= 60%"
+ },
+ {
+  "key": "167:H167.2",
+  "spike": "167",
+  "id": "H167.2",
+  "verdict": "HELD",
+  "measured": "16/16 sem > syn (0.81 vs 0.19)",
+  "bar": ">= 12/16"
+ },
+ {
+  "key": "167:H167.3",
+  "spike": "167",
+  "id": "H167.3",
+  "verdict": "HELD",
+  "measured": "within rho 0.467",
+  "bar": ">= 0.3"
  }
 ]

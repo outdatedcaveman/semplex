@@ -161,5 +161,8 @@ Run in parallel by Gemini from the Spike 10c state; renumbered at the merge (ori
 ├ 160 the missing quarter: saturation / Adam geometry / margin             frozen: H160.1-3 broken (no static refinement; P287)
 ├ 161 repairing the flow on sparse XOR                                     frozen: H161.1-3 held (adam 1.006, cotrain 0.995; P288)
 ├ 162 depth for XOR-of-halfspaces at n = 5                                 frozen: H162.1 broken (P289)
-└ 164 when is the path-dependent quarter decided?                         frozen: H164.3 held; H164.2 broken; H164.1 neither (steps 30-100; P290)
+├ 164 when is the path-dependent quarter decided?                         frozen: H164.3 held; H164.2 broken; H164.1 neither (steps 30-100; P290)
+├ 165 Adam-scaled flow on the Boolean settings                             frozen: H165.1-3 held (1.002, 0.997; P292)
+├ 166 [unification] semantic vs syntactic complexity of completions         frozen: H166.3 held; H166.2 broken; H166.1 neither (P293)
+└ 167 [unification] graded Myhill-Nerode geometry of learned states         frozen: H167.1-3 held (sem 0.81 vs syn 0.19, 16/16; P294)
 ```

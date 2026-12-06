@@ -1088,5 +1088,35 @@
   "learned": "The quarter the static norm misses is decided in steps 30-100, not at init; the reduced flow captures about half of it.",
   "moved": "A3: PARTIAL → PARTIAL (Path-dependent choices decided in the early window (P290); step 1 of the derivation proved (P291).)",
   "claims": "P290 P291"
+ },
+ {
+  "spike": "165",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Is the Adam-scaled flow at the ceiling on the earlier Boolean settings?",
+  "overall": "HELD",
+  "learned": "One simulator (Adam-scaled local residual-correlation flow) is at the seed ceiling in every regime tested.",
+  "moved": "A3: PARTIAL → PARTIAL (Uniform simulator (P292).)",
+  "claims": "P292"
+ },
+ {
+  "spike": "166",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Do semantic complexity measures predict nets' completions, and do they agree with syntactic ones?",
+  "overall": "MIXED",
+  "learned": "Path norm and total influence are connected (rho 0.58), but nets choose by the syntactic face; semantics alone is weak.",
+  "moved": "A3: PARTIAL → PARTIAL (Syntax-semantics connection measured (P293).)",
+  "claims": "P293"
+ },
+ {
+  "spike": "167",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Is learned state geometry semantic (Nerode distance) or syntactic (recency)?",
+  "overall": "HELD",
+  "learned": "Learned representations are graded Myhill-Nerode structures: semantic distance sets the metric between meanings, syntactic recency the fine structure within a meaning.",
+  "moved": "A12: PARTIAL → PARTIAL (Graded Myhill-Nerode geometry (P294).)",
+  "claims": "P294"
  }
 ]

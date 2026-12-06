@@ -38,4 +38,20 @@ python -m experiments.spike165 analyse
 
 ## Results
 
-(to be filled after the run)
+`experiments/results/spike165.json`; raw outputs in `spike165_raw/`. 300 tasks per width; all flow seeds fit.
+
+| setting | Adam-scaled flow / ceiling | base flow (reference) |
+|---|---|---|
+| n = 6, width 8 | **1.002** | 1.000 (P256) |
+| n = 6, width 32 | **0.997** | 0.997 (P261) |
+
+### Verdicts
+
+- **H165.1 HELD** (1.002 ≥ 0.99).
+- **H165.2 HELD** (0.997 ≥ 0.99).
+- **H165.3 HELD.** It is no worse than the base flow at either width (+0.002, +0.000).
+
+### What this means
+
+- **One simulator covers every regime tested.** The Adam-scaled flow is the local residual-correlation update with Adam's per-coordinate scaling and an exact readout. It sits at the seed ceiling on the Boolean settings (here), and on noisy sparse XOR where the base flow had dropped (P288: 1.006).
+- The mechanism's statement can be made uniform: *each hidden unit follows the σ′-weighted correlation of its input with the label residual, scaled as the optimiser scales it.*
