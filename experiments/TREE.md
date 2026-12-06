@@ -152,5 +152,8 @@ Run in parallel by Gemini from the Spike 10c state; renumbered at the merge (ori
 ├ 149 alpha sweep under GD: crossover and gap                              frozen: H149.1, H149.3 held; H149.2 neither (early crossover; P276)
 ├ 154 the flow on raw digits (64-d, real-valued)                           frozen: H154.1 held; H154.2-3 neither (0.986 of ceiling; kernel close; P279)
 ├ 152 the flow's objective: speed vs cost vs norm vs kernel norm            frozen: H152.3 held; H152.1 broken; H152.2 neither (norm 0.665; P280)
-└ 153 seed-matched flow: individual seeds?                                 frozen: H153.1-2 neither; H153.3 broken (distribution law; P281)
+├ 153 seed-matched flow: individual seeds?                                 frozen: H153.1-2 neither; H153.3 broken (distribution law; P281)
+├ 155 exact min-l1-path-norm completions (LP)                              frozen: H155.3 held; H155.1-2 neither (0.765 mode, 0.870 bits; P282)
+├ 156 sparse XOR in Gaussian noise                                         frozen: H156.1 held; H156.2-3 no verdict (nets did not learn; P283)
+└ 157 depth at n = 5, symmetric functions                                  frozen: H157.1-2 neither (no advantage in substance; P284)
 ```

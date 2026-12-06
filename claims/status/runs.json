@@ -998,5 +998,35 @@
   "learned": "The flow predicts the distribution of feature-learning nets, not individual seeds; lazy nets are individually predictable from their linearisation. The regimes differ in kind.",
   "moved": "A3: PARTIAL → PARTIAL (Distribution-level law, not per-seed (P281).)",
   "claims": "P281"
+ },
+ {
+  "spike": "155",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Is the flow's objective the l1 path norm? Exact LP completions at n = 4.",
+  "overall": "MIXED",
+  "learned": "A training-free LP for minimum l1 path norm predicts nets' completions 3 in 4 and their bits nearly as well as the mechanism; it reproduces the Occam correlate (89%). Objective approx l1 path norm; derivation via steepest descent in block-linf geometry.",
+  "moved": "A3: PARTIAL → PARTIAL (l1 path norm is the best objective (P282).)",
+  "claims": "P282"
+ },
+ {
+  "spike": "156",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Does the flow beat the kernel on sparse XOR in noise?",
+  "overall": "MIXED",
+  "learned": "The flow tracks nets at the ceiling even when nets fail to learn; the separation test needs more samples.",
+  "moved": "A3: PARTIAL → PARTIAL (Flow at ceiling on a hard real-valued task (P283).)",
+  "claims": "P283"
+ },
+ {
+  "spike": "157",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Does depth lower threshold-circuit cost for symmetric functions at n = 5?",
+  "overall": "NEITHER",
+  "learned": "No depth advantage for symmetric functions at n = 5 under |w| <= 4; with P278, depth-requiring targets lie beyond the atlas sizes.",
+  "moved": "A7: PARTIAL → PARTIAL (No depth advantage at n = 5 symmetric (P284).)",
+  "claims": "P284"
  }
 ]

@@ -1,0 +1,13 @@
+{
+ "n_solved": 200,
+ "mode_match": 0.765,
+ "lp_mincost": 0.89,
+ "bit_agree_lp": 0.87025,
+ "bit_agree_flow": 0.889,
+ "bit_agree_circuit": 0.703875,
+ "verdicts": {
+  "H155.1": "NEITHER",
+  "H155.2": "NEITHER",
+  "H155.3": "HELD"
+ }
+}

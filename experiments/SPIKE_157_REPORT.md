@@ -36,4 +36,23 @@ python -m experiments.spike157 analyse
 
 ## Results
 
-(to be filled after the run)
+`experiments/results/spike157.json`; raw solver statuses in `spike157_raw/results.json`. 31 symmetric functions.
+
+- Depth-2 costs (hidden width): 1 for 5 functions, 2 for 10, 3 for 10, 4 for 5, and 5 for 1 (parity).
+- **For 30 of the 31 functions every cheaper depth-3 architecture is `unsat`.**
+- Parity of 5 (labels 101010 up to complement):
+  - depth-2 widths 1–3 are `unsat`, width 4 is `unknown` (20 s time limit), width 5 is `sat`;
+  - every depth-3 architecture with ≤ 4 hidden units — (1,1), (1,2), (1,3), (2,1), (2,2), (3,1) — is `unsat`.
+
+### Verdicts
+
+- **H157.1 NEITHER** by the pre-registered rule: parity's depth-2 cost is not certified, because width 4 timed out. In substance no advantage exists:
+  - for the 30 certified functions, every depth-3 net with fewer neurons is proved impossible;
+  - for parity, every depth-3 net with at most 4 hidden units is proved impossible, so depth 3 cannot beat depth 2 whatever the true depth-2 cost (4 or 5).
+- **H157.2 NEITHER** by the same rule, with the same substance: parity of 5 is not depth-advantaged.
+
+### What this means
+
+- **Under the weight bound |w| ≤ 4, depth does not lower threshold-circuit cost for any symmetric function at n = 5.** With P278 (n = 4, all functions), depth-requiring targets do not exist at the sizes the atlas reaches, within this family and bound.
+- This fits the empirical finding that depth changes nothing on parity completions (P270). It also moves A7 to larger n, or to non-symmetric families, where a full search is much more expensive.
+- **Limits.** Weight bound |w| ≤ 4; one 20-second timeout; symmetric functions only; neuron count as cost.

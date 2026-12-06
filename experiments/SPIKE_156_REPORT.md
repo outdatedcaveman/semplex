@@ -40,4 +40,22 @@ python -m experiments.spike156 analyse
 
 ## Results
 
-(to be filled after the run)
+`experiments/results/spike156.json`; raw outputs in `spike156_raw/rows.json`. 20 tasks; nets and flows fit every training set.
+
+| | flow | kernel | seed ceiling | test accuracy: net / flow majority / kernel |
+|---|---|---|---|---|
+| 20 tasks | **0.807** | 0.788 | 0.815 | 0.577 / 0.575 / 0.578 |
+
+- Flow / ceiling: **0.990**.
+- Flow − kernel: +0.019.
+- Flow > kernel on 90% of tasks.
+
+### Verdicts
+
+- **H156.1 HELD.** The flow predicts the nets at 99.0% of the seed ceiling (bar 98%). This is in a regime where nets disagree a lot with each other (ceiling 0.815).
+- **H156.2 NO VERDICT** and **H156.3 NO VERDICT.** The guard applies: the nets did *not* learn the sparse XOR (test accuracy 0.577, against 0.578 for the kernel; bar +0.05). With 60 samples in 10 dimensions this task was too hard for the nets to find the features. For the record, the flow is closer to the nets than the kernel on 18 of 20 tasks (+0.019).
+
+### What this means
+
+- **The flow tracks nets even when nets fail.** With 60 samples, the nets fit the training set by memorising rather than finding x_i x_j. They agree with each other only 81% of the time on test points, and the flow reproduces that behaviour at 99% of the ceiling.
+- **The pre-registered separation test did not happen,** because feature learning did not succeed at this sample size. A follow-up needs more samples (or fewer noise dimensions) so that nets do learn the XOR and the kernel does not.

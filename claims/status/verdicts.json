@@ -2678,5 +2678,69 @@
   "verdict": "BROKEN",
   "measured": "alpha 3: lin 0.941 vs matched 0.891",
   "bar": "matched >= lin - 0.01"
+ },
+ {
+  "key": "155:H155.1",
+  "spike": "155",
+  "id": "H155.1",
+  "verdict": "NEITHER",
+  "measured": "mode match 0.765",
+  "bar": ">= 0.80"
+ },
+ {
+  "key": "155:H155.2",
+  "spike": "155",
+  "id": "H155.2",
+  "verdict": "NEITHER",
+  "measured": "bit agree 0.870 vs flow 0.889",
+  "bar": ">= flow - 0.01"
+ },
+ {
+  "key": "155:H155.3",
+  "spike": "155",
+  "id": "H155.3",
+  "verdict": "HELD",
+  "measured": "min-cost 0.890",
+  "bar": ">= 0.85"
+ },
+ {
+  "key": "156:H156.1",
+  "spike": "156",
+  "id": "H156.1",
+  "verdict": "HELD",
+  "measured": "0.990 of ceiling",
+  "bar": ">= 0.98"
+ },
+ {
+  "key": "156:H156.2",
+  "spike": "156",
+  "id": "H156.2",
+  "verdict": "NO VERDICT",
+  "measured": "guard: nets did not learn (0.577 vs kernel 0.578)",
+  "bar": "net - kernel acc >= 0.05"
+ },
+ {
+  "key": "156:H156.3",
+  "spike": "156",
+  "id": "H156.3",
+  "verdict": "NO VERDICT",
+  "measured": "guard",
+  "bar": ""
+ },
+ {
+  "key": "157:H157.1",
+  "spike": "157",
+  "id": "H157.1",
+  "verdict": "NEITHER",
+  "measured": "0 advantaged; 30/31 certified no advantage; parity depth-2 width 4 unknown",
+  "bar": ">= 1 advantaged"
+ },
+ {
+  "key": "157:H157.2",
+  "spike": "157",
+  "id": "H157.2",
+  "verdict": "NEITHER",
+  "measured": "parity: all depth-3 with <= 4 hidden unsat",
+  "bar": "advantaged"
  }
 ]

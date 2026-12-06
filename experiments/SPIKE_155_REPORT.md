@@ -52,4 +52,30 @@ python -m experiments.spike155 analyse
 
 ## Results
 
-(to be filled after the run)
+`experiments/results/spike155.json`; raw LP solutions in `spike155_raw/lp.json`. All 200 LPs solved.
+
+| predictor (no training for the LP) | completion = nets' mode | per-bit agreement with nets | completion has minimum circuit cost |
+|---|---|---|---|
+| **minimum ℓ₁ path norm (LP)** | **0.765** | 0.870 | **0.890** |
+| trained-net weight norm (P280) | 0.665 | — | — |
+| flow majority (Spike 139) | — | 0.889 | 0.87 (P262) |
+| circuit majority | — | 0.704 | — |
+
+### Verdicts
+
+- **H155.1 NEITHER.** The exact minimum-path-norm completion is the nets' modal completion on 76.5% of tasks: above the trained-norm proxy (0.665, the broken bar), below the 0.80 target.
+- **H155.2 NEITHER.** Per-bit agreement with nets is 0.870: far above the circuit majority (0.704, the broken bar), 0.019 below the flow majority (target within 0.01).
+- **H155.3 HELD.** The LP completion has minimum circuit cost in 89.0% of tasks (bar 0.85), more often than the flow itself (87%).
+
+### What this means
+
+- **The ℓ₁ path norm is the best objective found, and it comes from a derivation, not a fit.** A linear program that knows nothing about training is computed once per task. It predicts the nets' completion three times in four, and their bit-level outputs almost as well as the mechanism does (0.870 vs 0.889). It also reproduces the Occam correlate (89% minimum cost). The steepest-descent reading of the flow's per-unit normalisation is therefore on the right track: the selection is close to ℓ₁-path-norm max-margin completion.
+- **It is not yet exact.** The flow still agrees with nets 2 points better than the LP. Possible sources:
+  - the tanh dictionary (4,000 random directions at 4 scales) approximates the infinite-width problem only coarsely;
+  - the nets are finite (width 8) and trained for finite time, so the max-margin limit is not reached;
+  - the steepest-descent transfer from linear models is heuristic.
+- **The account now has three levels:**
+  - mechanism: the local residual-correlation flow;
+  - objective: approximately minimum ℓ₁ path norm at margin 1;
+  - coarse correlate: minimum circuit cost.
+- **Limits.** n = 4; dictionary approximation; margin-1 normalisation.
