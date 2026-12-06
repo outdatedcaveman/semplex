@@ -1288,5 +1288,15 @@
   "learned": "The GRU recipe underfits small transformers; where they fit, their behaviour is not a small machine, and the certificate correctly abstains.",
   "moved": "F1: PARTIAL → PARTIAL (Transformer test inconclusive (P315))",
   "claims": "P315"
+ },
+ {
+  "spike": "185",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "With a matched estimand, does the flow law predict the Occam pull prospectively?",
+  "overall": "SUPPORTED",
+  "learned": "The flow law is prospectively accurate once flow runs are scored like nets; the earlier bias was a majority-vote estimand, itself an instance of the consensus law.",
+  "moved": "A3: PARTIAL → CLOSED (Prospective quantitative law verified (P316))",
+  "claims": "P316"
  }
 ]

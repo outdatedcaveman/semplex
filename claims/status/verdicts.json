@@ -3310,5 +3310,29 @@
   "verdict": "NO VERDICT",
   "measured": "0 stable",
   "bar": "guard"
+ },
+ {
+  "key": "185:H185.1",
+  "spike": "185",
+  "id": "H185.1",
+  "verdict": "HELD",
+  "measured": "errors 0.006, 0.032, 0.028, 0.013 (3/4 <= 0.03)",
+  "bar": ">= 3/4 within 0.03"
+ },
+ {
+  "key": "185:H185.2",
+  "spike": "185",
+  "id": "H185.2",
+  "verdict": "HELD",
+  "measured": "8/8 within 0.03 (max 0.027)",
+  "bar": ">= 6/8"
+ },
+ {
+  "key": "185:H185.3",
+  "spike": "185",
+  "id": "H185.3",
+  "verdict": "HELD",
+  "measured": "r = 0.955 over 645 tasks",
+  "bar": ">= 0.6"
  }
 ]

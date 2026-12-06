@@ -5321,6 +5321,45 @@
    "claims": [
     "P315"
    ]
+  },
+  {
+   "spike": "185",
+   "date": "2026-12-06",
+   "commit": "(this commit)",
+   "question": "With a matched estimand, does the flow law predict the Occam pull prospectively?",
+   "overall": "SUPPORTED",
+   "verdicts": [
+    {
+     "id": "H185.1",
+     "verdict": "HELD",
+     "measured": "errors 0.006, 0.032, 0.028, 0.013 (3/4 <= 0.03)",
+     "bar": ">= 3/4 within 0.03"
+    },
+    {
+     "id": "H185.2",
+     "verdict": "HELD",
+     "measured": "8/8 within 0.03 (max 0.027)",
+     "bar": ">= 6/8"
+    },
+    {
+     "id": "H185.3",
+     "verdict": "HELD",
+     "measured": "r = 0.955 over 645 tasks",
+     "bar": ">= 0.6"
+    }
+   ],
+   "learned": "The flow law is prospectively accurate once flow runs are scored like nets; the earlier bias was a majority-vote estimand, itself an instance of the consensus law.",
+   "gaps_moved": [
+    {
+     "gap": "A3",
+     "from": "PARTIAL",
+     "to": "CLOSED",
+     "why": "Prospective quantitative law verified (P316)"
+    }
+   ],
+   "claims": [
+    "P316"
+   ]
   }
  ]
 }
