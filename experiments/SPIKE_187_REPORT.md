@@ -47,3 +47,9 @@ python -m experiments.spike187 analyse
 The first launch defined equivalence as a *mean* absolute behaviour difference < 0.1 over all suffix positions. Outputs forget the start state within a few letters, so almost all pairs counted as equivalent. The *nerode* and *random* arms then pulled nearly the same pairs and gave identical accuracies (first 2 runs). The run was stopped, and its outputs were kept outside the repository.
 
 Equivalence is now the probe version of Nerode equivalence: the network's predicted signs agree at **every** probe position (4 suffixes × 6 letters). This removes ε. Nothing else changed, and no verdict had been computed.
+
+## Second pre-verdict fix (degenerate selection)
+
+With the all-probes sign rule, a low-data network gives identical output signs on every probe for essentially all states. Instrumented on automaton 74 (N = 8), 2,256 of 2,256 off-diagonal pairs were "equivalent" at almost every step. The selection was therefore again uninformative, and *nerode* and *random* again coincided. The outputs are kept outside the repository.
+
+Equivalent pairs are now the **10% of pairs closest in behaviour**, measured by the maximum absolute difference in output probability over the 24 probe positions. The selection is then always a definite, behaviour-ranked set, matched in size by the random control. No verdict had been computed. The criteria are unchanged.

@@ -37,7 +37,8 @@ def train(A, N, s, arm):
             with torch.no_grad():
                 Su = torch.tensor(ur.integers(0, L, (KSUF, LSUF)))
                 beh = torch.stack([torch.sigmoid(mdl.h(mdl.hidden(Su[k].repeat(NB, 1), h[None]))[..., 0]) for k in range(KSUF)], 1).reshape(NB, -1)
-                sg = beh > 0.5; close = (sg[:, None] == sg[None]).all(-1) & ~torch.eye(NB, dtype=torch.bool)
+                bd = (beh[:, None] - beh[None]).abs().amax(-1) + torch.eye(NB) * 9.0; iu = torch.triu_indices(NB, NB, 1); v = bd[iu[0], iu[1]]
+                q = torch.quantile(v, 0.10); close = (bd <= q) & ~torch.eye(NB, dtype=torch.bool)
                 if arm == "random":
                     perm = torch.randperm(NB * NB); flat = torch.zeros(NB * NB, dtype=torch.bool); flat[perm[:int(close.sum())]] = True
                     close = flat.reshape(NB, NB) & ~torch.eye(NB, dtype=torch.bool)
