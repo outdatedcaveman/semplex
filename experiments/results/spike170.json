@@ -1,0 +1,10 @@
+{
+ "mode_match_N": 0.31683333333333336,
+ "mode_match_obdd_ref": 0.23626814851814854,
+ "rho_N_pathnorm": 0.6133221753389041,
+ "verdicts": {
+  "H170.1": "NEITHER",
+  "H170.2": "HELD",
+  "H170.3": "HELD"
+ }
+}

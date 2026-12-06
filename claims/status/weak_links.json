@@ -18,33 +18,33 @@
   "statement": "The minimal automaton is present in trained recurrent nets as an exact closed coarse-graining, not as clusters: a linear"
  },
  {
-  "claim": "P133",
-  "notes": 2,
-  "status": "EXPLORATORY (demonstrated, tested)",
-  "statement": "A causal Bayes net's Bayes-optimal decision rule can be distilled to a canonical F0 expr + circuit in CSIR with a kernel"
- },
- {
-  "claim": "P141",
-  "notes": 2,
-  "status": "EXPLORATORY + PARTLY MECHANIZED",
-  "statement": "Profile-factor compilation (`profile_factor_compile` in Lean; `cerp/ur_compiler.py`, H-G) factors low-rank partitions `f"
- },
- {
-  "claim": "P175",
-  "notes": 2,
-  "status": "~ φ iff every least-cost function agreeing with D satisfies φ\") is a rational nonmonotonic consequence relation: it satisfies Cut, Cautious Monotony and Rational Monotony and fails classical Monotony. Exhaustively at n = 3 over 6,561 partial labellings: 0 violations of the three rules, 3,888 of 14,816 Monotony instances fail",
-  "statement": "Minimum-circuit forcing (\"D"
- },
- {
-  "claim": "P191",
-  "notes": 2,
-  "status": "r",
-  "statement": "Model lexicons share a shape but not a basis: over 6,163 words in 14 open models' input embeddings, independently learne"
- },
- {
   "claim": "P216",
-  "notes": 2,
+  "notes": 3,
   "status": "REFUTED (generalised C43; pre-registered H81.1–H81.3 broken)",
   "statement": "The selection rule does not extend, as generalised (modes = eigenvectors of the predictive kernel, value = eigenvalue sh"
+ },
+ {
+  "claim": "P218",
+  "notes": 3,
+  "status": "MIXED (pre-registered; H83.1 held; H83.2 neither; H83.3 broken; 4 NaN runs excluded, both values recorded)",
+  "statement": "Closure all the way down holds for symmetric concepts and only partly for irreversible ones: the dominant geometry (70% "
+ },
+ {
+  "claim": "P220",
+  "notes": 3,
+  "status": "MIXED (pre-registered; H84.1 neither; H84.2 held; H84.3 held but vacuous for minimal automata)",
+  "statement": "In GRUs trained on irreversible (merge/reset) automata the top learned direction lies in the π-orthogonal head of the ob"
+ },
+ {
+  "claim": "P223",
+  "notes": 3,
+  "status": "MIXED (pre-registered; H87.1, H87.2, H87.4, H87.5 held; H87.3 broken)",
+  "statement": "On 16 fresh irreversible automata, the top learned direction of a GRU with a linear readout is the output vector (square"
+ },
+ {
+  "claim": "P224",
+  "notes": 3,
+  "status": "NO VERDICT (pre-registered; Spike 99 and Spike 100 UNDERPOWERED; Spike 100 deviation D1 recorded before any training)",
+  "statement": "On irreversible DFAs, alignment of a learned Gram with the two-sided Gramian W_c + W_o cannot be told apart from simpler"
  }
 ]

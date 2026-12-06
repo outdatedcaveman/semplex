@@ -1118,5 +1118,15 @@
   "learned": "Learned representations are graded Myhill-Nerode structures: semantic distance sets the metric between meanings, syntactic recency the fine structure within a meaning.",
   "moved": "A12: PARTIAL → PARTIAL (Graded Myhill-Nerode geometry (P294).)",
   "claims": "P294"
+ },
+ {
+  "spike": "170",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Does an order-free Nerode count predict Boolean completions and track the path norm?",
+  "overall": "MIXED",
+  "learned": "The order-free Nerode count is the best semantic predictor and the closest to the syntactic norm (rho 0.61), but selection still follows syntax.",
+  "moved": "A3: PARTIAL → PARTIAL (Semantic Nerode count tied to path norm (P295); rescaling identity proved (P296).)",
+  "claims": "P295 P296"
  }
 ]

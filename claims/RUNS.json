@@ -4672,6 +4672,46 @@
    "claims": [
     "P294"
    ]
+  },
+  {
+   "spike": "170",
+   "date": "2026-12-06",
+   "commit": "(this commit)",
+   "question": "Does an order-free Nerode count predict Boolean completions and track the path norm?",
+   "overall": "MIXED",
+   "verdicts": [
+    {
+     "id": "H170.1",
+     "verdict": "NEITHER",
+     "measured": "0.317",
+     "bar": ">= 0.50"
+    },
+    {
+     "id": "H170.2",
+     "verdict": "HELD",
+     "measured": "rho 0.613",
+     "bar": ">= 0.6"
+    },
+    {
+     "id": "H170.3",
+     "verdict": "HELD",
+     "measured": "+0.081 over OBDD",
+     "bar": ">= +0.05"
+    }
+   ],
+   "learned": "The order-free Nerode count is the best semantic predictor and the closest to the syntactic norm (rho 0.61), but selection still follows syntax.",
+   "gaps_moved": [
+    {
+     "gap": "A3",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Semantic Nerode count tied to path norm (P295); rescaling identity proved (P296)."
+    }
+   ],
+   "claims": [
+    "P295",
+    "P296"
+   ]
   }
  ]
 }

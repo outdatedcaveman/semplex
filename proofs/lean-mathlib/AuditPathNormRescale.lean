@@ -1,0 +1,3 @@
+import PathNormRescale
+
+#print axioms CerpMathlib.path_norm_eq_min_rescaled_l2

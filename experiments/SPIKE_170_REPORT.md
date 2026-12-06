@@ -35,4 +35,23 @@ python -m experiments.spike170 analyse
 
 ## Results
 
-(to be filled after the run)
+`experiments/results/spike170.json` (computed from frozen raw outputs of Spikes 139 and 166).
+
+| measure | value |
+|---|---|
+| order-free Nerode count N: completion = nets' mode | **0.317** |
+| minimal OBDD size (ordered, P293) | 0.236 |
+| path norm (P293) | 0.721 |
+| mean within-task ρ(N, path norm) | **0.613** |
+
+### Verdicts
+
+- **H170.1 NEITHER.** N predicts the nets' choice 31.7% of the time (bar 0.50, broken ≤ 0.256).
+- **H170.2 HELD.** N and the path norm are correlated within tasks (ρ = 0.613, bar 0.6).
+- **H170.3 HELD.** Removing the variable order raises prediction from 0.236 to 0.317 (+0.081, bar +0.05).
+
+### What this means
+
+- The order-free Nerode count is the best *semantic* predictor found (32%, against 26% for total influence and 24% for ordered OBDD size). It is also the one most tightly tied to the syntactic objective (ρ 0.61).
+- Removing the order matters, as the unification view suggests. A network has no input order, and the semantic measure that respects this is closer to both the nets and their syntax.
+- **The asymmetry of P293 stands.** For static Boolean completion the nets follow the syntactic norm. The semantic Nerode count is its correlate, not its replacement. So far, semantics organises *representations* (P294) but not *selection*.
