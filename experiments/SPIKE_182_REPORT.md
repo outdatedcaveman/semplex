@@ -38,3 +38,7 @@ Anything else is *neither*. **Guard.** Fewer than 12 informative runs → NO VER
 python -m experiments.spike182 run
 python -m experiments.spike182 analyse
 ```
+
+## Pre-verdict note (resume)
+
+A worker restart interrupted the run after 33 of 64 runs. `run` now skips runs already in `rows.json`. Every run is seeded deterministically by (id, N, s), so resuming does not change any result. The criteria are unchanged.

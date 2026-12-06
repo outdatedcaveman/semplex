@@ -31,11 +31,14 @@ def run():
     import torch
     from sklearn.cluster import KMeans
     from experiments.spike60 import build
-    torch.set_num_threads(2); RAW.mkdir(parents=True, exist_ok=True); rows = []
+    torch.set_num_threads(2); RAW.mkdir(parents=True, exist_ok=True)
+    rows = json.loads((RAW / "rows.json").read_text()) if (RAW / "rows.json").exists() else []; done = {(r["id"], r["N"], r["seed"]) for r in rows}
     for A in json.load(open(S87.PRED))["automata"]:
         Dl, O = S109.automaton(A); L = Dl.shape[0]; s0 = A["s0"]
         for N in NS:
             for s in SEEDS:
+                if (A["id"], N, s) in done:
+                    continue
                 seed = 18_200 + 10 * A["id"] + N + s; torch.manual_seed(seed); rng = np.random.default_rng(seed)
                 Xtr = rng.integers(0, L, (N, 30)); Ytr = torch.tensor(labels(Dl, O, s0, Xtr))[..., None]
                 mdl = build("gru", L, 1); opt = torch.optim.Adam(mdl.parameters(), lr=0.003); sch = torch.optim.lr_scheduler.CosineAnnealingLR(opt, STEPS)
