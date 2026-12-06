@@ -171,5 +171,7 @@ Run in parallel by Gemini from the Spike 10c state; renumbered at the merge (ori
 ├ 171 [unification] unpaired alignment by semantic geometry               frozen: H171.1-2 held; H171.3 no verdict (16/16 perfect; P299, P300)
 ├ 172 [unification] emergence over training: meaning first?               frozen: H172.1, H172.3 held; H172.2 neither (P301)
 ├ 173 [unification] Olmicro-275M in context, over pretraining             frozen: H173.3 held; H173.1 broken; H173.2 neither (semantics tracks competence; P302)
-└ 174 [unification] the graded Nerode lower bound on GRUs                    frozen: H174.1-2 held; H174.3 neither (1.9x the bound; P303, P304)
+├ 174 [unification] the graded Nerode lower bound on GRUs                    frozen: H174.1-2 held; H174.3 neither (1.9x the bound; P303, P304)
+├ 175 [unification] Olmicro 275M/810M, all layers, low-recency automata    frozen: H175.2-3 held; H175.1 neither (rho 0.91; P305)
+└ 176 [unification] completing a hidden automaton state                   frozen: H176.1 held; H176.2 neither (76% Occam, confounded; P306)
 ```

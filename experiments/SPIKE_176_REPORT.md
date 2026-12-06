@@ -40,4 +40,23 @@ python -m experiments.spike176 analyse
 
 ## Results
 
-(to be filled after the run)
+`experiments/results/spike176.json`; raw outputs in `spike176_raw/` (19 cases × 2 seeds; every learner fits all observed outputs, mean seen accuracy 1.000).
+
+| measure | value |
+|---|---|
+| completions equal to the fewer-meanings (Occam) option | **0.763** (29/38) |
+| completions equal to the true (never observed) output | 0.237 |
+| case-seeds where Occam and the marginal majority disagree | 10 |
+| Occam share among those | 0.500 |
+
+### Verdicts
+
+- **H176.1 HELD.** GRUs complete the hidden state's output toward fewer Nerode classes in 76.3% of case-seeds (bar 0.75).
+- **H176.2 NEITHER.** Where the fewer-meanings completion and the marginal-majority output disagree, GRUs split evenly (5/10; held ≥ 0.65, broken ≤ 0.35).
+
+### What this means
+
+- **Learners complete an unseen part of a process toward fewer meanings.** In three of four cases they choose the output that makes the hidden state *equivalent to another state*, i.e. the smaller automaton, rather than the true output (24%), which they never observe.
+- **But the effect is not separated from a simpler default.** In most cases the fewer-meanings completion coincides with the stationary majority output. Where the two disagree, learners are at chance. So "fewer meanings" and "majority output" cannot yet be told apart as the learner's rule.
+- **For the representation–selection asymmetry:** when syntax and semantics coincide (minimal automata), selection does follow them in aggregate (76%). The data cannot yet show that it follows *meaning* rather than frequency. The asymmetry question stays open, with a sharper test needed: automata where minimality and majority are pitted against each other in many cases.
+- **Limits.** 19 cases; 10 discriminating case-seeds; 3,000 training steps.

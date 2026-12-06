@@ -4948,6 +4948,78 @@
     "P303",
     "P304"
    ]
+  },
+  {
+   "spike": "175",
+   "date": "2026-12-06",
+   "commit": "(this commit)",
+   "question": "Olmicro 275M/810M, all layers, on low-recency automata: semantic geometry and competence",
+   "overall": "MIXED",
+   "verdicts": [
+    {
+     "id": "H175.1",
+     "verdict": "NEITHER",
+     "measured": "810M M>0 in 1/6",
+     "bar": ">= 3/6"
+    },
+    {
+     "id": "H175.2",
+     "verdict": "HELD",
+     "measured": "810M > 275M in 6/6",
+     "bar": ">= 4/6"
+    },
+    {
+     "id": "H175.3",
+     "verdict": "HELD",
+     "measured": "rho(M, ICL) 0.907",
+     "bar": ">= 0.5"
+    }
+   ],
+   "learned": "In a general LM, semantic geometry is the signature of having grasped the process in context (rho 0.91); scale makes geometry more semantic everywhere but crosses over only where inference is exact.",
+   "gaps_moved": [
+    {
+     "gap": "A12",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Real-LM semantic geometry tracks competence across sizes and layers (P305)."
+    }
+   ],
+   "claims": [
+    "P305"
+   ]
+  },
+  {
+   "spike": "176",
+   "date": "2026-12-06",
+   "commit": "(this commit)",
+   "question": "Do learners complete a hidden automaton state toward fewer meanings?",
+   "overall": "MIXED",
+   "verdicts": [
+    {
+     "id": "H176.1",
+     "verdict": "HELD",
+     "measured": "0.763",
+     "bar": ">= 0.75"
+    },
+    {
+     "id": "H176.2",
+     "verdict": "NEITHER",
+     "measured": "0.50 on 10 discriminating case-seeds",
+     "bar": ">= 0.65"
+    }
+   ],
+   "learned": "Learners complete toward fewer meanings in aggregate (76%), but this is not yet separated from a stationary-majority default.",
+   "gaps_moved": [
+    {
+     "gap": "A12",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Selection in automata completion: Occam in aggregate, confounded with majority (P306)."
+    }
+   ],
+   "claims": [
+    "P306"
+   ]
   }
  ]
 }

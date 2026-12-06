@@ -1188,5 +1188,25 @@
   "learned": "Learners place states within ~2x of the proved minimum distance 2m/(L Lambda^k): the graded Myhill-Nerode geometry is a nearly saturated Lipschitz-margin bound.",
   "moved": "A12: PARTIAL → PARTIAL (Why Nerode depth: proved bound nearly saturated (P303, P304).)",
   "claims": "P303 P304"
+ },
+ {
+  "spike": "175",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Olmicro 275M/810M, all layers, on low-recency automata: semantic geometry and competence",
+  "overall": "MIXED",
+  "learned": "In a general LM, semantic geometry is the signature of having grasped the process in context (rho 0.91); scale makes geometry more semantic everywhere but crosses over only where inference is exact.",
+  "moved": "A12: PARTIAL → PARTIAL (Real-LM semantic geometry tracks competence across sizes and layers (P305).)",
+  "claims": "P305"
+ },
+ {
+  "spike": "176",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Do learners complete a hidden automaton state toward fewer meanings?",
+  "overall": "MIXED",
+  "learned": "Learners complete toward fewer meanings in aggregate (76%), but this is not yet separated from a stationary-majority default.",
+  "moved": "A12: PARTIAL → PARTIAL (Selection in automata completion: Occam in aggregate, confounded with majority (P306).)",
+  "claims": "P306"
  }
 ]

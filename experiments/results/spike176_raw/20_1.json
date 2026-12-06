@@ -1,0 +1,1 @@
+{"id": 20, "q": 1, "true": 0, "N0": 4, "N1": 3, "occam": 1, "majority": 1, "seeds": [{"completion": 1, "frac_one": 0.7646579804560261, "seen_acc": 1.0}, {"completion": 1, "frac_one": 1.0, "seen_acc": 1.0}]}

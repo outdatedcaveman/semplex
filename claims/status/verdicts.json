@@ -3110,5 +3110,45 @@
   "verdict": "NEITHER",
   "measured": "rho(log b, log Lambda) 0.335 (medians 1.18 vs 1.20)",
   "bar": ">= 0.5"
+ },
+ {
+  "key": "175:H175.1",
+  "spike": "175",
+  "id": "H175.1",
+  "verdict": "NEITHER",
+  "measured": "810M M>0 in 1/6",
+  "bar": ">= 3/6"
+ },
+ {
+  "key": "175:H175.2",
+  "spike": "175",
+  "id": "H175.2",
+  "verdict": "HELD",
+  "measured": "810M > 275M in 6/6",
+  "bar": ">= 4/6"
+ },
+ {
+  "key": "175:H175.3",
+  "spike": "175",
+  "id": "H175.3",
+  "verdict": "HELD",
+  "measured": "rho(M, ICL) 0.907",
+  "bar": ">= 0.5"
+ },
+ {
+  "key": "176:H176.1",
+  "spike": "176",
+  "id": "H176.1",
+  "verdict": "HELD",
+  "measured": "0.763",
+  "bar": ">= 0.75"
+ },
+ {
+  "key": "176:H176.2",
+  "spike": "176",
+  "id": "H176.2",
+  "verdict": "NEITHER",
+  "measured": "0.50 on 10 discriminating case-seeds",
+  "bar": ">= 0.65"
  }
 ]

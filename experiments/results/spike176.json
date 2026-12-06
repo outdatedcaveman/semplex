@@ -1,0 +1,13 @@
+{
+ "n_cases": 19,
+ "n_case_seeds": 38,
+ "share_occam": 0.7631578947368421,
+ "n_disagree": 10,
+ "share_occam_when_disagree": 0.5,
+ "share_true": 0.23684210526315788,
+ "mean_seen_acc": 1.0,
+ "verdicts": {
+  "H176.1": "HELD",
+  "H176.2": "NEITHER"
+ }
+}

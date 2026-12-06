@@ -49,4 +49,33 @@ python -m experiments.spike175 analyse
 
 ## Results
 
-(to be filled after the run)
+`experiments/results/spike175.json`; raw outputs in `spike175_raw/` (12 cells, all layers). Model weights were removed from the scratch cache after each model (re-downloadable).
+
+| automaton | 275M: best-layer margin M | 275M: in-context accuracy | 810M: M | 810M: in-context accuracy | 810M: semantic layers |
+|---|---|---|---|---|---|
+| 256 | −0.30 | 0.755 | −0.30 | 0.715 | 0/15 |
+| 205 | **+0.54** | **1.000** | **+0.61** | **1.000** | **6/15** (best: layer 15) |
+| 194 | −0.23 | 0.786 | −0.22 | 0.796 | 0/15 |
+| 359 | −0.30 | 0.748 | −0.24 | 0.730 | 0/15 |
+| 223 | −0.22 | 0.841 | −0.18 | 0.844 | 0/15 |
+| 344 | −0.27 | 0.770 | −0.20 | 0.820 | 0/15 |
+
+Spearman over the 12 cells between M and in-context accuracy: **0.907**.
+
+### Verdicts
+
+- **H175.1 NEITHER.** The 810M model has a semantic layer (M > 0) for 1 of 6 automata (held ≥ 3, broken 0).
+- **H175.2 HELD.** The best-layer semantic margin is larger at 810M than at 275M in **6 of 6** automata.
+- **H175.3 HELD.** The semantic margin tracks in-context competence almost perfectly (ρ = 0.907).
+
+### What this means
+
+- **Semantic geometry and in-context inference go together, at every scale and layer tested.**
+  - Where the LM infers the process exactly (automaton 205, accuracy 1.00 at both sizes), its upper layers are organised by Nerode distance. At 810M, 6 of 15 layers are, with margin +0.61.
+  - Where it does not (accuracy 0.71–0.84, plausibly through partial heuristics), no layer is semantic.
+  - Across cells, the rank correlation is 0.91.
+- **Scale moves the geometry toward meaning uniformly.** 810M is more semantic than 275M in all six automata, but it crosses into semantic organisation only where it has grasped the process.
+- With P302: in a general LM, semantic organisation is not a default of the architecture or of scale. It is the *signature of having understood* the process in context, the same organisation that learners trained on the process build (P294–P304).
+- **Limits.**
+  - Two sizes; CPU; 16 prompts per automaton.
+  - Only one automaton (205) is inferred perfectly. The strong correlation rests partly on that contrast.
