@@ -2,6 +2,42 @@
 
 Updated at the end of each work session. The newest entry is first. Numbers are on the status board (`STATUS.md`).
 
+## 2026-12-06 (late night), after Spikes 168–173, P296, P300
+
+**Goal scores:** E1 67%, E2 50%, E3 50%, E4 72%.
+
+**What changed.** The unification line produced the programme's sharpest results so far.
+- **Learners are aligned by meaning alone (Spike 171, P299).** Two GRUs trained from different seeds are run on *different* inputs and compared only through their state-distance matrices. Exact Gromov–Wasserstein matching then recovers every state correspondence in all 16 automata.
+- **Why it always works is a theorem (P300, Lean, no axioms).** A Nerode-minimal automaton has no symmetries, so semantic minimality guarantees the symmetry-breaking that unpaired identifiability requires (Syrota et al.). Learners agree on which state is which *because* they agree on meaning.
+- **The learned metric is logical, not statistical (Spike 168, P297).** It follows the *shortest* separating continuation (ρ 0.77), not how often random continuations separate states (0.46).
+- **Universal in gated learners, absent without gates, purified by latent prediction (Spike 169, P298).** LSTMs match GRUs (16/16). The tanh-RNN is half syntactic. A JEPA-style latent-prediction objective cuts the syntactic residue by 60%.
+- **Meaning comes first (Spike 172, P301).** The semantic frame forms in the first ~300 steps and is shared across learners from step 100. The syntactic trace is there from the start, not added later.
+- **A real LM in context (Spike 173, P302; Olmicro-275M, approved).** On unseen automata, the LM's default code is surface recency. But its semantic margin tracks how well it infers the process (ρ 0.72), and where inference is perfect, its last layer is Nerode-organised (0.81 vs 0.28).
+- **Formal and Boolean side.**
+  - P296 (Lean): on the rescaling orbit, the minimal ℓ₂ weight cost is the ℓ₁ path norm. With P291, steps 1 and 3 of the path-norm derivation are proved.
+  - P295: an order-free Nerode count is the best semantic predictor of completions (32%) and tracks the path norm (ρ 0.61), but selection follows syntax.
+- **Literature:** 11 sources. Kim's "Plato's Key over training" and Syrota et al.'s identifiable unpaired alignment directly shaped Spikes 171–172.
+
+**Where the theory stands.** The unification thesis now has a precise, multi-part form, each part tested:
+1. **Representations of a grasped process are semantic.** Gated learners place states by Nerode depth (logical, worst-case distinguishability), with syntax as residue within meanings.
+2. **Semantics is what learners share.** It identifies each learner's states in another's without pairs, and a theorem guarantees this for minimal automata.
+3. **Semantics is acquired first,** within a few hundred steps.
+4. **Semantic geometry is the signature of understanding.** In a general LM it appears to the extent the process is grasped.
+5. **Selection among completions follows a syntactic norm** (the ℓ₁ path norm), which is itself correlated with semantic stability.
+
+The asymmetry between representation (semantic) and selection (syntactic) is the most important open structural question.
+
+**What is weak.**
+- P302 rests on one small LM, CPU-limited, with a fixed layer. The last-layer semantic cases are exploratory.
+- Step 2 of the path-norm derivation is unproved.
+- No theorem yet for *why* gradient learners embed Nerode depth.
+
+**Next, ranked.**
+1. **Why Nerode depth?** Prove, in a linear gated-RNN model trained to fit next outputs exactly, that two states first separated at depth k must differ in hidden space by an amount decreasing in k. Then test the predicted functional form.
+2. **Olmicro, properly.** A layer sweep; larger sizes (810M); automata whose outputs depend on long history, so that recency heuristics fail and inference must be semantic.
+3. **The asymmetry.** Does a learner's *selection* among completions also become semantic when the task is sequential (completion of partial automata), where representations are semantic?
+4. **Step 2 of the path-norm proof.**
+
 ## 2026-12-06 (night), after Spikes 164–167, P291, and the turn to syntax–semantics unification
 
 **Goal scores:** E1 67%, E2 50%, E3 50%, E4 72%.
