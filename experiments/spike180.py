@@ -110,9 +110,9 @@ def run():
             with torch.no_grad():
                 Hh = mdl.hidden(torch.tensor(X)); logits = mdl.h(Hh)[..., 0].numpy()
                 acc = float(np.mean((logits > 0) == (O[Q] == 1)))
-                H = np.vstack([np.zeros((1, Hh.shape[-1])), Hh.reshape(-1, Hh.shape[-1]).numpy()])
+                H = np.vstack([np.zeros((1, Hh.shape[-1])), Hh.reshape(-1, Hh.shape[-1]).numpy()]).astype(np.float32)
                 yhat = (mdl.h(torch.tensor(H, dtype=torch.float32))[:, 0].numpy() > 0).astype(float)
-                Fx = [mdl.hidden(torch.full((len(H), 1), x, dtype=torch.long), torch.tensor(H, dtype=torch.float32)[None])[:, 0].numpy() for x in range(L)]
+                Fx = [mdl.hidden(torch.full((len(H), 1), x, dtype=torch.long), torch.tensor(H, dtype=torch.float32)[None])[:, 0].numpy().astype(np.float32) for x in range(L)]
             Qp = np.concatenate([[-1], Q.ravel()])  # -1 = initial point (no true state label used)
             r = {"id": A["id"], "model": tag, "n_true": n_true, "acc30": acc}
             km = KMeans(K_FINE, n_init=4, random_state=18_000 + A["id"]).fit(H)

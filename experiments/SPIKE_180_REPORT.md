@@ -53,3 +53,7 @@ Anything else is *neither*.
 python -m experiments.spike180 run
 python -m experiments.spike180 analyse
 ```
+
+## Pre-verdict fix
+
+The first launch crashed before producing any result: k-means received float64 points and float32 queries. All points are now cast to float32. The criteria are unchanged.
