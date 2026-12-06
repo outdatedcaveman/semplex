@@ -620,3 +620,21 @@ Read levels: FULL, PARTIAL (sections named), ABSTRACT, NOT RETRIEVED.
   - For 1D symmetries the sequential circuit, put in translation-invariant MPO form, determines the full action. All such symmetries are "annihilably non-invertible": D†·D = I + …, with exactly one identity channel. A 2D example (Cheshire-string twist on the toric code) needs an extra 1D sequential circuit and is unannihilable.
   - **What it changes here:** nothing testable in semplex now. There is one structural analogy. Our automata learners carry the state as a sequential (left-to-right) process. The minimal automaton is a *non-invertible* coarse-graining of the learned refinement (P237, P240), and the shared state is fixed only up to rotation (P233). In the paper's language this resembles a non-invertible map determined by a sequential implementation. It is recorded as an analogy, not a claim.
   - **For Synesism:** this is directly relevant to the physical face of P0. Generalized and non-invertible symmetries are fusion-categorical (higher-categorical) structure arising from a local sequential process. Flagged for the Synesism programme.
+
+### Sources read on 2026-12-06 (user-supplied)
+
+- **Ai2, "Olmicro" (blog post, allenai.org/blog/olmicro)** (FULL, blog post; technical report not read).
+  - Five fully open base language models, 275M–2.7B parameters.
+  - Hybrid architecture: 80% recurrent Gated DeltaNet layers, 20% full attention, no positional encodings.
+  - Released: data, code and 1,707 intermediate checkpoints.
+  - Performance follows a log-linear trend across sizes. Many capabilities appear already at 275M.
+  - **What it changes here:**
+    - It is a concrete, open testbed for the programme's automata findings on real language models. P260 and P266 show that one recurrent layer gives a transformer the shared belief state. Olmicro is a production-scale recurrent/attention hybrid with dense checkpoints, so belief-state transfer (Plato's Key, P233) and history-trace analyses (P244) could be run across training time on a real LM.
+    - It is also a candidate for testing whether the local residual-correlation mechanism describes early feature formation in a real model.
+    - Not run yet: it needs model downloads.
+
+### Context for the syntax–semantics unification line (2026-12-06)
+
+- **Myhill–Nerode theorem** (classical; Nerode 1958). The states of the minimal automaton of a language are exactly the classes of prefixes indistinguishable by any continuation. This is a theorem in which a *syntactic* object (the state set of the smallest machine) is *defined by* a *semantic* equivalence (sameness of all continuations).
+  - The Boolean analogue: the size of a minimal ordered binary decision diagram equals the number of distinct residual subfunctions.
+  - These are the programme's first handles on its founding position, against Chomskyan independence, that syntax and semantics are logically connected. Spikes 166 and 167 test them.
