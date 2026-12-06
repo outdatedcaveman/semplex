@@ -2606,5 +2606,29 @@
   "verdict": "HELD",
   "measured": "min cover 0.974",
   "bar": ">= 0.95"
+ },
+ {
+  "key": "154:H154.1",
+  "spike": "154",
+  "id": "H154.1",
+  "verdict": "HELD",
+  "measured": "flow/ceiling 0.986 (22 informative tasks)",
+  "bar": ">= 0.98"
+ },
+ {
+  "key": "154:H154.2",
+  "spike": "154",
+  "id": "H154.2",
+  "verdict": "NEITHER",
+  "measured": "flow - kernel +0.003",
+  "bar": ">= +0.02"
+ },
+ {
+  "key": "154:H154.3",
+  "spike": "154",
+  "id": "H154.3",
+  "verdict": "NEITHER",
+  "measured": "flow >= kernel on 59%",
+  "bar": ">= 70%"
  }
 ]

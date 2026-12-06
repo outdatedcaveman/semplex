@@ -149,5 +149,6 @@ Run in parallel by Gemini from the Spike 10c state; renumbered at the merge (ori
 ├ 148 local-minimum / downhill-from-kernel theorem form                    frozen: H148.1-2 broken; H148.3 no verdict (not cost descent; P272)
 ├ 151 misses vs a linear fit of the seen cells                             frozen: H151.2 held; H151.1 broken (conflict predicts misses 10x; P273)
 ├ 150 [D1] P150 replication: subspace vs unit code                          frozen: H150.2-3 held; H150.1 neither (subspace yes, unit decline no; P274)
-└ 149 alpha sweep under GD: crossover and gap                              frozen: H149.1, H149.3 held; H149.2 neither (early crossover; P276)
+├ 149 alpha sweep under GD: crossover and gap                              frozen: H149.1, H149.3 held; H149.2 neither (early crossover; P276)
+└ 154 the flow on raw digits (64-d, real-valued)                           frozen: H154.1 held; H154.2-3 neither (0.986 of ceiling; kernel close; P279)
 ```

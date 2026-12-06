@@ -968,5 +968,15 @@
   "learned": "Under GD the map is monotone with no gap, but the kernel wins early (alpha ~1.4, 77% movement): the flow is the account for strongly feature-learning nets. The per-net linearisation vs task-level flow comparison favours the kernel; a seed-matched flow is needed.",
   "moved": "A3: PARTIAL → PARTIAL (Regime map monotone, no gap, early crossover under GD (P276).)",
   "claims": "P276"
+ },
+ {
+  "spike": "154",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Does the unchanged flow predict nets on raw real-valued inputs (digits)?",
+  "overall": "MIXED",
+  "learned": "The mechanism carries to raw real-valued 64-d inputs at the seed ceiling (first strong E3 result outside the atlas), but on near-linearly-separable digits the kernel is almost as good, so the data do not separate the accounts.",
+  "moved": "A3: PARTIAL → PARTIAL (Flow holds on continuous inputs (P279).)",
+  "claims": "P279"
  }
 ]

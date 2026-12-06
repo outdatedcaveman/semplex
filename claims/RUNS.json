@@ -4104,6 +4104,45 @@
    "claims": [
     "P276"
    ]
+  },
+  {
+   "spike": "154",
+   "date": "2026-12-06",
+   "commit": "(this commit)",
+   "question": "Does the unchanged flow predict nets on raw real-valued inputs (digits)?",
+   "overall": "MIXED",
+   "verdicts": [
+    {
+     "id": "H154.1",
+     "verdict": "HELD",
+     "measured": "flow/ceiling 0.986 (22 informative tasks)",
+     "bar": ">= 0.98"
+    },
+    {
+     "id": "H154.2",
+     "verdict": "NEITHER",
+     "measured": "flow - kernel +0.003",
+     "bar": ">= +0.02"
+    },
+    {
+     "id": "H154.3",
+     "verdict": "NEITHER",
+     "measured": "flow >= kernel on 59%",
+     "bar": ">= 70%"
+    }
+   ],
+   "learned": "The mechanism carries to raw real-valued 64-d inputs at the seed ceiling (first strong E3 result outside the atlas), but on near-linearly-separable digits the kernel is almost as good, so the data do not separate the accounts.",
+   "gaps_moved": [
+    {
+     "gap": "A3",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Flow holds on continuous inputs (P279)."
+    }
+   ],
+   "claims": [
+    "P279"
+   ]
   }
  ]
 }

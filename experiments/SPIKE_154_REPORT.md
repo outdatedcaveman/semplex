@@ -54,4 +54,26 @@ python -m experiments.spike154 analyse
 
 ## Results
 
-(to be filled after the run)
+`experiments/results/spike154.json`; raw outputs in `spike154_raw/rows.json`. 50 tasks; every net and every flow seed fit its training set; 22 tasks are informative (ceiling < 0.99).
+
+| | flow | kernel | seed ceiling | test accuracy: net / flow majority / kernel |
+|---|---|---|---|---|
+| all 50 tasks | 0.980 | 0.975 | 0.990 | 0.958 / 0.967 / 0.968 |
+| 22 informative tasks | **0.969** | 0.965 | 0.983 | 0.940 / 0.954 / 0.957 |
+
+- Flow / ceiling over informative tasks: **0.986**.
+- Flow − kernel: +0.003.
+- Flow ≥ kernel on 59% of informative tasks.
+
+### Verdicts
+
+- **H154.1 HELD.** On raw, real-valued 64-dimensional inputs, the unchanged flow predicts trained width-32 nets at 98.6% of the seed ceiling (bar 98%).
+- **H154.2 NEITHER.** The flow beats the kernel by only +0.003 (bar +0.02).
+- **H154.3 NEITHER.** The flow is at least as good as the kernel on 59% of informative tasks (bar 70%, broken ≤ 50%).
+
+### What this means
+
+- **The mechanism is not tied to Boolean inputs.** On natural, correlated, real-valued data with 64 input dimensions and only 40 training images, the same flow, unchanged, accounts for what trained nets do on unseen images at the seed ceiling. This is the first strong E3 result outside the atlas.
+- **But on this data the kernel is almost as good.** Digit pairs are close to linearly separable after standardisation, so feature learning changes little about *which* side a test image falls on. Flow and kernel are then hard to tell apart. The flow is the correct account, as H154.1 shows, but the data do not show that feature learning matters here.
+- **Exploratory:** the majority of 5 flow runs classifies test images better than a single trained net (0.954 vs 0.940 on informative tasks), much as an ensemble would.
+- **Limits.** One dataset, small training sets. A dataset where nets and kernel disagree more would be needed to separate the two accounts on real-valued inputs.
