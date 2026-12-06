@@ -11,19 +11,19 @@
      "id": "H43.1",
      "verdict": "NEITHER",
      "measured": "A_K(1) = 0.767",
-     "bar": "held \u2265 0.80, broken < 0.65"
+     "bar": "held ≥ 0.80, broken < 0.65"
     },
     {
      "id": "H43.2",
      "verdict": "HELD",
      "measured": "S(1) = 0.395",
-     "bar": "held \u2264 0.40, broken \u2265 0.55"
+     "bar": "held ≤ 0.40, broken ≥ 0.55"
     },
     {
      "id": "H43.3",
      "verdict": "HELD",
-     "measured": "S(3000) \u2212 S(1) = +0.326",
-     "bar": "held \u2265 +0.15, broken \u2264 +0.05"
+     "measured": "S(3000) − S(1) = +0.326",
+     "bar": "held ≥ +0.15, broken ≤ +0.05"
     }
    ],
    "learned": "The move toward the minimum circuit is a later phase: kernel-like change for about 10 steps, Occam from step ~30. Plain gradient descent shows the same shape.",
@@ -55,20 +55,20 @@
     {
      "id": "H44.1",
      "verdict": "BROKEN",
-     "measured": "\u22120.003 (n = 5), \u22120.007 (n = 6)",
-     "bar": "held \u2265 +0.02 at both, broken \u2264 0 at either"
+     "measured": "−0.003 (n = 5), −0.007 (n = 6)",
+     "bar": "held ≥ +0.02 at both, broken ≤ 0 at either"
     },
     {
      "id": "H44.2",
      "verdict": "BROKEN",
-     "measured": "\u22120.015, \u22120.019",
-     "bar": "held \u2265 +0.03 at both, broken < 0 at both"
+     "measured": "−0.015, −0.019",
+     "bar": "held ≥ +0.03 at both, broken < 0 at both"
     },
     {
      "id": "H44.3",
      "verdict": "NEITHER",
-     "measured": "\u22120.009, \u22120.005",
-     "bar": "held \u2265 0 at both, broken \u2264 \u22120.01 at both"
+     "measured": "−0.009, −0.005",
+     "bar": "held ≥ 0 at both, broken ≤ −0.01 at both"
     }
    ],
    "learned": "For targets two layers can represent, a third layer adds no pull toward the minimum circuit; three-layer nets stay closer to their kernel.",
@@ -95,25 +95,25 @@
      "id": "H45.1",
      "verdict": "HELD",
      "measured": "cost-4 0.72, symmetric 0.90, DNF 0.67 held; noisy 0.58 neither",
-     "bar": "held if \u2265 0.65 in \u2265 3 of 4 classes; broken if \u2264 0.50 in \u2265 2"
+     "bar": "held if ≥ 0.65 in ≥ 3 of 4 classes; broken if ≤ 0.50 in ≥ 2"
     },
     {
      "id": "H45.2",
      "verdict": "BROKEN",
      "measured": "Breast Cancer 0.29, Diabetes 0.45 broken; Digits 0.56 neither; Wine 0.74 held",
-     "bar": "held if \u2265 0.60 in \u2265 3 of 4 datasets; broken if \u2264 0.50 in \u2265 2"
+     "bar": "held if ≥ 0.60 in ≥ 3 of 4 datasets; broken if ≤ 0.50 in ≥ 2"
     },
     {
      "id": "H45.3",
      "verdict": "BROKEN",
-     "measured": "Occam minus kernel agreement \u2264 0 in 4 of 8 cells (DNF, Breast Cancer, Digits, Diabetes)",
-     "bar": "held if \u2265 +0.02 in \u2265 6 of 8; broken if \u2264 0 in \u2265 4"
+     "measured": "Occam minus kernel agreement ≤ 0 in 4 of 8 cells (DNF, Breast Cancer, Digits, Diabetes)",
+     "bar": "held if ≥ +0.02 in ≥ 6 of 8; broken if ≤ 0 in ≥ 4"
     },
     {
      "id": "H45.4",
      "verdict": "BROKEN",
-     "measured": "net minus kernel accuracy: Breast Cancer +0.07, Wine \u22120.07, Digits \u22120.03, Diabetes \u22120.04",
-     "bar": "held if \u2265 +0.01 in \u2265 3 of 4; broken if \u2264 0 in \u2265 3"
+     "measured": "net minus kernel accuracy: Breast Cancer +0.07, Wine −0.07, Digits −0.03, Diabetes −0.04",
+     "bar": "held if ≥ +0.01 in ≥ 3 of 4; broken if ≤ 0 in ≥ 3"
     }
    ],
    "learned": "The theory holds for clean, structured targets, including classes it was not built on, and fails on real data. Label noise is the likely boundary: the noisy synthetic class is the weakest, real cell labels are noisy, and the exact-fit minimum circuit generalizes worst on all four real datasets. On real tasks the kernel also beats the trained net on 3 of 4.",
@@ -147,41 +147,41 @@
    "spike": "46",
    "date": "2026-11-14",
    "commit": "e670ebe",
-   "question": "Under label noise, do nets follow a simpler circuit plus memorized exceptions? (C20\u2032, exact cost\u2013error frontier)",
+   "question": "Under label noise, do nets follow a simpler circuit plus memorized exceptions? (C20′, exact cost–error frontier)",
    "overall": "NEITHER",
    "verdicts": [
     {
      "id": "H46.1",
      "verdict": "HELD",
      "measured": "pull 0.83 (no flips), 0.66 (2), 0.57 (5), 0.57 (8); drop 0.27",
-     "bar": "held if drop from 0 to 8 flips \u2265 0.10; broken if \u2264 0.02"
+     "bar": "held if drop from 0 to 8 flips ≥ 0.10; broken if ≤ 0.02"
     },
     {
      "id": "H46.2",
      "verdict": "NEITHER",
-     "measured": "agree(simpler) \u2212 agree(exact): \u22120.004 at 0 flips, +0.006 at 8",
-     "bar": "held if \u2264 \u22120.02 at 0 and \u2265 +0.02 at 8; broken if \u2264 0 at 8"
+     "measured": "agree(simpler) − agree(exact): −0.004 at 0 flips, +0.006 at 8",
+     "bar": "held if ≤ −0.02 at 0 and ≥ +0.02 at 8; broken if ≤ 0 at 8"
     },
     {
      "id": "H46.3",
      "verdict": "NEITHER",
-     "measured": "simpler minus kernel agreement: Wine +0.05, Digits \u22120.02, Diabetes \u22120.01; Breast Cancer no verdict",
-     "bar": "held if > 0 in \u2265 3 of 4; broken if \u2264 0 in \u2265 3"
+     "measured": "simpler minus kernel agreement: Wine +0.05, Digits −0.02, Diabetes −0.01; Breast Cancer no verdict",
+     "bar": "held if > 0 in ≥ 3 of 4; broken if ≤ 0 in ≥ 3"
     },
     {
      "id": "H46.4",
      "verdict": "NEITHER",
      "measured": "accuracy of simpler minus exact: +0.042 at 5 flips, +0.014 at 8",
-     "bar": "held if \u2265 +0.02 at both; broken if \u2264 0 at both"
+     "bar": "held if ≥ +0.02 at both; broken if ≤ 0 at both"
     }
    ],
-   "learned": "Label noise removes the pull toward the minimum circuit quickly: two flipped labels in 48 take it from 0.83 to 0.66. Noise does not move the net to a simpler circuit; it makes the net less like any circuit (best agreement 0.89 \u2192 0.75). Exploratory: a two-part-code circuit from the compiler generalizes better than the trained net under noise.",
+   "learned": "Label noise removes the pull toward the minimum circuit quickly: two flipped labels in 48 take it from 0.83 to 0.66. Noise does not move the net to a simpler circuit; it makes the net less like any circuit (best agreement 0.89 → 0.75). Exploratory: a two-part-code circuit from the compiler generalizes better than the trained net under noise.",
    "gaps_moved": [
     {
      "gap": "A8",
      "from": "OPEN",
      "to": "PARTIAL",
-     "why": "Dose\u2013response established; the proposed predictor is not supported"
+     "why": "Dose–response established; the proposed predictor is not supported"
     },
     {
      "gap": "A2",
@@ -206,20 +206,20 @@
     {
      "id": "H47.1",
      "verdict": "BROKEN",
-     "measured": "0.08% of nets have CR_min \u2265 0.90 (median 0.56)",
-     "bar": "held if \u2265 70% of nets; broken if < 40%"
+     "measured": "0.08% of nets have CR_min ≥ 0.90 (median 0.56)",
+     "bar": "held if ≥ 70% of nets; broken if < 40%"
     },
     {
      "id": "H47.2",
      "verdict": "BROKEN",
      "measured": "top partition is a minimum circuit in 5.9% of nets (chance 0.009%)",
-     "bar": "held if \u2265 60%; broken if < 30%"
+     "bar": "held if ≥ 60%; broken if < 30%"
     },
     {
      "id": "H47.3",
      "verdict": "NEITHER",
      "measured": "median CR_min rises +0.035 from step 100 to 3,000",
-     "bar": "held if \u2265 +0.10; broken if \u2264 +0.02"
+     "bar": "held if ≥ +0.10; broken if ≤ +0.02"
     }
    ],
    "learned": "A width-8 hidden layer does not reduce to a minimum circuit: the best one explains 56% of the representation, and even the best two-hyperplane partition of any kind explains 73%. Minimum circuits are strongly over-represented but sit inside a richer representation. The function-level pull toward the minimum circuit does not come from the representation becoming that circuit.",
@@ -252,19 +252,19 @@
      "id": "H48.1",
      "verdict": "NEITHER",
      "measured": "pull 0.716 at n = 8, 0.649 at n = 10",
-     "bar": "held if \u2265 0.65 in both; broken if \u2264 0.50 in either"
+     "bar": "held if ≥ 0.65 in both; broken if ≤ 0.50 in either"
     },
     {
      "id": "H48.2",
      "verdict": "NEITHER",
      "measured": "Occam minus kernel agreement: +0.039 at n = 8, +0.010 at n = 10",
-     "bar": "held if \u2265 +0.02 in both; broken if \u2264 0 in either"
+     "bar": "held if ≥ +0.02 in both; broken if ≤ 0 in either"
     },
     {
      "id": "H48.3",
      "verdict": "HELD",
      "measured": "net minus kernel accuracy: +0.060 at n = 8, +0.037 at n = 10",
-     "bar": "held if \u2265 +0.02 in both; broken if \u2264 0 in either"
+     "bar": "held if ≥ +0.02 in both; broken if ≤ 0 in either"
     }
    ],
    "learned": "The effect is not an artifact of small inputs, and it is not constant: at a fixed number of labels per dimension it shrinks from 0.80 (6 inputs) to 0.72 (8) to 0.65 (10). With three quarters of the inputs seen at 8 inputs it is 0.94. The pull appears to track how well the seen data pin down the minimum circuit.",
@@ -290,35 +290,35 @@
     {
      "id": "H49.1",
      "verdict": "HELD",
-     "measured": "adherence 0.979\u20130.991 in the four cells",
-     "bar": "held if \u2265 0.95 in every cell; broken if < 0.90 in any"
+     "measured": "adherence 0.979–0.991 in the four cells",
+     "bar": "held if ≥ 0.95 in every cell; broken if < 0.90 in any"
     },
     {
      "id": "H49.2",
      "verdict": "HELD",
      "measured": "spread across cells 0.011",
-     "bar": "held if \u2264 0.04; broken if > 0.08"
+     "bar": "held if ≤ 0.04; broken if > 0.08"
     },
     {
      "id": "H49.3",
      "verdict": "HELD",
-     "measured": "on forced inputs where the net leaves the kernel: 0.816\u20130.947",
-     "bar": "held if \u2265 0.80 in every cell; broken if < 0.65 in any"
+     "measured": "on forced inputs where the net leaves the kernel: 0.816–0.947",
+     "bar": "held if ≥ 0.80 in every cell; broken if < 0.65 in any"
     },
     {
      "id": "H49.4",
      "verdict": "NEITHER",
      "measured": "net minus kernel adherence: +0.029, +0.059, +0.119, +0.020",
-     "bar": "held if \u2265 +0.05 in every cell; broken if \u2264 0 in any"
+     "bar": "held if ≥ +0.05 in every cell; broken if ≤ 0 in any"
     }
    ],
-   "learned": "Nets contradict the consensus of minimum circuits about 2% of the time, the same at 8 and 10 inputs and from 48 to 144 seen inputs. The shrinking pull of Spike 48 is a shrinking share of forced inputs (17% to 81%), not weaker adherence. Caveat: forced inputs are mostly the easy ones, where the kernel is also right 87\u201397% of the time.",
+   "learned": "Nets contradict the consensus of minimum circuits about 2% of the time, the same at 8 and 10 inputs and from 48 to 144 seen inputs. The shrinking pull of Spike 48 is a shrinking share of forced inputs (17% to 81%), not weaker adherence. Caveat: forced inputs are mostly the easy ones, where the kernel is also right 87–97% of the time.",
    "gaps_moved": [
     {
      "gap": "A4",
      "from": "OPEN",
      "to": "PARTIAL",
-     "why": "A predictor that reaches 0.98\u20130.99 on the forced share of inputs"
+     "why": "A predictor that reaches 0.98–0.99 on the forced share of inputs"
     },
     {
      "gap": "A6",
@@ -342,28 +342,28 @@
      "id": "H50.1",
      "verdict": "NEITHER",
      "measured": "agreement with a single net 0.908, 0.933, 0.908",
-     "bar": "held if \u2265 0.93 in every cell; broken if < 0.88 in any"
+     "bar": "held if ≥ 0.93 in every cell; broken if < 0.88 in any"
     },
     {
      "id": "H50.2",
      "verdict": "NEITHER",
      "measured": "minus kernel: +0.051, +0.084, +0.028",
-     "bar": "held if \u2265 +0.03 in every cell; broken if \u2264 0 in any"
+     "bar": "held if ≥ +0.03 in every cell; broken if ≤ 0 in any"
     },
     {
      "id": "H50.3",
      "verdict": "HELD",
      "measured": "Spearman 0.770, 0.762, 0.794",
-     "bar": "held if \u2265 0.40 in every cell; broken if \u2264 0.10 in any"
+     "bar": "held if ≥ 0.40 in every cell; broken if ≤ 0.10 in any"
     },
     {
      "id": "H50.4",
      "verdict": "HELD",
-     "measured": "seed split 0.15\u20130.18 where circuits split evenly vs 0.014\u20130.019 where they agree",
-     "bar": "held if difference \u2265 0.10 in every cell; broken if \u2264 0 in any"
+     "measured": "seed split 0.15–0.18 where circuits split evenly vs 0.014–0.019 where they agree",
+     "bar": "held if difference ≥ 0.10 in every cell; broken if ≤ 0 in any"
     }
    ],
-   "learned": "Where minimum circuits disagree is where independently trained nets disagree: training noise resolves the ambiguity the minimum circuits leave. The majority of minimum circuits predicts a single net at 0.91\u20130.93 and generalizes better than any one net.",
+   "learned": "Where minimum circuits disagree is where independently trained nets disagree: training noise resolves the ambiguity the minimum circuits leave. The majority of minimum circuits predicts a single net at 0.91–0.93 and generalizes better than any one net.",
    "gaps_moved": [
     {
      "gap": "A4",
@@ -387,25 +387,25 @@
      "id": "H51.1",
      "verdict": "HELD",
      "measured": "Cautious Monotony violated in 4.3% (93 of 2,159)",
-     "bar": "held if \u2264 0.05; broken if > 0.15"
+     "bar": "held if ≤ 0.05; broken if > 0.15"
     },
     {
      "id": "H51.2",
      "verdict": "NEITHER",
      "measured": "Cut violated in 5.9% (130 of 2,196)",
-     "bar": "held if \u2264 0.05; broken if > 0.15"
+     "bar": "held if ≤ 0.05; broken if > 0.15"
     },
     {
      "id": "H51.3",
      "verdict": "NEITHER",
      "measured": "Rational Monotony violated in 15.0% (124 of 824)",
-     "bar": "held if \u2264 0.10; broken if > 0.25"
+     "bar": "held if ≤ 0.10; broken if > 0.25"
     },
     {
      "id": "H51.4",
      "verdict": "NEITHER",
      "measured": "retraction 35%; recall of the logic's retractions 48%, precision 96%",
-     "bar": "held if retraction \u2265 0.10 and recall \u2265 0.50; broken if retraction < 0.03"
+     "bar": "held if retraction ≥ 0.10 and recall ≥ 0.50; broken if retraction < 0.03"
     }
    ],
    "learned": "Nets are approximately cumulative but not rational, and stubborn: under counter-evidence they retract in the logic's direction but only about half as much. The kernel reasons as lawfully, so rationality is not what separates nets from kernels; which conclusions they draw is.",
@@ -515,7 +515,7 @@
      "gap": "A11",
      "from": "new",
      "to": "OPEN",
-     "why": "Spike 53 opens the concept-geometry front: cyclic and taxonomic rows supported, tensor row refuted, shared brain\u2013model grain finer than the taxonomy"
+     "why": "Spike 53 opens the concept-geometry front: cyclic and taxonomic rows supported, tensor row refuted, shared brain–model grain finer than the taxonomy"
     }
    ],
    "claims": [
@@ -651,7 +651,7 @@
    "spike": "57",
    "date": "2026-11-16",
    "commit": "48984fb",
-   "question": "Do trained networks build the minimal automaton, in the geometry of its Krohn\u2013Rhodes parts? (C31 economy, C32 closure)",
+   "question": "Do trained networks build the minimal automaton, in the geometry of its Krohn–Rhodes parts? (C31 economy, C32 closure)",
    "overall": "MIXED",
    "verdicts": [
     {
@@ -685,7 +685,7 @@
      "bar": "PROD <= 0.30 and CASC >= 0.60 in >= 80%; broken if CASC median <= PROD median"
     }
    ],
-   "learned": "Recurrent nets build each Krohn\u2013Rhodes part in a recognisable geometry (simplex for a reset, a 2-D representation for S3, ordered circles for cyclic groups) and keep a product as a sum. Every cascade carries more interaction than its product, but far less than a linear fibred representation needs. The minimal automaton is present exactly, as a linearly readable, deterministic coarse-graining of a richer microstate, not as clusters: Plato's form as Aristotle's macrostate.",
+   "learned": "Recurrent nets build each Krohn–Rhodes part in a recognisable geometry (simplex for a reset, a 2-D representation for S3, ordered circles for cyclic groups) and keep a product as a sum. Every cascade carries more interaction than its product, but far less than a linear fibred representation needs. The minimal automaton is present exactly, as a linearly readable, deterministic coarse-graining of a richer microstate, not as clusters: Plato's form as Aristotle's macrostate.",
    "gaps_moved": [
     {
      "gap": "A12",
@@ -5019,6 +5019,124 @@
    ],
    "claims": [
     "P306"
+   ]
+  },
+  {
+   "spike": "177",
+   "date": "2026-12-06",
+   "commit": "(this commit)",
+   "question": "Does the flow law predict the Occam-sides fraction in never-trained cells, and do two phases replicate?",
+   "overall": "MIXED",
+   "verdicts": [
+    {
+     "id": "H177.1",
+     "verdict": "NEITHER",
+     "measured": "|err| 0.002, 0.055, 0.044, 0.043",
+     "bar": "<= 0.03 in >= 3/4 cells"
+    },
+    {
+     "id": "H177.2",
+     "verdict": "HELD",
+     "measured": "r = 0.925 over 144 tasks",
+     "bar": ">= 0.6"
+    },
+    {
+     "id": "H177.3",
+     "verdict": "BROKEN",
+     "measured": "two-phase in 0/4 (S(1) 0.48-0.50)",
+     "bar": ">= 3/4"
+    }
+   ],
+   "learned": "The flow predicts which tasks pull toward Occam (r 0.93) but over-predicts the level by about 0.045 at width 16; the kernel-first phase does not replicate.",
+   "gaps_moved": [
+    {
+     "gap": "A3",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Prospective prediction nearly met; systematic bias (P310)"
+    },
+    {
+     "gap": "A5",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Two phases not replicated at width 16 (P309)"
+    }
+   ],
+   "claims": [
+    "P309",
+    "P310"
+   ]
+  },
+  {
+   "spike": "180",
+   "date": "2026-12-06",
+   "commit": "(this commit)",
+   "question": "Can the automaton a GRU computes be extracted by Nerode refinement, where geometric clustering fails?",
+   "overall": "SUPPORTED",
+   "verdicts": [
+    {
+     "id": "H180.1",
+     "verdict": "HELD",
+     "measured": "27/32 exact",
+     "bar": ">= 26"
+    },
+    {
+     "id": "H180.2",
+     "verdict": "NEITHER",
+     "measured": "B exact 9 (<= 27-8) but under-counts in 6",
+     "bar": "B <= R-8 and under-count >= 16"
+    },
+    {
+     "id": "H180.3",
+     "verdict": "HELD",
+     "measured": "AUC 0.779 over 564 pairs, 33 merged",
+     "bar": ">= 0.70"
+    }
+   ],
+   "learned": "A theorem about representation geometry gives an extraction rule that beats the standard one 27 to 9; even oracle-k clustering gets 0, because hidden-state clusters are not meanings.",
+   "gaps_moved": [
+    {
+     "gap": "F1",
+     "from": "OPEN",
+     "to": "PARTIAL",
+     "why": "Certified-quality extraction on GRUs (P307)"
+    }
+   ],
+   "claims": [
+    "P307"
+   ]
+  },
+  {
+   "spike": "181",
+   "date": "2026-12-06",
+   "commit": "(this commit)",
+   "question": "Does extraction repair length generalisation, and is K-stability a label-free certificate?",
+   "overall": "SUPPORTED",
+   "verdicts": [
+    {
+     "id": "H181.1",
+     "verdict": "NO VERDICT",
+     "measured": "networks robust at T=480 in 32/32",
+     "bar": "guard: < 28 robust"
+    },
+    {
+     "id": "H181.2",
+     "verdict": "HELD",
+     "measured": "agreement 29/32; 24/24 stable exact",
+     "bar": ">= 28 and precision >= 0.95"
+    }
+   ],
+   "learned": "Stability across quantisation resolution certifies extraction without labels; fully trained GRUs need no length repair.",
+   "gaps_moved": [
+    {
+     "gap": "F1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Label-free certificate (P308)"
+    }
+   ],
+   "claims": [
+    "P308"
    ]
   }
  ]

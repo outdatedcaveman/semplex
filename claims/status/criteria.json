@@ -38,5 +38,15 @@
   "PARTIAL": 1,
   "CLOSED": 6,
   "progress_pct": 72
+ },
+ {
+  "id": "E5",
+  "name": "Applies",
+  "test": "A result of the theory does something useful outside the theory: it extracts or certifies what a trained model computes (interpretability), improves training or model selection, or settles a question in semantics, cognitive science or computer science, in a pre-registered test against the standard alternative.",
+  "gaps": 3,
+  "OPEN": 1,
+  "PARTIAL": 2,
+  "CLOSED": 0,
+  "progress_pct": 33
  }
 ]

@@ -3150,5 +3150,69 @@
   "verdict": "NEITHER",
   "measured": "0.50 on 10 discriminating case-seeds",
   "bar": ">= 0.65"
+ },
+ {
+  "key": "177:H177.1",
+  "spike": "177",
+  "id": "H177.1",
+  "verdict": "NEITHER",
+  "measured": "|err| 0.002, 0.055, 0.044, 0.043",
+  "bar": "<= 0.03 in >= 3/4 cells"
+ },
+ {
+  "key": "177:H177.2",
+  "spike": "177",
+  "id": "H177.2",
+  "verdict": "HELD",
+  "measured": "r = 0.925 over 144 tasks",
+  "bar": ">= 0.6"
+ },
+ {
+  "key": "177:H177.3",
+  "spike": "177",
+  "id": "H177.3",
+  "verdict": "BROKEN",
+  "measured": "two-phase in 0/4 (S(1) 0.48-0.50)",
+  "bar": ">= 3/4"
+ },
+ {
+  "key": "180:H180.1",
+  "spike": "180",
+  "id": "H180.1",
+  "verdict": "HELD",
+  "measured": "27/32 exact",
+  "bar": ">= 26"
+ },
+ {
+  "key": "180:H180.2",
+  "spike": "180",
+  "id": "H180.2",
+  "verdict": "NEITHER",
+  "measured": "B exact 9 (<= 27-8) but under-counts in 6",
+  "bar": "B <= R-8 and under-count >= 16"
+ },
+ {
+  "key": "180:H180.3",
+  "spike": "180",
+  "id": "H180.3",
+  "verdict": "HELD",
+  "measured": "AUC 0.779 over 564 pairs, 33 merged",
+  "bar": ">= 0.70"
+ },
+ {
+  "key": "181:H181.1",
+  "spike": "181",
+  "id": "H181.1",
+  "verdict": "NO VERDICT",
+  "measured": "networks robust at T=480 in 32/32",
+  "bar": "guard: < 28 robust"
+ },
+ {
+  "key": "181:H181.2",
+  "spike": "181",
+  "id": "H181.2",
+  "verdict": "HELD",
+  "measured": "agreement 29/32; 24/24 stable exact",
+  "bar": ">= 28 and precision >= 0.95"
  }
 ]

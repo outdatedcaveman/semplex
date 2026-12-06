@@ -1208,5 +1208,35 @@
   "learned": "Learners complete toward fewer meanings in aggregate (76%), but this is not yet separated from a stationary-majority default.",
   "moved": "A12: PARTIAL → PARTIAL (Selection in automata completion: Occam in aggregate, confounded with majority (P306).)",
   "claims": "P306"
+ },
+ {
+  "spike": "177",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Does the flow law predict the Occam-sides fraction in never-trained cells, and do two phases replicate?",
+  "overall": "MIXED",
+  "learned": "The flow predicts which tasks pull toward Occam (r 0.93) but over-predicts the level by about 0.045 at width 16; the kernel-first phase does not replicate.",
+  "moved": "A3: PARTIAL → PARTIAL (Prospective prediction nearly met; systematic bias (P310)); A5: PARTIAL → PARTIAL (Two phases not replicated at width 16 (P309))",
+  "claims": "P309 P310"
+ },
+ {
+  "spike": "180",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Can the automaton a GRU computes be extracted by Nerode refinement, where geometric clustering fails?",
+  "overall": "SUPPORTED",
+  "learned": "A theorem about representation geometry gives an extraction rule that beats the standard one 27 to 9; even oracle-k clustering gets 0, because hidden-state clusters are not meanings.",
+  "moved": "F1: OPEN → PARTIAL (Certified-quality extraction on GRUs (P307))",
+  "claims": "P307"
+ },
+ {
+  "spike": "181",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Does extraction repair length generalisation, and is K-stability a label-free certificate?",
+  "overall": "SUPPORTED",
+  "learned": "Stability across quantisation resolution certifies extraction without labels; fully trained GRUs need no length repair.",
+  "moved": "F1: PARTIAL → PARTIAL (Label-free certificate (P308))",
+  "claims": "P308"
  }
 ]
