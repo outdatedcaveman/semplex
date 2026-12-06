@@ -638,3 +638,21 @@ Read levels: FULL, PARTIAL (sections named), ABSTRACT, NOT RETRIEVED.
 - **Myhill–Nerode theorem** (classical; Nerode 1958). The states of the minimal automaton of a language are exactly the classes of prefixes indistinguishable by any continuation. This is a theorem in which a *syntactic* object (the state set of the smallest machine) is *defined by* a *semantic* equivalence (sameness of all continuations).
   - The Boolean analogue: the size of a minimal ordered binary decision diagram equals the number of distinct residual subfunctions.
   - These are the programme's first handles on its founding position, against Chomskyan independence, that syntax and semantics are logically connected. Spikes 166 and 167 test them.
+
+### Sources read on 2026-12-06, second batch (user-supplied)
+
+- **Beretta & De Domenico, "Information-thermodynamic principles unveil the response of complex networks to perturbations", Phys. Rev. Research 8, 043171 (2026)** (ABSTRACT).
+  - A density-matrix information thermodynamics of perturbation responses along arbitrary trajectories, built on a least-dissipation principle.
+  - Standard diffusion cannot increase response entropy under a maximum-entropy perturbation prior.
+  - It defines a generalised free energy against an instantaneous diffusive reference.
+- **Ghavasieh, Sikdar, De Domenico & Fortunato, "Thermodynamic characterization of mesoscale organization via network density matrices", Phys. Rev. E 114, 054313 (2026)** (ABSTRACT).
+  - A multiscale internal energy E_τ measures how much dynamical correlation *leaks* out of a partition. Minimising it finds communities, and at τ = 0 it reduces to modularity.
+  - **What it changes here:** for the unification line, a partition of an automaton's state graph through which no dynamics leaks with respect to outputs is a *lumpable* partition. The coarsest output-respecting one is the Myhill–Nerode quotient.
+  - E_τ's multiscale leakage is therefore a candidate *graded* version of Nerode equivalence over time scales τ, close to the probabilistic Nerode distance D_H of Spike 168.
+  - A follow-up could ask whether learned state geometry matches low-E_τ partitions of the transition graph at the training horizon.
+- **Zhu & Heydari, "Cognitive grounding improves LLM simulation of collective human behavior", Nature Computational Science (2026)** (TITLE ONLY: paywalled; Crossref metadata has no abstract). Not evaluated.
+- **Liu, Sun, …, Balestriero & Sous, arXiv 2612.06223, "Scaling Laws for End-to-End LeVJEPA Pretraining"** (PARTIAL: abstract, introduction, conclusion and limitations).
+  - Video JEPA encoders from 5.5M to 1.01B parameters; scaling laws for training to convergence and over one nominal pass.
+  - Reducible loss ∝ C^−0.176 on fresh data (Chinchilla: C^−0.154). The compute-optimal data size grows as about N^0.49, so the method is data-efficient.
+  - Test loss correlates with downstream image, video and robotics tasks.
+  - **What it changes here:** JEPA predicts *representations* of the future rather than surface tokens, i.e. a latent-semantic rather than a syntactic target. Spike 169 tests the unification-motivated prediction that latent-prediction learners (NextLat GRUs) carry a smaller syntactic residue within each meaning.
