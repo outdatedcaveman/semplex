@@ -1158,5 +1158,15 @@
   "learned": "Unpaired alignment by semantic geometry is perfect (16/16); semantic minimality guarantees the symmetry-breaking identifiability needs (Nerode rigidity, proved).",
   "moved": "A12: PARTIAL → PARTIAL (Unpaired alignment perfect (P299); Nerode rigidity proved (P300).)",
   "claims": "P299 P300"
+ },
+ {
+  "spike": "172",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Does the semantic metric form before the syntactic residue during training?",
+  "overall": "MIXED",
+  "learned": "The semantic frame forms in the first few hundred steps and is shared across learners from step 100; the syntactic residue is present from the start, not a later refinement.",
+  "moved": "A12: PARTIAL → PARTIAL (Developmental order: meaning first (P301).)",
+  "claims": "P301"
  }
 ]

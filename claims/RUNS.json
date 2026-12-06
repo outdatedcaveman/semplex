@@ -4830,6 +4830,45 @@
     "P299",
     "P300"
    ]
+  },
+  {
+   "spike": "172",
+   "date": "2026-12-06",
+   "commit": "(this commit)",
+   "question": "Does the semantic metric form before the syntactic residue during training?",
+   "overall": "MIXED",
+   "verdicts": [
+    {
+     "id": "H172.1",
+     "verdict": "HELD",
+     "measured": "16/16 early (median 0.80 by step 300)",
+     "bar": ">= 12/16"
+    },
+    {
+     "id": "H172.2",
+     "verdict": "NEITHER",
+     "measured": "within gain +0.003",
+     "bar": ">= +0.10"
+    },
+    {
+     "id": "H172.3",
+     "verdict": "HELD",
+     "measured": "alignment 1.00 at step 100 and 1000",
+     "bar": ">= 0.8x final"
+    }
+   ],
+   "learned": "The semantic frame forms in the first few hundred steps and is shared across learners from step 100; the syntactic residue is present from the start, not a later refinement.",
+   "gaps_moved": [
+    {
+     "gap": "A12",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Developmental order: meaning first (P301)."
+    }
+   ],
+   "claims": [
+    "P301"
+   ]
   }
  ]
 }

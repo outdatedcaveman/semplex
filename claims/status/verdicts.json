@@ -3038,5 +3038,29 @@
   "verdict": "NO VERDICT",
   "measured": "0 symmetric automata (P300: impossible for minimal automata)",
   "bar": "guard"
+ },
+ {
+  "key": "172:H172.1",
+  "spike": "172",
+  "id": "H172.1",
+  "verdict": "HELD",
+  "measured": "16/16 early (median 0.80 by step 300)",
+  "bar": ">= 12/16"
+ },
+ {
+  "key": "172:H172.2",
+  "spike": "172",
+  "id": "H172.2",
+  "verdict": "NEITHER",
+  "measured": "within gain +0.003",
+  "bar": ">= +0.10"
+ },
+ {
+  "key": "172:H172.3",
+  "spike": "172",
+  "id": "H172.3",
+  "verdict": "HELD",
+  "measured": "alignment 1.00 at step 100 and 1000",
+  "bar": ">= 0.8x final"
  }
 ]
