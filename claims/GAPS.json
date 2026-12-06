@@ -522,14 +522,15 @@
    "title": "Interpretability: extract and certify what a trained sequence model computes",
    "status": "PARTIAL",
    "leverage": "HIGH",
-   "have": "Spike 180 (P307): Nerode refinement of GRU hidden states recovers the exact automaton in 27/32 models from network behaviour alone; standard geometric clustering recovers 9/32 (0/32 with the oracle state count), and fails on the deep-Nerode pairs P303 predicts. Spike 181 (P308): stability across quantisation resolutions is a label-free certificate (24/24 stable extractions exact).",
+   "have": "Spike 180 (P307): Nerode refinement of GRU hidden states recovers the exact automaton in 27/32 models from network behaviour alone; standard geometric clustering recovers 9/32 (0/32 with the oracle state count), and fails on the deep-Nerode pairs P303 predicts. Spike 181 (P308): stability across quantisation resolutions is a label-free certificate (24/24 stable extractions exact). Spike 184 (P315): small transformers underfit (5/16 pass the guard); on those 5 extraction is never exact and the certificate never fires, so it abstains correctly.",
    "claims": [
     "P307",
-    "P308"
+    "P308",
+    "P315"
    ],
    "missing": "Transformers and pretrained LMs; automata beyond 8 states; a comparison with L*-style extraction (Weiss et al. 2018).",
    "closes_when": "Certified extraction succeeds on a transformer and on one pretrained LM's in-context automaton, against a published extraction baseline.",
-   "next": "Extraction from the Spike 60 transformers; then Olmicro in context."
+   "next": "Transformers trained to fit (longer, curriculum), then Olmicro in context."
   },
   {
    "id": "F2",

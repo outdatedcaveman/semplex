@@ -3286,5 +3286,29 @@
   "verdict": "HELD",
   "measured": "0.70 of 60 case-seeds",
   "bar": ">= 0.65"
+ },
+ {
+  "key": "184:H184.1",
+  "spike": "184",
+  "id": "H184.1",
+  "verdict": "NO VERDICT",
+  "measured": "5/16 pass fit guard (0/5 exact)",
+  "bar": "guard >= 8 models"
+ },
+ {
+  "key": "184:H184.2",
+  "spike": "184",
+  "id": "H184.2",
+  "verdict": "NO VERDICT",
+  "measured": "R 0, B 0",
+  "bar": "guard"
+ },
+ {
+  "key": "184:H184.3",
+  "spike": "184",
+  "id": "H184.3",
+  "verdict": "NO VERDICT",
+  "measured": "0 stable",
+  "bar": "guard"
  }
 ]

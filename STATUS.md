@@ -26,7 +26,7 @@ Progress counts a closed gap as 1 and a partial one as ½. It measures the gap l
 | **A8** Label noise: where the Occam pull breaks | HIGH | PARTIAL | An account of what noisy-label nets do on held-out inputs: they agree with their best circuit only 0.75 of the time, about as much as with the kernel. Untested: nets that are not forced to fit every label. | Pre-registered: with early stopping or stronger weight decay chosen without the test labels, the pull toward the clean rule's circuit returns to ≥ 0.65 at 5 and 8 flips; or a predictor agrees with noisy-label nets ≥ 0.85. | Unscheduled; lower priority than A9 |
 | **A9** What the hidden layer represents | HIGH | PARTIAL | A positive account: how many hyperplanes the layer effectively uses and whether that number falls toward the minimum with weight decay, training time or width. | Pre-registered dose–response: the effective number of hyperplanes is predicted within ±1 from weight decay and width on fresh targets, or shown not to depend on them. | Measure effective directions (rank) rather than sign patterns. |
 | **B2** Care-set compilation at scale | HIGH | PARTIAL | A stated convention for the weight bound in future spikes (use 16 or a certificate). Certified minimality at cost ≥ 5. | Every reported minimum cost carries a weight-independent certificate or its weight bound; cost-5 certificates at n = 8. | Convention adopted from Spike 48 on; cost 5 unscheduled |
-| **F1** Interpretability: extract and certify what a trained sequence model computes | HIGH | PARTIAL | Transformers and pretrained LMs; automata beyond 8 states; a comparison with L*-style extraction (Weiss et al. 2018). | Certified extraction succeeds on a transformer and on one pretrained LM's in-context automaton, against a published extraction baseline. | Extraction from the Spike 60 transformers; then Olmicro in context. |
+| **F1** Interpretability: extract and certify what a trained sequence model computes | HIGH | PARTIAL | Transformers and pretrained LMs; automata beyond 8 states; a comparison with L*-style extraction (Weiss et al. 2018). | Certified extraction succeeds on a transformer and on one pretrained LM's in-context automaton, against a published extraction baseline. | Transformers trained to fit (longer, curriculum), then Olmicro in context. |
 | **F2** Training: use the theory to make models generalise better or to select them without labels | HIGH | OPEN | Any pre-registered gain over standard training or model selection. | A theory-derived step (distillation, regulariser or label-free selector) beats the standard alternative on held-out accuracy in a pre-registered test, including one real-data task. | Tolerance-based minimisation; or a semantic-margin checkpoint selector on Olmicro. |
 | **A10** Identifiability of mechanisms | MEDIUM | PARTIAL | Whether training's choice among orbits follows the Curie law on the full census, and uniqueness up to symmetry proved in Lean for cost-1 functions. | Pre-registered: orbit chosen by training predicted from orbit size on the census; Lean uniqueness for cost 1. | Spike 47 found less collapse for one-orbit targets (exploratory; confounded by the number of candidate circuits) |
 | **A4** One predictor for the net's held-out outputs | MEDIUM | PARTIAL | The 0.93 bar is met in one of three cells. Because seeds disagree on split inputs, the right target is the seed distribution q(x), not one net. | Pre-registered: p̂ predicts q(x) with mean absolute error ≤ 0.10 over held-out inputs at n = 8 and 10, beating every kernel-based predictor of q. | Report C23's circuit share p(x) under three counting rules (weight vectors, circuits up to symmetry, distinct completions); the census in arXiv:2611.17583 shows outcome shares can change with the counting rule |
@@ -85,11 +85,25 @@ Progress counts a closed gap as 1 and a partial one as ½. It measures the gap l
 
 | Gap | Serves | State | What we have | Claims |
 |---|---|---|---|---|
-| **F1** Interpretability: extract and certify what a trained sequence model computes | E5 | PARTIAL | Spike 180 (P307): Nerode refinement of GRU hidden states recovers the exact automaton in 27/32 models from network behaviour alone; standard geometric clustering recovers 9/32 (0/32 with the oracle state count), and fails on the deep-Nerode pairs P303 predicts. Spike 181 (P308): stability across quantisation resolutions is a label-free certificate (24/24 stable extractions exact). | P307, P308 |
+| **F1** Interpretability: extract and certify what a trained sequence model computes | E5 | PARTIAL | Spike 180 (P307): Nerode refinement of GRU hidden states recovers the exact automaton in 27/32 models from network behaviour alone; standard geometric clustering recovers 9/32 (0/32 with the oracle state count), and fails on the deep-Nerode pairs P303 predicts. Spike 181 (P308): stability across quantisation resolutions is a label-free certificate (24/24 stable extractions exact). Spike 184 (P315): small transformers underfit (5/16 pass the guard); on those 5 extraction is never exact and the certificate never fires, so it abstains correctly. | P307, P308, P315 |
 | **F2** Training: use the theory to make models generalise better or to select them without labels | E5 | OPEN | Spike 182 (P312, refuted): exact Nerode distillation of low-data GRUs lowers held-out accuracy slightly (-0.018); low-data extractions are large (26-41 states). The flow predicts what training will choose (P292, P310) but no theory-derived step has yet improved training. | P312 |
 | **F3** Settle a question outside ML: syntax–semantics autonomy, meaning from form, Occam in cognition | E5 | PARTIAL | Learners' representations are semantic (Nerode-organised, P294, P297, P298) and their competence tracks semantic geometry (P302, P305); syntax fills in only inside a meaning. Against strong autonomy of syntax, in these learners structure and meaning are measured to be one geometry. Completion follows fewer meanings in aggregate (P306), confounded with majority. Spike 183 (P313): on automata built so that fewer meanings goes against a 60-85% majority and against the truth, GRUs still complete toward fewer meanings 70% of the time. | P294, P297, P302, P305, P306, P313 |
 
 ## 4. Run reports, newest first
+
+### Spike 184: Does certified Nerode extraction work on transformers?
+
+2026-12-06 · commit `(this commit)` · overall **NO VERDICT** · report `experiments/SPIKE_184_REPORT.md` · claims P315
+
+| Hypothesis | Verdict | Measured | Criterion |
+|---|---|---|---|
+| H184.1 | **NO VERDICT** | 5/16 pass fit guard (0/5 exact) | guard >= 8 models |
+| H184.2 | **NO VERDICT** | R 0, B 0 | guard |
+| H184.3 | **NO VERDICT** | 0 stable | guard |
+
+**Learned.** The GRU recipe underfits small transformers; where they fit, their behaviour is not a small machine, and the certificate correctly abstains.
+
+- Gap F1: PARTIAL → PARTIAL. Transformer test inconclusive (P315).
 
 ### Spike 183: Does completion minimise meanings when that goes against the majority output?
 
@@ -1971,9 +1985,9 @@ Progress counts a closed gap as 1 and a partial one as ½. It measures the gap l
 
 ## 6. Ledger health
 
-- Claims: 314. Empirical: 117; Other: 75; Proved in Lean: 38; Refuted: 34; Exploratory: 18; Proved on paper: 12; Kernel-checked: 6; Conjecture: 5; Method note: 5; Computed: 4.
+- Claims: 315. Empirical: 117; Other: 75; Proved in Lean: 38; Refuted: 34; Exploratory: 19; Proved on paper: 12; Kernel-checked: 6; Conjecture: 5; Method note: 5; Computed: 4.
 - Problems: 0. Claims stated stronger than their support: 49.
-- Frozen spike files (rule 2): 582.
+- Frozen spike files (rule 2): 585.
 
 Weakest links (fixing one lifts every note that rests on it):
 

@@ -1278,5 +1278,15 @@
   "learned": "Meaning-minimisation is a selection principle for these learners, not a frequency default: it beats a 60-85% majority and the unobserved truth.",
   "moved": "F3: PARTIAL → PARTIAL (Occam over meanings separated from frequency (P313)); A12: PARTIAL → PARTIAL (Selection is semantic when syntax = semantics (P313))",
   "claims": "P313"
+ },
+ {
+  "spike": "184",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Does certified Nerode extraction work on transformers?",
+  "overall": "NO VERDICT",
+  "learned": "The GRU recipe underfits small transformers; where they fit, their behaviour is not a small machine, and the certificate correctly abstains.",
+  "moved": "F1: PARTIAL → PARTIAL (Transformer test inconclusive (P315))",
+  "claims": "P315"
  }
 ]

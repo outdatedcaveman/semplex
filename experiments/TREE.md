@@ -180,5 +180,6 @@ Run in parallel by Gemini from the Spike 10c state; renumbered at the merge (ori
 ├ 179 [A6] consensus law at width 32 and cost-4 n = 8                     frozen: H179.1-3 held (A6 closed; P311)
 ├ 178 [A9] hyperplane-count law in width and weight decay              frozen: H178.1-3 broken (P314)
 ├ 182 [applications] Nerode distillation at low data                    frozen: H182.1-2 broken (P312)
-└ 183 [unification] minimality vs majority in completion               frozen: H183.1 held (70%; P313)
+├ 183 [unification] minimality vs majority in completion               frozen: H183.1 held (70%; P313)
+└ 184 [applications] certified extraction from transformers            frozen: no verdict (5/16 fit; certificate abstains; P315)
 ```

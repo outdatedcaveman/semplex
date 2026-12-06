@@ -2,6 +2,45 @@
 
 Updated at the end of each work session. The newest entry is first. Numbers are on the status board (`STATUS.md`).
 
+## 2026-12-06 (night), after Spikes 177–184: E2/E3 tested head-on, and an applications line opened
+
+**Goal scores:** E1 67%, E2 50%, E3 75% (was 50%), E4 72%, E5 Applies 33% (new).
+
+**What changed.**
+- **E3 moved: A6 closed (Spike 179, P311).** The consensus law holds at n = 8 at width 32 (graded 0.939 vs kernel 0.860) and on cost-4 targets (three hidden units) at widths 8 and 32 (ρ 0.76–0.78). The margin over the kernel halves at cost 4, but the correlation with seed shares does not weaken.
+- **E2 was tested head-on and did not close.**
+  - **A3, prospective law (Spike 177, P310).** Predictions committed before training hit 0.002 in one cell and over-predicted by about 0.045 in three. Task by task, r = 0.93. The flow knows *which* tasks pull to Occam, but its level is biased at width 16, by a bias that looks systematic and so correctable.
+  - **A5, two phases (P309).** Refuted outside its original cell: at width 16 there is no kernel-first phase, and the pull grows from the start.
+  - **A9 (Spike 178, P314).** No width/weight-decay law for the number of hyperplanes. Weight decay does not shrink small nets toward the minimum circuit.
+
+  E2 stays at 50%. The honest reading is that the *mechanism* is captured (the flow is at the seed ceiling everywhere) but not yet as a calibrated *law*.
+- **Applications (new criterion E5, gaps F1–F3; `research/APPLICATIONS.md`).**
+  - **Interpretability works on GRUs (Spikes 180–181, P307, P308).** Extracting the automaton by Nerode refinement of behaviour recovers it exactly in 27/32 GRUs, against 9/32 for geometric clustering and 0/32 even with the oracle state count.
+    - Geometry fails exactly on deep-Nerode pairs (AUC 0.78), as the proved bound P303 predicts.
+    - Stability across resolutions certifies the extraction without labels (24/24).
+    - This is the first result here that a practitioner could use directly, and the theory explains *why* it beats the standard method.
+  - **Training: first test refuted (Spike 182, P312).** Exact minimisation of a low-data net's behaviour makes it slightly worse (−0.018). F2 is still open.
+  - **Transformers: no verdict (Spike 184, P315).** The recipe underfits them. On the 5 that fit, extraction was never exact, and the certificate correctly abstained.
+  - **A question outside ML, partly answered (Spike 183, P313).** When completing an unseen state with fewer meanings goes against a 60–85% majority and against the truth, learners still choose fewer meanings 70% of the time. Occam over *meanings* is a selection principle, not frequency. This closes P306's confound. When syntax and semantics coincide, selection is semantic too, so the Boolean asymmetry is a gap between norms and meaning counts, not a preference for syntax.
+- **Literature.** ROSETTA (2610.12871) bounds our alignment result: global alignment needs a rigid shared quotient. Pixel is All You Need (2611.22820) supports meaning-from-use over a specific symbolic form.
+
+**Where the theory stands.** On the user's worry: E3 moved for real (one gap closed). E2 did not, but now for a *known* reason rather than for lack of tests: the flow is right about which tasks pull to Occam and about the mechanism, and wrong by about 0.045 in level. Two E2 sub-claims (two phases, a hyperplane-count law) are refuted. That shrinks E2 to its defensible core: a calibrated prospective law.
+
+On applications: one real tool now exists. It is certified behavioural extraction for recurrent models, derived from a theorem. There is also one settled empirical question: learners prefer fewer meanings over frequency. Training improvement is still empty.
+
+**What is weak.**
+- The extraction success is on small, perfectly trained GRUs.
+- Transformers are untested in practice, because they underfit.
+- The prospective law's bias is unexplained.
+- F2 has only a negative result.
+- P313 is one architecture, and the class-count difference is mostly 1.
+
+**Next.**
+1. **Calibrate the flow's width scaling** on old cells, then re-predict fresh cells. If |error| ≤ 0.03, A3 closes and E2 moves.
+2. **Transformers trained to fit** (longer training, curriculum), then certified extraction; then Olmicro in context. A pass would make F1 a general tool.
+3. **A training application that pushes softly** rather than projecting: a regulariser toward fewer Nerode classes during training, or a semantic-margin checkpoint selector on Olmicro.
+4. **Spike 183 for transformers and as a human sequence-learning task**, stated against frequency-based accounts of induction.
+
 ## 2026-12-06 (end of day), after Spikes 174–176, P303, and the disk cleanup
 
 **Goal scores:** E1 67%, E2 50%, E3 50%, E4 72%.

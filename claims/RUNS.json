@@ -5282,6 +5282,45 @@
    "claims": [
     "P313"
    ]
+  },
+  {
+   "spike": "184",
+   "date": "2026-12-06",
+   "commit": "(this commit)",
+   "question": "Does certified Nerode extraction work on transformers?",
+   "overall": "NO VERDICT",
+   "verdicts": [
+    {
+     "id": "H184.1",
+     "verdict": "NO VERDICT",
+     "measured": "5/16 pass fit guard (0/5 exact)",
+     "bar": "guard >= 8 models"
+    },
+    {
+     "id": "H184.2",
+     "verdict": "NO VERDICT",
+     "measured": "R 0, B 0",
+     "bar": "guard"
+    },
+    {
+     "id": "H184.3",
+     "verdict": "NO VERDICT",
+     "measured": "0 stable",
+     "bar": "guard"
+    }
+   ],
+   "learned": "The GRU recipe underfits small transformers; where they fit, their behaviour is not a small machine, and the certificate correctly abstains.",
+   "gaps_moved": [
+    {
+     "gap": "F1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Transformer test inconclusive (P315)"
+    }
+   ],
+   "claims": [
+    "P315"
+   ]
   }
  ]
 }
