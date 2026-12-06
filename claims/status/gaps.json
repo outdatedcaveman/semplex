@@ -104,12 +104,12 @@
   "title": "Depth on targets that need it",
   "status": "PARTIAL",
   "leverage": "MEDIUM",
-  "have": "Depth adds no Occam pull when two layers can represent the target (H-K refuted). Spike 146 (P270): on 3-5-bit parity with 48 of 64 seen, depth-2 and depth-3 nets complete identically (0.977); the layer-wise flow predicts depth-3 nets at 0.991 of ceiling.",
+  "have": "Depth adds no Occam pull when two layers can represent the target (H-K refuted). Spike 146 (P270): on 3-5-bit parity with 48 of 64 seen, depth-2 and depth-3 nets complete identically (0.977); the layer-wise flow predicts depth-3 nets at 0.991 of ceiling. P278: at n = 4 depth never lowers threshold-circuit cost (proof), so depth-requiring targets exist only from n = 5.",
   "missing": "Targets that need three layers (e.g. parity5).",
   "closes_when": "The Spike 44 protocol on depth-requiring targets.",
-  "next": "A depth-3 circuit compiler to find targets whose depth-2 and depth-3 minimum circuits differ in cost.",
+  "next": "A depth-3 circuit search at n = 5 (sampled functions) to find targets whose depth-3 cost is below their depth-2 cost; then the Spike 146 protocol on them.",
   "blocked_by": "",
-  "claims": "P153 P270"
+  "claims": "P153 P270 P278"
  },
  {
   "id": "B1",
