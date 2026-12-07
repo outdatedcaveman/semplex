@@ -5657,6 +5657,39 @@
    "claims": [
     "P325"
    ]
+  },
+  {
+   "spike": "196",
+   "date": "2026-12-07",
+   "commit": "(this commit)",
+   "question": "Does flow-driven label acquisition beat random and kernel-uncertainty sampling?",
+   "overall": "MIXED",
+   "verdicts": [
+    {
+     "id": "H196.1",
+     "verdict": "HELD",
+     "measured": "+0.039 vs random",
+     "bar": ">= +0.02"
+    },
+    {
+     "id": "H196.2",
+     "verdict": "BROKEN",
+     "measured": "-0.0007 vs uncertainty",
+     "bar": ">= +0.01"
+    }
+   ],
+   "learned": "The theory gives a sound acquisition rule, but kernel uncertainty is already as good at n = 6.",
+   "gaps_moved": [
+    {
+     "gap": "F2",
+     "from": "OPEN",
+     "to": "OPEN",
+     "why": "Beats random, ties the standard baseline (P326)"
+    }
+   ],
+   "claims": [
+    "P326"
+   ]
   }
  ]
 }

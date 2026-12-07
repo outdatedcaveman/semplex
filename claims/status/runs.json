@@ -1388,5 +1388,15 @@
   "learned": "In the right direction but too small to matter when candidates differ little.",
   "moved": "F2: OPEN → OPEN (Selector gives a negligible gain (P325))",
   "claims": "P325"
+ },
+ {
+  "spike": "196",
+  "date": "2026-12-07",
+  "commit": "(this commit)",
+  "question": "Does flow-driven label acquisition beat random and kernel-uncertainty sampling?",
+  "overall": "MIXED",
+  "learned": "The theory gives a sound acquisition rule, but kernel uncertainty is already as good at n = 6.",
+  "moved": "F2: OPEN → OPEN (Beats random, ties the standard baseline (P326))",
+  "claims": "P326"
  }
 ]

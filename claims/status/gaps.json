@@ -328,12 +328,12 @@
   "title": "Training: use the theory to make models generalise better or to select them without labels",
   "status": "OPEN",
   "leverage": "HIGH",
-  "have": "Spike 182 (P312, refuted): exact Nerode distillation of low-data GRUs lowers held-out accuracy slightly (-0.018); low-data extractions are large (26-41 states). The flow predicts what training will choose (P292, P310) but no theory-derived step has yet improved training. Spike 187 (P318): soft merging of the net's own near-equivalent states hurts against plain training (-0.065) but beats random merging (+0.109): the selection is meaningful, the net's own equivalences are not yet good enough to train on. Spike 193 (P323): teacher-derived Nerode merging loses 0.30 to plain distillation (which is already perfect). Three attempts to turn Nerode structure into a training loss have failed; hidden-state contraction is the wrong lever. Spike 195 (P325): selecting the candidate with the smallest extracted machine gains only +0.006 over random (neither).",
+  "have": "Spike 182 (P312, refuted): exact Nerode distillation of low-data GRUs lowers held-out accuracy slightly (-0.018); low-data extractions are large (26-41 states). The flow predicts what training will choose (P292, P310) but no theory-derived step has yet improved training. Spike 187 (P318): soft merging of the net's own near-equivalent states hurts against plain training (-0.065) but beats random merging (+0.109): the selection is meaningful, the net's own equivalences are not yet good enough to train on. Spike 193 (P323): teacher-derived Nerode merging loses 0.30 to plain distillation (which is already perfect). Three attempts to turn Nerode structure into a training loss have failed; hidden-state contraction is the wrong lever. Spike 195 (P325): selecting the candidate with the smallest extracted machine gains only +0.006 over random (neither). Spike 196 (P326): flow-disagreement queries beat random labels by +0.039 but only tie kernel-uncertainty queries.",
   "missing": "Any pre-registered gain over standard training or model selection.",
   "closes_when": "A theory-derived step (distillation, regulariser or label-free selector) beats the standard alternative on held-out accuracy in a pre-registered test, including one real-data task.",
-  "next": "Selection among candidates with real spread (architectures, data sizes); or accept that the theory's training value is predictive (P316, P324: forecast where a net will generalise) rather than corrective.",
+  "next": "Active learning where the flow and kernel diverge (n = 8, sequential queries); otherwise record that the theory's training value is diagnostic, not corrective.",
   "blocked_by": "",
-  "claims": "P312 P318 P323 P325"
+  "claims": "P312 P318 P323 P325 P326"
  },
  {
   "id": "F3",

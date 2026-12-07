@@ -3478,5 +3478,21 @@
   "verdict": "NEITHER",
   "measured": "+0.003 vs min train loss",
   "bar": ">= +0.01"
+ },
+ {
+  "key": "196:H196.1",
+  "spike": "196",
+  "id": "H196.1",
+  "verdict": "HELD",
+  "measured": "+0.039 vs random",
+  "bar": ">= +0.02"
+ },
+ {
+  "key": "196:H196.2",
+  "spike": "196",
+  "id": "H196.2",
+  "verdict": "BROKEN",
+  "measured": "-0.0007 vs uncertainty",
+  "bar": ">= +0.01"
  }
 ]
