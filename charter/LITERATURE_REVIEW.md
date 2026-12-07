@@ -720,3 +720,21 @@ Read levels: ABSTRACT or PAGE (the project or blog page) unless stated.
   - **What it changes here.**
     - It is the large-model counterpart of our cross-seed canonicity results (P227, P242: partial, not concentrated in task-symmetric units) and of P226 (nets keep more units than the minimum circuit).
     - Our atlas knows the true features, so the claim "Rosetta = minimal mechanism" can be tested exactly. Spike 189 pre-registers the paper's three claims (sublinear count, polarisation, ablation) on Boolean nets at widths 8–128.
+
+### Sources read on 2026-12-07 (user-supplied)
+
+- **Pari, "Attention and simplicity" (blog, jyopari.github.io/posts/attn-simplicity)** (read: the full post as fetched; the interactive figures were not readable).
+  - Linear attention beats softmax on in-context regression; softmax beats linear on lookup. This holds for 6-block, width-32, ~27K-parameter models, 3 seeds.
+  - A learned degree-8 polynomial attention, *initialised as linear*, matches softmax on lookup and nearly matches linear on regression. Initialising it at a truncated softmax is worse. The author reads the initialisation as a simplicity bias carried by training dynamics.
+  - **What it changes here:** a small-scale instance of our core claim. The simplicity bias lives in the dynamics from a simple starting point, not in the hypothesis class: the flow law (P316) and the failed static norms (P286–P287). It also bears on P317. Softmax transformers are lookup-biased, which fits their failure to run automata as state machines. Untested here.
+- **Scalable Beckmann Maps (github.com/shiyiwang958/Scalable-Beckmann-Maps; README only).**
+  - One-step generators trained with "self-guided Beckmann transport" (an optimal-transport formulation): ImageNet-256 FID 1.61 (815M), GenEval 0.856, world-model FVD 16–18. MIT licence.
+  - **What it changes here:** nothing direct. Beckmann (ℓ₁-type, flux-minimising) transport is a cousin of our ℓ₁ path-norm view of selection, but the work is generative modelling at scale. Noted only.
+- **scime AI Paper Atlas (atlas.scime.ai/problems)** (read: the first ~100k of 184k characters).
+  - A living index of about 1,138 topics and 1,384 open problems extracted from the stated limitations of accepted ML papers.
+  - Relevant entries: NTK analysis vs finite-width training; the theory of depth and width; neural scaling laws; transformer expressivity and learnability; mechanistic circuit interpretability; training dynamics of in-context learning.
+  - **What it changes here:** a map for positioning. Our results speak directly to "NTK analysis may not match finite width" (P269, P316: the flow, not the kernel, predicts feature-learning nets), "mechanistic circuit interpretability" (P307, P322) and "depth" (P289). A candidate venue list for writing up.
+- **Mira Cult, "finite simple Bol loops" research note (github.com/Mira-Cult/math)** (read: the README).
+  - AI-assisted classification results: the least odd order of a finite simple nonassociative left Bol loop is 1053, complete lists at orders qp^(2p+2) and p³, and many-nonisotopic constructions.
+  - Explicitly "not human-refereed or formally verified". Proofs are written, with finite computer checks and AI review.
+  - **What it changes here:** methodology, not content. It is an example of AI-run mathematics that labels its own verification status (reviewed / provisional / withdrawn). This mirrors our ledger of claim states and is a reminder that our Lean results (P291, P296, P300, P303) are the stronger standard. It is relevant to Synesism's algebraic side (loops as non-associative generalisations of groups), not to semplex.

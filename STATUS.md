@@ -26,7 +26,7 @@ Progress counts a closed gap as 1 and a partial one as ½. It measures the gap l
 | **A9** What the hidden layer represents | HIGH | PARTIAL | A positive account: how many hyperplanes the layer effectively uses and whether that number falls toward the minimum with weight decay, training time or width. | Pre-registered dose–response: the effective number of hyperplanes is predicted within ±1 from weight decay and width on fresh targets, or shown not to depend on them. | Measure effective directions (rank) rather than sign patterns. |
 | **B2** Care-set compilation at scale | HIGH | PARTIAL | A stated convention for the weight bound in future spikes (use 16 or a certificate). Certified minimality at cost ≥ 5. | Every reported minimum cost carries a weight-independent certificate or its weight bound; cost-5 certificates at n = 8. | Convention adopted from Spike 48 on; cost 5 unscheduled |
 | **F1** Interpretability: extract and certify what a trained sequence model computes | HIGH | PARTIAL | Transformers and pretrained LMs; automata beyond 8 states; a comparison with L*-style extraction (Weiss et al. 2018). | Certified extraction succeeds on a transformer and on one pretrained LM's in-context automaton, against a published extraction baseline. | Transformers trained with varied lengths (to remove positional shortcuts), then re-extract; tighten the certificate (stability plus a held-out behaviour check). |
-| **F2** Training: use the theory to make models generalise better or to select them without labels | HIGH | OPEN | Any pre-registered gain over standard training or model selection. | A theory-derived step (distillation, regulariser or label-free selector) beats the standard alternative on held-out accuracy in a pre-registered test, including one real-data task. | Weaker or late-onset Nerode loss; equivalences from a teacher model. |
+| **F2** Training: use the theory to make models generalise better or to select them without labels | HIGH | OPEN | Any pre-registered gain over standard training or model selection. | A theory-derived step (distillation, regulariser or label-free selector) beats the standard alternative on held-out accuracy in a pre-registered test, including one real-data task. | Change lever: label-free model selection or early stopping by certified extraction / semantic margin, rather than a loss. |
 | **A10** Identifiability of mechanisms | MEDIUM | PARTIAL | Whether training's choice among orbits follows the Curie law on the full census, and uniqueness up to symmetry proved in Lean for cost-1 functions. | Pre-registered: orbit chosen by training predicted from orbit size on the census; Lean uniqueness for cost 1. | Spike 47 found less collapse for one-orbit targets (exploratory; confounded by the number of candidate circuits) |
 | **A7** Depth on targets that need it | MEDIUM | PARTIAL | Targets that need three layers (e.g. parity5). | The Spike 44 protocol on depth-requiring targets. | Depth advantage needs n well above 5 or a weight-size cost; deprioritised. |
 | **B3** Minimality certificates | MEDIUM | PARTIAL | Lower bounds for Ur-Compiler outputs. | Ur-Compiler outputs carry a certified lower bound. | Unscheduled |
@@ -82,11 +82,37 @@ Progress counts a closed gap as 1 and a partial one as ½. It measures the gap l
 
 | Gap | Serves | State | What we have | Claims |
 |---|---|---|---|---|
-| **F1** Interpretability: extract and certify what a trained sequence model computes | E5 | PARTIAL | Spike 180 (P307): Nerode refinement of GRU hidden states recovers the exact automaton in 27/32 models from network behaviour alone; standard geometric clustering recovers 9/32 (0/32 with the oracle state count), and fails on the deep-Nerode pairs P303 predicts. Spike 181 (P308): stability across quantisation resolutions is a label-free certificate (24/24 stable extractions exact). Spike 184 (P315): small transformers underfit (5/16 pass the guard); on those 5 extraction is never exact and the certificate never fires, so it abstains correctly. Spike 186 (P317): 3-layer transformers that fit (9/16) are never extracted exactly; the certificate gave one false positive (1 stable, wrong). Certified extraction is so far a recurrent-net tool. | P307, P308, P315, P317 |
-| **F2** Training: use the theory to make models generalise better or to select them without labels | E5 | OPEN | Spike 182 (P312, refuted): exact Nerode distillation of low-data GRUs lowers held-out accuracy slightly (-0.018); low-data extractions are large (26-41 states). The flow predicts what training will choose (P292, P310) but no theory-derived step has yet improved training. Spike 187 (P318): soft merging of the net's own near-equivalent states hurts against plain training (-0.065) but beats random merging (+0.109): the selection is meaningful, the net's own equivalences are not yet good enough to train on. | P312, P318 |
+| **F1** Interpretability: extract and certify what a trained sequence model computes | E5 | PARTIAL | Spike 180 (P307): Nerode refinement of GRU hidden states recovers the exact automaton in 27/32 models from network behaviour alone; standard geometric clustering recovers 9/32 (0/32 with the oracle state count), and fails on the deep-Nerode pairs P303 predicts. Spike 181 (P308): stability across quantisation resolutions is a label-free certificate (24/24 stable extractions exact). Spike 184 (P315): small transformers underfit (5/16 pass the guard); on those 5 extraction is never exact and the certificate never fires, so it abstains correctly. Spike 186 (P317): 3-layer transformers that fit (9/16) are never extracted exactly; the certificate gave one false positive (1 stable, wrong). Certified extraction is so far a recurrent-net tool. Spike 191 (P322): stability plus fidelity (>= 99% agreement with the net) is a sound label-free certificate: 24/24 certified exact, recall 0.89; offset-trained transformers fit worse and still do not extract. | P307, P308, P315, P317, P322 |
+| **F2** Training: use the theory to make models generalise better or to select them without labels | E5 | OPEN | Spike 182 (P312, refuted): exact Nerode distillation of low-data GRUs lowers held-out accuracy slightly (-0.018); low-data extractions are large (26-41 states). The flow predicts what training will choose (P292, P310) but no theory-derived step has yet improved training. Spike 187 (P318): soft merging of the net's own near-equivalent states hurts against plain training (-0.065) but beats random merging (+0.109): the selection is meaningful, the net's own equivalences are not yet good enough to train on. Spike 193 (P323): teacher-derived Nerode merging loses 0.30 to plain distillation (which is already perfect). Three attempts to turn Nerode structure into a training loss have failed; hidden-state contraction is the wrong lever. | P312, P318, P323 |
 | **F3** Settle a question outside ML: syntax–semantics autonomy, meaning from form, Occam in cognition | E5 | PARTIAL | Learners' representations are semantic (Nerode-organised, P294, P297, P298) and their competence tracks semantic geometry (P302, P305); syntax fills in only inside a meaning. Against strong autonomy of syntax, in these learners structure and meaning are measured to be one geometry. Completion follows fewer meanings in aggregate (P306), confounded with majority. Spike 183 (P313): on automata built so that fewer meanings goes against a 60-85% majority and against the truth, GRUs still complete toward fewer meanings 70% of the time. | P294, P297, P302, P305, P306, P313 |
 
 ## 4. Run reports, newest first
+
+### Spike 193: Does a teacher's Nerode structure help beyond output distillation?
+
+2026-12-07 · commit `(this commit)` · overall **MIXED** · report `experiments/SPIKE_193_REPORT.md` · claims P323
+
+| Hypothesis | Verdict | Measured | Criterion |
+|---|---|---|---|
+| H193.1 | **BROKEN** | -0.297 vs KD | >= +0.01 |
+| H193.2 | **HELD** | +0.027 vs random | >= +0.01 |
+
+**Learned.** Output distillation is already perfect; hidden-state contraction hurts. Nerode structure is not a useful training loss in this form.
+
+- Gap F2: OPEN → OPEN. Third negative (P323).
+
+### Spike 191: Do shortcut-free transformers extract, and is stability plus fidelity a sound certificate?
+
+2026-12-07 · commit `(this commit)` · overall **SUPPORTED** · report `experiments/SPIKE_191_REPORT.md` · claims P322
+
+| Hypothesis | Verdict | Measured | Criterion |
+|---|---|---|---|
+| H191.1 | **NO VERDICT** | 5/16 fit (0/5 exact) | guard: >= 8 |
+| H191.2 | **HELD** | precision 1.00 over 24 certified; recall 0.89 | >= 0.95 |
+
+**Learned.** Adding fidelity removes the certificate's false positive; transformers still resist extraction.
+
+- Gap F1: PARTIAL → PARTIAL. Sound certificate (P322).
 
 ### Spike 194: Does the circuit share predict the seed share within MAE 0.10 at n = 8 and 10, beating the kernel?
 
@@ -2061,9 +2087,9 @@ Progress counts a closed gap as 1 and a partial one as ½. It measures the gap l
 
 ## 6. Ledger health
 
-- Claims: 321. Empirical: 117; Other: 79; Proved in Lean: 38; Refuted: 36; Exploratory: 19; Proved on paper: 12; Kernel-checked: 6; Conjecture: 5; Method note: 5; Computed: 4.
-- Problems: 0. Claims stated stronger than their support: 49.
-- Frozen spike files (rule 2): 608.
+- Claims: 323. Empirical: 117; Other: 80; Proved in Lean: 38; Refuted: 37; Exploratory: 19; Proved on paper: 12; Kernel-checked: 6; Conjecture: 5; Method note: 5; Computed: 4.
+- Problems: 1. Claims stated stronger than their support: 49.
+- Frozen spike files (rule 2): 613.
 
 Weakest links (fixing one lifts every note that rests on it):
 

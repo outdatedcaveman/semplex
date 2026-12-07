@@ -1,0 +1,443 @@
+{
+ "n_tf": 16,
+ "n_tf_guarded": 5,
+ "tf_exact": 0,
+ "tf_mean_fit": 0.9139124974608421,
+ "tf_mean_fit60": 0.8649826310575008,
+ "tf_sizes": [
+  7,
+  30,
+  3,
+  8,
+  29
+ ],
+ "n_certified": 24,
+ "precision_strict": 1.0,
+ "recall_strict": 0.8888888888888888,
+ "n_stable_old": 25,
+ "precision_old": 0.96,
+ "verdicts": {
+  "H191.1": "NO VERDICT",
+  "H191.2": "HELD"
+ },
+ "tf": [
+  {
+   "arch": "tf",
+   "id": 194,
+   "fit": 0.8173999786376953,
+   "fit60": 0.7338888645172119,
+   "exact": false,
+   "size": 20,
+   "stable": false,
+   "fidelity": 0.7956666666666666
+  },
+  {
+   "arch": "tf",
+   "id": 20,
+   "fit": 0.9415333271026611,
+   "fit60": 0.8768888711929321,
+   "exact": false,
+   "size": 30,
+   "stable": false,
+   "fidelity": 0.8476666666666667
+  },
+  {
+   "arch": "tf",
+   "id": 205,
+   "fit": 0.9958000183105469,
+   "fit60": 0.9970555305480957,
+   "exact": false,
+   "size": 7,
+   "stable": false,
+   "fidelity": 0.9774444444444444
+  },
+  {
+   "arch": "tf",
+   "id": 215,
+   "fit": 0.968999981880188,
+   "fit60": 0.9260555505752563,
+   "exact": false,
+   "size": 30,
+   "stable": false,
+   "fidelity": 0.8606666666666667
+  },
+  {
+   "arch": "tf",
+   "id": 223,
+   "fit": 0.9377999901771545,
+   "fit60": 0.8324999809265137,
+   "exact": false,
+   "size": 31,
+   "stable": false,
+   "fidelity": 0.7806666666666666
+  },
+  {
+   "arch": "tf",
+   "id": 233,
+   "fit": 0.8583333492279053,
+   "fit60": 0.8200555443763733,
+   "exact": false,
+   "size": 28,
+   "stable": false,
+   "fidelity": 0.766
+  },
+  {
+   "arch": "tf",
+   "id": 254,
+   "fit": 0.9976666569709778,
+   "fit60": 0.9682777523994446,
+   "exact": false,
+   "size": 3,
+   "stable": true,
+   "fidelity": 0.9477777777777778
+  },
+  {
+   "arch": "tf",
+   "id": 256,
+   "fit": 0.790066659450531,
+   "fit60": 0.7009444236755371,
+   "exact": false,
+   "size": 27,
+   "stable": false,
+   "fidelity": 0.7877777777777778
+  },
+  {
+   "arch": "tf",
+   "id": 263,
+   "fit": 0.9917333126068115,
+   "fit60": 0.9907777905464172,
+   "exact": false,
+   "size": 8,
+   "stable": false,
+   "fidelity": 0.8688888888888889
+  },
+  {
+   "arch": "tf",
+   "id": 331,
+   "fit": 0.9626666903495789,
+   "fit60": 0.8569444417953491,
+   "exact": false,
+   "size": 29,
+   "stable": false,
+   "fidelity": 0.7421111111111112
+  },
+  {
+   "arch": "tf",
+   "id": 335,
+   "fit": 0.8896666765213013,
+   "fit60": 0.8682777881622314,
+   "exact": false,
+   "size": 33,
+   "stable": false,
+   "fidelity": 0.817
+  },
+  {
+   "arch": "tf",
+   "id": 344,
+   "fit": 0.8615999817848206,
+   "fit60": 0.8072222471237183,
+   "exact": false,
+   "size": 33,
+   "stable": false,
+   "fidelity": 0.7745555555555556
+  },
+  {
+   "arch": "tf",
+   "id": 359,
+   "fit": 0.8767333626747131,
+   "fit60": 0.8153333067893982,
+   "exact": false,
+   "size": 31,
+   "stable": false,
+   "fidelity": 0.756
+  },
+  {
+   "arch": "tf",
+   "id": 74,
+   "fit": 0.9415333271026611,
+   "fit60": 0.9111666679382324,
+   "exact": false,
+   "size": 20,
+   "stable": false,
+   "fidelity": 0.8868888888888888
+  },
+  {
+   "arch": "tf",
+   "id": 8,
+   "fit": 0.8597999811172485,
+   "fit60": 0.8262777924537659,
+   "exact": false,
+   "size": 15,
+   "stable": false,
+   "fidelity": 0.8107777777777778
+  },
+  {
+   "arch": "tf",
+   "id": 95,
+   "fit": 0.9312666654586792,
+   "fit60": 0.9080555438995361,
+   "exact": false,
+   "size": 22,
+   "stable": false,
+   "fidelity": 0.8794444444444445
+  }
+ ],
+ "gru": [
+  {
+   "arch": "gru",
+   "id": 74,
+   "model": "gru_a",
+   "exact": true,
+   "stable": true,
+   "fidelity": 1.0
+  },
+  {
+   "arch": "gru",
+   "id": 74,
+   "model": "gru_b",
+   "exact": true,
+   "stable": true,
+   "fidelity": 1.0
+  },
+  {
+   "arch": "gru",
+   "id": 95,
+   "model": "gru_a",
+   "exact": true,
+   "stable": true,
+   "fidelity": 1.0
+  },
+  {
+   "arch": "gru",
+   "id": 95,
+   "model": "gru_b",
+   "exact": true,
+   "stable": true,
+   "fidelity": 1.0
+  },
+  {
+   "arch": "gru",
+   "id": 344,
+   "model": "gru_a",
+   "exact": true,
+   "stable": false,
+   "fidelity": 1.0
+  },
+  {
+   "arch": "gru",
+   "id": 344,
+   "model": "gru_b",
+   "exact": false,
+   "stable": false,
+   "fidelity": 0.9637777777777777
+  },
+  {
+   "arch": "gru",
+   "id": 8,
+   "model": "gru_a",
+   "exact": true,
+   "stable": false,
+   "fidelity": 1.0
+  },
+  {
+   "arch": "gru",
+   "id": 8,
+   "model": "gru_b",
+   "exact": false,
+   "stable": false,
+   "fidelity": 0.9946666666666667
+  },
+  {
+   "arch": "gru",
+   "id": 331,
+   "model": "gru_a",
+   "exact": true,
+   "stable": true,
+   "fidelity": 1.0
+  },
+  {
+   "arch": "gru",
+   "id": 331,
+   "model": "gru_b",
+   "exact": true,
+   "stable": true,
+   "fidelity": 1.0
+  },
+  {
+   "arch": "gru",
+   "id": 223,
+   "model": "gru_a",
+   "exact": true,
+   "stable": false,
+   "fidelity": 1.0
+  },
+  {
+   "arch": "gru",
+   "id": 223,
+   "model": "gru_b",
+   "exact": true,
+   "stable": true,
+   "fidelity": 1.0
+  },
+  {
+   "arch": "gru",
+   "id": 205,
+   "model": "gru_a",
+   "exact": true,
+   "stable": true,
+   "fidelity": 1.0
+  },
+  {
+   "arch": "gru",
+   "id": 205,
+   "model": "gru_b",
+   "exact": true,
+   "stable": true,
+   "fidelity": 1.0
+  },
+  {
+   "arch": "gru",
+   "id": 254,
+   "model": "gru_a",
+   "exact": true,
+   "stable": true,
+   "fidelity": 1.0
+  },
+  {
+   "arch": "gru",
+   "id": 254,
+   "model": "gru_b",
+   "exact": true,
+   "stable": true,
+   "fidelity": 1.0
+  },
+  {
+   "arch": "gru",
+   "id": 233,
+   "model": "gru_a",
+   "exact": true,
+   "stable": true,
+   "fidelity": 1.0
+  },
+  {
+   "arch": "gru",
+   "id": 233,
+   "model": "gru_b",
+   "exact": true,
+   "stable": true,
+   "fidelity": 1.0
+  },
+  {
+   "arch": "gru",
+   "id": 194,
+   "model": "gru_a",
+   "exact": true,
+   "stable": true,
+   "fidelity": 1.0
+  },
+  {
+   "arch": "gru",
+   "id": 194,
+   "model": "gru_b",
+   "exact": true,
+   "stable": true,
+   "fidelity": 1.0
+  },
+  {
+   "arch": "gru",
+   "id": 359,
+   "model": "gru_a",
+   "exact": false,
+   "stable": false,
+   "fidelity": 0.9924444444444445
+  },
+  {
+   "arch": "gru",
+   "id": 359,
+   "model": "gru_b",
+   "exact": true,
+   "stable": true,
+   "fidelity": 1.0
+  },
+  {
+   "arch": "gru",
+   "id": 256,
+   "model": "gru_a",
+   "exact": true,
+   "stable": true,
+   "fidelity": 1.0
+  },
+  {
+   "arch": "gru",
+   "id": 256,
+   "model": "gru_b",
+   "exact": true,
+   "stable": true,
+   "fidelity": 1.0
+  },
+  {
+   "arch": "gru",
+   "id": 335,
+   "model": "gru_a",
+   "exact": false,
+   "stable": false,
+   "fidelity": 0.9871111111111112
+  },
+  {
+   "arch": "gru",
+   "id": 335,
+   "model": "gru_b",
+   "exact": false,
+   "stable": false,
+   "fidelity": 0.9871111111111112
+  },
+  {
+   "arch": "gru",
+   "id": 215,
+   "model": "gru_a",
+   "exact": true,
+   "stable": true,
+   "fidelity": 1.0
+  },
+  {
+   "arch": "gru",
+   "id": 215,
+   "model": "gru_b",
+   "exact": true,
+   "stable": true,
+   "fidelity": 1.0
+  },
+  {
+   "arch": "gru",
+   "id": 20,
+   "model": "gru_a",
+   "exact": true,
+   "stable": true,
+   "fidelity": 1.0
+  },
+  {
+   "arch": "gru",
+   "id": 20,
+   "model": "gru_b",
+   "exact": true,
+   "stable": true,
+   "fidelity": 1.0
+  },
+  {
+   "arch": "gru",
+   "id": 263,
+   "model": "gru_a",
+   "exact": true,
+   "stable": true,
+   "fidelity": 1.0
+  },
+  {
+   "arch": "gru",
+   "id": 263,
+   "model": "gru_b",
+   "exact": true,
+   "stable": true,
+   "fidelity": 1.0
+  }
+ ]
+}

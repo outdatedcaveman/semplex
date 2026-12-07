@@ -3414,5 +3414,37 @@
   "verdict": "HELD",
   "measured": "MAE 0.095, 0.061, 0.099 vs kernel >= 0.109",
   "bar": "<= 0.10 and below kernels in all 3 cells"
+ },
+ {
+  "key": "191:H191.1",
+  "spike": "191",
+  "id": "H191.1",
+  "verdict": "NO VERDICT",
+  "measured": "5/16 fit (0/5 exact)",
+  "bar": "guard: >= 8"
+ },
+ {
+  "key": "191:H191.2",
+  "spike": "191",
+  "id": "H191.2",
+  "verdict": "HELD",
+  "measured": "precision 1.00 over 24 certified; recall 0.89",
+  "bar": ">= 0.95"
+ },
+ {
+  "key": "193:H193.1",
+  "spike": "193",
+  "id": "H193.1",
+  "verdict": "BROKEN",
+  "measured": "-0.297 vs KD",
+  "bar": ">= +0.01"
+ },
+ {
+  "key": "193:H193.2",
+  "spike": "193",
+  "id": "H193.2",
+  "verdict": "HELD",
+  "measured": "+0.027 vs random",
+  "bar": ">= +0.01"
  }
 ]

@@ -5525,6 +5525,72 @@
    "claims": [
     "P321"
    ]
+  },
+  {
+   "spike": "191",
+   "date": "2026-12-07",
+   "commit": "(this commit)",
+   "question": "Do shortcut-free transformers extract, and is stability plus fidelity a sound certificate?",
+   "overall": "SUPPORTED",
+   "verdicts": [
+    {
+     "id": "H191.1",
+     "verdict": "NO VERDICT",
+     "measured": "5/16 fit (0/5 exact)",
+     "bar": "guard: >= 8"
+    },
+    {
+     "id": "H191.2",
+     "verdict": "HELD",
+     "measured": "precision 1.00 over 24 certified; recall 0.89",
+     "bar": ">= 0.95"
+    }
+   ],
+   "learned": "Adding fidelity removes the certificate's false positive; transformers still resist extraction.",
+   "gaps_moved": [
+    {
+     "gap": "F1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Sound certificate (P322)"
+    }
+   ],
+   "claims": [
+    "P322"
+   ]
+  },
+  {
+   "spike": "193",
+   "date": "2026-12-07",
+   "commit": "(this commit)",
+   "question": "Does a teacher's Nerode structure help beyond output distillation?",
+   "overall": "MIXED",
+   "verdicts": [
+    {
+     "id": "H193.1",
+     "verdict": "BROKEN",
+     "measured": "-0.297 vs KD",
+     "bar": ">= +0.01"
+    },
+    {
+     "id": "H193.2",
+     "verdict": "HELD",
+     "measured": "+0.027 vs random",
+     "bar": ">= +0.01"
+    }
+   ],
+   "learned": "Output distillation is already perfect; hidden-state contraction hurts. Nerode structure is not a useful training loss in this form.",
+   "gaps_moved": [
+    {
+     "gap": "F2",
+     "from": "OPEN",
+     "to": "OPEN",
+     "why": "Third negative (P323)"
+    }
+   ],
+   "claims": [
+    "P323"
+   ]
   }
  ]
 }

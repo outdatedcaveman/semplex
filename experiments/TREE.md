@@ -187,5 +187,7 @@ Run in parallel by Gemini from the Spike 10c state; renumbered at the merge (ori
 ├ 187 [applications] soft Nerode-consistency regulariser                frozen: H187.1 broken; H187.2 held (P318)
 ├ 189 [A9/literature] Rosetta units in Boolean nets                      frozen: H189.3 held; H189.1-2 neither (P319)
 ├ 190 [A5] two phases at width 8                                          frozen: H190.1 broken (A5 closed negatively; P320)
-└ 194 [A4] circuit share predicts seed share (n = 8, 10)                 frozen: H194.1 held (A4 closed; P321)
+├ 194 [A4] circuit share predicts seed share (n = 8, 10)                 frozen: H194.1 held (A4 closed; P321)
+├ 191 [applications] offset transformers; stability + fidelity certificate  frozen: H191.2 held; H191.1 no verdict (P322)
+└ 193 [applications] teacher Nerode merging vs distillation              frozen: H193.1 broken; H193.2 held (P323)
 ```
