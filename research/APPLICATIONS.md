@@ -27,6 +27,8 @@ This note maps the programme's results onto three uses: interpretability, traini
 | **A soft Nerode-consistency regulariser** | Merging states the network itself treats as equivalent beats merging random pairs by +0.11, but loses 0.065 to plain training. The selection is meaningful; the net's own early equivalences are too noisy a target. | P318 (Spike 187) | Late onset or weaker λ; equivalences from a teacher |
 | **Where weight decay and width move the representation** | **Refuted:** no width/weight-decay law predicts the number of active sign patterns. Weight decay does not shrink small nets toward the minimum circuit. | P314 (Spike 178) | — |
 
+**Update (Spikes 192–195).** The flow law holds prospectively at n = 8 (P324). The circuit share predicts seed behaviour within MAE ≤ 0.10 at n = 8, 10 (P321). Teacher-derived Nerode merging loses to plain distillation (P323), and selecting the smallest extracted machine gains only +0.006 (P325). The stability-plus-fidelity certificate is sound (P322).
+
 **Assessment.** The flow is a validated *predictor* of what training will do, which is useful for diagnosing data gaps before training. It is not yet a training *improvement*. F2 is open until a theory-derived step beats a standard baseline.
 
 ## 3. Questions outside ML (F3)

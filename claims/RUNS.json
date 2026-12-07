@@ -5591,6 +5591,72 @@
    "claims": [
     "P323"
    ]
+  },
+  {
+   "spike": "192",
+   "date": "2026-12-07",
+   "commit": "(this commit)",
+   "question": "Does the flow law predict the Occam pull prospectively at n = 8?",
+   "overall": "SUPPORTED",
+   "verdicts": [
+    {
+     "id": "H192.1",
+     "verdict": "HELD",
+     "measured": "8/8 within 0.03 (max 0.024)",
+     "bar": ">= 6/8"
+    },
+    {
+     "id": "H192.2",
+     "verdict": "HELD",
+     "measured": "r = 0.922 over 800 tasks",
+     "bar": ">= 0.6"
+    }
+   ],
+   "learned": "The dynamical law scales to n = 8 unchanged; a small systematic over-prediction remains.",
+   "gaps_moved": [
+    {
+     "gap": "A3",
+     "from": "CLOSED",
+     "to": "CLOSED",
+     "why": "Extended to n = 8 (P324)"
+    }
+   ],
+   "claims": [
+    "P324"
+   ]
+  },
+  {
+   "spike": "195",
+   "date": "2026-12-07",
+   "commit": "(this commit)",
+   "question": "Does picking the smallest extracted machine select better generalisers?",
+   "overall": "NEITHER",
+   "verdicts": [
+    {
+     "id": "H195.1",
+     "verdict": "NEITHER",
+     "measured": "+0.006 vs random",
+     "bar": ">= +0.02"
+    },
+    {
+     "id": "H195.2",
+     "verdict": "NEITHER",
+     "measured": "+0.003 vs min train loss",
+     "bar": ">= +0.01"
+    }
+   ],
+   "learned": "In the right direction but too small to matter when candidates differ little.",
+   "gaps_moved": [
+    {
+     "gap": "F2",
+     "from": "OPEN",
+     "to": "OPEN",
+     "why": "Selector gives a negligible gain (P325)"
+    }
+   ],
+   "claims": [
+    "P325"
+   ]
   }
  ]
 }

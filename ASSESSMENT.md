@@ -2,6 +2,41 @@
 
 Updated at the end of each work session. The newest entry is first. Numbers are on the status board (`STATUS.md`).
 
+## 2026-12-07 (later), after Spikes 191–195
+
+**Goal scores:** E1 75% (was 67%), E2 70%, E3 75%, E4 72%, E5 33%.
+
+**What changed.**
+- **E1 moved: A4 closed (Spike 194, P321).** At n = 8 and 10, the share of minimum circuits outputting 1 predicts the share of trained seeds doing so within MAE 0.06–0.10. It beats the kernel's sign and a calibrated kernel in every cell. The n = 10 cell passed narrowly (0.099).
+- **The flow law scales (Spike 192, P324).** At n = 8, with predictions committed before training, the law was within 0.024 in 8/8 cells (r = 0.92). There is a small, consistent over-prediction (+0.017).
+- **A sound extraction certificate (Spike 191, P322).** Stability plus ≥ 99% fidelity to the network gives 24/24 certified models exact (recall 0.89), and removes the earlier false positive.
+- **Training applications: still empty, now with a diagnosis.**
+  - Spike 193 (P323): teacher Nerode merging loses 0.30 to plain distillation.
+  - Spike 195 (P325): selecting the smallest extracted machine gains only +0.006.
+
+  Across four tries the pattern is clear. Turning *meaning structure* into a loss contracts hidden states against the readout. As a selector it adds little when candidates are close.
+- **Literature.** Attention-simplicity (a simplicity bias carried by dynamics from a linear initialisation) and the scime problem atlas are useful for positioning: our results bear on its "NTK vs finite width", "circuit interpretability" and "depth" problems. Bol loops and Beckmann maps are noted; neither is relevant to the content.
+
+**Where the theory stands.** As a *predictive* theory of what training does, it is now strong:
+- The selection mechanism is a stated dynamical law, verified prospectively at n = 5, 6 and 8 (P316, P324).
+- Its input-level consequence (the circuit share) predicts seed behaviour at n = 8 and 10 better than kernels (P321).
+- Representations of processes are semantic, with a proved geometric bound (P303).
+- Recurrent models can be read out exactly, with a sound certificate (P307, P322).
+
+As a *corrective* tool for training it has not delivered. The honest reading may be that its training value is foresight, i.e. knowing before training where a net will generalise and why, rather than a new loss.
+
+**What is weak.**
+- Transformers are still not extractable.
+- F2 has no positive result.
+- A3's residual over-prediction is unexplained.
+- n = 10 is reached only for A4, not for the flow law.
+
+**Next.**
+1. **Use the foresight directly (F2, re-framed).** Pre-register a data-selection test: the flow law chooses which labels to collect, at the inputs where the predicted completion is least certain or most kernel-divergent. Compare with random and uncertainty sampling. That is active learning driven by the theory.
+2. **The flow law at n = 10** and on real data, prospectively.
+3. **Transformers:** train to fit with more capacity or a state-tracking curriculum. Or accept and explain P317 with the attention-simplicity lens (softmax is lookup-biased).
+4. **The human study (F3)**, if a collaborator is found.
+
 ## 2026-12-07, after Spikes 185–190
 
 **Goal scores:** E1 67%, E2 70% (was 50%), E3 75%, E4 72%, E5 33%.

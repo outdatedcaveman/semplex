@@ -189,5 +189,7 @@ Run in parallel by Gemini from the Spike 10c state; renumbered at the merge (ori
 ├ 190 [A5] two phases at width 8                                          frozen: H190.1 broken (A5 closed negatively; P320)
 ├ 194 [A4] circuit share predicts seed share (n = 8, 10)                 frozen: H194.1 held (A4 closed; P321)
 ├ 191 [applications] offset transformers; stability + fidelity certificate  frozen: H191.2 held; H191.1 no verdict (P322)
-└ 193 [applications] teacher Nerode merging vs distillation              frozen: H193.1 broken; H193.2 held (P323)
+├ 193 [applications] teacher Nerode merging vs distillation              frozen: H193.1 broken; H193.2 held (P323)
+├ 192 [A3/A6] flow law prospectively at n = 8                             frozen: H192.1-2 held (P324)
+└ 195 [applications] selection by smallest extracted machine            frozen: H195.1-2 neither (P325)
 ```

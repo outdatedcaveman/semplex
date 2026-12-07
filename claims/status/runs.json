@@ -1368,5 +1368,25 @@
   "learned": "Output distillation is already perfect; hidden-state contraction hurts. Nerode structure is not a useful training loss in this form.",
   "moved": "F2: OPEN → OPEN (Third negative (P323))",
   "claims": "P323"
+ },
+ {
+  "spike": "192",
+  "date": "2026-12-07",
+  "commit": "(this commit)",
+  "question": "Does the flow law predict the Occam pull prospectively at n = 8?",
+  "overall": "SUPPORTED",
+  "learned": "The dynamical law scales to n = 8 unchanged; a small systematic over-prediction remains.",
+  "moved": "A3: CLOSED → CLOSED (Extended to n = 8 (P324))",
+  "claims": "P324"
+ },
+ {
+  "spike": "195",
+  "date": "2026-12-07",
+  "commit": "(this commit)",
+  "question": "Does picking the smallest extracted machine select better generalisers?",
+  "overall": "NEITHER",
+  "learned": "In the right direction but too small to matter when candidates differ little.",
+  "moved": "F2: OPEN → OPEN (Selector gives a negligible gain (P325))",
+  "claims": "P325"
  }
 ]
