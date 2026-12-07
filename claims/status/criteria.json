@@ -5,9 +5,9 @@
   "test": "On tasks outside the class it was fitted on, including real data, the theory predicts held-out behaviour better than the kernel baseline, in a pre-registered test.",
   "gaps": 6,
   "OPEN": 0,
-  "PARTIAL": 4,
-  "CLOSED": 2,
-  "progress_pct": 67
+  "PARTIAL": 3,
+  "CLOSED": 3,
+  "progress_pct": 75
  },
  {
   "id": "E2",

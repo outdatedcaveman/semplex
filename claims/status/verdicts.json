@@ -3406,5 +3406,13 @@
   "verdict": "BROKEN",
   "measured": "0/4 two-phase; S(1) 0.48-0.53",
   "bar": ">= 3/4"
+ },
+ {
+  "key": "194:H194.1",
+  "spike": "194",
+  "id": "H194.1",
+  "verdict": "HELD",
+  "measured": "MAE 0.095, 0.061, 0.099 vs kernel >= 0.109",
+  "bar": "<= 0.10 and below kernels in all 3 cells"
  }
 ]

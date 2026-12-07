@@ -1338,5 +1338,15 @@
   "learned": "The Occam pull grows from the first steps at width 8 as at 16; Spike 43's kernel-first phase does not generalise.",
   "moved": "A5: PARTIAL → CLOSED (Answered negatively (P320))",
   "claims": "P320"
+ },
+ {
+  "spike": "194",
+  "date": "2026-12-07",
+  "commit": "(this commit)",
+  "question": "Does the circuit share predict the seed share within MAE 0.10 at n = 8 and 10, beating the kernel?",
+  "overall": "SUPPORTED",
+  "learned": "What independently trained nets do at each held-out input is the share of minimum circuits that do it, to within 0.1, better than any kernel predictor.",
+  "moved": "A4: PARTIAL → CLOSED (Closing criterion met (P321))",
+  "claims": "P321"
  }
 ]

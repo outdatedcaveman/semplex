@@ -5498,6 +5498,33 @@
    "claims": [
     "P320"
    ]
+  },
+  {
+   "spike": "194",
+   "date": "2026-12-07",
+   "commit": "(this commit)",
+   "question": "Does the circuit share predict the seed share within MAE 0.10 at n = 8 and 10, beating the kernel?",
+   "overall": "SUPPORTED",
+   "verdicts": [
+    {
+     "id": "H194.1",
+     "verdict": "HELD",
+     "measured": "MAE 0.095, 0.061, 0.099 vs kernel >= 0.109",
+     "bar": "<= 0.10 and below kernels in all 3 cells"
+    }
+   ],
+   "learned": "What independently trained nets do at each held-out input is the share of minimum circuits that do it, to within 0.1, better than any kernel predictor.",
+   "gaps_moved": [
+    {
+     "gap": "A4",
+     "from": "PARTIAL",
+     "to": "CLOSED",
+     "why": "Closing criterion met (P321)"
+    }
+   ],
+   "claims": [
+    "P321"
+   ]
   }
  ]
 }

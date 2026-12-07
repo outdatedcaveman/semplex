@@ -142,20 +142,21 @@
    "pillar": "Theory",
    "serves": "E1",
    "title": "One predictor for the net's held-out outputs",
-   "status": "PARTIAL",
+   "status": "CLOSED",
    "leverage": "MEDIUM",
-   "have": "Graded consensus (Spike 50): the majority of minimum circuits agrees with a single net on 0.91–0.93 of held-out inputs (kernel 0.85–0.88), and the share of circuits per value tracks the share of seeds (ρ 0.76–0.79). Seeds themselves split on 15–18% of runs where circuits split evenly. Spike 101: the seed-circuit correspondence holds on six real datasets (rho 0.62-0.85). Spike 107 (P231): the Fisher razor of trained nets barely predicts which seeds follow the circuit (median rho -0.05; confidence-free variant -0.12, exploratory).",
+   "have": "Graded consensus (Spike 50): the majority of minimum circuits agrees with a single net on 0.91–0.93 of held-out inputs (kernel 0.85–0.88), and the share of circuits per value tracks the share of seeds (ρ 0.76–0.79). Seeds themselves split on 15–18% of runs where circuits split evenly. Spike 101: the seed-circuit correspondence holds on six real datasets (rho 0.62-0.85). Spike 107 (P231): the Fisher razor of trained nets barely predicts which seeds follow the circuit (median rho -0.05; confidence-free variant -0.12, exploratory). Spike 194 (P321): MAE of p for q is 0.095, 0.061, 0.099 at n = 8, 8, 10, below the kernel's sign and a calibrated kernel in every cell. Closing criterion met (narrowly at n = 10).",
    "claims": [
     "P173",
     "P174",
     "P231",
     "P252",
     "P255",
-    "P256"
+    "P256",
+    "P321"
    ],
-   "missing": "The 0.93 bar is met in one of three cells. Because seeds disagree on split inputs, the right target is the seed distribution q(x), not one net.",
+   "missing": "Fresh nets at n = 10 (not required for closing).",
    "closes_when": "Pre-registered: p̂ predicts q(x) with mean absolute error ≤ 0.10 over held-out inputs at n = 8 and 10, beating every kernel-based predictor of q.",
-   "next": "Report C23's circuit share p(x) under three counting rules (weight vectors, circuits up to symmetry, distinct completions); the census in arXiv:2611.17583 shows outcome shares can change with the counting rule"
+   "next": "Closed."
   },
   {
    "id": "A5",
