@@ -2,6 +2,35 @@
 
 Updated at the end of each work session. The newest entry is first. Numbers are on the status board (`STATUS.md`).
 
+## 2026-12-07, after Spikes 185–190
+
+**Goal scores:** E1 67%, E2 70% (was 50%), E3 75%, E4 72%, E5 33%.
+
+**What changed.**
+- **E2 moved: A3 closed (Spike 185, P316).** Spike 177's bias came from the estimand. A majority of flow runs is more Occam than one run, which is the consensus law acting on the predictor itself. Scored per run, the unchanged flow predicted 8 never-trained cells (fresh tasks; widths 16 and 32; tanh and ReLU) all within 0.03 (max 0.027), with task-level r = 0.955. The Occam pull is now derived from a stated dynamical law and verified prospectively. That is E2's test.
+- **A5 closed, by refutation (Spike 190, P320).** There is no kernel-first phase at width 8 either. The pull rises from the first steps. E2's count benefits from a negative answer, and that should be read as "a question settled", not as "a phenomenon explained".
+- **Applications: two negatives and a qualified positive.**
+  - **Transformers (Spike 186, P317).** Those that fit (9/16) are never extracted exactly, and the certificate gave one false positive. Certified extraction is so far a recurrent-net tool.
+  - **Soft Nerode regulariser (Spike 187, P318).** It beats random merging by +0.11 but loses 0.065 to plain training. F2 is still empty.
+  - **Rosetta units (Spike 189, P319; Dravid et al. 2026).** Units shared across seeds carry the held-out computation (+0.05 under ablation). In small nets they are nearly half of all units (∝ m^0.87), not the sublinear 0.5–0.7 of LLMs. Polarisation is weak.
+- **A human version of Spike 183** is drafted (`research/HUMAN_COMPLETION_PROTOCOL.md`). It needs participants and a collaborator.
+
+**Where the theory stands.**
+- *Explains* (E2) is now substantially met for the Boolean mechanism. The pull toward minimal circuits is predicted, quantitatively and prospectively, by a local residual-correlation flow, which is proved to be block steepest descent (P291), with path-norm structure on the rescaling orbit (P296).
+- What remains in E2 is representational: what the hidden layer encodes (A9, A10) and the atlas of concepts (A12). It is no longer the mechanism of selection.
+- On applications the picture is sobering but informative. The theory reads recurrent models well. It does not yet improve training, and it does not read transformers. The transformer failure is itself a finding: fitting an automaton at fixed length is not running it.
+
+**What is weak.**
+- Only one of three attempts at a training improvement showed any signal, and that was only relative to a control.
+- The certificate is not yet sound on transformers.
+- The flow law is verified prospectively only at n ≤ 6.
+
+**Next.**
+1. **Transformers trained on varied lengths**, which rules out positional shortcuts, before re-trying extraction. Also tighten the certificate with a held-out behaviour check.
+2. **A prospective flow-law test at n = 8 and on real data** (the A3 extension).
+3. **A teacher-derived Nerode target for training**: equivalences from a well-trained model, not the student's own.
+4. **The human study**, if a collaborator can be found.
+
 ## 2026-12-06 (night), after Spikes 177–184: E2/E3 tested head-on, and an applications line opened
 
 **Goal scores:** E1 67%, E2 50%, E3 75% (was 50%), E4 72%, E5 Applies 33% (new).

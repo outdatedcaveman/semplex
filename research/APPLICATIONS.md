@@ -13,15 +13,18 @@ This note maps the programme's results onto three uses: interpretability, traini
 | **Diagnose whether an LM has grasped a process, without labels** | In Olmicro 275M/810M, the semantic margin of in-context geometry tracks in-context competence (ρ 0.91 over 12 cells) | P302, P305 | A prospective test, i.e. predicting competence on *new* processes before measuring it |
 | **Which mechanism a Boolean net uses** | The minimal circuit sides with the net in 73–81% of its departures from the kernel; selection among isomers follows weight-space volume | P127–P128, P271 | Real tasks beyond the six datasets of P258 |
 
-**Assessment.** This is the strongest application line. Extraction with a certificate is a working tool on small recurrent nets. Its distinctive part, which no prior method has, is the *reason* it works: graded Nerode geometry. The next step that matters is a pretrained transformer.
+**Update (Spikes 186, 189).** Transformers that fit (9 of 16) are *never* extracted exactly, and the certificate gave its first false positive (P317). They do not run the automaton as a small state machine, which is consistent with positional shortcuts. Units shared across seeds (Rosetta units, after Dravid et al. 2026) carry the held-out computation (P319).
+
+**Assessment.** This is the strongest application line, but so far it is a *recurrent-net* tool. Extraction with a certificate is a working tool on small recurrent nets. Its distinctive part, which no prior method has, is the *reason* it works: graded Nerode geometry. The next step that matters is a pretrained transformer.
 
 ## 2. Training: making models generalise better, or choosing them without labels (F2)
 
 | Use | Result | Evidence | Missing |
 |---|---|---|---|
-| **Predict where a net will generalise, before training** | A reduced flow (local residual-correlation update, Adam-scaled) predicts trained nets' held-out completions at the seed ceiling at n = 6, n = 8, widths 8–128 and on 5/6 real datasets. Prospective predictions of the Occam-sides fraction were within 0.002–0.055 (task-level r = 0.93). | P257, P258, P261, P292, P310 | Calibration (a 0.045 bias at width 16) and large models |
+| **Predict where a net will generalise, before training** | A reduced flow (local residual-correlation update, Adam-scaled) predicts trained nets' held-out completions at the seed ceiling at n = 6, n = 8, widths 8–128 and on 5/6 real datasets. Scored per run, its predictions in 8 never-trained cells were all within 0.03 (task-level r = 0.955). | P257, P258, P261, P292, P316 | Large models and real data, prospectively |
 | **A cheap proxy for what training will choose** | Minimum ℓ₁ path norm (an LP, no training) matches nets' completion 76% of the time, and is proved to equal minimal weight-decay cost on the rescaling orbit | P282, P296 | Exceeding the 76% ceiling (P286) |
 | **A label-free post-training Occam step (Nerode distillation)** | **Refuted:** exactly minimising a low-data GRU's behaviour lowers held-out accuracy slightly (−0.018). The network's bias toward fewer meanings is soft, and forcing exact minimality discards information. | P312 (Spike 182) | A tolerant minimisation, or a regulariser that *pushes* toward fewer meanings during training |
+| **A soft Nerode-consistency regulariser** | Merging states the network itself treats as equivalent beats merging random pairs by +0.11, but loses 0.065 to plain training. The selection is meaningful; the net's own early equivalences are too noisy a target. | P318 (Spike 187) | Late onset or weaker λ; equivalences from a teacher |
 | **Where weight decay and width move the representation** | **Refuted:** no width/weight-decay law predicts the number of active sign patterns. Weight decay does not shrink small nets toward the minimum circuit. | P314 (Spike 178) | — |
 
 **Assessment.** The flow is a validated *predictor* of what training will do, which is useful for diagnosing data gaps before training. It is not yet a training *improvement*. F2 is open until a theory-derived step beats a standard baseline.
