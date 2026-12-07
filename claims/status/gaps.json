@@ -74,14 +74,14 @@
   "pillar": "Theory",
   "serves": "E2",
   "title": "Two-phase timing replicated",
-  "status": "PARTIAL",
+  "status": "CLOSED",
   "leverage": "LOW",
-  "have": "One cell (n = 6, tanh, width 8); the first-step criterion fell short (0.77 vs 0.80). Spike 177 (P309): not replicated in four further cells at width 16; the early change is at chance (S(1) 0.48–0.50), with a monotone rise thereafter.",
-  "missing": "Whether the kernel-first phase exists at width 8 only (Spike 43's width), or not at all beyond the original cell.",
+  "have": "One cell (n = 6, tanh, width 8); the first-step criterion fell short (0.77 vs 0.80). Spike 177 (P309): not replicated in four further cells at width 16; the early change is at chance (S(1) 0.48–0.50), with a monotone rise thereafter. Spike 190 (P320): not at width 8 either (0/4 cells; S(1) at chance). Answered negatively: there is no general kernel-first phase; the pull grows from the start. Closed by refutation, not by replication.",
+  "missing": "Nothing: the question is answered (no).",
   "closes_when": "Two phases in ≥ 3 further cells.",
-  "next": "Re-measure S(t) at width 8 in the four cells of Spike 177.",
+  "next": "Closed (refuted).",
   "blocked_by": "",
-  "claims": "P152 P309"
+  "claims": "P152 P309 P320"
  },
  {
   "id": "A6",
@@ -244,12 +244,12 @@
   "title": "What the hidden layer represents",
   "status": "PARTIAL",
   "leverage": "HIGH",
-  "have": "Ruled out (Spike 47): the layer does not collapse onto a minimum circuit's cells (0.08% of nets) nor onto the class. Minimum circuits are over-represented 700-fold but explain only 56% of the variance; the layer uses more than two directions. Prior art covers the canonical quotient itself. Spike 102: fitted width-8 ReLU nets keep a median of 6 effective units (minimum circuit: 2), and noise raises it to 7 (P226). Spike 103 (axis-sensitive, P227): trained first-layer units are partially canonical for the minimum circuit's hyperplanes: privilege over a rotation 0.049 (init -0.017), well short of the best readout (0.89). Spike 120 (P242, joint Synesism bet B1, refuted and replicated): cross-seed canonicity is not concentrated in the task-symmetric part of the code; the anti-invariant part is as shared (about 0.06 over rotation each). Spike 142 (P265): under compression 94% of units are clean members or coarsenings of minimal determining sets (null 33%); with spare width ~30% fold. Spike 178 (P314, refuted): no law in width and weight decay predicts the number of sign patterns within 1; width-8 nets keep 7-8 patterns at every weight decay, and width-32 nets plateau at 18.",
+  "have": "Ruled out (Spike 47): the layer does not collapse onto a minimum circuit's cells (0.08% of nets) nor onto the class. Minimum circuits are over-represented 700-fold but explain only 56% of the variance; the layer uses more than two directions. Prior art covers the canonical quotient itself. Spike 102: fitted width-8 ReLU nets keep a median of 6 effective units (minimum circuit: 2), and noise raises it to 7 (P226). Spike 103 (axis-sensitive, P227): trained first-layer units are partially canonical for the minimum circuit's hyperplanes: privilege over a rotation 0.049 (init -0.017), well short of the best readout (0.89). Spike 120 (P242, joint Synesism bet B1, refuted and replicated): cross-seed canonicity is not concentrated in the task-symmetric part of the code; the anti-invariant part is as shared (about 0.06 over rotation each). Spike 142 (P265): under compression 94% of units are clean members or coarsenings of minimal determining sets (null 33%); with spare width ~30% fold. Spike 178 (P314, refuted): no law in width and weight decay predicts the number of sign patterns within 1; width-8 nets keep 7-8 patterns at every weight decay, and width-32 nets plateau at 18. Spike 189 (P319): units shared across seeds (Rosetta units) grow as m^0.87 and carry the held-out computation (+0.052 ablation).",
   "missing": "A positive account: how many hyperplanes the layer effectively uses and whether that number falls toward the minimum with weight decay, training time or width.",
   "closes_when": "Pre-registered dose–response: the effective number of hyperplanes is predicted within ±1 from weight decay and width on fresh targets, or shown not to depend on them.",
   "next": "Measure effective directions (rank) rather than sign patterns.",
   "blocked_by": "",
-  "claims": "P132 P171 P226 P227 P232 P242 P265 P314"
+  "claims": "P132 P171 P226 P227 P232 P242 P265 P314 P319"
  },
  {
   "id": "A10",
@@ -314,12 +314,12 @@
   "title": "Interpretability: extract and certify what a trained sequence model computes",
   "status": "PARTIAL",
   "leverage": "HIGH",
-  "have": "Spike 180 (P307): Nerode refinement of GRU hidden states recovers the exact automaton in 27/32 models from network behaviour alone; standard geometric clustering recovers 9/32 (0/32 with the oracle state count), and fails on the deep-Nerode pairs P303 predicts. Spike 181 (P308): stability across quantisation resolutions is a label-free certificate (24/24 stable extractions exact). Spike 184 (P315): small transformers underfit (5/16 pass the guard); on those 5 extraction is never exact and the certificate never fires, so it abstains correctly.",
+  "have": "Spike 180 (P307): Nerode refinement of GRU hidden states recovers the exact automaton in 27/32 models from network behaviour alone; standard geometric clustering recovers 9/32 (0/32 with the oracle state count), and fails on the deep-Nerode pairs P303 predicts. Spike 181 (P308): stability across quantisation resolutions is a label-free certificate (24/24 stable extractions exact). Spike 184 (P315): small transformers underfit (5/16 pass the guard); on those 5 extraction is never exact and the certificate never fires, so it abstains correctly. Spike 186 (P317): 3-layer transformers that fit (9/16) are never extracted exactly; the certificate gave one false positive (1 stable, wrong). Certified extraction is so far a recurrent-net tool.",
   "missing": "Transformers and pretrained LMs; automata beyond 8 states; a comparison with L*-style extraction (Weiss et al. 2018).",
   "closes_when": "Certified extraction succeeds on a transformer and on one pretrained LM's in-context automaton, against a published extraction baseline.",
-  "next": "Transformers trained to fit (longer, curriculum), then Olmicro in context.",
+  "next": "Transformers trained with varied lengths (to remove positional shortcuts), then re-extract; tighten the certificate (stability plus a held-out behaviour check).",
   "blocked_by": "",
-  "claims": "P307 P308 P315"
+  "claims": "P307 P308 P315 P317"
  },
  {
   "id": "F2",
@@ -328,12 +328,12 @@
   "title": "Training: use the theory to make models generalise better or to select them without labels",
   "status": "OPEN",
   "leverage": "HIGH",
-  "have": "Spike 182 (P312, refuted): exact Nerode distillation of low-data GRUs lowers held-out accuracy slightly (-0.018); low-data extractions are large (26-41 states). The flow predicts what training will choose (P292, P310) but no theory-derived step has yet improved training.",
+  "have": "Spike 182 (P312, refuted): exact Nerode distillation of low-data GRUs lowers held-out accuracy slightly (-0.018); low-data extractions are large (26-41 states). The flow predicts what training will choose (P292, P310) but no theory-derived step has yet improved training. Spike 187 (P318): soft merging of the net's own near-equivalent states hurts against plain training (-0.065) but beats random merging (+0.109): the selection is meaningful, the net's own equivalences are not yet good enough to train on.",
   "missing": "Any pre-registered gain over standard training or model selection.",
   "closes_when": "A theory-derived step (distillation, regulariser or label-free selector) beats the standard alternative on held-out accuracy in a pre-registered test, including one real-data task.",
-  "next": "Tolerance-based minimisation; or a semantic-margin checkpoint selector on Olmicro.",
+  "next": "Weaker or late-onset Nerode loss; equivalences from a teacher model.",
   "blocked_by": "",
-  "claims": "P312"
+  "claims": "P312 P318"
  },
  {
   "id": "F3",

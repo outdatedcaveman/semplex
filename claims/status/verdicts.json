@@ -3334,5 +3334,77 @@
   "verdict": "HELD",
   "measured": "r = 0.955 over 645 tasks",
   "bar": ">= 0.6"
+ },
+ {
+  "key": "186:H186.1",
+  "spike": "186",
+  "id": "H186.1",
+  "verdict": "BROKEN",
+  "measured": "0/9 exact",
+  "bar": ">= 75%"
+ },
+ {
+  "key": "186:H186.2",
+  "spike": "186",
+  "id": "H186.2",
+  "verdict": "BROKEN",
+  "measured": "R 0 - B 0",
+  "bar": ">= 4"
+ },
+ {
+  "key": "186:H186.3",
+  "spike": "186",
+  "id": "H186.3",
+  "verdict": "NO VERDICT",
+  "measured": "1 stable (not exact)",
+  "bar": "guard: >= 6 stable"
+ },
+ {
+  "key": "187:H187.1",
+  "spike": "187",
+  "id": "H187.1",
+  "verdict": "BROKEN",
+  "measured": "-0.065 vs plain (25% better)",
+  "bar": ">= +0.02"
+ },
+ {
+  "key": "187:H187.2",
+  "spike": "187",
+  "id": "H187.2",
+  "verdict": "HELD",
+  "measured": "+0.109 vs random pairs",
+  "bar": ">= +0.01"
+ },
+ {
+  "key": "189:H189.1",
+  "spike": "189",
+  "id": "H189.1",
+  "verdict": "NEITHER",
+  "measured": "alpha 0.87, R2 0.998",
+  "bar": "alpha <= 0.8"
+ },
+ {
+  "key": "189:H189.2",
+  "spike": "189",
+  "id": "H189.2",
+  "verdict": "NEITHER",
+  "measured": "gap 0.02-0.06, peak at 32",
+  "bar": ">= 0.05 all widths, rising"
+ },
+ {
+  "key": "189:H189.3",
+  "spike": "189",
+  "id": "H189.3",
+  "verdict": "HELD",
+  "measured": "+0.052",
+  "bar": ">= +0.02"
+ },
+ {
+  "key": "190:H190.1",
+  "spike": "190",
+  "id": "H190.1",
+  "verdict": "BROKEN",
+  "measured": "0/4 two-phase; S(1) 0.48-0.53",
+  "bar": ">= 3/4"
  }
 ]

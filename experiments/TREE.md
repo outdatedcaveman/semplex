@@ -182,5 +182,9 @@ Run in parallel by Gemini from the Spike 10c state; renumbered at the merge (ori
 ├ 182 [applications] Nerode distillation at low data                    frozen: H182.1-2 broken (P312)
 ├ 183 [unification] minimality vs majority in completion               frozen: H183.1 held (70%; P313)
 ├ 184 [applications] certified extraction from transformers            frozen: no verdict (5/16 fit; certificate abstains; P315)
-└ 185 [A3] flow law, matched estimand, prospective at widths 16/32        frozen: H185.1-3 held (A3 closed; P316)
+├ 185 [A3] flow law, matched estimand, prospective at widths 16/32        frozen: H185.1-3 held (A3 closed; P316)
+├ 186 [applications] transformers trained to fit; certified extraction   frozen: H186.1-2 broken; H186.3 no verdict (P317)
+├ 187 [applications] soft Nerode-consistency regulariser                frozen: H187.1 broken; H187.2 held (P318)
+├ 189 [A9/literature] Rosetta units in Boolean nets                      frozen: H189.3 held; H189.1-2 neither (P319)
+└ 190 [A5] two phases at width 8                                          frozen: H190.1 broken (A5 closed negatively; P320)
 ```

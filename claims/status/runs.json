@@ -1298,5 +1298,45 @@
   "learned": "The flow law is prospectively accurate once flow runs are scored like nets; the earlier bias was a majority-vote estimand, itself an instance of the consensus law.",
   "moved": "A3: PARTIAL → CLOSED (Prospective quantitative law verified (P316))",
   "claims": "P316"
+ },
+ {
+  "spike": "186",
+  "date": "2026-12-07",
+  "commit": "(this commit)",
+  "question": "Does certified extraction work on transformers trained to fit?",
+  "overall": "REFUTED",
+  "learned": "Fitted transformers do not implement the automaton as a small machine over their states; one false certification.",
+  "moved": "F1: PARTIAL → PARTIAL (Extraction limited to recurrent nets so far (P317))",
+  "claims": "P317"
+ },
+ {
+  "spike": "187",
+  "date": "2026-12-07",
+  "commit": "(this commit)",
+  "question": "Does a soft Nerode-consistency regulariser improve low-data training?",
+  "overall": "MIXED",
+  "learned": "Which states are merged matters a lot, but the net's own early equivalences are too noisy to train toward.",
+  "moved": "F2: OPEN → OPEN (Second training test: selective but net-negative (P318))",
+  "claims": "P318"
+ },
+ {
+  "spike": "189",
+  "date": "2026-12-07",
+  "commit": "(this commit)",
+  "question": "Do Rosetta-unit scaling, polarisation and ablation hold in Boolean nets?",
+  "overall": "MIXED",
+  "learned": "Shared units are the functional ones, but in small nets with few features nearly half the units are shared and polarisation is weak.",
+  "moved": "A9: PARTIAL → PARTIAL (Shared units carry the computation (P319))",
+  "claims": "P319"
+ },
+ {
+  "spike": "190",
+  "date": "2026-12-07",
+  "commit": "(this commit)",
+  "question": "Do two phases appear at width 8?",
+  "overall": "REFUTED",
+  "learned": "The Occam pull grows from the first steps at width 8 as at 16; Spike 43's kernel-first phase does not generalise.",
+  "moved": "A5: PARTIAL → CLOSED (Answered negatively (P320))",
+  "claims": "P320"
  }
 ]
