@@ -37,3 +37,7 @@ Anything else is *neither*. If H197.1 fails (no drift), H197.2–4 get NO VERDIC
 python -m experiments.spike197 run
 python -m experiments.spike197 analyse
 ```
+
+## Pre-verdict fix
+
+The first run crashed before producing any result. The noise scale used each parameter's standard deviation, which is undefined (NaN) for the one-element readout bias, so every weight became NaN. For one-element parameters the noise is now scaled by |p|. Nothing else changed.

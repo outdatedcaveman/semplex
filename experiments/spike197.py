@@ -62,7 +62,7 @@ def run():
             loss = torch.nn.functional.binary_cross_entropy_with_logits(mdl(torch.tensor(X)), torch.tensor(Y)); opt.zero_grad(); loss.backward(); opt.step()
             with torch.no_grad():
                 for p in mdl.parameters():
-                    p.add_(NOISE * p.std() * torch.randn_like(p))
+                    p.add_(NOISE * (p.std() if p.numel() > 1 else p.abs().mean()) * torch.randn_like(p))
         mdl.eval(); H5, Q5, acc5 = states(mdl, A, 19_750 + A["id"]); mu5 = np.stack([H5[Q5 == q].mean(0) for q in qs])
         D5 = np.linalg.norm(mu5[:, None] - mu5[None], axis=-1)
         tc = [np.corrcoef(tun0[:, u], mu5[:, u])[0, 1] for u in range(64) if tun0[:, u].std() > 1e-6 and mu5[:, u].std() > 1e-6]
