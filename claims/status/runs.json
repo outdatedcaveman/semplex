@@ -1398,5 +1398,15 @@
   "learned": "The theory gives a sound acquisition rule, but kernel uncertainty is already as good at n = 6.",
   "moved": "F2: OPEN → OPEN (Beats random, ties the standard baseline (P326))",
   "claims": "P326"
+ },
+ {
+  "spike": "199",
+  "date": "2026-12-08",
+  "commit": "(this commit)",
+  "question": "At n = 8, does flow-driven label acquisition beat random and kernel-uncertainty sampling?",
+  "overall": "SUPPORTED",
+  "learned": "The theory's foresight beats the standard acquisition rule exactly where the kernel mis-models the nets.",
+  "moved": "F2: OPEN → PARTIAL (First positive against the standard baseline (P327))",
+  "claims": "P327"
  }
 ]

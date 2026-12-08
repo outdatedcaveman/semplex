@@ -192,5 +192,6 @@ Run in parallel by Gemini from the Spike 10c state; renumbered at the merge (ori
 ├ 193 [applications] teacher Nerode merging vs distillation              frozen: H193.1 broken; H193.2 held (P323)
 ├ 192 [A3/A6] flow law prospectively at n = 8                             frozen: H192.1-2 held (P324)
 ├ 195 [applications] selection by smallest extracted machine            frozen: H195.1-2 neither (P325)
-└ 196 [applications] flow-driven active learning                         frozen: H196.1 held; H196.2 broken (P326)
+├ 196 [applications] flow-driven active learning                         frozen: H196.1 held; H196.2 broken (P326)
+└ 199 [applications] flow-driven active learning at n = 8                frozen: H199.1-2 held (P327)
 ```

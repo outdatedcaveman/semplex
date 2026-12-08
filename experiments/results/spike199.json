@@ -1,0 +1,20 @@
+{
+ "n_tasks": 60,
+ "mean_acc": {
+  "random": 0.8932859848484848,
+  "uncertainty": 0.920407196969697,
+  "flow": 0.9313257575757575
+ },
+ "gain_vs_random": 0.03803977272727277,
+ "gain_vs_uncertainty": 0.010918560606060557,
+ "share_flow_beats_uncertainty": 0.7,
+ "fit": {
+  "random": 1.0,
+  "uncertainty": 1.0,
+  "flow": 1.0
+ },
+ "verdicts": {
+  "H199.1": "HELD",
+  "H199.2": "HELD"
+ }
+}

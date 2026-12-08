@@ -5690,6 +5690,39 @@
    "claims": [
     "P326"
    ]
+  },
+  {
+   "spike": "199",
+   "date": "2026-12-08",
+   "commit": "(this commit)",
+   "question": "At n = 8, does flow-driven label acquisition beat random and kernel-uncertainty sampling?",
+   "overall": "SUPPORTED",
+   "verdicts": [
+    {
+     "id": "H199.1",
+     "verdict": "HELD",
+     "measured": "+0.038 vs random",
+     "bar": ">= +0.02"
+    },
+    {
+     "id": "H199.2",
+     "verdict": "HELD",
+     "measured": "+0.011 vs uncertainty (70% of tasks)",
+     "bar": ">= +0.01"
+    }
+   ],
+   "learned": "The theory's foresight beats the standard acquisition rule exactly where the kernel mis-models the nets.",
+   "gaps_moved": [
+    {
+     "gap": "F2",
+     "from": "OPEN",
+     "to": "PARTIAL",
+     "why": "First positive against the standard baseline (P327)"
+    }
+   ],
+   "claims": [
+    "P327"
+   ]
   }
  ]
 }
