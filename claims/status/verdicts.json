@@ -3654,5 +3654,13 @@
   "verdict": "HELD",
   "measured": "+0.33 (0.28 -> 0.61)",
   "bar": ">= +0.20"
+ },
+ {
+  "key": "203:H203.1",
+  "spike": "203",
+  "id": "H203.1",
+  "verdict": "BROKEN",
+  "measured": "best |bias| 0.0077 vs base 0.0095",
+  "bar": "halve |bias| with r >= 0.9"
  }
 ]

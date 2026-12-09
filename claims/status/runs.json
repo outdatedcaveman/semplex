@@ -1478,5 +1478,15 @@
   "learned": "Selection passes from frequency to meanings as the learner comes to fit: Occam over meanings is a property of the fitted learner.",
   "moved": "F3: PARTIAL → PARTIAL (Phase confirmed prospectively (P334)); A12: PARTIAL → PARTIAL (Time course of semantic selection (P334))",
   "claims": "P334"
+ },
+ {
+  "spike": "203",
+  "date": "2026-12-09",
+  "commit": "(this commit)",
+  "question": "Is the flow law's positive bias in its horizon, step size or readout?",
+  "overall": "REFUTED",
+  "learned": "None of the three named causes; the bias is ReLU-specific, pointing at something the flow omits for ReLU nets.",
+  "moved": "A3: CLOSED → CLOSED (Residual localised to ReLU (P335))",
+  "claims": "P335"
  }
 ]
