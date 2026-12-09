@@ -3526,5 +3526,21 @@
   "verdict": "HELD",
   "measured": "r = 0.933 over 400 tasks",
   "bar": ">= 0.6"
+ },
+ {
+  "key": "200:H200.1",
+  "spike": "200",
+  "id": "H200.1",
+  "verdict": "NEITHER",
+  "measured": "+0.0003 vs uncertainty (17% better)",
+  "bar": ">= +0.01"
+ },
+ {
+  "key": "200:H200.2",
+  "spike": "200",
+  "id": "H200.2",
+  "verdict": "HELD",
+  "measured": "+0.056 vs random",
+  "bar": ">= +0.02"
  }
 ]

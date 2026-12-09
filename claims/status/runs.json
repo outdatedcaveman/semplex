@@ -1418,5 +1418,15 @@
   "learned": "The dynamical law holds unchanged from n = 5 to n = 10; a small positive bias persists.",
   "moved": "A6: CLOSED → CLOSED (Flow law at n = 10 (P328))",
   "claims": "P328"
+ },
+ {
+  "spike": "200",
+  "date": "2026-12-09",
+  "commit": "(this commit)",
+  "question": "On real data, does flow-driven label acquisition beat kernel-uncertainty sampling?",
+  "overall": "MIXED",
+  "learned": "The theory's acquisition advantage appears only where the kernel mis-models nets (n = 8); at n = 6 on real data both rules are equal.",
+  "moved": "F2: PARTIAL → PARTIAL (Real-data test ties the standard rule (P329))",
+  "claims": "P329"
  }
 ]

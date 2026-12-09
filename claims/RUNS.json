@@ -5756,6 +5756,39 @@
    "claims": [
     "P328"
    ]
+  },
+  {
+   "spike": "200",
+   "date": "2026-12-09",
+   "commit": "(this commit)",
+   "question": "On real data, does flow-driven label acquisition beat kernel-uncertainty sampling?",
+   "overall": "MIXED",
+   "verdicts": [
+    {
+     "id": "H200.1",
+     "verdict": "NEITHER",
+     "measured": "+0.0003 vs uncertainty (17% better)",
+     "bar": ">= +0.01"
+    },
+    {
+     "id": "H200.2",
+     "verdict": "HELD",
+     "measured": "+0.056 vs random",
+     "bar": ">= +0.02"
+    }
+   ],
+   "learned": "The theory's acquisition advantage appears only where the kernel mis-models nets (n = 8); at n = 6 on real data both rules are equal.",
+   "gaps_moved": [
+    {
+     "gap": "F2",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Real-data test ties the standard rule (P329)"
+    }
+   ],
+   "claims": [
+    "P329"
+   ]
   }
  ]
 }

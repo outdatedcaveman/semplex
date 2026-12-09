@@ -194,5 +194,6 @@ Run in parallel by Gemini from the Spike 10c state; renumbered at the merge (ori
 ├ 195 [applications] selection by smallest extracted machine            frozen: H195.1-2 neither (P325)
 ├ 196 [applications] flow-driven active learning                         frozen: H196.1 held; H196.2 broken (P326)
 ├ 199 [applications] flow-driven active learning at n = 8                frozen: H199.1-2 held (P327)
-└ 198 [A3/A6] flow law prospectively at n = 10                            frozen: H198.1-2 held (P328)
+├ 198 [A3/A6] flow law prospectively at n = 10                            frozen: H198.1-2 held (P328)
+└ 200 [applications] flow-driven active learning on six real datasets     frozen: H200.2 held; H200.1 neither (P329)
 ```

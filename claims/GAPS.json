@@ -549,18 +549,19 @@
    "title": "Training: use the theory to make models generalise better or to select them without labels",
    "status": "PARTIAL",
    "leverage": "HIGH",
-   "have": "Spike 182 (P312, refuted): exact Nerode distillation of low-data GRUs lowers held-out accuracy slightly (-0.018); low-data extractions are large (26-41 states). The flow predicts what training will choose (P292, P310) but no theory-derived step has yet improved training. Spike 187 (P318): soft merging of the net's own near-equivalent states hurts against plain training (-0.065) but beats random merging (+0.109): the selection is meaningful, the net's own equivalences are not yet good enough to train on. Spike 193 (P323): teacher-derived Nerode merging loses 0.30 to plain distillation (which is already perfect). Three attempts to turn Nerode structure into a training loss have failed; hidden-state contraction is the wrong lever. Spike 195 (P325): selecting the candidate with the smallest extracted machine gains only +0.006 over random (neither). Spike 196 (P326): flow-disagreement queries beat random labels by +0.039 but only tie kernel-uncertainty queries. Spike 199 (P327): at n = 8, flow-disagreement queries beat kernel-uncertainty queries (+0.011, 70% of tasks) and random (+0.038): the first theory-derived step to beat the standard alternative.",
+   "have": "Spike 182 (P312, refuted): exact Nerode distillation of low-data GRUs lowers held-out accuracy slightly (-0.018); low-data extractions are large (26-41 states). The flow predicts what training will choose (P292, P310) but no theory-derived step has yet improved training. Spike 187 (P318): soft merging of the net's own near-equivalent states hurts against plain training (-0.065) but beats random merging (+0.109): the selection is meaningful, the net's own equivalences are not yet good enough to train on. Spike 193 (P323): teacher-derived Nerode merging loses 0.30 to plain distillation (which is already perfect). Three attempts to turn Nerode structure into a training loss have failed; hidden-state contraction is the wrong lever. Spike 195 (P325): selecting the candidate with the smallest extracted machine gains only +0.006 over random (neither). Spike 196 (P326): flow-disagreement queries beat random labels by +0.039 but only tie kernel-uncertainty queries. Spike 199 (P327): at n = 8, flow-disagreement queries beat kernel-uncertainty queries (+0.011, 70% of tasks) and random (+0.038): the first theory-derived step to beat the standard alternative. Spike 200 (P329): on six real datasets flow queries tie kernel uncertainty (+0.0003) and beat random (+0.056); the n = 8 advantage needs tasks where kernel and flow diverge.",
    "claims": [
     "P312",
     "P318",
     "P323",
     "P325",
     "P326",
-    "P327"
+    "P327",
+    "P329"
    ],
    "missing": "A real-data task (required by the closing criterion); sequential acquisition.",
    "closes_when": "A theory-derived step (distillation, regulariser or label-free selector) beats the standard alternative on held-out accuracy in a pre-registered test, including one real-data task.",
-   "next": "Flow-driven active learning on a real dataset (one of P258's six), pre-registered against uncertainty sampling."
+   "next": "Real data at n >= 8 (where the kernel mis-models nets), sequential acquisition."
   },
   {
    "id": "F3",
