@@ -1498,5 +1498,25 @@
   "learned": "Dead units are rare in both and unrelated to the bias; momentum and weight decay remain.",
   "moved": "A3: CLOSED → CLOSED (Second candidate excluded (P336))",
   "claims": "P336"
+ },
+ {
+  "spike": "207",
+  "date": "2026-12-09",
+  "commit": "(this commit)",
+  "question": "Does momentum or weight decay in the flow remove its ReLU bias?",
+  "overall": "REFUTED",
+  "learned": "All optimiser-level causes tested are excluded; the residual is in what a deterministic flow omits.",
+  "moved": "A3: CLOSED → CLOSED (Third diagnosis negative (P337))",
+  "claims": "P337"
+ },
+ {
+  "spike": "208",
+  "date": "2026-12-09",
+  "commit": "(this commit)",
+  "question": "Does a changing input distribution make GRU units drift (and preserve geometry)?",
+  "overall": "NO VERDICT",
+  "learned": "Third manipulation without drift: trained GRU codes are stable at the unit level.",
+  "moved": "F3: PARTIAL → PARTIAL (Drift not inducible in GRUs (P338))",
+  "claims": "P338"
  }
 ]

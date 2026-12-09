@@ -202,5 +202,7 @@ Run in parallel by Gemini from the Spike 10c state; renumbered at the merge (ori
 ├ 204 [F3] drift under turnover bursts                                   frozen: H204.1 broken; rest no verdict (P333)
 ├ 205 [F3] frequency phase at steps 10-300, 3 seeds                      frozen: H205.1-2 held (P334)
 ├ 203 [A3] diagnosis of the flow law's positive bias                     frozen: H203.1 broken (ReLU-specific; P335)
-└ 206 [A3] dead ReLU units and the flow bias                              frozen: H206.2 broken; H206.1 neither (P336)
+├ 206 [A3] dead ReLU units and the flow bias                              frozen: H206.2 broken; H206.1 neither (P336)
+├ 207 [A3] momentum and weight decay in the flow                          frozen: H207.1 broken (P337)
+└ 208 [F3] drift under a changing input distribution                     frozen: H208.1 broken; rest no verdict (P338)
 ```

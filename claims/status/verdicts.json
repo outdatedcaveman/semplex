@@ -3678,5 +3678,45 @@
   "verdict": "BROKEN",
   "measured": "rho -0.02 (313 tasks)",
   "bar": ">= 0.3"
+ },
+ {
+  "key": "207:H207.1",
+  "spike": "207",
+  "id": "H207.1",
+  "verdict": "BROKEN",
+  "measured": "ReLU bias +0.020 to +0.023 (base +0.021)",
+  "bar": "halve ReLU bias, tanh <= 0.01, r >= 0.9"
+ },
+ {
+  "key": "208:H208.1",
+  "spike": "208",
+  "id": "H208.1",
+  "verdict": "BROKEN",
+  "measured": "unit tuning corr 0.97",
+  "bar": "<= 0.5"
+ },
+ {
+  "key": "208:H208.2",
+  "spike": "208",
+  "id": "H208.2",
+  "verdict": "NO VERDICT",
+  "measured": "(geom 0.98)",
+  "bar": "guard"
+ },
+ {
+  "key": "208:H208.3",
+  "spike": "208",
+  "id": "H208.3",
+  "verdict": "NO VERDICT",
+  "measured": "(rot/lin 0.99)",
+  "bar": "guard"
+ },
+ {
+  "key": "208:H208.4",
+  "spike": "208",
+  "id": "H208.4",
+  "verdict": "NO VERDICT",
+  "measured": "(aligned 1.00)",
+  "bar": "guard"
  }
 ]
