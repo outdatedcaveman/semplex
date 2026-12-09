@@ -793,3 +793,15 @@ Ark, WhiteMatter, Loop2Vec, EMS, SWE-PreTrain, Adam-mini and representation size
 - **Lurie, arXiv 0905.0465, "On the classification of topological field theories".** A sketch proof of the Baez–Dolan cobordism hypothesis: fully extended TQFTs are classified by fully dualisable objects. Relevant to Synesism's higher-categorical / HoTT side (extended locality as a universal property). Flagged for synesism-workshop.
 - **Grassi & Mariño, arXiv 1806.01407, "A solvable deformation of quantum mechanics".** H = 2cosh p + V_N(x) is exactly solvable via the Seiberg–Witten / topological-string correspondence. Noted.
 - **Jha, Taher, Bakalov & Kemper, arXiv 2612.04479.** 3+1D SU(2) Yang–Mills with tree tensor networks: entanglement and magic. Noted.
+
+### Source read in full on 2026-12-09: OpenAI, "Euclidean geometry in the asymptotic spectrum of tensors" (openai/math, 24 Nov 2026, 86 pp)
+
+- **What was read.** All of Parts I–III and the references.
+- **Claim.** Over any field, monotone, multiplicative and additive tensor invariants (Strassen spectral points) on placed tensors force Euclidean geometry:
+  - a binary wire costs its length;
+  - spectral spaces are CAT(0), and spectral normed planes are Euclidean;
+  - a label shared among sites S costs the mean width of S times log q, so a triangle costs half its perimeter and a singleton costs 0.
+- **Status.** AI-generated and unrefereed. The existence of flats of every dimension rests on a long proof by contradiction (§§7–16). Companion papers claim that ETH is false, that ω = 9/4, and circuit lower bounds for the permanent. **Nothing here rests on it.**
+- **Here.** The Crofton identity behind §1.1 is standard and independent of the paper. It says that hyperplane cuts (threshold units) measure mean width, which gives a set-level, label-free price of a meaning in a representation. That extends P303 from pairs to classes. A cheap mean-width extraction certificate is proposed (F1).
+- **Negative check.** Rank and spectral prices cannot lower-bound threshold-circuit size, because one greater-than gate has full communication rank. So B3 gets nothing directly.
+- **Full mapping:** `research/EUCLIDEAN_SPECTRUM_NOTE.md`.
