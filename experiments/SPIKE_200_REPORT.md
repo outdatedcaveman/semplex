@@ -28,3 +28,7 @@ Anything else is *neither*. **F2 closes** if H200.1 holds: a theory-derived step
 python -m experiments.spike200 run
 python -m experiments.spike200 analyse
 ```
+
+## Pre-verdict fix
+
+The first launch crashed before producing any result: numpy integers drawn by the sampler could not shift the Python-integer bitmask. The drawn cells are now converted to Python integers. Nothing else changed.

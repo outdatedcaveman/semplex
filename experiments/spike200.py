@@ -29,11 +29,11 @@ def run():
         f = T[ds][0]["f"]; obs = [x for x in range(K) if ((T[ds][0]["care"] | T[ds][0]["held"]) >> x) & 1]
         for r in range(REPS):
             while True:
-                seen = list(rng.choice(obs, int(round(START * len(obs))), replace=False))
+                seen = [int(x) for x in rng.choice(obs, int(round(START * len(obs))), replace=False)]
                 if len({(f >> x) & 1 for x in seen}) == 2:
                     break
             c0 = sum(1 << int(x) for x in seen); pool = [x for x in obs if x not in set(seen)]; jobs.append((ds, f, c0, pool, obs))
-            picks["random"].append(list(rng.choice(pool, BUDGET, replace=False)))
+            picks["random"].append([int(x) for x in rng.choice(pool, BUDGET, replace=False)])
             m = S194.margins(Th, N, f, c0); picks["uncertainty"].append(sorted(pool, key=lambda x: abs(m[x]))[:BUDGET])
             q = S177.flow(N, "tanh", [(f, c0)], 20_010 + len(jobs)).astype(float).mean(0); ent = -(q * np.log(q + 1e-12) + (1 - q) * np.log(1 - q + 1e-12))
             picks["flow"].append(sorted(pool, key=lambda x: (-ent[x], abs(m[x])))[:BUDGET])
