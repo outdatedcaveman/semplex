@@ -772,9 +772,9 @@ Read levels: ABSTRACT or PAGE (the project or blog page) unless stated.
 **Architecture and methods (noted, not used)**
 
 - Bick et al., arXiv 2612.06276, Ark: routing tokens between a softmax KV cache and a linear state, with about 90% less memory.
-- Zhang & Ren, arXiv 2612.07682, WhiteMatter: cross-layer KV mixing.
-- Sturm et al., arXiv 2612.07853, *Loop2Vec* (this is the title the abstract page returned; check it against the link).
-- Rodriguez, Kim, Guo & Du, energy-minimisation search for reasoning (the abstract page returned this for one of the 2612.* links).
+- Zhang & Ren, arXiv 2608.18486, WhiteMatter: cross-layer KV mixing.
+- Sturm et al., arXiv 2612.07682, Loop2Vec: depth-recurrent LLMs as retrievers.
+- Rodriguez, Kim, Guo & Du, arXiv 2612.07853, Energy Minimization Search for reasoning and planning.
 - Makara et al., arXiv 2605.15881: symplectic neural operators.
 - Lu et al., arXiv 2612.07676: minimalist recursive self-improvement for math reasoning (about 10× cheaper than scaffolded).
 - Chai, "SWE-PreTrain": a 22.8M model trained only on agent traces solves 3 of 91 SWE-bench tasks (905M: 34).
