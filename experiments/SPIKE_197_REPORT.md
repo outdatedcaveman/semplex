@@ -45,3 +45,7 @@ The first run crashed before producing any result. The noise scale used each par
 ## Resume (no result had been produced)
 
 Worker restarts killed the run twice before any automaton finished. `run` now writes each automaton's row as it completes and skips finished ones. Seeds are per automaton, so nothing changes in the measurement.
+
+## Pre-verdict fix 2
+
+The run stopped at one automaton with "SVD did not converge". A state present on day 0 was absent from the first half of the day-5 data, so its mean was NaN. The Procrustes fit now uses only the states present in that half. Finished automata are unaffected, and no verdict had been computed.

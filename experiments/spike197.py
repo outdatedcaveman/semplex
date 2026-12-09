@@ -69,8 +69,9 @@ def run():
         mdl.eval(); H5, Q5, acc5 = states(mdl, A, 19_750 + A["id"]); mu5 = np.stack([H5[Q5 == q].mean(0) for q in qs])
         D5 = np.linalg.norm(mu5[:, None] - mu5[None], axis=-1)
         tc = [np.corrcoef(tun0[:, u], mu5[:, u])[0, 1] for u in range(64) if tun0[:, u].std() > 1e-6 and mu5[:, u].std() > 1e-6]
-        half = len(H5) // 2; mfit = np.stack([H5[:half][Q5[:half] == q].mean(0) for q in qs])
-        r2r, r2l, R, ma, mb = procrustes_r2(mfit, mu0)
+        half = len(H5) // 2; both = [i for i, q in enumerate(qs) if (Q5[:half] == q).any()]
+        mfit = np.stack([H5[:half][Q5[:half] == qs[i]].mean(0) for i in both])
+        r2r, r2l, R, ma, mb = procrustes_r2(mfit, mu0[both])
         Hal = (H5[half:] - ma) @ R + mb
         r = {"id": A["id"], "acc0": acc0, "acc5": acc5, "unit_tuning_corr": float(np.nanmean(tc)), "geom_rho": float(spearmanr(D0[iu], D5[iu])[0]),
              "r2_rot": r2r, "r2_lin": r2l, "dec_raw": float(clf.score(H5[half:], Q5[half:])), "dec_aligned": float(clf.score(Hal, Q5[half:]))}
