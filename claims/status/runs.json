@@ -1408,5 +1408,15 @@
   "learned": "The theory's foresight beats the standard acquisition rule exactly where the kernel mis-models the nets.",
   "moved": "F2: OPEN → PARTIAL (First positive against the standard baseline (P327))",
   "claims": "P327"
+ },
+ {
+  "spike": "198",
+  "date": "2026-12-09",
+  "commit": "(this commit)",
+  "question": "Does the flow law predict the Occam pull prospectively at n = 10?",
+  "overall": "SUPPORTED",
+  "learned": "The dynamical law holds unchanged from n = 5 to n = 10; a small positive bias persists.",
+  "moved": "A6: CLOSED → CLOSED (Flow law at n = 10 (P328))",
+  "claims": "P328"
  }
 ]

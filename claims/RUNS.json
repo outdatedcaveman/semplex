@@ -5723,6 +5723,39 @@
    "claims": [
     "P327"
    ]
+  },
+  {
+   "spike": "198",
+   "date": "2026-12-09",
+   "commit": "(this commit)",
+   "question": "Does the flow law predict the Occam pull prospectively at n = 10?",
+   "overall": "SUPPORTED",
+   "verdicts": [
+    {
+     "id": "H198.1",
+     "verdict": "HELD",
+     "measured": "4/4 within 0.03 (max 0.028)",
+     "bar": ">= 3/4"
+    },
+    {
+     "id": "H198.2",
+     "verdict": "HELD",
+     "measured": "r = 0.933 over 400 tasks",
+     "bar": ">= 0.6"
+    }
+   ],
+   "learned": "The dynamical law holds unchanged from n = 5 to n = 10; a small positive bias persists.",
+   "gaps_moved": [
+    {
+     "gap": "A6",
+     "from": "CLOSED",
+     "to": "CLOSED",
+     "why": "Flow law at n = 10 (P328)"
+    }
+   ],
+   "claims": [
+    "P328"
+   ]
   }
  ]
 }

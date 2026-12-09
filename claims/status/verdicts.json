@@ -3510,5 +3510,21 @@
   "verdict": "HELD",
   "measured": "+0.011 vs uncertainty (70% of tasks)",
   "bar": ">= +0.01"
+ },
+ {
+  "key": "198:H198.1",
+  "spike": "198",
+  "id": "H198.1",
+  "verdict": "HELD",
+  "measured": "4/4 within 0.03 (max 0.028)",
+  "bar": ">= 3/4"
+ },
+ {
+  "key": "198:H198.2",
+  "spike": "198",
+  "id": "H198.2",
+  "verdict": "HELD",
+  "measured": "r = 0.933 over 400 tasks",
+  "bar": ">= 0.6"
  }
 ]
