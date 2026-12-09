@@ -41,3 +41,7 @@ python -m experiments.spike197 analyse
 ## Pre-verdict fix
 
 The first run crashed before producing any result. The noise scale used each parameter's standard deviation, which is undefined (NaN) for the one-element readout bias, so every weight became NaN. For one-element parameters the noise is now scaled by |p|. Nothing else changed.
+
+## Resume (no result had been produced)
+
+Worker restarts killed the run twice before any automaton finished. `run` now writes each automaton's row as it completes and skips finished ones. Seeds are per automaton, so nothing changes in the measurement.

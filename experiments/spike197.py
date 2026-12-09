@@ -45,8 +45,11 @@ def run():
     import torch
     from sklearn.linear_model import LogisticRegression
     from experiments.spike60 import build
-    torch.set_num_threads(2); RAW.mkdir(parents=True, exist_ok=True); rows = []
+    torch.set_num_threads(2); RAW.mkdir(parents=True, exist_ok=True)
     for A in json.load(open(S87.PRED))["automata"]:
+        fo = RAW / f"a{A['id']}.json"
+        if fo.exists():
+            continue
         Dl, O = S109.automaton(A); L = Dl.shape[0]; mdl = build("gru", L, 1); mdl.load_state_dict(torch.load(S113.RAW / f"{A['id']}_gru_a.pt"))
         torch.manual_seed(19_700 + A["id"]); rng = np.random.default_rng(19_700 + A["id"]); opt = torch.optim.Adam(mdl.parameters(), lr=LR)
         mdl.eval(); H0, Q0, acc0 = states(mdl, A, 19_750 + A["id"]); qs = np.unique(Q0)
@@ -71,7 +74,8 @@ def run():
         Hal = (H5[half:] - ma) @ R + mb
         r = {"id": A["id"], "acc0": acc0, "acc5": acc5, "unit_tuning_corr": float(np.nanmean(tc)), "geom_rho": float(spearmanr(D0[iu], D5[iu])[0]),
              "r2_rot": r2r, "r2_lin": r2l, "dec_raw": float(clf.score(H5[half:], Q5[half:])), "dec_aligned": float(clf.score(Hal, Q5[half:]))}
-        rows.append(r); print(r, flush=True)
+        fo.write_text(json.dumps(r)); print(r, flush=True)
+    rows = [json.loads(p.read_text()) for p in sorted(RAW.glob("a*.json"))]
     (RAW / "rows.json").write_text(json.dumps(rows))
 
 
