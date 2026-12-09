@@ -1,0 +1,1 @@
+{"j": 16, "occam": 1, "majority": 0, "snaps": {"30": {"frac_one": 0.0, "seen_acc": 0.737}, "100": {"frac_one": 0.076, "seen_acc": 0.892}, "300": {"frac_one": 0.354, "seen_acc": 1.0}, "1000": {"frac_one": 0.354, "seen_acc": 1.0}, "3000": {"frac_one": 0.354, "seen_acc": 1.0}}}

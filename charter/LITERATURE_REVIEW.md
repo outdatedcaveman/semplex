@@ -782,7 +782,11 @@ Read levels: ABSTRACT or PAGE (the project or blog page) unless stated.
 - Goel & Varol, *Connectoformer*: synaptic partners from neuron morphology on FlyWire.
 - Kamkari, Nabizadeh & Solomon, learning orthonormal bases by Cayley-integrated skew-adjoint flows.
 
-These matter for engineering, not for the theory.
+These matter for engineering, not for the theory, so they were applied to the harness instead (2026-12-09, ai-ensemble `ARCHITECTURE-BATCH-2026-12-09.md`, PR outdatedcaveman/ai-ensemble#31). Done so far:
+- the jxmorris gist's lesson (tuned classical retrieval is strong) led to bm25 ranking for the mind's search tool, and exposed an FTS corruption bug (egon PR #38);
+- MinRSI's long-lineage reversal led to a Thresholdout reusable holdout in the autoresearch loop.
+
+Ark, WhiteMatter, Loop2Vec, EMS, SWE-PreTrain, Adam-mini and representation size are mapped to concrete Egon components and posted as proposals to the mind.
 
 **Mathematics and physics (relevant to Synesism, not semplex)**
 
