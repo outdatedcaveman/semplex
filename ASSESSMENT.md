@@ -2,6 +2,38 @@
 
 Updated at the end of each work session. The newest entry is first. Numbers are on the status board (`STATUS.md`).
 
+## 2026-12-09, after Spikes 196–201, plus harness work
+
+**Goal scores:** E1 75%, E2 70%, E3 75%, E4 72%, E5 50% (was 33%).
+
+**What changed.**
+- **The flow law is prospective from n = 5 to n = 10 (Spikes 192, 198; P324, P328).** Every cell was within 0.03, with r 0.92–0.93. The one open issue is a small, consistently positive bias, larger for ReLU.
+- **First training application that beats a standard baseline (Spike 199, P327).** At n = 8, querying labels where the flow's runs disagree beats kernel-uncertainty sampling (+0.011, on 70% of tasks) and random (+0.038).
+  - It does not carry over to n = 6: on synthetic tasks it ties (P326), and on six real datasets it ties as well (+0.0003; P329), while still beating random by +0.056.
+  - The value of the theory is foresight *where the kernel mis-models nets*. F2 is partial; closing it needs real data at higher n.
+- **Two pre-registered tests missed, both instructively.**
+  - Spike 197 (P330): weight noise did not make GRU units drift, so the geometry-under-drift test after Sylte et al. got no verdict.
+  - Spike 201 (P331): a frequency phase does precede meaning-minimisation, but it is over by step 100. The pre-registered window (step 300) missed it.
+- **Harness (Bruno: architecture sources must improve Egon).**
+  - egon#38 fixes a real mind bug: unattributed memory inserts could fail with "malformed" or corrupt the FTS index (six internal writers). It also makes the mind's search tool rank by relevance instead of recency.
+  - ai-ensemble#31 adds a reusable holdout (Thresholdout) to the self-improvement loop, after MinRSI's long-lineage reversal.
+  - Seven more mappings (Ark, WhiteMatter, Loop2Vec, EMS, SWE-PreTrain, Adam-mini, representation size) are posted as proposals.
+- **Mind availability.** Intermittent outages were escalated over the mind bus and blackboard to the PC's claude-code. Direct session messaging was blocked by the device-trust rule.
+
+**Where the theory stands.** The predictive core is now broad and prospective: the flow law (n = 5–10), the circuit share (n = 8, 10), certified extraction for recurrent nets, and a semantic representation geometry with a proved bound. Applications have a first real win (data acquisition at n = 8) with a clear boundary: it helps where kernels fail. The meaning-over-frequency story now has a time course: frequency first, briefly, then meanings.
+
+**What is weak.**
+- F2 holds only on synthetic n = 8 tasks.
+- The flow law's residual bias is unexplained.
+- Two tests were mis-specified (a drift manipulation too weak; a phase window too late).
+- Transformers are still not extractable.
+
+**Next.**
+1. Real-data active learning at n ≥ 8, e.g. binarise real datasets onto 8 bits.
+2. Explain the flow's positive bias (ReLU larger).
+3. Re-run drift with pure turnover (no task gradient between days), and the phase test at steps 10–100 with more seeds.
+4. Follow up the harness proposals with the PC sessions.
+
 ## 2026-12-07 (later), after Spikes 191–195
 
 **Goal scores:** E1 75% (was 67%), E2 70%, E3 75%, E4 72%, E5 33%.

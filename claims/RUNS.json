@@ -5789,6 +5789,84 @@
    "claims": [
     "P329"
    ]
+  },
+  {
+   "spike": "197",
+   "date": "2026-12-09",
+   "commit": "(this commit)",
+   "question": "Is representational drift in GRUs a rigid motion that preserves Nerode geometry?",
+   "overall": "NO VERDICT",
+   "verdicts": [
+    {
+     "id": "H197.1",
+     "verdict": "BROKEN",
+     "measured": "unit tuning corr 0.95",
+     "bar": "<= 0.5"
+    },
+    {
+     "id": "H197.2",
+     "verdict": "NO VERDICT",
+     "measured": "(geom rho 0.98)",
+     "bar": "guard"
+    },
+    {
+     "id": "H197.3",
+     "verdict": "NO VERDICT",
+     "measured": "(rot/lin 0.99)",
+     "bar": "guard"
+    },
+    {
+     "id": "H197.4",
+     "verdict": "NO VERDICT",
+     "measured": "(aligned 1.00)",
+     "bar": "guard"
+    }
+   ],
+   "learned": "Weight noise during continued training does not produce drift; the task pulls units back. A stronger turnover manipulation is needed.",
+   "gaps_moved": [
+    {
+     "gap": "F3",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Drift test inconclusive (P330)"
+    }
+   ],
+   "claims": [
+    "P330"
+   ]
+  },
+  {
+   "spike": "201",
+   "date": "2026-12-09",
+   "commit": "(this commit)",
+   "question": "Does completion pass through a frequency phase before a meaning phase?",
+   "overall": "REFUTED",
+   "verdicts": [
+    {
+     "id": "H201.1",
+     "verdict": "BROKEN",
+     "measured": "majority 0.37 at step 300",
+     "bar": ">= 0.60"
+    },
+    {
+     "id": "H201.2",
+     "verdict": "NEITHER",
+     "measured": "+0.03 (0.63 -> 0.67)",
+     "bar": ">= +0.20"
+    }
+   ],
+   "learned": "The frequency phase exists but is over by step 100 (70% majority at step 30); meaning-minimisation sets in as the learner fits.",
+   "gaps_moved": [
+    {
+     "gap": "F3",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Early frequency phase, exploratory (P331)"
+    }
+   ],
+   "claims": [
+    "P331"
+   ]
   }
  ]
 }

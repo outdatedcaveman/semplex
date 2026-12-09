@@ -3542,5 +3542,53 @@
   "verdict": "HELD",
   "measured": "+0.056 vs random",
   "bar": ">= +0.02"
+ },
+ {
+  "key": "197:H197.1",
+  "spike": "197",
+  "id": "H197.1",
+  "verdict": "BROKEN",
+  "measured": "unit tuning corr 0.95",
+  "bar": "<= 0.5"
+ },
+ {
+  "key": "197:H197.2",
+  "spike": "197",
+  "id": "H197.2",
+  "verdict": "NO VERDICT",
+  "measured": "(geom rho 0.98)",
+  "bar": "guard"
+ },
+ {
+  "key": "197:H197.3",
+  "spike": "197",
+  "id": "H197.3",
+  "verdict": "NO VERDICT",
+  "measured": "(rot/lin 0.99)",
+  "bar": "guard"
+ },
+ {
+  "key": "197:H197.4",
+  "spike": "197",
+  "id": "H197.4",
+  "verdict": "NO VERDICT",
+  "measured": "(aligned 1.00)",
+  "bar": "guard"
+ },
+ {
+  "key": "201:H201.1",
+  "spike": "201",
+  "id": "H201.1",
+  "verdict": "BROKEN",
+  "measured": "majority 0.37 at step 300",
+  "bar": ">= 0.60"
+ },
+ {
+  "key": "201:H201.2",
+  "spike": "201",
+  "id": "H201.2",
+  "verdict": "NEITHER",
+  "measured": "+0.03 (0.63 -> 0.67)",
+  "bar": ">= +0.20"
  }
 ]

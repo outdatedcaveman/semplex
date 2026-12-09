@@ -84,9 +84,37 @@ Progress counts a closed gap as 1 and a partial one as ½. It measures the gap l
 |---|---|---|---|---|
 | **F1** Interpretability: extract and certify what a trained sequence model computes | E5 | PARTIAL | Spike 180 (P307): Nerode refinement of GRU hidden states recovers the exact automaton in 27/32 models from network behaviour alone; standard geometric clustering recovers 9/32 (0/32 with the oracle state count), and fails on the deep-Nerode pairs P303 predicts. Spike 181 (P308): stability across quantisation resolutions is a label-free certificate (24/24 stable extractions exact). Spike 184 (P315): small transformers underfit (5/16 pass the guard); on those 5 extraction is never exact and the certificate never fires, so it abstains correctly. Spike 186 (P317): 3-layer transformers that fit (9/16) are never extracted exactly; the certificate gave one false positive (1 stable, wrong). Certified extraction is so far a recurrent-net tool. Spike 191 (P322): stability plus fidelity (>= 99% agreement with the net) is a sound label-free certificate: 24/24 certified exact, recall 0.89; offset-trained transformers fit worse and still do not extract. | P307, P308, P315, P317, P322 |
 | **F2** Training: use the theory to make models generalise better or to select them without labels | E5 | PARTIAL | Spike 182 (P312, refuted): exact Nerode distillation of low-data GRUs lowers held-out accuracy slightly (-0.018); low-data extractions are large (26-41 states). The flow predicts what training will choose (P292, P310) but no theory-derived step has yet improved training. Spike 187 (P318): soft merging of the net's own near-equivalent states hurts against plain training (-0.065) but beats random merging (+0.109): the selection is meaningful, the net's own equivalences are not yet good enough to train on. Spike 193 (P323): teacher-derived Nerode merging loses 0.30 to plain distillation (which is already perfect). Three attempts to turn Nerode structure into a training loss have failed; hidden-state contraction is the wrong lever. Spike 195 (P325): selecting the candidate with the smallest extracted machine gains only +0.006 over random (neither). Spike 196 (P326): flow-disagreement queries beat random labels by +0.039 but only tie kernel-uncertainty queries. Spike 199 (P327): at n = 8, flow-disagreement queries beat kernel-uncertainty queries (+0.011, 70% of tasks) and random (+0.038): the first theory-derived step to beat the standard alternative. Spike 200 (P329): on six real datasets flow queries tie kernel uncertainty (+0.0003) and beat random (+0.056); the n = 8 advantage needs tasks where kernel and flow diverge. | P312, P318, P323, P325, P326, P327, P329 |
-| **F3** Settle a question outside ML: syntax–semantics autonomy, meaning from form, Occam in cognition | E5 | PARTIAL | Learners' representations are semantic (Nerode-organised, P294, P297, P298) and their competence tracks semantic geometry (P302, P305); syntax fills in only inside a meaning. Against strong autonomy of syntax, in these learners structure and meaning are measured to be one geometry. Completion follows fewer meanings in aggregate (P306), confounded with majority. Spike 183 (P313): on automata built so that fewer meanings goes against a 60-85% majority and against the truth, GRUs still complete toward fewer meanings 70% of the time. | P294, P297, P302, P305, P306, P313 |
+| **F3** Settle a question outside ML: syntax–semantics autonomy, meaning from form, Occam in cognition | E5 | PARTIAL | Learners' representations are semantic (Nerode-organised, P294, P297, P298) and their competence tracks semantic geometry (P302, P305); syntax fills in only inside a meaning. Against strong autonomy of syntax, in these learners structure and meaning are measured to be one geometry. Completion follows fewer meanings in aggregate (P306), confounded with majority. Spike 183 (P313): on automata built so that fewer meanings goes against a 60-85% majority and against the truth, GRUs still complete toward fewer meanings 70% of the time. Spike 201 (P331): a brief frequency phase (70% majority at step 30) precedes meaning-minimisation, which is in place by step 300 (exploratory timing). Spike 197 (P330): the drift test was inconclusive (units did not drift). | P294, P297, P302, P305, P306, P313, P330, P331 |
 
 ## 4. Run reports, newest first
+
+### Spike 201: Does completion pass through a frequency phase before a meaning phase?
+
+2026-12-09 · commit `(this commit)` · overall **REFUTED** · report `experiments/SPIKE_201_REPORT.md` · claims P331
+
+| Hypothesis | Verdict | Measured | Criterion |
+|---|---|---|---|
+| H201.1 | **BROKEN** | majority 0.37 at step 300 | >= 0.60 |
+| H201.2 | **NEITHER** | +0.03 (0.63 -> 0.67) | >= +0.20 |
+
+**Learned.** The frequency phase exists but is over by step 100 (70% majority at step 30); meaning-minimisation sets in as the learner fits.
+
+- Gap F3: PARTIAL → PARTIAL. Early frequency phase, exploratory (P331).
+
+### Spike 197: Is representational drift in GRUs a rigid motion that preserves Nerode geometry?
+
+2026-12-09 · commit `(this commit)` · overall **NO VERDICT** · report `experiments/SPIKE_197_REPORT.md` · claims P330
+
+| Hypothesis | Verdict | Measured | Criterion |
+|---|---|---|---|
+| H197.1 | **BROKEN** | unit tuning corr 0.95 | <= 0.5 |
+| H197.2 | **NO VERDICT** | (geom rho 0.98) | guard |
+| H197.3 | **NO VERDICT** | (rot/lin 0.99) | guard |
+| H197.4 | **NO VERDICT** | (aligned 1.00) | guard |
+
+**Learned.** Weight noise during continued training does not produce drift; the task pulls units back. A stronger turnover manipulation is needed.
+
+- Gap F3: PARTIAL → PARTIAL. Drift test inconclusive (P330).
 
 ### Spike 200: On real data, does flow-driven label acquisition beat kernel-uncertainty sampling?
 
@@ -2165,9 +2193,9 @@ Progress counts a closed gap as 1 and a partial one as ½. It measures the gap l
 
 ## 6. Ledger health
 
-- Claims: 329. Empirical: 117; Other: 86; Proved in Lean: 38; Refuted: 37; Exploratory: 19; Proved on paper: 12; Kernel-checked: 6; Conjecture: 5; Method note: 5; Computed: 4.
+- Claims: 331. Empirical: 117; Other: 87; Refuted: 38; Proved in Lean: 38; Exploratory: 19; Proved on paper: 12; Kernel-checked: 6; Conjecture: 5; Method note: 5; Computed: 4.
 - Problems: 0. Claims stated stronger than their support: 49.
-- Frozen spike files (rule 2): 630.
+- Frozen spike files (rule 2): 634.
 
 Weakest links (fixing one lifts every note that rests on it):
 

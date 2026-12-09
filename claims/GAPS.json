@@ -570,14 +570,16 @@
    "title": "Settle a question outside ML: syntax–semantics autonomy, meaning from form, Occam in cognition",
    "status": "PARTIAL",
    "leverage": "MEDIUM",
-   "have": "Learners' representations are semantic (Nerode-organised, P294, P297, P298) and their competence tracks semantic geometry (P302, P305); syntax fills in only inside a meaning. Against strong autonomy of syntax, in these learners structure and meaning are measured to be one geometry. Completion follows fewer meanings in aggregate (P306), confounded with majority. Spike 183 (P313): on automata built so that fewer meanings goes against a 60-85% majority and against the truth, GRUs still complete toward fewer meanings 70% of the time.",
+   "have": "Learners' representations are semantic (Nerode-organised, P294, P297, P298) and their competence tracks semantic geometry (P302, P305); syntax fills in only inside a meaning. Against strong autonomy of syntax, in these learners structure and meaning are measured to be one geometry. Completion follows fewer meanings in aggregate (P306), confounded with majority. Spike 183 (P313): on automata built so that fewer meanings goes against a 60-85% majority and against the truth, GRUs still complete toward fewer meanings 70% of the time. Spike 201 (P331): a brief frequency phase (70% majority at step 30) precedes meaning-minimisation, which is in place by step 300 (exploratory timing). Spike 197 (P330): the drift test was inconclusive (units did not drift).",
    "claims": [
     "P294",
     "P297",
     "P302",
     "P305",
     "P306",
-    "P313"
+    "P313",
+    "P330",
+    "P331"
    ],
    "missing": "A pre-registered test framed against a stated position in the literature (e.g. Bender & Koller's meaning-from-form argument, or human Occam judgements on automata).",
    "closes_when": "A pre-registered prediction derived from the theory decides between two positions in a published debate, on human or LM data.",

@@ -1428,5 +1428,25 @@
   "learned": "The theory's acquisition advantage appears only where the kernel mis-models nets (n = 8); at n = 6 on real data both rules are equal.",
   "moved": "F2: PARTIAL → PARTIAL (Real-data test ties the standard rule (P329))",
   "claims": "P329"
+ },
+ {
+  "spike": "197",
+  "date": "2026-12-09",
+  "commit": "(this commit)",
+  "question": "Is representational drift in GRUs a rigid motion that preserves Nerode geometry?",
+  "overall": "NO VERDICT",
+  "learned": "Weight noise during continued training does not produce drift; the task pulls units back. A stronger turnover manipulation is needed.",
+  "moved": "F3: PARTIAL → PARTIAL (Drift test inconclusive (P330))",
+  "claims": "P330"
+ },
+ {
+  "spike": "201",
+  "date": "2026-12-09",
+  "commit": "(this commit)",
+  "question": "Does completion pass through a frequency phase before a meaning phase?",
+  "overall": "REFUTED",
+  "learned": "The frequency phase exists but is over by step 100 (70% majority at step 30); meaning-minimisation sets in as the learner fits.",
+  "moved": "F3: PARTIAL → PARTIAL (Early frequency phase, exploratory (P331))",
+  "claims": "P331"
  }
 ]
