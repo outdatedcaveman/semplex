@@ -197,5 +197,8 @@ Run in parallel by Gemini from the Spike 10c state; renumbered at the merge (ori
 ├ 198 [A3/A6] flow law prospectively at n = 10                            frozen: H198.1-2 held (P328)
 ├ 200 [applications] flow-driven active learning on six real datasets     frozen: H200.2 held; H200.1 neither (P329)
 ├ 197 [F3] drift geometry under weight noise (after Sylte et al.)         frozen: H197.1 broken; H197.2-4 no verdict (P330)
-└ 201 [F3] frequency phase before meaning phase                         frozen: H201.1 broken; H201.2 neither (P331)
+├ 201 [F3] frequency phase before meaning phase                         frozen: H201.1 broken; H201.2 neither (P331)
+├ 202 [applications] flow-driven active learning, real data at 8 bits   frozen: H202.2 held; H202.1 neither (P332)
+├ 204 [F3] drift under turnover bursts                                   frozen: H204.1 broken; rest no verdict (P333)
+└ 205 [F3] frequency phase at steps 10-300, 3 seeds                      frozen: H205.1-2 held (P334)
 ```

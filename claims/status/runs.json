@@ -1448,5 +1448,35 @@
   "learned": "The frequency phase exists but is over by step 100 (70% majority at step 30); meaning-minimisation sets in as the learner fits.",
   "moved": "F3: PARTIAL → PARTIAL (Early frequency phase, exploratory (P331))",
   "claims": "P331"
+ },
+ {
+  "spike": "202",
+  "date": "2026-12-09",
+  "commit": "(this commit)",
+  "question": "On real data at 8 bits, does flow-driven acquisition beat kernel uncertainty?",
+  "overall": "MIXED",
+  "learned": "The synthetic n = 8 advantage does not transfer to binarised real data.",
+  "moved": "F2: PARTIAL → PARTIAL (Real-data tie persists (P332))",
+  "claims": "P332"
+ },
+ {
+  "spike": "204",
+  "date": "2026-12-09",
+  "commit": "(this commit)",
+  "question": "Does drift under turnover bursts preserve Nerode geometry?",
+  "overall": "NO VERDICT",
+  "learned": "Units return to their roles after turnover: the learned code is a unit-level attractor.",
+  "moved": "F3: PARTIAL → PARTIAL (No drift to test (P333))",
+  "claims": "P333"
+ },
+ {
+  "spike": "205",
+  "date": "2026-12-09",
+  "commit": "(this commit)",
+  "question": "Is there an early frequency phase before meaning-minimisation?",
+  "overall": "SUPPORTED",
+  "learned": "Selection passes from frequency to meanings as the learner comes to fit: Occam over meanings is a property of the fitted learner.",
+  "moved": "F3: PARTIAL → PARTIAL (Phase confirmed prospectively (P334)); A12: PARTIAL → PARTIAL (Time course of semantic selection (P334))",
+  "claims": "P334"
  }
 ]

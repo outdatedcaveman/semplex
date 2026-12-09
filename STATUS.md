@@ -26,7 +26,7 @@ Progress counts a closed gap as 1 and a partial one as ½. It measures the gap l
 | **A9** What the hidden layer represents | HIGH | PARTIAL | A positive account: how many hyperplanes the layer effectively uses and whether that number falls toward the minimum with weight decay, training time or width. | Pre-registered dose–response: the effective number of hyperplanes is predicted within ±1 from weight decay and width on fresh targets, or shown not to depend on them. | Measure effective directions (rank) rather than sign patterns. |
 | **B2** Care-set compilation at scale | HIGH | PARTIAL | A stated convention for the weight bound in future spikes (use 16 or a certificate). Certified minimality at cost ≥ 5. | Every reported minimum cost carries a weight-independent certificate or its weight bound; cost-5 certificates at n = 8. | Convention adopted from Spike 48 on; cost 5 unscheduled |
 | **F1** Interpretability: extract and certify what a trained sequence model computes | HIGH | PARTIAL | Transformers and pretrained LMs; automata beyond 8 states; a comparison with L*-style extraction (Weiss et al. 2018). | Certified extraction succeeds on a transformer and on one pretrained LM's in-context automaton, against a published extraction baseline. | Transformers trained with varied lengths (to remove positional shortcuts), then re-extract; tighten the certificate (stability plus a held-out behaviour check). |
-| **F2** Training: use the theory to make models generalise better or to select them without labels | HIGH | PARTIAL | A real-data task (required by the closing criterion); sequential acquisition. | A theory-derived step (distillation, regulariser or label-free selector) beats the standard alternative on held-out accuracy in a pre-registered test, including one real-data task. | Real data at n >= 8 (where the kernel mis-models nets), sequential acquisition. |
+| **F2** Training: use the theory to make models generalise better or to select them without labels | HIGH | PARTIAL | A real-data task (required by the closing criterion); sequential acquisition. | A theory-derived step (distillation, regulariser or label-free selector) beats the standard alternative on held-out accuracy in a pre-registered test, including one real-data task. | Pre-select tasks where flow and kernel completions disagree; otherwise accept that the acquisition advantage is synthetic-only so far. |
 | **A10** Identifiability of mechanisms | MEDIUM | PARTIAL | Whether training's choice among orbits follows the Curie law on the full census, and uniqueness up to symmetry proved in Lean for cost-1 functions. | Pre-registered: orbit chosen by training predicted from orbit size on the census; Lean uniqueness for cost 1. | Spike 47 found less collapse for one-orbit targets (exploratory; confounded by the number of candidate circuits) |
 | **A7** Depth on targets that need it | MEDIUM | PARTIAL | Targets that need three layers (e.g. parity5). | The Spike 44 protocol on depth-requiring targets. | Depth advantage needs n well above 5 or a weight-size cost; deprioritised. |
 | **B3** Minimality certificates | MEDIUM | PARTIAL | Lower bounds for Ur-Compiler outputs. | Ur-Compiler outputs carry a certified lower bound. | Unscheduled |
@@ -83,10 +83,52 @@ Progress counts a closed gap as 1 and a partial one as ½. It measures the gap l
 | Gap | Serves | State | What we have | Claims |
 |---|---|---|---|---|
 | **F1** Interpretability: extract and certify what a trained sequence model computes | E5 | PARTIAL | Spike 180 (P307): Nerode refinement of GRU hidden states recovers the exact automaton in 27/32 models from network behaviour alone; standard geometric clustering recovers 9/32 (0/32 with the oracle state count), and fails on the deep-Nerode pairs P303 predicts. Spike 181 (P308): stability across quantisation resolutions is a label-free certificate (24/24 stable extractions exact). Spike 184 (P315): small transformers underfit (5/16 pass the guard); on those 5 extraction is never exact and the certificate never fires, so it abstains correctly. Spike 186 (P317): 3-layer transformers that fit (9/16) are never extracted exactly; the certificate gave one false positive (1 stable, wrong). Certified extraction is so far a recurrent-net tool. Spike 191 (P322): stability plus fidelity (>= 99% agreement with the net) is a sound label-free certificate: 24/24 certified exact, recall 0.89; offset-trained transformers fit worse and still do not extract. | P307, P308, P315, P317, P322 |
-| **F2** Training: use the theory to make models generalise better or to select them without labels | E5 | PARTIAL | Spike 182 (P312, refuted): exact Nerode distillation of low-data GRUs lowers held-out accuracy slightly (-0.018); low-data extractions are large (26-41 states). The flow predicts what training will choose (P292, P310) but no theory-derived step has yet improved training. Spike 187 (P318): soft merging of the net's own near-equivalent states hurts against plain training (-0.065) but beats random merging (+0.109): the selection is meaningful, the net's own equivalences are not yet good enough to train on. Spike 193 (P323): teacher-derived Nerode merging loses 0.30 to plain distillation (which is already perfect). Three attempts to turn Nerode structure into a training loss have failed; hidden-state contraction is the wrong lever. Spike 195 (P325): selecting the candidate with the smallest extracted machine gains only +0.006 over random (neither). Spike 196 (P326): flow-disagreement queries beat random labels by +0.039 but only tie kernel-uncertainty queries. Spike 199 (P327): at n = 8, flow-disagreement queries beat kernel-uncertainty queries (+0.011, 70% of tasks) and random (+0.038): the first theory-derived step to beat the standard alternative. Spike 200 (P329): on six real datasets flow queries tie kernel uncertainty (+0.0003) and beat random (+0.056); the n = 8 advantage needs tasks where kernel and flow diverge. | P312, P318, P323, P325, P326, P327, P329 |
-| **F3** Settle a question outside ML: syntax–semantics autonomy, meaning from form, Occam in cognition | E5 | PARTIAL | Learners' representations are semantic (Nerode-organised, P294, P297, P298) and their competence tracks semantic geometry (P302, P305); syntax fills in only inside a meaning. Against strong autonomy of syntax, in these learners structure and meaning are measured to be one geometry. Completion follows fewer meanings in aggregate (P306), confounded with majority. Spike 183 (P313): on automata built so that fewer meanings goes against a 60-85% majority and against the truth, GRUs still complete toward fewer meanings 70% of the time. Spike 201 (P331): a brief frequency phase (70% majority at step 30) precedes meaning-minimisation, which is in place by step 300 (exploratory timing). Spike 197 (P330): the drift test was inconclusive (units did not drift). | P294, P297, P302, P305, P306, P313, P330, P331 |
+| **F2** Training: use the theory to make models generalise better or to select them without labels | E5 | PARTIAL | Spike 182 (P312, refuted): exact Nerode distillation of low-data GRUs lowers held-out accuracy slightly (-0.018); low-data extractions are large (26-41 states). The flow predicts what training will choose (P292, P310) but no theory-derived step has yet improved training. Spike 187 (P318): soft merging of the net's own near-equivalent states hurts against plain training (-0.065) but beats random merging (+0.109): the selection is meaningful, the net's own equivalences are not yet good enough to train on. Spike 193 (P323): teacher-derived Nerode merging loses 0.30 to plain distillation (which is already perfect). Three attempts to turn Nerode structure into a training loss have failed; hidden-state contraction is the wrong lever. Spike 195 (P325): selecting the candidate with the smallest extracted machine gains only +0.006 over random (neither). Spike 196 (P326): flow-disagreement queries beat random labels by +0.039 but only tie kernel-uncertainty queries. Spike 199 (P327): at n = 8, flow-disagreement queries beat kernel-uncertainty queries (+0.011, 70% of tasks) and random (+0.038): the first theory-derived step to beat the standard alternative. Spike 200 (P329): on six real datasets flow queries tie kernel uncertainty (+0.0003) and beat random (+0.056); the n = 8 advantage needs tasks where kernel and flow diverge. Spike 202 (P332): at 8 bits on real data the tie persists (+0.002 vs uncertainty; +0.035 vs random). | P312, P318, P323, P325, P326, P327, P329, P332 |
+| **F3** Settle a question outside ML: syntax–semantics autonomy, meaning from form, Occam in cognition | E5 | PARTIAL | Learners' representations are semantic (Nerode-organised, P294, P297, P298) and their competence tracks semantic geometry (P302, P305); syntax fills in only inside a meaning. Against strong autonomy of syntax, in these learners structure and meaning are measured to be one geometry. Completion follows fewer meanings in aggregate (P306), confounded with majority. Spike 183 (P313): on automata built so that fewer meanings goes against a 60-85% majority and against the truth, GRUs still complete toward fewer meanings 70% of the time. Spike 201 (P331): a brief frequency phase (70% majority at step 30) precedes meaning-minimisation, which is in place by step 300 (exploratory timing). Spike 197 (P330): the drift test was inconclusive (units did not drift). Spike 205 (P334): frequency first (96% majority at step 10), meanings by step 300 (+0.33), prospectively. Spike 204 (P333): GRU units resist drift even under turnover bursts. | P294, P297, P302, P305, P306, P313, P330, P331, P333, P334 |
 
 ## 4. Run reports, newest first
+
+### Spike 205: Is there an early frequency phase before meaning-minimisation?
+
+2026-12-09 · commit `(this commit)` · overall **SUPPORTED** · report `experiments/SPIKE_205_REPORT.md` · claims P334
+
+| Hypothesis | Verdict | Measured | Criterion |
+|---|---|---|---|
+| H205.1 | **HELD** | majority 0.72 at step 20 (0.96 at 10) | >= 0.60 |
+| H205.2 | **HELD** | +0.33 (0.28 -> 0.61) | >= +0.20 |
+
+**Learned.** Selection passes from frequency to meanings as the learner comes to fit: Occam over meanings is a property of the fitted learner.
+
+- Gap F3: PARTIAL → PARTIAL. Phase confirmed prospectively (P334).
+- Gap A12: PARTIAL → PARTIAL. Time course of semantic selection (P334).
+
+### Spike 204: Does drift under turnover bursts preserve Nerode geometry?
+
+2026-12-09 · commit `(this commit)` · overall **NO VERDICT** · report `experiments/SPIKE_204_REPORT.md` · claims P333
+
+| Hypothesis | Verdict | Measured | Criterion |
+|---|---|---|---|
+| H204.1 | **BROKEN** | unit tuning corr 0.97 | <= 0.5 |
+| H204.2 | **NO VERDICT** | (geom 0.98) | guard |
+| H204.3 | **NO VERDICT** | (rot/lin 0.99) | guard |
+| H204.4 | **NO VERDICT** | (aligned 1.00) | guard |
+
+**Learned.** Units return to their roles after turnover: the learned code is a unit-level attractor.
+
+- Gap F3: PARTIAL → PARTIAL. No drift to test (P333).
+
+### Spike 202: On real data at 8 bits, does flow-driven acquisition beat kernel uncertainty?
+
+2026-12-09 · commit `(this commit)` · overall **MIXED** · report `experiments/SPIKE_202_REPORT.md` · claims P332
+
+| Hypothesis | Verdict | Measured | Criterion |
+|---|---|---|---|
+| H202.1 | **NEITHER** | +0.002 vs uncertainty (35% better) | >= +0.01 |
+| H202.2 | **HELD** | +0.035 vs random | >= +0.02 |
+
+**Learned.** The synthetic n = 8 advantage does not transfer to binarised real data.
+
+- Gap F2: PARTIAL → PARTIAL. Real-data tie persists (P332).
 
 ### Spike 201: Does completion pass through a frequency phase before a meaning phase?
 
@@ -2193,9 +2235,9 @@ Progress counts a closed gap as 1 and a partial one as ½. It measures the gap l
 
 ## 6. Ledger health
 
-- Claims: 331. Empirical: 117; Other: 87; Refuted: 38; Proved in Lean: 38; Exploratory: 19; Proved on paper: 12; Kernel-checked: 6; Conjecture: 5; Method note: 5; Computed: 4.
-- Problems: 0. Claims stated stronger than their support: 49.
-- Frozen spike files (rule 2): 634.
+- Claims: 334. Empirical: 117; Other: 90; Refuted: 38; Proved in Lean: 38; Exploratory: 19; Proved on paper: 12; Kernel-checked: 6; Conjecture: 5; Method note: 5; Computed: 4.
+- Problems: 1. Claims stated stronger than their support: 49.
+- Frozen spike files (rule 2): 641.
 
 Weakest links (fixing one lifts every note that rests on it):
 

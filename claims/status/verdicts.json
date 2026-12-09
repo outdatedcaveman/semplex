@@ -3590,5 +3590,69 @@
   "verdict": "NEITHER",
   "measured": "+0.03 (0.63 -> 0.67)",
   "bar": ">= +0.20"
+ },
+ {
+  "key": "202:H202.1",
+  "spike": "202",
+  "id": "H202.1",
+  "verdict": "NEITHER",
+  "measured": "+0.002 vs uncertainty (35% better)",
+  "bar": ">= +0.01"
+ },
+ {
+  "key": "202:H202.2",
+  "spike": "202",
+  "id": "H202.2",
+  "verdict": "HELD",
+  "measured": "+0.035 vs random",
+  "bar": ">= +0.02"
+ },
+ {
+  "key": "204:H204.1",
+  "spike": "204",
+  "id": "H204.1",
+  "verdict": "BROKEN",
+  "measured": "unit tuning corr 0.97",
+  "bar": "<= 0.5"
+ },
+ {
+  "key": "204:H204.2",
+  "spike": "204",
+  "id": "H204.2",
+  "verdict": "NO VERDICT",
+  "measured": "(geom 0.98)",
+  "bar": "guard"
+ },
+ {
+  "key": "204:H204.3",
+  "spike": "204",
+  "id": "H204.3",
+  "verdict": "NO VERDICT",
+  "measured": "(rot/lin 0.99)",
+  "bar": "guard"
+ },
+ {
+  "key": "204:H204.4",
+  "spike": "204",
+  "id": "H204.4",
+  "verdict": "NO VERDICT",
+  "measured": "(aligned 1.00)",
+  "bar": "guard"
+ },
+ {
+  "key": "205:H205.1",
+  "spike": "205",
+  "id": "H205.1",
+  "verdict": "HELD",
+  "measured": "majority 0.72 at step 20 (0.96 at 10)",
+  "bar": ">= 0.60"
+ },
+ {
+  "key": "205:H205.2",
+  "spike": "205",
+  "id": "H205.2",
+  "verdict": "HELD",
+  "measured": "+0.33 (0.28 -> 0.61)",
+  "bar": ">= +0.20"
  }
 ]

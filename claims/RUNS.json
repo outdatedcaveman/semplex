@@ -5867,6 +5867,123 @@
    "claims": [
     "P331"
    ]
+  },
+  {
+   "spike": "202",
+   "date": "2026-12-09",
+   "commit": "(this commit)",
+   "question": "On real data at 8 bits, does flow-driven acquisition beat kernel uncertainty?",
+   "overall": "MIXED",
+   "verdicts": [
+    {
+     "id": "H202.1",
+     "verdict": "NEITHER",
+     "measured": "+0.002 vs uncertainty (35% better)",
+     "bar": ">= +0.01"
+    },
+    {
+     "id": "H202.2",
+     "verdict": "HELD",
+     "measured": "+0.035 vs random",
+     "bar": ">= +0.02"
+    }
+   ],
+   "learned": "The synthetic n = 8 advantage does not transfer to binarised real data.",
+   "gaps_moved": [
+    {
+     "gap": "F2",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Real-data tie persists (P332)"
+    }
+   ],
+   "claims": [
+    "P332"
+   ]
+  },
+  {
+   "spike": "204",
+   "date": "2026-12-09",
+   "commit": "(this commit)",
+   "question": "Does drift under turnover bursts preserve Nerode geometry?",
+   "overall": "NO VERDICT",
+   "verdicts": [
+    {
+     "id": "H204.1",
+     "verdict": "BROKEN",
+     "measured": "unit tuning corr 0.97",
+     "bar": "<= 0.5"
+    },
+    {
+     "id": "H204.2",
+     "verdict": "NO VERDICT",
+     "measured": "(geom 0.98)",
+     "bar": "guard"
+    },
+    {
+     "id": "H204.3",
+     "verdict": "NO VERDICT",
+     "measured": "(rot/lin 0.99)",
+     "bar": "guard"
+    },
+    {
+     "id": "H204.4",
+     "verdict": "NO VERDICT",
+     "measured": "(aligned 1.00)",
+     "bar": "guard"
+    }
+   ],
+   "learned": "Units return to their roles after turnover: the learned code is a unit-level attractor.",
+   "gaps_moved": [
+    {
+     "gap": "F3",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "No drift to test (P333)"
+    }
+   ],
+   "claims": [
+    "P333"
+   ]
+  },
+  {
+   "spike": "205",
+   "date": "2026-12-09",
+   "commit": "(this commit)",
+   "question": "Is there an early frequency phase before meaning-minimisation?",
+   "overall": "SUPPORTED",
+   "verdicts": [
+    {
+     "id": "H205.1",
+     "verdict": "HELD",
+     "measured": "majority 0.72 at step 20 (0.96 at 10)",
+     "bar": ">= 0.60"
+    },
+    {
+     "id": "H205.2",
+     "verdict": "HELD",
+     "measured": "+0.33 (0.28 -> 0.61)",
+     "bar": ">= +0.20"
+    }
+   ],
+   "learned": "Selection passes from frequency to meanings as the learner comes to fit: Occam over meanings is a property of the fitted learner.",
+   "gaps_moved": [
+    {
+     "gap": "F3",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Phase confirmed prospectively (P334)"
+    },
+    {
+     "gap": "A12",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Time course of semantic selection (P334)"
+    }
+   ],
+   "claims": [
+    "P334"
+   ]
   }
  ]
 }
