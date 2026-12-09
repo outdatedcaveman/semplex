@@ -742,3 +742,50 @@ Read levels: ABSTRACT or PAGE (the project or blog page) unless stated.
   - CA1 place cells' tuning drifts across days, but the drift is a coordinated translation and rotation in population state space that preserves the internal geometry of population activity.
   - Compensating for it recovers spatial tuning on later days.
   - **What it changes here:** a neural counterpart of our claim that what learners fix is the geometry between meanings (P294, P297, P303), not the units (P242, P319), and that this geometry identifies the code up to a rigid motion (P299, P300; ROSETTA's local rotations). Spike 197 pre-registers the prediction for GRUs: continued learning under weight noise at constant behaviour gives unit drift, preserved Nerode geometry, near-rigid motion and decoder recovery after alignment.
+
+### Sources read on 2026-12-09 (user-supplied batch of 25; arXiv items: abstract only; blogs, gist and essay: full page as fetched)
+
+**Directly relevant to semplex**
+
+- **Chan, Huang, Elazar & Geiger, arXiv 2611.16882, "Pretraining data statistics shape the phases of learning entity comparison".**
+  - 163M LMs learn comparisons in three phases: by entity *frequency*, then by *position*, then by the correct answer.
+  - Small amounts of synthetic data leave them stuck in the early phases; a uniform rather than Zipfian frequency speeds learning. The same phases appear in OLMo-2 32B.
+  - **Here:** a direct analogue of P313, where completion follows fewer meanings rather than frequency, measured only at the end of training. It predicts a *frequency-first* phase in our completion task. Pre-registered as Spike 201.
+- **Li, Mao, Teng & Yang, arXiv 2606.04834, "Prediction under imperfect compression: a theory of approximate MDL".**
+  - Additive slack C in MDL optimisation keeps cumulative prediction error finite, with a factor 16·2^C. Multiplicative approximation does not.
+  - λ = 1 is a sharp regularisation threshold.
+  - **Here:** our learners are approximate minimisers of description length (P262: minimum cost 87%; P316: the flow), so this bounds how much near-minimality is enough.
+- **Dixit & Lynn, arXiv 2612.06510, "The most probable model has the lowest entropy".** Minimax entropy (pick the lowest-entropy max-ent model) follows from maximising the probability of the observed data, i.e. minimising the number of datasets consistent with the constraints. **Here:** another derivation of an Occam principle from data likelihood, kin to the consensus law (P173, P321: the share of minimal explanations predicts behaviour).
+- **Acevedo, Biroli, Laio & Baroni, arXiv 2612.11262, "Universality in LLM representations".** A renormalisation-group decomposition along the token axis shows that translated sentences align through large-scale, scale-invariant activity in intermediate layers, suggesting criticality. **Here:** supports meaning as a shared, form-independent geometry (P302, P305, P299).
+- **Miolane, "The universality of geometric computation in brains and machines" (The Transmitter, 2026-12-07).**
+  - Shared geometries across brains and nets: grid-cell tori, Klein-bottle edge tuning, circular cyclic concepts. A concept's own geometry predicts the shape a model produces.
+  - She argues for topology and geometry as the route to "laws of intelligence".
+  - **Here:** the programme's stance exactly, including predicting geometry from the concept's structure (C29, A11) and from Nerode depth (P303). We also add a *prospective dynamical* law (P316, P324, P328), which the essay calls for.
+- **Yu, Leighton & Lynn, Phys. Rev. Research, doi:10.1103/db8c-lzt1, "Coarse-graining dynamics to maximize irreversibility".** Model-free merging of microstates that keeps the most irreversibility, applied to motors, oscillators, neural recordings and behaviour. **Here:** a sibling of the closed coarse-graining in A12 (lumpability, Rosas et al.) and of Moore minimisation as extraction (P307). Merging criteria from dynamics, not geometry.
+- **Karlekar et al., arXiv 2611.40128, "CARE: robust concept directions in LLMs".** Concept directions split into a shared invariant part plus environment-specific residuals transfer better. **Here:** mirrors "meaning sets the metric, syntax fills in within a meaning" (P294) in linear-probe form.
+- **Njaradi, Dominé, Swanson, Mondelli & Saxe, arXiv 2605.20105, "Optimal representation size".** With PCA pretraining and linear probing, maximal compression is best when unlabelled data are abundant and labels scarce. **Here:** relevant to F2: when label scarcity rewards compressed (fewer-meanings) representations.
+- **Zhang, arXiv 2608.16760, "On the principles behind neural network optimizers" (thesis).** Adam wins on transformers because of a near block-diagonal, heterogeneous Hessian; this leads to Adam-mini. **Here:** a theoretical home for why the *Adam-scaled* flow is needed (P288, P292). Block structure is what our per-unit normalised flow exploits (P291).
+- **Avalos & Can, arXiv 2612.07659, "Tokenization renormalization group".** BPE as an RG flow, with source-independent scaling exponents of unigram and bigram statistics. **Here:** a model of how the *syntactic* surface is compressed. Noted for the syntax–semantics line.
+- **Ray, Dharod, Varıcı, Boffi & Ravikumar, arXiv 2612.05914, "Divergence principal functions".** Contrastive objectives give loss-specific spectral representations; eigenfunctions are the squared-error special case. Noted.
+- **Weight Space Labs, "Theta" (weightspacelabs.ai/theta).** A 3B foundation model over 50,000 networks' weights: 94% same-domain nearest neighbour, and latent optimisation trains a small CNN in 2.8× fewer steps. **Here:** a possible large-scale test bed for "what training selects" in weight space (P271 isomer volume; P319 shared units). Not used.
+
+**Architecture and methods (noted, not used)**
+
+- Bick et al., arXiv 2612.06276, Ark: routing tokens between a softmax KV cache and a linear state, with about 90% less memory.
+- Zhang & Ren, arXiv 2612.07682, WhiteMatter: cross-layer KV mixing.
+- Sturm et al., arXiv 2612.07853, *Loop2Vec* (this is the title the abstract page returned; check it against the link).
+- Rodriguez, Kim, Guo & Du, energy-minimisation search for reasoning (the abstract page returned this for one of the 2612.* links).
+- Makara et al., arXiv 2605.15881: symplectic neural operators.
+- Lu et al., arXiv 2612.07676: minimalist recursive self-improvement for math reasoning (about 10× cheaper than scaffolded).
+- Chai, "SWE-PreTrain": a 22.8M model trained only on agent traces solves 3 of 91 SWE-bench tasks (905M: 34).
+- jxmorris12 gist: dataset-specific non-neural retrieval beating BM25/DPR. The author flags query inspection during tuning.
+- Goel & Varol, *Connectoformer*: synaptic partners from neuron morphology on FlyWire.
+- Kamkari, Nabizadeh & Solomon, learning orthonormal bases by Cayley-integrated skew-adjoint flows.
+
+These matter for engineering, not for the theory.
+
+**Mathematics and physics (relevant to Synesism, not semplex)**
+
+- **Lurie, arXiv 0905.0465, "On the classification of topological field theories".** A sketch proof of the Baez–Dolan cobordism hypothesis: fully extended TQFTs are classified by fully dualisable objects. Relevant to Synesism's higher-categorical / HoTT side (extended locality as a universal property). Flagged for synesism-workshop.
+- **Grassi & Mariño, arXiv 1806.01407, "A solvable deformation of quantum mechanics".** H = 2cosh p + V_N(x) is exactly solvable via the Seiberg–Witten / topological-string correspondence. Noted.
+- **Jha, Taher, Bakalov & Kemper, arXiv 2612.04479.** 3+1D SU(2) Yang–Mills with tree tensor networks: entanglement and magic. Noted.
