@@ -6116,6 +6116,33 @@
    "claims": [
     "P338"
    ]
+  },
+  {
+   "spike": "209",
+   "date": "2026-12-09",
+   "commit": "(this commit)",
+   "question": "Does the readout ridge lambda account for the flow law's ReLU over-prediction?",
+   "overall": "BROKEN",
+   "verdicts": [
+    {
+     "id": "H209.1",
+     "verdict": "BROKEN",
+     "measured": "ReLU bias +0.021/+0.022/+0.030/+0.035 at lambda 1e-3/1e-2/3e-2/1e-1; none halves it",
+     "bar": "some lambda halves |ReLU bias|, |tanh bias|<=0.01, r>=0.9"
+    }
+   ],
+   "learned": "The ReLU bias grows with readout regularisation, so it is not over-regularisation of the readout; the remaining candidate is stochasticity the deterministic flow omits.",
+   "gaps_moved": [
+    {
+     "gap": "A3",
+     "from": "CLOSED",
+     "to": "CLOSED",
+     "why": "Residual ReLU bias: readout ridge excluded (P339)"
+    }
+   ],
+   "claims": [
+    "P339"
+   ]
   }
  ]
 }

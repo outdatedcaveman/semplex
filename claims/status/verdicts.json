@@ -3718,5 +3718,13 @@
   "verdict": "NO VERDICT",
   "measured": "(aligned 1.00)",
   "bar": "guard"
+ },
+ {
+  "key": "209:H209.1",
+  "spike": "209",
+  "id": "H209.1",
+  "verdict": "BROKEN",
+  "measured": "ReLU bias +0.021/+0.022/+0.030/+0.035 at lambda 1e-3/1e-2/3e-2/1e-1; none halves it",
+  "bar": "some lambda halves |ReLU bias|, |tanh bias|<=0.01, r>=0.9"
  }
 ]
