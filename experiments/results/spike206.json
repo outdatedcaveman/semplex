@@ -1,0 +1,27 @@
+{
+ "dead_gap_net_minus_flow": 0.0125703125,
+ "per_cell": {
+  "n5_m16": {
+   "flow_dead": 0.005,
+   "net_dead": 0.02425
+  },
+  "n6_m16": {
+   "flow_dead": 0.001625,
+   "net_dead": 0.0115625
+  },
+  "n5_m32": {
+   "flow_dead": 0.004625,
+   "net_dead": 0.0193125
+  },
+  "n6_m32": {
+   "flow_dead": 0.001625,
+   "net_dead": 0.00803125
+  }
+ },
+ "rho_deadgap_bias": -0.01774955572952727,
+ "n_tasks": 313,
+ "verdicts": {
+  "H206.1": "NEITHER",
+  "H206.2": "BROKEN"
+ }
+}

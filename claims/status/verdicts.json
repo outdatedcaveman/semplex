@@ -3662,5 +3662,21 @@
   "verdict": "BROKEN",
   "measured": "best |bias| 0.0077 vs base 0.0095",
   "bar": "halve |bias| with r >= 0.9"
+ },
+ {
+  "key": "206:H206.1",
+  "spike": "206",
+  "id": "H206.1",
+  "verdict": "NEITHER",
+  "measured": "dead gap 0.013",
+  "bar": ">= 0.05"
+ },
+ {
+  "key": "206:H206.2",
+  "spike": "206",
+  "id": "H206.2",
+  "verdict": "BROKEN",
+  "measured": "rho -0.02 (313 tasks)",
+  "bar": ">= 0.3"
  }
 ]

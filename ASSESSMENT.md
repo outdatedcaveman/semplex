@@ -2,6 +2,27 @@
 
 Updated at the end of each work session. The newest entry is first. Numbers are on the status board (`STATUS.md`).
 
+## 2026-12-09 (evening), after Spikes 202–206 and harness work
+
+**Goal scores:** unchanged (E1 75%, E2 70%, E3 75%, E4 72%, E5 50%).
+
+**What changed.**
+- **Frequency first, then meanings, confirmed prospectively (Spike 205, P334).** 96% majority completions at step 10 and 72% at step 20, then 61% fewer-meanings by step 300 as the learner fits. Selection becomes semantic as the learner comes to fit.
+- **The acquisition advantage does not reach real data (Spike 202, P332).** At 8 bits, flow queries tie kernel uncertainty (+0.002) and beat random (+0.035). F2's positive is synthetic-only.
+- **The flow law's ReLU residual is not horizon, step size, readout (Spike 203, P335) or dead units (Spike 206, P336).** Momentum and weight decay remain the candidates.
+- **GRU units are attractors (Spike 204, P333).** Turnover bursts plus retraining leave tuning at 0.97, so drift could not be induced by weight perturbation twice over. Drift needs changing data, not weight noise.
+- **Harness.**
+  - egon#38 merged (FTS corruption fix, bm25 search); it awaits deploy and an index check on the PC.
+  - ai-ensemble#31 adds Thresholdout and an eval blind-spot audit; it awaits merge. The memory-recall evaluator was rewarding indexes that merely list memory names.
+
+**Where the theory stands.** The prediction side is strong and stable. The application side has a clear boundary: the theory's foresight helps where kernels mis-model nets, which so far occurs on synthetic tasks, not on these real ones. The semantic-selection story now has a confirmed time course.
+
+**Next.**
+1. Flow with Adam momentum and weight decay (A3 residual).
+2. Drift under a slowly changing input distribution.
+3. Pick real tasks where flow and kernel disagree in advance (F2).
+4. The PC deploy of egon#38 and the mind-outage root cause, from the PC session.
+
 ## 2026-12-09, after Spikes 196–201, plus harness work
 
 **Goal scores:** E1 75%, E2 70%, E3 75%, E4 72%, E5 50% (was 33%).

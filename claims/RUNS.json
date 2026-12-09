@@ -6011,6 +6011,39 @@
    "claims": [
     "P335"
    ]
+  },
+  {
+   "spike": "206",
+   "date": "2026-12-09",
+   "commit": "(this commit)",
+   "question": "Do dead ReLU units explain the flow law's ReLU bias?",
+   "overall": "REFUTED",
+   "verdicts": [
+    {
+     "id": "H206.1",
+     "verdict": "NEITHER",
+     "measured": "dead gap 0.013",
+     "bar": ">= 0.05"
+    },
+    {
+     "id": "H206.2",
+     "verdict": "BROKEN",
+     "measured": "rho -0.02 (313 tasks)",
+     "bar": ">= 0.3"
+    }
+   ],
+   "learned": "Dead units are rare in both and unrelated to the bias; momentum and weight decay remain.",
+   "gaps_moved": [
+    {
+     "gap": "A3",
+     "from": "CLOSED",
+     "to": "CLOSED",
+     "why": "Second candidate excluded (P336)"
+    }
+   ],
+   "claims": [
+    "P336"
+   ]
   }
  ]
 }
