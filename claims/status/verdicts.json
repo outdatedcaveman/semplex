@@ -3902,5 +3902,29 @@
   "verdict": "HELD",
   "measured": "ll(PN+K) − ll(C+K) = +1.07",
   "bar": ">= +0.01"
+ },
+ {
+  "key": "216:H216.1",
+  "spike": "216",
+  "id": "H216.1",
+  "verdict": "BROKEN",
+  "measured": "0 of 7 guarded models R-exact",
+  "bar": ">= 3"
+ },
+ {
+  "key": "216:H216.2",
+  "spike": "216",
+  "id": "H216.2",
+  "verdict": "NO VERDICT",
+  "measured": "0 stable models",
+  "bar": "needs >= 3 stable"
+ },
+ {
+  "key": "216:H216.3",
+  "spike": "216",
+  "id": "H216.3",
+  "verdict": "NO VERDICT",
+  "measured": "no exact models",
+  "bar": "needs >= 2 per class"
  }
 ]

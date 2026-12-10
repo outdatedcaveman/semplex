@@ -534,18 +534,19 @@
    "title": "Interpretability: extract and certify what a trained sequence model computes",
    "status": "PARTIAL",
    "leverage": "HIGH",
-   "have": "Spike 180 (P307): Nerode refinement of GRU hidden states recovers the exact automaton in 27/32 models from network behaviour alone; standard geometric clustering recovers 9/32 (0/32 with the oracle state count), and fails on the deep-Nerode pairs P303 predicts. Spike 181 (P308): stability across quantisation resolutions is a label-free certificate (24/24 stable extractions exact). Spike 184 (P315): small transformers underfit (5/16 pass the guard); on those 5 extraction is never exact and the certificate never fires, so it abstains correctly. Spike 186 (P317): 3-layer transformers that fit (9/16) are never extracted exactly; the certificate gave one false positive (1 stable, wrong). Certified extraction is so far a recurrent-net tool. Spike 191 (P322): stability plus fidelity (>= 99% agreement with the net) is a sound label-free certificate: 24/24 certified exact, recall 0.89; offset-trained transformers fit worse and still do not extract. Spike 212 (P342): a label-free mean-width meaning index (min over class pairs of centroid distance / summed mean widths) separates exact from inexact GRU extractions with AUC 0.96. With zero new false positives, it rescues 2 of the 3 exact models the stability certificate missed. Crofton check ρ = 0.97.",
+   "have": "Spike 180 (P307): Nerode refinement of GRU hidden states recovers the exact automaton in 27/32 models from network behaviour alone; standard geometric clustering recovers 9/32 (0/32 with the oracle state count), and fails on the deep-Nerode pairs P303 predicts. Spike 181 (P308): stability across quantisation resolutions is a label-free certificate (24/24 stable extractions exact). Spike 184 (P315): small transformers underfit (5/16 pass the guard); on those 5 extraction is never exact and the certificate never fires, so it abstains correctly. Spike 186 (P317): 3-layer transformers that fit (9/16) are never extracted exactly; the certificate gave one false positive (1 stable, wrong). Certified extraction is so far a recurrent-net tool. Spike 191 (P322): stability plus fidelity (>= 99% agreement with the net) is a sound label-free certificate: 24/24 certified exact, recall 0.89; offset-trained transformers fit worse and still do not extract. Spike 212 (P342): a label-free mean-width meaning index (min over class pairs of centroid distance / summed mean widths) separates exact from inexact GRU extractions with AUC 0.96. With zero new false positives, it rescues 2 of the 3 exact models the stability certificate missed. Crofton check ρ = 0.97. Spike 216 (P347): removing positional embeddings (NoPE, causal mask only) does not make transformers extractable. 0 of 7 fitted models are exact and none is stable (P317 had 0 of 9). Exploratory: every transformer's mean-width index (0.035–0.087) lies below the GRU threshold (0.090), so the certificate abstains correctly on all 16.",
    "claims": [
     "P307",
     "P308",
     "P315",
     "P317",
     "P322",
-    "P342"
+    "P342",
+    "P347"
    ],
    "missing": "Transformers and pretrained LMs; automata beyond 8 states; a comparison with L*-style extraction (Weiss et al. 2018).",
    "closes_when": "Certified extraction succeeds on a transformer and on one pretrained LM's in-context automaton, against a published extraction baseline.",
-   "next": "Transformers trained with varied lengths (to remove positional shortcuts), then re-extract; tighten the certificate (stability plus a held-out behaviour check)."
+   "next": "Find the transformer's own dictionary: measure what its cheap description is (e.g. attention-pattern or counting features) before trying to read an automaton out of it."
   },
   {
    "id": "F2",

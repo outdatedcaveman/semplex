@@ -6428,6 +6428,45 @@
    "claims": [
     "P346"
    ]
+  },
+  {
+   "spike": "216",
+   "date": "2026-12-10",
+   "commit": "(this commit)",
+   "question": "Do transformers become extractable without positional embeddings?",
+   "overall": "BROKEN",
+   "verdicts": [
+    {
+     "id": "H216.1",
+     "verdict": "BROKEN",
+     "measured": "0 of 7 guarded models R-exact",
+     "bar": ">= 3"
+    },
+    {
+     "id": "H216.2",
+     "verdict": "NO VERDICT",
+     "measured": "0 stable models",
+     "bar": "needs >= 3 stable"
+    },
+    {
+     "id": "H216.3",
+     "verdict": "NO VERDICT",
+     "measured": "no exact models",
+     "bar": "needs >= 2 per class"
+    }
+   ],
+   "learned": "The positional-embedding shortcut is not why transformers resist extraction; causal attention alone still yields a non-automaton description. The mean-width certificate abstains correctly on all of them.",
+   "gaps_moved": [
+    {
+     "gap": "F1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Positional-shortcut explanation refuted (P347)"
+    }
+   ],
+   "claims": [
+    "P347"
+   ]
   }
  ]
 }

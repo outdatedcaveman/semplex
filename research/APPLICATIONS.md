@@ -16,6 +16,8 @@ This note maps the programme's results onto three uses: interpretability, traini
 
 **Update (Spikes 186, 189).** Transformers that fit (9 of 16) are *never* extracted exactly, and the certificate gave its first false positive (P317). They do not run the automaton as a small state machine, which is consistent with positional shortcuts. Units shared across seeds (Rosetta units, after Dravid et al. 2026) carry the held-out computation (P319).
 
+**Update (Spike 216, P347).** Removing positional embeddings does not help: 0 of 7 fitted NoPE transformers extract exactly. The mean-width certificate abstains on all 16.
+
 **Assessment.** This is the strongest application line, but so far it is a *recurrent-net* tool. Extraction with a certificate is a working tool on small recurrent nets. Its distinctive part, which no prior method has, is the *reason* it works: graded Nerode geometry. The next step that matters is a pretrained transformer.
 
 ## 2. Training: making models generalise better, or choosing them without labels (F2)

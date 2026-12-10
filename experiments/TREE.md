@@ -212,5 +212,6 @@ Run in parallel by Gemini from the Spike 10c state; renumbered at the merge (ori
 ├ 213 [F2] law-derived label-free selector on six real datasets          frozen: H213.2 broken; H213.1 neither (P343)
 ├ 214 [U1] laziness shifts the law from cost to kernel (GD, n = 4)       frozen: H214.2–3 held; H214.1 neither at the bar (P344)
 ├ 215 [U1/E2] β against width (basin-volume derivation)                frozen: H215.1–2 broken; H215.3 trivial (P345)
-└ 217 [U1/E2] exact path norm as the law's cost                         frozen: H217.1–3 held (P346)
+├ 217 [U1/E2] exact path norm as the law's cost                         frozen: H217.1–3 held (P346)
+├ 216 [F1] NoPE transformers: extraction without the positional shortcut frozen: H216.1 broken; rest no verdict (P347)
 ```

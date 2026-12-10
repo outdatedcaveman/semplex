@@ -1598,5 +1598,15 @@
   "learned": "The learner's own cost (exact l1 path norm in its tanh dictionary) is the law's energy; circuit size and kernel distance were proxies and carry no extra weight once it is included.",
   "moved": "U1: PARTIAL → PARTIAL (Energy identified as the path norm (P346))",
   "claims": "P346"
+ },
+ {
+  "spike": "216",
+  "date": "2026-12-10",
+  "commit": "(this commit)",
+  "question": "Do transformers become extractable without positional embeddings?",
+  "overall": "BROKEN",
+  "learned": "The positional-embedding shortcut is not why transformers resist extraction; causal attention alone still yields a non-automaton description. The mean-width certificate abstains correctly on all of them.",
+  "moved": "F1: PARTIAL → PARTIAL (Positional-shortcut explanation refuted (P347))",
+  "claims": "P347"
  }
 ]
