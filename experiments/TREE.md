@@ -209,5 +209,6 @@ Run in parallel by Gemini from the Spike 10c state; renumbered at the merge (ori
 ├ 210 [U1] one Gibbs law: circuit cost + kernel distance (n = 4)          frozen: H210.2–4 held; H210.1 neither (P340)
 ├ 211 [U1] same law in GRU state dictionary; sharpening with time        frozen: H211.2–3 held; H211.1 neither (P341)
 ├ 212 [F1/U1] mean-width extraction certificate; depth prices geometry  frozen: H212.1–4 held (P342)
-└ 213 [F2] law-derived label-free selector on six real datasets          frozen: H213.2 broken; H213.1 neither (P343)
+├ 213 [F2] law-derived label-free selector on six real datasets          frozen: H213.2 broken; H213.1 neither (P343)
+└ 214 [U1] laziness shifts the law from cost to kernel (GD, n = 4)       frozen: H214.2–3 held; H214.1 neither at the bar (P344)
 ```

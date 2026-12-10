@@ -34,3 +34,7 @@ Anything between the two bounds is NEITHER.
 python -m experiments.spike214 run
 python -m experiments.spike214 analyse
 ```
+
+## Note on H214.1 (recorded after the verdict)
+
+The computed ρ is 0.79999999999999. The exact Spearman value for 4 levels with one adjacent swap is 1 − 6·2/(4·15) = 0.8, which is exactly the bar. The verdict is kept **as computed (NEITHER)**, and this note records that the shortfall is a floating-point artifact. The kernel share rises monotonically from α = 1 to 10 and is flat from 10 to 30 (0.644 → 0.632).

@@ -447,6 +447,8 @@ Using explicit finite rational/real discrete distributions over `Fin n`:
 - Deeper Nerode distinctions are less separated relative to the mean width of their states (ρ = −0.44, 416 pairs).
 - The mean-width meaning index certifies exact extraction without labels (AUC 0.96).
 
+**Regime (Spike 214, P344): supported.** One law describes rich and lazy GD nets. As α goes 1 → 30, β falls (1.86 → 1.49) and κ rises (1.15 → 1.53), and the two-term form wins at every α.
+
 **Refuted application (Spike 213, P343).** A selector that picks the trained seed closest to the flow ties the standard most-central-seed selector on real data (−0.002). Consistent with the law: seeds already sample its distribution, so F2 gains must come from changing that distribution.
 
 ### Syntax and semantics (the unification line, from 2026-12-06)

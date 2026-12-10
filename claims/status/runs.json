@@ -1568,5 +1568,15 @@
   "learned": "Selecting among seeds cannot beat the seeds' own consensus, because seeds already sample the law; a useful F2 step must change the distribution training samples from.",
   "moved": "F2: PARTIAL → PARTIAL (Selector route closed (P343))",
   "claims": "P343"
+ },
+ {
+  "spike": "214",
+  "date": "2026-12-10",
+  "commit": "(this commit)",
+  "question": "Does laziness shift the selection law's weight from circuit cost to the kernel?",
+  "overall": "HELD (2 of 3; 1 neither at the bar)",
+  "learned": "Rich and lazy regimes are one law with different weights: laziness lowers beta and raises kappa, saturating by alpha = 10.",
+  "moved": "U1: PARTIAL → PARTIAL (Regime knob moves the law's weights as predicted (P344))",
+  "claims": "P344"
  }
 ]
