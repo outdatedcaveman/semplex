@@ -449,6 +449,8 @@ Using explicit finite rational/real discrete distributions over `Fin n`:
 
 **Regime (Spike 214, P344): supported.** One law describes rich and lazy GD nets. As α goes 1 → 30, β falls (1.86 → 1.49) and κ rises (1.15 → 1.53), and the two-term form wins at every α.
 
+**Refuted derivation step (Spike 215, P345).** β does not fall with width (1.70 → 1.84 over widths 4–64), so it is not a per-unit recruitment probability. κ rises with width (0.72 → 1.41), as kernel concentration predicts.
+
 **Refuted application (Spike 213, P343).** A selector that picks the trained seed closest to the flow ties the standard most-central-seed selector on real data (−0.002). Consistent with the law: seeds already sample its distribution, so F2 gains must come from changing that distribution.
 
 ### Syntax and semantics (the unification line, from 2026-12-06)

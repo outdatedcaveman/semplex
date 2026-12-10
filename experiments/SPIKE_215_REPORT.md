@@ -29,3 +29,7 @@ Anything between the two bounds is NEITHER. Verdicts compare rounded values (6 d
 python -m experiments.spike215 run
 python -m experiments.spike215 analyse
 ```
+
+## Note on H215.3 (recorded after the verdict)
+
+The gap is exactly 0, and that is not an empirical result. A Gibbs model exp(−κ·Hamming distance) over *all* 2^h completions factorises into independent Bernoulli flips. Its maximum-likelihood κ is therefore identically logit(1 − p). H215.3 was a tautology, and its HELD verdict carries no evidence. The real consequence is for the derivation: Step 1's independence "assumption" is not an assumption at all. It is what the kernel term of the law means.

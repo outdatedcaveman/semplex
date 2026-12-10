@@ -3854,5 +3854,29 @@
   "verdict": "HELD",
   "measured": "beta(1) = 1.86; kernel share(30) = 0.63",
   "bar": "beta(1) >= 1 and share(30) >= 0.5"
+ },
+ {
+  "key": "215:H215.1",
+  "spike": "215",
+  "id": "H215.1",
+  "verdict": "BROKEN",
+  "measured": "rho(width, beta) = +0.9 (1.70 -> 1.84)",
+  "bar": "<= -0.8"
+ },
+ {
+  "key": "215:H215.2",
+  "spike": "215",
+  "id": "H215.2",
+  "verdict": "BROKEN",
+  "measured": "beta(4)/beta(64) = 0.93",
+  "bar": ">= 1.5"
+ },
+ {
+  "key": "215:H215.3",
+  "spike": "215",
+  "id": "H215.3",
+  "verdict": "HELD",
+  "measured": "kappa gap 0.0 (a mathematical identity, no evidence)",
+  "bar": "<= 0.3"
  }
 ]

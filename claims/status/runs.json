@@ -1578,5 +1578,15 @@
   "learned": "Rich and lazy regimes are one law with different weights: laziness lowers beta and raises kappa, saturating by alpha = 10.",
   "moved": "U1: PARTIAL → PARTIAL (Regime knob moves the law's weights as predicted (P344))",
   "claims": "P344"
+ },
+ {
+  "spike": "215",
+  "date": "2026-12-10",
+  "commit": "(this commit)",
+  "question": "Does beta fall with width, as the basin-volume derivation predicts?",
+  "overall": "BROKEN",
+  "learned": "Beta is a width-independent property of the rich regime, not a per-unit recruitment probability; width sharpens the kernel term (kappa 0.72 -> 1.41) through concentration. The independent-flip reading of the kernel term is an identity.",
+  "moved": "U1: PARTIAL → PARTIAL (Width form of the derivation refuted (P345))",
+  "claims": "P345"
  }
 ]

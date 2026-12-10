@@ -6350,6 +6350,45 @@
    "claims": [
     "P344"
    ]
+  },
+  {
+   "spike": "215",
+   "date": "2026-12-10",
+   "commit": "(this commit)",
+   "question": "Does beta fall with width, as the basin-volume derivation predicts?",
+   "overall": "BROKEN",
+   "verdicts": [
+    {
+     "id": "H215.1",
+     "verdict": "BROKEN",
+     "measured": "rho(width, beta) = +0.9 (1.70 -> 1.84)",
+     "bar": "<= -0.8"
+    },
+    {
+     "id": "H215.2",
+     "verdict": "BROKEN",
+     "measured": "beta(4)/beta(64) = 0.93",
+     "bar": ">= 1.5"
+    },
+    {
+     "id": "H215.3",
+     "verdict": "HELD",
+     "measured": "kappa gap 0.0 (a mathematical identity, no evidence)",
+     "bar": "<= 0.3"
+    }
+   ],
+   "learned": "Beta is a width-independent property of the rich regime, not a per-unit recruitment probability; width sharpens the kernel term (kappa 0.72 -> 1.41) through concentration. The independent-flip reading of the kernel term is an identity.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Width form of the derivation refuted (P345)"
+    }
+   ],
+   "claims": [
+    "P345"
+   ]
   }
  ]
 }

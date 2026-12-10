@@ -1,6 +1,6 @@
 # Toward deriving the selection law from the training dynamics (E2)
 
-**Status:** derivation programme (2026-12-10). Some steps are exact, two are imported theorems (with their scope stated), and one is open, stated as a conjecture with a testable consequence. Target law: `research/UNIFIED_THEORY.md`, P(f) ∝ exp(−β·C(f) − κ·K(f)), supported by P340, P341 and P344.
+**Status:** derivation programme (2026-12-10). Step 3's width form was refuted by Spike 215. Some steps are exact, two are imported theorems (with their scope stated), and one is open, stated as a conjecture with a testable consequence. Target law: `research/UNIFIED_THEORY.md`, P(f) ∝ exp(−β·C(f) − κ·K(f)), supported by P340, P341 and P344.
 
 ## Step 0: the only randomness is the initialisation (exact)
 
@@ -58,4 +58,7 @@ This is the next pre-registrable test of the derivation (n = 4, widths 4–64, e
 | Randomness = initial measure; volume term = basin measure | Exact (full-batch training) |
 | κ·K term = independent flips around the kernel completion | Exact under the independence assumption |
 | β → ∞ end = max F₁ margin = min path norm | Theorem in the wide homogeneous case (Chizat–Bach; Gunasekar et al.); P291 and P296 in Lean for our flow |
-| Finite β = −log(per-unit recruitment probability) | Conjecture; predicts β falling with width (untested) |
+| Finite β = −log(per-unit recruitment probability) | **Refuted** (Spike 215, P345): β is nearly width-independent (1.70 → 1.84 over widths 4–64) |
+| κ = logit of per-bit agreement with the kernel | An identity of the Hamming-Gibbs form (H215.3), not an assumption. κ rises with width (0.72 → 1.41), as kernel concentration predicts |
+
+**After Spike 215.** β behaves like a property of the descent geometry rather than of unit counts. The block-norm steepest descent (P291) and the F₁ margin are both width-invariant. The next candidate: β is set by the *margin gap* between the best descriptions at successive cost levels, which a width-invariant max-margin argument would make an exponent. Test: β should correlate with the measured margin gap across tasks.
