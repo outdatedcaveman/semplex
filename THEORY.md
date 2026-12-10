@@ -449,6 +449,11 @@ Using explicit finite rational/real discrete distributions over `Fin n`:
 
 **Regime (Spike 214, P344): supported.** One law describes rich and lazy GD nets. As α goes 1 → 30, β falls (1.86 → 1.49) and κ rises (1.15 → 1.53), and the two-term form wins at every α.
 
+**The energy is the path norm (Spike 217, P346): supported, decisively.**
+- With the exact ℓ₁ path norm of each completion as the cost, the law fits nets at −1.12 nats/run, against −2.18 for circuit size + kernel.
+- Circuit size and kernel distance add nothing once the path norm is in (both get small negative weights).
+- Revised law: P(f) ∝ exp(−β·PN(f)), with β ≈ 3.4. Its cost is the one the optimisation geometry defines (P291, P296).
+
 **Refuted derivation step (Spike 215, P345).** β does not fall with width (1.70 → 1.84 over widths 4–64), so it is not a per-unit recruitment probability. κ rises with width (0.72 → 1.41), as kernel concentration predicts.
 
 **Refuted application (Spike 213, P343).** A selector that picks the trained seed closest to the flow ties the standard most-central-seed selector on real data (−0.002). Consistent with the law: seeds already sample its distribution, so F2 gains must come from changing that distribution.

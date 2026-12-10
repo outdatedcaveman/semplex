@@ -34,3 +34,7 @@ Anything between the two bounds is NEITHER.
 python -m experiments.spike217 run
 python -m experiments.spike217 analyse
 ```
+
+## Bug fixed before any verdict
+
+The first `analyse` crashed: `spike210.heldout` sizes the feature vector by calling the feature function on a dummy completion `{"C": 0, "K": 0}`, which has no path-norm field "P". The feature functions now read `c.get("P", 0.0)`. This changes only the dummy probe, not any real feature value. No verdict had been computed.

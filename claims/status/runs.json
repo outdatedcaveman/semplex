@@ -1588,5 +1588,15 @@
   "learned": "Beta is a width-independent property of the rich regime, not a per-unit recruitment probability; width sharpens the kernel term (kappa 0.72 -> 1.41) through concentration. The independent-flip reading of the kernel term is an identity.",
   "moved": "U1: PARTIAL → PARTIAL (Width form of the derivation refuted (P345))",
   "claims": "P345"
+ },
+ {
+  "spike": "217",
+  "date": "2026-12-10",
+  "commit": "(this commit)",
+  "question": "Is the selection law's cost the exact path norm rather than circuit size?",
+  "overall": "HELD",
+  "learned": "The learner's own cost (exact l1 path norm in its tanh dictionary) is the law's energy; circuit size and kernel distance were proxies and carry no extra weight once it is included.",
+  "moved": "U1: PARTIAL → PARTIAL (Energy identified as the path norm (P346))",
+  "claims": "P346"
  }
 ]

@@ -41,8 +41,8 @@ def analyse():
             if v is None:
                 n_fail += 1
             c["P"] = float(v) if v is not None else float(top)
-    S210.FEATS.update({"MP": lambda c, m: [-c["P"]], "MPK": lambda c, m: [-c["P"], -float(c["K"])],
-                       "M3": lambda c, m: [-float(c["C"]), -c["P"], -float(c["K"])]})
+    S210.FEATS.update({"MP": lambda c, m: [-c.get("P", 0.0)], "MPK": lambda c, m: [-c.get("P", 0.0), -float(c["K"])],
+                       "M3": lambda c, m: [-float(c["C"]), -c.get("P", 0.0), -float(c["K"])]})
     ll = {}; th = {}
     for mdl in ("M2", "MP", "M4", "MPK", "M3"):
         ll[mdl], th[mdl] = S210.heldout(rows, mdl)

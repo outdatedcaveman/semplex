@@ -1,6 +1,6 @@
 # One law, many dictionaries: a unified theory of what training selects
 
-**Status:** CONJECTURE, first two tests supportive (2026-12-10). Spike 210 (P340, MLP circuits at n = 4) and Spike 211 (P341, GRU Nerode states, sharpening with training time): Spike 212 (P342, geometric face): 4 of 4 held. Spike 214 (P344, regime): 2 of 3 held, 1 NEITHER at the bar. In total, across Spikes 210–212 and 214, 11 of 14 hypotheses held, 3 came out NEITHER and none broke. Two follow-ups broke: an application derived from the law (a model selector, Spike 213), in a way the law itself accounts for; and a proposed *derivation* of β (unit recruitment, Spike 215). The law stands; that explanation of its sharpness does not. This note states the unification, maps every established result onto it by claim ID, and names the tests that could refute it. Spike 210 is the first test. Until a test is in, nothing here is stronger than the claims it cites.
+**Status:** CONJECTURE, first two tests supportive (2026-12-10). Spike 210 (P340, MLP circuits at n = 4) and Spike 211 (P341, GRU Nerode states, sharpening with training time): Spike 212 (P342, geometric face): 4 of 4 held. Spike 214 (P344, regime): 2 of 3 held, 1 NEITHER at the bar. In total, across Spikes 210–212 and 214, 11 of 14 hypotheses held, 3 came out NEITHER and none broke. Spike 217 (P346): 3 of 3 held. The energy is the exact path norm. Two follow-ups broke: an application derived from the law (a model selector, Spike 213), in a way the law itself accounts for; and a proposed *derivation* of β (unit recruitment, Spike 215). The law stands; that explanation of its sharpness does not. This note states the unification, maps every established result onto it by claim ID, and names the tests that could refute it. Spike 210 is the first test. Until a test is in, nothing here is stronger than the claims it cites.
 
 ## 1. The question
 
@@ -40,6 +40,12 @@ Three things vary between learners and regimes, and nothing else:
 | **Sharpness β_L** | Training time and noise: how far the dynamics has gone from the initial kernel toward the minimum | Low early (frequency, kernel), high late (minimum cost) |
 
 The sum over d is a **volume** term. A function with more cheap descriptions is more likely. This is the Ω factor of THEORY §3.8, and it is what makes the law *graded* rather than an argmin.
+
+## 2a. Revision after Spike 217 (P346)
+
+For MLPs the cost is identified: **C_L = the exact ℓ₁ path norm in the learner's own activation dictionary.** P(f) ∝ exp(−β·PN(f)) fits held-out completions at −1.12 nats/run, against −2.18 for circuit size plus kernel distance. Once the path norm is included, circuit size and kernel distance carry no weight. So the "two terms" of Spikes 210 and 214 (Occam and kernel) were two proxies for one energy:
+- circuit size approximates the path norm from the discrete side;
+- kernel distance approximates it near initialisation.
 
 ## 3. Every established result as a special case
 

@@ -6389,6 +6389,45 @@
    "claims": [
     "P345"
    ]
+  },
+  {
+   "spike": "217",
+   "date": "2026-12-10",
+   "commit": "(this commit)",
+   "question": "Is the selection law's cost the exact path norm rather than circuit size?",
+   "overall": "HELD",
+   "verdicts": [
+    {
+     "id": "H217.1",
+     "verdict": "HELD",
+     "measured": "ll(PN) − ll(circuit) = +1.21 nats/run",
+     "bar": ">= +0.02"
+    },
+    {
+     "id": "H217.2",
+     "verdict": "HELD",
+     "measured": "ll(C+PN+K) − ll(C+K) = +1.07",
+     "bar": ">= +0.02"
+    },
+    {
+     "id": "H217.3",
+     "verdict": "HELD",
+     "measured": "ll(PN+K) − ll(C+K) = +1.07",
+     "bar": ">= +0.01"
+    }
+   ],
+   "learned": "The learner's own cost (exact l1 path norm in its tanh dictionary) is the law's energy; circuit size and kernel distance were proxies and carry no extra weight once it is included.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Energy identified as the path norm (P346)"
+    }
+   ],
+   "claims": [
+    "P346"
+   ]
   }
  ]
 }

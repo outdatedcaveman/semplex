@@ -3878,5 +3878,29 @@
   "verdict": "HELD",
   "measured": "kappa gap 0.0 (a mathematical identity, no evidence)",
   "bar": "<= 0.3"
+ },
+ {
+  "key": "217:H217.1",
+  "spike": "217",
+  "id": "H217.1",
+  "verdict": "HELD",
+  "measured": "ll(PN) − ll(circuit) = +1.21 nats/run",
+  "bar": ">= +0.02"
+ },
+ {
+  "key": "217:H217.2",
+  "spike": "217",
+  "id": "H217.2",
+  "verdict": "HELD",
+  "measured": "ll(C+PN+K) − ll(C+K) = +1.07",
+  "bar": ">= +0.02"
+ },
+ {
+  "key": "217:H217.3",
+  "spike": "217",
+  "id": "H217.3",
+  "verdict": "HELD",
+  "measured": "ll(PN+K) − ll(C+K) = +1.07",
+  "bar": ">= +0.01"
  }
 ]
