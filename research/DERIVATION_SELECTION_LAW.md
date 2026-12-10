@@ -1,0 +1,61 @@
+# Toward deriving the selection law from the training dynamics (E2)
+
+**Status:** derivation programme (2026-12-10). Some steps are exact, two are imported theorems (with their scope stated), and one is open, stated as a conjecture with a testable consequence. Target law: `research/UNIFIED_THEORY.md`, P(f) ∝ exp(−β·C(f) − κ·K(f)), supported by P340, P341 and P344.
+
+## Step 0: the only randomness is the initialisation (exact)
+
+The nets of Spikes 139, 185, 210 and 214 train full-batch and deterministically. So the trained completion is a deterministic function of the initial weights, f = Φ(θ₀), and
+
+  P(f) = μ₀(Φ⁻¹(f)) = Σ_d μ₀(Basin(d)), summed over the descriptions d that realise f,
+
+where μ₀ is the Gaussian initial measure and Basin(d) is the set of initialisations that end in description d. **The selection law is a statement about the Gaussian volumes of basins of attraction.** The "volume term" of the unified law is literally μ₀(Basin(d)). Spike 209 (P339) ruled out the remaining deterministic optimiser factors, so this is where the finite-β part of the law must come from.
+
+## Step 1: the lazy end, and why the kernel term is exactly a Gibbs term in Hamming distance (exact under one assumption)
+
+In the lazy limit (α → ∞, P269), Φ(θ₀) is the sign of the minimum-norm interpolant of the *random-feature* tangent kernel K_{θ₀}. At infinite width this concentrates on the deterministic kernel completion f_K. At finite width, each held-out bit flips relative to f_K with some probability p.
+
+- **Assumption.** The flips at the h held-out inputs are independent, with a common p.
+- **Consequence.** P(f) = p^{K(f)}·(1 − p)^{h − K(f)} ∝ exp(−κ·K(f)), with κ = log((1 − p)/p).
+
+So the kernel term of the law is *exactly* the independent-flip model, and κ is the log-odds of per-bit agreement with the kernel. This is checkable from the existing data: P344's κ ≈ 1.5 at α = 30 implies p ≈ 0.18.
+
+## Step 2: the rich end, and why the cost is a path norm (imported theorems)
+
+- **P291 (Lean).** The reduced flow is exactly steepest descent in the block norm max_j ‖Δw_j‖/‖w_j⁰‖, whose dual is the ℓ₁-over-units norm.
+- **Gunasekar, Lee, Soudry & Srebro (2018).** For linear predictors on separable data under logistic loss, steepest descent in a norm converges in direction to the maximum-margin separator in that norm.
+- **Chizat & Bach (2020).** Wide two-layer homogeneous (ReLU) networks trained by gradient flow on logistic loss converge to a maximum-margin classifier in the variation norm (F₁). The F₁ norm is the infinite-width ℓ₁ path norm.
+- **P296 (Lean).** On the rescaling orbit, the minimal ℓ₂ weight cost equals the ℓ₁ path norm.
+
+Together these make the β → ∞ end of the law a theorem in the infinite-width homogeneous case: the completion maximises the F₁ margin, i.e. it minimises the path norm at fixed margin. Two scope limits remain:
+- our nets use tanh with bias, which is not homogeneous;
+- the circuit cost C is a discrete proxy for the path norm (they correlate at 0.58–0.61, P293/P295).
+
+## Step 3: the open step (finite width, finite time)
+
+**Conjecture (basin-volume form).** The rich-regime basin of a description d with C(d) hyperplanes has initial measure
+
+  μ₀(Basin(d)) ≈ Ω(d) · ρ^{C(d)},
+
+where ρ is the probability that a random initial unit lies in the catchment of a required hyperplane, and Ω(d) counts symmetric copies. This gives β = −log ρ, and the Gibbs form follows.
+
+**Why it is plausible.**
+- Units move by their own local residual correlation (the flow), so each required hyperplane must be recruited by a unit that starts near enough to it.
+- With roughly independent units, the joint probability factorises.
+- This matches P246 (staged, modestly greedy unit discovery) and the THEORY §3.8 form Ω^γ·exp(…).
+
+**A testable consequence not yet run.** ρ grows with width M, because more units give more chances to land in each catchment. So **β should fall as width grows**, with the rich regime held fixed. More precisely:
+- 1 − ρ(M) ≈ (1 − q)^{M/C} for a per-unit catchment probability q;
+- so β(M) = −log(1 − (1 − q)^{M/C}) should fall roughly geometrically in M.
+
+This is the next pre-registrable test of the derivation (n = 4, widths 4–64, exact costs).
+
+**What a proof needs.** A large-deviation estimate for the basins of a mean-field two-layer flow at finite width. That is, P(the trained net uses description d) as an explicit functional of the initial Gaussian measure. No such result is known for tanh networks, which makes this the mathematical gap behind E2.
+
+## Summary
+
+| Piece of the law | Status |
+|---|---|
+| Randomness = initial measure; volume term = basin measure | Exact (full-batch training) |
+| κ·K term = independent flips around the kernel completion | Exact under the independence assumption |
+| β → ∞ end = max F₁ margin = min path norm | Theorem in the wide homogeneous case (Chizat–Bach; Gunasekar et al.); P291 and P296 in Lean for our flow |
+| Finite β = −log(per-unit recruitment probability) | Conjecture; predicts β falling with width (untested) |
