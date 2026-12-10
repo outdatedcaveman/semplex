@@ -3782,5 +3782,37 @@
   "verdict": "HELD",
   "measured": "beta(300) = 1.12, CI [0.32, 2.36]",
   "bar": "CI excludes 0"
+ },
+ {
+  "key": "212:H212.1",
+  "spike": "212",
+  "id": "H212.1",
+  "verdict": "HELD",
+  "measured": "AUC 0.956 (27 exact vs 5 inexact)",
+  "bar": ">= 0.80"
+ },
+ {
+  "key": "212:H212.2",
+  "spike": "212",
+  "id": "H212.2",
+  "verdict": "HELD",
+  "measured": "rescues 2 of 3 uncertified exact models",
+  "bar": ">= 2"
+ },
+ {
+  "key": "212:H212.3",
+  "spike": "212",
+  "id": "H212.3",
+  "verdict": "HELD",
+  "measured": "Crofton rho 0.969",
+  "bar": ">= 0.9"
+ },
+ {
+  "key": "212:H212.4",
+  "spike": "212",
+  "id": "H212.4",
+  "verdict": "HELD",
+  "measured": "rho(depth, separation ratio) = -0.44 over 416 pairs",
+  "bar": "<= -0.30"
  }
 ]

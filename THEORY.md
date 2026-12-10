@@ -443,6 +443,10 @@ Using explicit finite rational/real discrete distributions over `Fin n`:
 - The cost share rises at every checkpoint, 0.18 → 0.52 (ρ = 1.0), as predicted by β growing with training time.
 - The two-term gain held out is small (+0.016 nats/decision on 30 cases).
 
+**Geometric face (Spike 212, P342): supported.**
+- Deeper Nerode distinctions are less separated relative to the mean width of their states (ρ = −0.44, 416 pairs).
+- The mean-width meaning index certifies exact extraction without labels (AUC 0.96).
+
 ### Syntax and semantics (the unification line, from 2026-12-06)
 
 The programme's founding position, against the Chomskyan independence thesis, is that syntax and semantics are logically connected at the core. Two first tests:

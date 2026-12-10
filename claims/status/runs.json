@@ -1548,5 +1548,15 @@
   "learned": "The same Gibbs form (description cost + smooth start term) describes GRU completions; sharpness grows with training exactly as the law predicts (frequency term falls 9.5 -> 2.5, cost share 0.18 -> 0.52).",
   "moved": "U1: PARTIAL → PARTIAL (Second dictionary (GRU states) and sharpening with time (P341))",
   "claims": "P341"
+ },
+ {
+  "spike": "212",
+  "date": "2026-12-10",
+  "commit": "(this commit)",
+  "question": "Does a mean-width index certify extraction, and does geometry price distinctions by Nerode depth?",
+  "overall": "HELD",
+  "learned": "Mean width turns the Crofton identity into a working label-free extraction certificate that complements stability; and deeper Nerode distinctions are geometrically cheaper (less separated relative to width), the representation-side face of the unified law.",
+  "moved": "F1: PARTIAL → PARTIAL (Second, complementary label-free certificate (P342)); U1: PARTIAL → PARTIAL (Geometric face of the law (P342))",
+  "claims": "P342"
  }
 ]

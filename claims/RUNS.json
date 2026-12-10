@@ -6227,6 +6227,57 @@
    "claims": [
     "P341"
    ]
+  },
+  {
+   "spike": "212",
+   "date": "2026-12-10",
+   "commit": "(this commit)",
+   "question": "Does a mean-width index certify extraction, and does geometry price distinctions by Nerode depth?",
+   "overall": "HELD",
+   "verdicts": [
+    {
+     "id": "H212.1",
+     "verdict": "HELD",
+     "measured": "AUC 0.956 (27 exact vs 5 inexact)",
+     "bar": ">= 0.80"
+    },
+    {
+     "id": "H212.2",
+     "verdict": "HELD",
+     "measured": "rescues 2 of 3 uncertified exact models",
+     "bar": ">= 2"
+    },
+    {
+     "id": "H212.3",
+     "verdict": "HELD",
+     "measured": "Crofton rho 0.969",
+     "bar": ">= 0.9"
+    },
+    {
+     "id": "H212.4",
+     "verdict": "HELD",
+     "measured": "rho(depth, separation ratio) = -0.44 over 416 pairs",
+     "bar": "<= -0.30"
+    }
+   ],
+   "learned": "Mean width turns the Crofton identity into a working label-free extraction certificate that complements stability; and deeper Nerode distinctions are geometrically cheaper (less separated relative to width), the representation-side face of the unified law.",
+   "gaps_moved": [
+    {
+     "gap": "F1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Second, complementary label-free certificate (P342)"
+    },
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Geometric face of the law (P342)"
+    }
+   ],
+   "claims": [
+    "P342"
+   ]
   }
  ]
 }

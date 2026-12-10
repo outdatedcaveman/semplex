@@ -534,13 +534,14 @@
    "title": "Interpretability: extract and certify what a trained sequence model computes",
    "status": "PARTIAL",
    "leverage": "HIGH",
-   "have": "Spike 180 (P307): Nerode refinement of GRU hidden states recovers the exact automaton in 27/32 models from network behaviour alone; standard geometric clustering recovers 9/32 (0/32 with the oracle state count), and fails on the deep-Nerode pairs P303 predicts. Spike 181 (P308): stability across quantisation resolutions is a label-free certificate (24/24 stable extractions exact). Spike 184 (P315): small transformers underfit (5/16 pass the guard); on those 5 extraction is never exact and the certificate never fires, so it abstains correctly. Spike 186 (P317): 3-layer transformers that fit (9/16) are never extracted exactly; the certificate gave one false positive (1 stable, wrong). Certified extraction is so far a recurrent-net tool. Spike 191 (P322): stability plus fidelity (>= 99% agreement with the net) is a sound label-free certificate: 24/24 certified exact, recall 0.89; offset-trained transformers fit worse and still do not extract.",
+   "have": "Spike 180 (P307): Nerode refinement of GRU hidden states recovers the exact automaton in 27/32 models from network behaviour alone; standard geometric clustering recovers 9/32 (0/32 with the oracle state count), and fails on the deep-Nerode pairs P303 predicts. Spike 181 (P308): stability across quantisation resolutions is a label-free certificate (24/24 stable extractions exact). Spike 184 (P315): small transformers underfit (5/16 pass the guard); on those 5 extraction is never exact and the certificate never fires, so it abstains correctly. Spike 186 (P317): 3-layer transformers that fit (9/16) are never extracted exactly; the certificate gave one false positive (1 stable, wrong). Certified extraction is so far a recurrent-net tool. Spike 191 (P322): stability plus fidelity (>= 99% agreement with the net) is a sound label-free certificate: 24/24 certified exact, recall 0.89; offset-trained transformers fit worse and still do not extract. Spike 212 (P342): a label-free mean-width meaning index (min over class pairs of centroid distance / summed mean widths) separates exact from inexact GRU extractions with AUC 0.96. With zero new false positives, it rescues 2 of the 3 exact models the stability certificate missed. Crofton check ρ = 0.97.",
    "claims": [
     "P307",
     "P308",
     "P315",
     "P317",
-    "P322"
+    "P322",
+    "P342"
    ],
    "missing": "Transformers and pretrained LMs; automata beyond 8 states; a comparison with L*-style extraction (Weiss et al. 2018).",
    "closes_when": "Certified extraction succeeds on a transformer and on one pretrained LM's in-context automaton, against a published extraction baseline.",
@@ -600,10 +601,11 @@
    "title": "Unified selection law: one Gibbs law over the learner's own dictionary (research/UNIFIED_THEORY.md)",
    "status": "PARTIAL",
    "leverage": "HIGH",
-   "have": "Spike 210 (P340): at n = 4, with exact costs, nets' completions follow P(f) ∝ exp(−β·cost − κ·kernel distance). The kernel and Occam terms are both needed (+0.147 nats/run). β is a property of the learner (cost-3 2.29 vs cost-4 2.06, 10% apart). The reduced flow has the same parameters (transfer gap 0.0006 nats/run). The graded β beats the minimum-cost argmin by only 0.069 nats/run (bar 0.10). Spike 211 (P341): the same two-term form holds in the GRU state dictionary (cost = Nerode states, smooth term = output frequency). β(300) = 1.12 (95% CI 0.32–2.36). The cost share of the law rises monotonically with training, 0.18 → 0.52 over steps 10–300 (ρ = 1.0), as the law's sharpening predicts. The two-term held-out gain over the best single term is small (+0.016 nats/decision; 30 cases).",
+   "have": "Spike 210 (P340): at n = 4, with exact costs, nets' completions follow P(f) ∝ exp(−β·cost − κ·kernel distance). The kernel and Occam terms are both needed (+0.147 nats/run). β is a property of the learner (cost-3 2.29 vs cost-4 2.06, 10% apart). The reduced flow has the same parameters (transfer gap 0.0006 nats/run). The graded β beats the minimum-cost argmin by only 0.069 nats/run (bar 0.10). Spike 211 (P341): the same two-term form holds in the GRU state dictionary (cost = Nerode states, smooth term = output frequency). β(300) = 1.12 (95% CI 0.32–2.36). The cost share of the law rises monotonically with training, 0.18 → 0.52 over steps 10–300 (ρ = 1.0), as the law's sharpening predicts. The two-term held-out gain over the best single term is small (+0.016 nats/decision; 30 cases). Spike 212 (P342): the geometric face of the law. Across 416 matched state pairs of exactly extracted GRUs, separation relative to mean width falls with Nerode depth (ρ = −0.44; median 0.30 at depth 0, 0.22 at 1, 0.18 at 2, 0.24 at 3).",
    "claims": [
     "P340",
-    "P341"
+    "P341",
+    "P342"
    ],
    "missing": "The law at n ≥ 6 (needs costs or a cost proxy); the volume term; β as a function of laziness (α) and label noise; a derivation from the dynamics.",
    "closes_when": "Pre-registered: one (β, κ) per regime predicts completions prospectively in a second architecture family (GRU states) and at n ≥ 6, with β moving with training time and α as predicted.",
