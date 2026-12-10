@@ -348,5 +348,19 @@
   "next": "Same automata for transformers and as a human sequence-learning task; state the prediction against a named position (frequency-based vs simplicity-based induction).",
   "blocked_by": "",
   "claims": "P294 P297 P302 P305 P306 P313 P330 P331 P333 P334 P338"
+ },
+ {
+  "id": "U1",
+  "pillar": "Theory",
+  "serves": "E2",
+  "title": "Unified selection law: one Gibbs law over the learner's own dictionary (research/UNIFIED_THEORY.md)",
+  "status": "PARTIAL",
+  "leverage": "HIGH",
+  "have": "Spike 210 (P340): at n = 4, with exact costs, nets' completions follow P(f) ∝ exp(−β·cost − κ·kernel distance). The kernel and Occam terms are both needed (+0.147 nats/run). β is a property of the learner (cost-3 2.29 vs cost-4 2.06, 10% apart). The reduced flow has the same parameters (transfer gap 0.0006 nats/run). The graded β beats the minimum-cost argmin by only 0.069 nats/run (bar 0.10).",
+  "missing": "The law at n ≥ 6 (needs costs or a cost proxy); the volume term; the recurrent (Nerode) dictionary under the same form; β as a function of training time and laziness; a derivation from the dynamics.",
+  "closes_when": "Pre-registered: one (β, κ) per regime predicts completions prospectively in a second architecture family (GRU states) and at n ≥ 6, with β moving with training time and α as predicted.",
+  "next": "Fit β(t) and κ(t) over training checkpoints; the GRU fewer-meanings data under the same form.",
+  "blocked_by": "",
+  "claims": "P340"
  }
 ]

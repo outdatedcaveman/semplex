@@ -3726,5 +3726,37 @@
   "verdict": "BROKEN",
   "measured": "ReLU bias +0.021/+0.022/+0.030/+0.035 at lambda 1e-3/1e-2/3e-2/1e-1; none halves it",
   "bar": "some lambda halves |ReLU bias|, |tanh bias|<=0.01, r>=0.9"
+ },
+ {
+  "key": "210:H210.1",
+  "spike": "210",
+  "id": "H210.1",
+  "verdict": "NEITHER",
+  "measured": "M2 − max(M1,M0) = 0.069 nats/run",
+  "bar": ">= 0.10 held; <= 0 broken"
+ },
+ {
+  "key": "210:H210.2",
+  "spike": "210",
+  "id": "H210.2",
+  "verdict": "HELD",
+  "measured": "M4 − M2 = 0.147 nats/run",
+  "bar": ">= 0.05"
+ },
+ {
+  "key": "210:H210.3",
+  "spike": "210",
+  "id": "H210.3",
+  "verdict": "HELD",
+  "measured": "beta cost-3 2.29 vs cost-4 2.06 (10%)",
+  "bar": "<= 25%"
+ },
+ {
+  "key": "210:H210.4",
+  "spike": "210",
+  "id": "H210.4",
+  "verdict": "HELD",
+  "measured": "flow transfer gap 0.0006 nats/run",
+  "bar": "<= 0.10"
  }
 ]

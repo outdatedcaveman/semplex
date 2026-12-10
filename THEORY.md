@@ -426,6 +426,17 @@ Using explicit finite rational/real discrete distributions over `Fin n`:
 - **…and at n = 10 (Spike 198, P328).** 4/4 cells within 0.028, r = 0.93. The law is now prospective from n = 5 to n = 10, with a small, consistently positive bias (larger for ReLU). **The residual (Spikes 203, 206, 207; P335–P337):** it is ReLU-specific (+0.02) and is not horizon, step size, readout, dead units, momentum or weight decay. It lies in what the deterministic flow omits, most plausibly sampling noise. **Spike 209 (P339)** excludes readout ridge too: the bias *grows* with λ (+0.021 → +0.035).
 - **No kernel-first phase (Spike 190, P320).** At width 8 too, the early change is at chance and the Occam pull rises from the start; P152's two phases were particular to one cell. Timing is therefore not a separate phenomenon to explain: the flow law covers the whole trajectory.
 
+### The unified selection law (from 2026-12-10; `research/UNIFIED_THEORY.md`)
+
+**Conjecture.** A trained learner completes unseen inputs by sampling P(f) ∝ Σ_d exp(−β·C_L(d)) over descriptions d of f in its own dictionary. The cheap units are hyperplanes in a rich MLP, RKHS functions in a lazy one and states in a recurrent net. The kernel, the consensus law, the path-norm argmin and the fewer-meanings completion are limits or dictionary choices of this one law.
+
+**First test (Spike 210, P340, n = 4, exact costs): supported.**
+- A two-term law exp(−β·cost − κ·kernel distance) fits held-out completions best: −2.18 nats/run, against −2.40 for the argmin and −2.77 for uniform.
+- The kernel term is needed even in the rich regime (+0.147).
+- β does not depend on the task (2.29 vs 2.06).
+- The reduced flow has the same β and κ.
+- Not yet shown: that the graded β beats the argmin by the pre-registered margin (+0.069 against a bar of 0.10).
+
 ### Syntax and semantics (the unification line, from 2026-12-06)
 
 The programme's founding position, against the Chomskyan independence thesis, is that syntax and semantics are logically connected at the core. Two first tests:

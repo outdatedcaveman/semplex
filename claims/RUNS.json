@@ -6143,6 +6143,51 @@
    "claims": [
     "P339"
    ]
+  },
+  {
+   "spike": "210",
+   "date": "2026-12-10",
+   "commit": "(this commit)",
+   "question": "Do nets sample a Gibbs law over their own description cost, with kernel and Occam as one energy?",
+   "overall": "HELD (3 of 4; 1 neither)",
+   "verdicts": [
+    {
+     "id": "H210.1",
+     "verdict": "NEITHER",
+     "measured": "M2 − max(M1,M0) = 0.069 nats/run",
+     "bar": ">= 0.10 held; <= 0 broken"
+    },
+    {
+     "id": "H210.2",
+     "verdict": "HELD",
+     "measured": "M4 − M2 = 0.147 nats/run",
+     "bar": ">= 0.05"
+    },
+    {
+     "id": "H210.3",
+     "verdict": "HELD",
+     "measured": "beta cost-3 2.29 vs cost-4 2.06 (10%)",
+     "bar": "<= 25%"
+    },
+    {
+     "id": "H210.4",
+     "verdict": "HELD",
+     "measured": "flow transfer gap 0.0006 nats/run",
+     "bar": "<= 0.10"
+    }
+   ],
+   "learned": "One two-term Gibbs law (circuit cost + distance from kernel completion) describes both nets and the reduced flow, with task-independent parameters; the kernel and Occam accounts are two terms of one energy.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "NEW",
+     "to": "PARTIAL",
+     "why": "First test of the unified law: 3 held, 1 neither (P340)"
+    }
+   ],
+   "claims": [
+    "P340"
+   ]
   }
  ]
 }

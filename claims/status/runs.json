@@ -1528,5 +1528,15 @@
   "learned": "The ReLU bias grows with readout regularisation, so it is not over-regularisation of the readout; the remaining candidate is stochasticity the deterministic flow omits.",
   "moved": "A3: CLOSED → CLOSED (Residual ReLU bias: readout ridge excluded (P339))",
   "claims": "P339"
+ },
+ {
+  "spike": "210",
+  "date": "2026-12-10",
+  "commit": "(this commit)",
+  "question": "Do nets sample a Gibbs law over their own description cost, with kernel and Occam as one energy?",
+  "overall": "HELD (3 of 4; 1 neither)",
+  "learned": "One two-term Gibbs law (circuit cost + distance from kernel completion) describes both nets and the reduced flow, with task-independent parameters; the kernel and Occam accounts are two terms of one energy.",
+  "moved": "U1: NEW → PARTIAL (First test of the unified law: 3 held, 1 neither (P340))",
+  "claims": "P340"
  }
 ]
