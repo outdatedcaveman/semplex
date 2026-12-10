@@ -6278,6 +6278,39 @@
    "claims": [
     "P342"
    ]
+  },
+  {
+   "spike": "213",
+   "date": "2026-12-10",
+   "commit": "(this commit)",
+   "question": "Does a law-derived label-free selector beat the standard alternative on real data?",
+   "overall": "BROKEN",
+   "verdicts": [
+    {
+     "id": "H213.1",
+     "verdict": "NEITHER",
+     "measured": "flow − random ≥ +0.01 in 2 of 6; never ≤ 0",
+     "bar": ">= 4 of 6"
+    },
+    {
+     "id": "H213.2",
+     "verdict": "BROKEN",
+     "measured": "pooled flow − centrality = −0.002, CI [−0.008, +0.005]",
+     "bar": ">= +0.005 with CI > 0"
+    }
+   ],
+   "learned": "Selecting among seeds cannot beat the seeds' own consensus, because seeds already sample the law; a useful F2 step must change the distribution training samples from.",
+   "gaps_moved": [
+    {
+     "gap": "F2",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Selector route closed (P343)"
+    }
+   ],
+   "claims": [
+    "P343"
+   ]
   }
  ]
 }

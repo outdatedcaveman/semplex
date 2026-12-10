@@ -447,6 +447,8 @@ Using explicit finite rational/real discrete distributions over `Fin n`:
 - Deeper Nerode distinctions are less separated relative to the mean width of their states (ρ = −0.44, 416 pairs).
 - The mean-width meaning index certifies exact extraction without labels (AUC 0.96).
 
+**Refuted application (Spike 213, P343).** A selector that picks the trained seed closest to the flow ties the standard most-central-seed selector on real data (−0.002). Consistent with the law: seeds already sample its distribution, so F2 gains must come from changing that distribution.
+
 ### Syntax and semantics (the unification line, from 2026-12-06)
 
 The programme's founding position, against the Chomskyan independence thesis, is that syntax and semantics are logically connected at the core. Two first tests:

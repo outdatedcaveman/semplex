@@ -1558,5 +1558,15 @@
   "learned": "Mean width turns the Crofton identity into a working label-free extraction certificate that complements stability; and deeper Nerode distinctions are geometrically cheaper (less separated relative to width), the representation-side face of the unified law.",
   "moved": "F1: PARTIAL → PARTIAL (Second, complementary label-free certificate (P342)); U1: PARTIAL → PARTIAL (Geometric face of the law (P342))",
   "claims": "P342"
+ },
+ {
+  "spike": "213",
+  "date": "2026-12-10",
+  "commit": "(this commit)",
+  "question": "Does a law-derived label-free selector beat the standard alternative on real data?",
+  "overall": "BROKEN",
+  "learned": "Selecting among seeds cannot beat the seeds' own consensus, because seeds already sample the law; a useful F2 step must change the distribution training samples from.",
+  "moved": "F2: PARTIAL → PARTIAL (Selector route closed (P343))",
+  "claims": "P343"
  }
 ]

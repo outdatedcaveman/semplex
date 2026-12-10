@@ -3814,5 +3814,21 @@
   "verdict": "HELD",
   "measured": "rho(depth, separation ratio) = -0.44 over 416 pairs",
   "bar": "<= -0.30"
+ },
+ {
+  "key": "213:H213.1",
+  "spike": "213",
+  "id": "H213.1",
+  "verdict": "NEITHER",
+  "measured": "flow − random ≥ +0.01 in 2 of 6; never ≤ 0",
+  "bar": ">= 4 of 6"
+ },
+ {
+  "key": "213:H213.2",
+  "spike": "213",
+  "id": "H213.2",
+  "verdict": "BROKEN",
+  "measured": "pooled flow − centrality = −0.002, CI [−0.008, +0.005]",
+  "bar": ">= +0.005 with CI > 0"
  }
 ]
