@@ -2,6 +2,30 @@
 
 Updated at the end of each work session. The newest entry is first. Numbers are on the status board (`STATUS.md`).
 
+## 2026-12-10, after Spikes 209–215: a unified selection law
+
+**Goal scores:** see `STATUS.md`. New gap U1 (unified law, E2) opened at PARTIAL.
+
+**What changed.**
+- **One law, many dictionaries (`research/UNIFIED_THEORY.md`).** A learner completes unseen inputs by sampling P(f) ∝ Σ_d exp(−β·C(d)) in its own dictionary. Kernel behaviour, the consensus law, the path-norm argmin and the fewer-meanings completion are limits of this one law, or the same law in a different dictionary.
+- **Supported in three settings:**
+  - MLP circuits at n = 4 with exact costs (Spike 210, P340). Cost plus kernel distance gives −2.18 nats/run against −2.40 for the argmin. β is task-independent, and the flow shares the nets' parameters.
+  - GRU state machines (Spike 211, P341). The cost share rises monotonically with training, 0.18 → 0.52.
+  - The rich-to-lazy regime (Spike 214, P344). Laziness lowers β and raises κ within one law.
+- **Its geometric face is real and useful (Spike 212, P342).** Mean width (Crofton) certifies GRU extraction without labels (AUC 0.96; rescues 2 of 3 cases stability missed). Deeper Nerode distinctions are less separated (ρ −0.44).
+- **Refuted:**
+  - a law-derived seed selector ties the standard one on real data (Spike 213, P343), which the law itself explains;
+  - the unit-recruitment derivation of β, since β does not fall with width (Spike 215, P345);
+  - the readout ridge as the source of the ReLU residual (Spike 209, P339).
+
+**How close to a definitive theory.**
+- Closer in kind: there is now one quantitative statement that the separate results instantiate, and it passed every direct test (11 of 14 held, 3 NEITHER, 0 broken).
+- Still missing:
+  - the law at n ≥ 6, where exact costs are unavailable;
+  - transformers (Spike 216 running: no positional embeddings);
+  - a derivation of β. A margin-gap account is the next candidate.
+  - an F2 step that changes what training samples, not which sample is picked.
+
 ## 2026-12-09 (evening), after Spikes 202–206 and harness work
 
 **Goal scores:** unchanged (E1 75%, E2 70%, E3 75%, E4 72%, E5 50%).
