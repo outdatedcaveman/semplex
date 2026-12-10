@@ -1538,5 +1538,15 @@
   "learned": "One two-term Gibbs law (circuit cost + distance from kernel completion) describes both nets and the reduced flow, with task-independent parameters; the kernel and Occam accounts are two terms of one energy.",
   "moved": "U1: NEW → PARTIAL (First test of the unified law: 3 held, 1 neither (P340))",
   "claims": "P340"
+ },
+ {
+  "spike": "211",
+  "date": "2026-12-10",
+  "commit": "(this commit)",
+  "question": "Does the unified law hold in the GRU state dictionary and sharpen with training time?",
+  "overall": "HELD (2 of 3; 1 neither)",
+  "learned": "The same Gibbs form (description cost + smooth start term) describes GRU completions; sharpness grows with training exactly as the law predicts (frequency term falls 9.5 -> 2.5, cost share 0.18 -> 0.52).",
+  "moved": "U1: PARTIAL → PARTIAL (Second dictionary (GRU states) and sharpening with time (P341))",
+  "claims": "P341"
  }
 ]

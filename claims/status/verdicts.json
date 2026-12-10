@@ -3758,5 +3758,29 @@
   "verdict": "HELD",
   "measured": "flow transfer gap 0.0006 nats/run",
   "bar": "<= 0.10"
+ },
+ {
+  "key": "211:H211.1",
+  "spike": "211",
+  "id": "H211.1",
+  "verdict": "NEITHER",
+  "measured": "two-term − best single = +0.016 nats/decision",
+  "bar": ">= 0.03 held; <= 0 broken"
+ },
+ {
+  "key": "211:H211.2",
+  "spike": "211",
+  "id": "H211.2",
+  "verdict": "HELD",
+  "measured": "rho(t, cost share) = 1.0 (0.18 -> 0.52)",
+  "bar": ">= 0.8"
+ },
+ {
+  "key": "211:H211.3",
+  "spike": "211",
+  "id": "H211.3",
+  "verdict": "HELD",
+  "measured": "beta(300) = 1.12, CI [0.32, 2.36]",
+  "bar": "CI excludes 0"
  }
 ]

@@ -437,6 +437,12 @@ Using explicit finite rational/real discrete distributions over `Fin n`:
 - The reduced flow has the same β and κ.
 - Not yet shown: that the graded β beats the argmin by the pre-registered margin (+0.069 against a bar of 0.10).
 
+**Second test (Spike 211, P341, GRU completions): supported.**
+- The same form holds with Nerode states as the cost and output frequency as the smooth term.
+- β at step 300 is 1.12 (95% CI 0.32–2.36).
+- The cost share rises at every checkpoint, 0.18 → 0.52 (ρ = 1.0), as predicted by β growing with training time.
+- The two-term gain held out is small (+0.016 nats/decision on 30 cases).
+
 ### Syntax and semantics (the unification line, from 2026-12-06)
 
 The programme's founding position, against the Chomskyan independence thesis, is that syntax and semantics are logically connected at the core. Two first tests:

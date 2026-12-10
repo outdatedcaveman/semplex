@@ -6188,6 +6188,45 @@
    "claims": [
     "P340"
    ]
+  },
+  {
+   "spike": "211",
+   "date": "2026-12-10",
+   "commit": "(this commit)",
+   "question": "Does the unified law hold in the GRU state dictionary and sharpen with training time?",
+   "overall": "HELD (2 of 3; 1 neither)",
+   "verdicts": [
+    {
+     "id": "H211.1",
+     "verdict": "NEITHER",
+     "measured": "two-term − best single = +0.016 nats/decision",
+     "bar": ">= 0.03 held; <= 0 broken"
+    },
+    {
+     "id": "H211.2",
+     "verdict": "HELD",
+     "measured": "rho(t, cost share) = 1.0 (0.18 -> 0.52)",
+     "bar": ">= 0.8"
+    },
+    {
+     "id": "H211.3",
+     "verdict": "HELD",
+     "measured": "beta(300) = 1.12, CI [0.32, 2.36]",
+     "bar": "CI excludes 0"
+    }
+   ],
+   "learned": "The same Gibbs form (description cost + smooth start term) describes GRU completions; sharpness grows with training exactly as the law predicts (frequency term falls 9.5 -> 2.5, cost share 0.18 -> 0.52).",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Second dictionary (GRU states) and sharpening with time (P341)"
+    }
+   ],
+   "claims": [
+    "P341"
+   ]
   }
  ]
 }

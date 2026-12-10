@@ -1,6 +1,6 @@
 # One law, many dictionaries: a unified theory of what training selects
 
-**Status:** CONJECTURE (2026-12-10). This note states the unification, maps every established result onto it by claim ID, and names the tests that could refute it. Spike 210 is the first test. Until a test is in, nothing here is stronger than the claims it cites.
+**Status:** CONJECTURE, first two tests supportive (2026-12-10). Spike 210 (P340, MLP circuits at n = 4) and Spike 211 (P341, GRU Nerode states, sharpening with training time): 5 of 7 hypotheses held, 2 NEITHER, none broken. This note states the unification, maps every established result onto it by claim ID, and names the tests that could refute it. Spike 210 is the first test. Until a test is in, nothing here is stronger than the claims it cites.
 
 ## 1. The question
 
