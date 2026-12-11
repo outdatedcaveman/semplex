@@ -217,5 +217,6 @@ Run in parallel by Gemini from the Spike 10c state; renumbered at the merge (ori
 ├ 218 [U1/E3] prospective path-norm law at n = 6, β frozen from n = 4     frozen: H218.1–3 held (P348)
 ├ 219 [A11] association inherits partner circle? (label outputs)         frozen: H219.1–3 broken (P349)
 ├ 220 [A11] same with a recall objective                                 frozen: H220.1–3 held (P350)
-└ 221 [U1] one β across optimiser/width/activation; kernel when lazy     frozen: H221.1–3 held; H221.4 neither (P351)
+├ 221 [U1] one β across optimiser/width/activation; kernel when lazy     frozen: H221.1–3 held; H221.4 neither (P351)
+└ 222 [U1/E2] β ∝ a⁻² (init-measure derivation)                         frozen: H222.2 broken; H222.1 neither; H222.3 held (P352)
 ```

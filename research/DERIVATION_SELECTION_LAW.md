@@ -62,3 +62,12 @@ This is the next pre-registrable test of the derivation (n = 4, widths 4–64, e
 | κ = logit of per-bit agreement with the kernel | An identity of the Hamming-Gibbs form (H215.3), not an assumption. κ rises with width (0.72 → 1.41), as kernel concentration predicts |
 
 **After Spike 215.** β behaves like a property of the descent geometry rather than of unit counts. The block-norm steepest descent (P291) and the F₁ margin are both width-invariant. The next candidate: β is set by the *margin gap* between the best descriptions at successive cost levels, which a width-invariant max-margin argument would make an exponent. Test: β should correlate with the measured margin gap across tasks.
+
+
+## After Spike 222 (P352): the init-measure route is refuted too
+
+The candidate was log P(f) ≈ −min‖w‖²/(2a²) = −PN(f)/a², so β ∝ a⁻². The measured slope of log β against log a is −0.41, not −2. Where β does fall, laziness rises with it (the kernel gain goes from 0.02 to 0.19).
+
+Two derivations of the sharpness have now failed: unit recruitment (P345) and the initial measure (P352). What survives is empirical but robust: β ≈ 3.3 in the rich regime across optimiser, width and activation (P351), prospective across n (P348). β falls as training turns lazy, and the kernel term rises.
+
+Next candidate: **the margin gap.** If training maximises the normalised margin and seeds differ by small perturbations, P(f) should fall off with the margin deficit between f and the best completion. Then β is the inverse spread of seed-to-seed margin noise, which is measurable directly.

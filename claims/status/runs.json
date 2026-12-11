@@ -1648,5 +1648,15 @@
   "learned": "In the rich regime the law is one equation with one constant (beta about 3.3) across Adam/GD, widths 4–64, tanh/ReLU (path norm in the matching dictionary); laziness and width bring the kernel term back and lower beta.",
   "moved": "U1: PARTIAL → PARTIAL (Universal beta across training methods (P351))",
   "claims": "P351"
+ },
+ {
+  "spike": "222",
+  "date": "2026-12-11",
+  "commit": "(this commit)",
+  "question": "Is beta set by the initial weight scale (beta ~ a^-2)?",
+  "overall": "BROKEN",
+  "learned": "Beta is not the inverse init variance; it moves weakly with init scale, and only together with laziness (kernel gain 0.02 -> 0.19).",
+  "moved": "U1: PARTIAL → PARTIAL (Init-measure derivation of beta refuted (P352))",
+  "claims": "P352"
  }
 ]

@@ -6629,6 +6629,45 @@
    "claims": [
     "P351"
    ]
+  },
+  {
+   "spike": "222",
+   "date": "2026-12-11",
+   "commit": "(this commit)",
+   "question": "Is beta set by the initial weight scale (beta ~ a^-2)?",
+   "overall": "BROKEN",
+   "verdicts": [
+    {
+     "id": "H222.1",
+     "verdict": "NEITHER",
+     "measured": "slope −0.41",
+     "bar": "<= −0.5 held; >= 0 broken"
+    },
+    {
+     "id": "H222.2",
+     "verdict": "BROKEN",
+     "measured": "slope −0.41",
+     "bar": "in [−2.5, −1.5]"
+    },
+    {
+     "id": "H222.3",
+     "verdict": "HELD",
+     "measured": "c = beta(0.5)·0.25 = 0.84 (uninformative once the exponent fails)",
+     "bar": "in [0.5, 2]"
+    }
+   ],
+   "learned": "Beta is not the inverse init variance; it moves weakly with init scale, and only together with laziness (kernel gain 0.02 -> 0.19).",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Init-measure derivation of beta refuted (P352)"
+    }
+   ],
+   "claims": [
+    "P352"
+   ]
   }
  ]
 }

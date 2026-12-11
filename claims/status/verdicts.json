@@ -4030,5 +4030,29 @@
   "verdict": "NEITHER",
   "measured": "gain_K alpha30 0.332, alpha1 0.097",
   "bar": "alpha30 >= 0.10 and alpha1 < 0.05"
+ },
+ {
+  "key": "222:H222.1",
+  "spike": "222",
+  "id": "H222.1",
+  "verdict": "NEITHER",
+  "measured": "slope −0.41",
+  "bar": "<= −0.5 held; >= 0 broken"
+ },
+ {
+  "key": "222:H222.2",
+  "spike": "222",
+  "id": "H222.2",
+  "verdict": "BROKEN",
+  "measured": "slope −0.41",
+  "bar": "in [−2.5, −1.5]"
+ },
+ {
+  "key": "222:H222.3",
+  "spike": "222",
+  "id": "H222.3",
+  "verdict": "HELD",
+  "measured": "c = beta(0.5)·0.25 = 0.84 (uninformative once the exponent fails)",
+  "bar": "in [0.5, 2]"
  }
 ]
