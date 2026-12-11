@@ -1678,5 +1678,15 @@
   "learned": "Beta anneals: it rises monotonically through training for both optimisers; exploratory: roughly +0.19/0.16 per doubling of steps (logarithmic annealing), so the 'constant' 3.3 may be a value at ~4000 steps.",
   "moved": "U1: PARTIAL → PARTIAL (Beta anneals with training (P354))",
   "claims": "P354"
+ },
+ {
+  "spike": "226",
+  "date": "2026-12-11",
+  "commit": "(this commit)",
+  "question": "Does law overlap predict cross-architecture Plato's Key transfer?",
+  "overall": "BROKEN",
+  "learned": "Cross-architecture key transfer is high (0.84) but is not higher where the two learners' laws agree; it is higher where they disagree, so 'convergence where dictionaries agree' is wrong as stated.",
+  "moved": "U1: PARTIAL → PARTIAL (C1 convergence prediction refuted (P355))",
+  "claims": "P355"
  }
 ]

@@ -6740,6 +6740,39 @@
    "claims": [
     "P354"
    ]
+  },
+  {
+   "spike": "226",
+   "date": "2026-12-11",
+   "commit": "(this commit)",
+   "question": "Does law overlap predict cross-architecture Plato's Key transfer?",
+   "overall": "BROKEN",
+   "verdicts": [
+    {
+     "id": "H226.1",
+     "verdict": "BROKEN",
+     "measured": "rho(overlap, transfer) = −0.25 over 167 tasks",
+     "bar": ">= 0.30"
+    },
+    {
+     "id": "H226.2",
+     "verdict": "BROKEN",
+     "measured": "top − bottom overlap tercile = −0.13",
+     "bar": ">= 0.10"
+    }
+   ],
+   "learned": "Cross-architecture key transfer is high (0.84) but is not higher where the two learners' laws agree; it is higher where they disagree, so 'convergence where dictionaries agree' is wrong as stated.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "C1 convergence prediction refuted (P355)"
+    }
+   ],
+   "claims": [
+    "P355"
+   ]
   }
  ]
 }

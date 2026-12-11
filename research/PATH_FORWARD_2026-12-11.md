@@ -59,6 +59,8 @@ Two findings already line up:
 - **Hypothesis C1.** Across task and learner pairs at n = 4, Procrustes transfer accuracy is predicted by the overlap of the two learners' law distributions (1 − total variation between exp(−β·PN₁) and exp(−β·PN₂)), with Spearman ρ ≥ 0.5.
 - **Test.** Pre-register; use tanh vs ReLU nets (different dictionaries, same β; P351).
 
+**Outcome (Spike 226, P355):** C1 is refuted. Transfer is high (0.84) but *anti*-correlated with law overlap (ρ = −0.25).
+
 ## 4. Changing what training samples (open problem 3, F2)
 
 - **Kotar & Tuckute, *Model connectomes* (arXiv 2504.21047)** and **Aw, Kotar et al., *Zero-shot world models* (arXiv 2604.10333):** an inherited sparse connectivity prior (an "evolutionary outer loop") makes a small-data learner match or beat controls.

@@ -4094,5 +4094,21 @@
   "verdict": "HELD",
   "measured": "final beta 3.46 (GD), 3.50 (Adam)",
   "bar": "within 20% of 3.3"
+ },
+ {
+  "key": "226:H226.1",
+  "spike": "226",
+  "id": "H226.1",
+  "verdict": "BROKEN",
+  "measured": "rho(overlap, transfer) = −0.25 over 167 tasks",
+  "bar": ">= 0.30"
+ },
+ {
+  "key": "226:H226.2",
+  "spike": "226",
+  "id": "H226.2",
+  "verdict": "BROKEN",
+  "measured": "top − bottom overlap tercile = −0.13",
+  "bar": ">= 0.10"
  }
 ]
