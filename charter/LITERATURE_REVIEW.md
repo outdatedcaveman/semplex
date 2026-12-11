@@ -864,3 +864,23 @@ Ark, WhiteMatter, Loop2Vec, EMS, SWE-PreTrain, Adam-mini and representation size
 - Dexter-1 0.8B (a computer-use pointer model; vendor-only evaluation, numbers not attributable to the small model alone).
 - hyperspaceai/agi: **not adopted**. Self-reported, unreviewed agent output with inconsistent numbers, and a token/points incentive layer.
 - Q0 completeness in Isabelle/HOL (Boserup, Huerta y Munive & Schlichtkrull, CPP 2027 preprint, 14 pp): the first formalised completeness proof for a higher-order logic, via abstract consistency properties. Relevant to Synesism's foundations, not to semplex.
+
+### Sources read on 2026-12-11, second batch (24 user-supplied links)
+
+**Depth of reading:**
+- arXiv items: the abstract page. The arXiv API was rate-limited, so pages were fetched one at a time.
+- Blogs and repositories: the full page as fetched. For Aguilar, the first 100k of 110k characters.
+- MOSEK TR-1-2026: abstract, introduction and conclusion (7 pp.).
+- JNNS 33:124: abstract. JNNS 33:143 (reached through the t.co link): the first two pages of the PDF.
+- *TiCS* (Casto et al., doi:10.1016/j.tics.2026.11.005): abstract, via PubMed.
+- Zenodo 25060605: record metadata.
+- The x.com post could not be read (HTTP 402).
+
+**Mapping onto the theory:** each source is placed against the law's four open problems in `research/PATH_FORWARD_2026-12-11.md`. In summary:
+- *Deriving β:* annealed Langevin (Nitanda) and Adam as sign momentum (2609.35392).
+- *The transformer's dictionary:* softmax attention as a multiscale kernel estimator (2612.17155); attention spectra (Hayase); the causal inner product (2311.03658).
+- *Convergence as a consequence of the law:* Aguilar, TransLatent (2612.09098), Plato's Key without attention (dnhkng).
+- *F2 through an inherited dictionary:* model connectomes (2504.21047), zero-shot world models (2604.10333).
+- *Tools:* the strongly polynomial LP read as facial reduction (MOSEK, on the unrefereed OpenAI claim); Lean proofs of JAX code (`pmocz/noether`); words of low factor complexity (2603.07816, 2506.12150); approximate graph symmetries (2612.16632).
+
+**Not used:** CLA-1 (a self-report with no evidence), Tsuki, MoE routing predictability, MES-KV and copula-veto pruning (engineering). 2612.16429 and 2612.17293 are noted for Synesism.
