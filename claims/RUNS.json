@@ -6668,6 +6668,39 @@
    "claims": [
     "P352"
    ]
+  },
+  {
+   "spike": "223",
+   "date": "2026-12-11",
+   "commit": "(this commit)",
+   "question": "Which functional form of the cost does selection follow: path norm, margin, or log path norm?",
+   "overall": "HELD (1 of 2; 1 broken)",
+   "verdicts": [
+    {
+     "id": "H223.1",
+     "verdict": "BROKEN",
+     "measured": "margin wins 0 of 11 rich sets; PN wins 11 of 11",
+     "bar": "margin >= PN + 0.01 in >= 2/3"
+    },
+    {
+     "id": "H223.2",
+     "verdict": "HELD",
+     "measured": "PN best or within 0.005 in 14 of 16",
+     "bar": ">= 14 of 16"
+    }
+   ],
+   "learned": "Selection is log-linear in the path norm itself (a description length), not in the margin 1/PN; the max-margin-plus-noise derivation of beta is refuted.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Functional form fixed: linear in PN (P353)"
+    }
+   ],
+   "claims": [
+    "P353"
+   ]
   }
  ]
 }

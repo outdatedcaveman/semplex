@@ -1658,5 +1658,15 @@
   "learned": "Beta is not the inverse init variance; it moves weakly with init scale, and only together with laziness (kernel gain 0.02 -> 0.19).",
   "moved": "U1: PARTIAL → PARTIAL (Init-measure derivation of beta refuted (P352))",
   "claims": "P352"
+ },
+ {
+  "spike": "223",
+  "date": "2026-12-11",
+  "commit": "(this commit)",
+  "question": "Which functional form of the cost does selection follow: path norm, margin, or log path norm?",
+  "overall": "HELD (1 of 2; 1 broken)",
+  "learned": "Selection is log-linear in the path norm itself (a description length), not in the margin 1/PN; the max-margin-plus-noise derivation of beta is refuted.",
+  "moved": "U1: PARTIAL → PARTIAL (Functional form fixed: linear in PN (P353))",
+  "claims": "P353"
  }
 ]

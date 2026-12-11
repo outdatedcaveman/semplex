@@ -71,3 +71,10 @@ The candidate was log P(f) ≈ −min‖w‖²/(2a²) = −PN(f)/a², so β ∝ 
 Two derivations of the sharpness have now failed: unit recruitment (P345) and the initial measure (P352). What survives is empirical but robust: β ≈ 3.3 in the rich regime across optimiser, width and activation (P351), prospective across n (P348). β falls as training turns lazy, and the kernel term rises.
 
 Next candidate: **the margin gap.** If training maximises the normalised margin and seeds differ by small perturbations, P(f) should fall off with the margin deficit between f and the best completion. Then β is the inverse spread of seed-to-seed margin noise, which is measurable directly.
+
+
+## After Spike 223 (P353): the margin route is refuted; the law is a description length
+
+Selection is log-linear in PN (best or near-best in 14 of 16 sets). The margin form 1/PN loses everywhere in the rich regime. The law is therefore P(f) ∝ exp(−β·PN(f)), with β ≈ 3.3 nats per unit of ℓ₁ path norm at margin 1: a **code length**.
+
+Open question: why that rate? It is constant across optimiser, width and activation, and moves only when training turns lazy.
