@@ -3926,5 +3926,29 @@
   "verdict": "NO VERDICT",
   "measured": "no exact models",
   "bar": "needs >= 2 per class"
+ },
+ {
+  "key": "218:H218.1",
+  "spike": "218",
+  "id": "H218.1",
+  "verdict": "HELD",
+  "measured": "ll(PN frozen) − ll(kernel frozen) = +2.43 nats/run",
+  "bar": ">= +0.20"
+ },
+ {
+  "key": "218:H218.2",
+  "spike": "218",
+  "id": "H218.2",
+  "verdict": "HELD",
+  "measured": "ll(PN frozen) − ll(uniform) = +3.24",
+  "bar": ">= +0.50"
+ },
+ {
+  "key": "218:H218.3",
+  "spike": "218",
+  "id": "H218.3",
+  "verdict": "HELD",
+  "measured": "beta refit 3.319 vs frozen 3.256 (2%)",
+  "bar": "within 30%"
  }
 ]

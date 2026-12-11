@@ -1608,5 +1608,15 @@
   "learned": "The positional-embedding shortcut is not why transformers resist extraction; causal attention alone still yields a non-automaton description. The mean-width certificate abstains correctly on all of them.",
   "moved": "F1: PARTIAL → PARTIAL (Positional-shortcut explanation refuted (P347))",
   "claims": "P347"
+ },
+ {
+  "spike": "218",
+  "date": "2026-12-10",
+  "commit": "(this commit)",
+  "question": "Does the path-norm law predict n = 6 completions prospectively with beta frozen from n = 4?",
+  "overall": "HELD",
+  "learned": "The path-norm selection law is prospective across input size: one beta (about 3.3) fitted at n = 4 predicts n = 6 completions almost as well as a refit.",
+  "moved": "U1: PARTIAL → PARTIAL (Prospective across n with universal beta (P348))",
+  "claims": "P348"
  }
 ]

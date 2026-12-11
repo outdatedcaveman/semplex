@@ -454,6 +454,8 @@ Using explicit finite rational/real discrete distributions over `Fin n`:
 - Circuit size and kernel distance add nothing once the path norm is in (both get small negative weights).
 - Revised law: P(f) ∝ exp(−β·PN(f)), with β ≈ 3.4. Its cost is the one the optimisation geometry defines (P291, P296).
 
+**Prospective at n = 6 (Spike 218, P348): supported, decisively.** With β frozen at n = 4, the path-norm law scores −0.92 nats/run on n = 6 completions, against −3.35 for the kernel law and −4.16 for uniform. The refitted β is within 2% of the frozen one.
+
 **Refuted derivation step (Spike 215, P345).** β does not fall with width (1.70 → 1.84 over widths 4–64), so it is not a per-unit recruitment probability. κ rises with width (0.72 → 1.41), as kernel concentration predicts.
 
 **Refuted application (Spike 213, P343).** A selector that picks the trained seed closest to the flow ties the standard most-central-seed selector on real data (−0.002). Consistent with the law: seeds already sample its distribution, so F2 gains must come from changing that distribution.

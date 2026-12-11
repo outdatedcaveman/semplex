@@ -214,4 +214,5 @@ Run in parallel by Gemini from the Spike 10c state; renumbered at the merge (ori
 ├ 215 [U1/E2] β against width (basin-volume derivation)                frozen: H215.1–2 broken; H215.3 trivial (P345)
 ├ 217 [U1/E2] exact path norm as the law's cost                         frozen: H217.1–3 held (P346)
 ├ 216 [F1] NoPE transformers: extraction without the positional shortcut frozen: H216.1 broken; rest no verdict (P347)
+└ 218 [U1/E3] prospective path-norm law at n = 6, β frozen from n = 4     frozen: H218.1–3 held (P348)
 ```

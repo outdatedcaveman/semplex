@@ -6467,6 +6467,45 @@
    "claims": [
     "P347"
    ]
+  },
+  {
+   "spike": "218",
+   "date": "2026-12-10",
+   "commit": "(this commit)",
+   "question": "Does the path-norm law predict n = 6 completions prospectively with beta frozen from n = 4?",
+   "overall": "HELD",
+   "verdicts": [
+    {
+     "id": "H218.1",
+     "verdict": "HELD",
+     "measured": "ll(PN frozen) − ll(kernel frozen) = +2.43 nats/run",
+     "bar": ">= +0.20"
+    },
+    {
+     "id": "H218.2",
+     "verdict": "HELD",
+     "measured": "ll(PN frozen) − ll(uniform) = +3.24",
+     "bar": ">= +0.50"
+    },
+    {
+     "id": "H218.3",
+     "verdict": "HELD",
+     "measured": "beta refit 3.319 vs frozen 3.256 (2%)",
+     "bar": "within 30%"
+    }
+   ],
+   "learned": "The path-norm selection law is prospective across input size: one beta (about 3.3) fitted at n = 4 predicts n = 6 completions almost as well as a refit.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Prospective across n with universal beta (P348)"
+    }
+   ],
+   "claims": [
+    "P348"
+   ]
   }
  ]
 }
