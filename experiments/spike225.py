@@ -50,11 +50,11 @@ def train(Y, C, opt, seed):
     return snaps
 
 
-def run():
+def run(only=None):
     RAW.mkdir(parents=True, exist_ok=True); T = json.loads((S139.RAW / "runs.json").read_text())["tasks"]
     Y = np.array([[(f >> x) & 1 for x in range(K)] for f, _, _ in T for _ in range(SEEDS)], float)
     C = np.array([[(c >> x) & 1 for x in range(K)] for _, c, _ in T for _ in range(SEEDS)], float)
-    for opt in ("gd", "adam"):
+    for opt in ([only] if only else ("gd", "adam")):
         fp = RAW / f"{opt}.json"
         if not fp.exists():
             fp.write_text(json.dumps(train(Y, C, opt, 22_400 + (opt == "adam"))))
@@ -89,4 +89,4 @@ def analyse():
 
 
 if __name__ == "__main__":
-    {"run": run, "analyse": analyse}[sys.argv[1]]()
+    {"run": lambda: run(*sys.argv[2:]), "analyse": analyse}[sys.argv[1]]()

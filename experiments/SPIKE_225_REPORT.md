@@ -23,3 +23,7 @@
 | H225.2 | Replication | β at 4,000 within 3% of P354's values (3.46 GD, 3.50 Adam) | > 10% off |
 
 Anything between the two bounds is NEITHER. Values are rounded to 6 decimals before comparison.
+
+## Run note (before any result)
+
+The first run was lost when the container was restarted. `run` now accepts an optimiser argument, so GD and Adam train in parallel processes. The seeds, training, checkpoints and analysis are unchanged.
