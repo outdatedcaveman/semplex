@@ -1618,5 +1618,15 @@
   "learned": "The path-norm selection law is prospective across input size: one beta (about 3.3) fitted at n = 4 predicts n = 6 completions almost as well as a refit.",
   "moved": "U1: PARTIAL → PARTIAL (Prospective across n with universal beta (P348))",
   "claims": "P348"
+ },
+ {
+  "spike": "219",
+  "date": "2026-12-11",
+  "commit": "(this commit)",
+  "question": "Does a learned association inherit its partner's circular geometry?",
+  "overall": "BROKEN",
+  "learned": "With unordered label outputs, a two-way association is learned as two independent lookups; nothing in the cheapest description couples a shape's code to its partner colour, so no geometry is inherited.",
+  "moved": "A11: PARTIAL → PARTIAL (Label-output association does not inherit geometry (P349))",
+  "claims": "P349"
  }
 ]

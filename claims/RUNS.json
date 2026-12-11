@@ -6506,6 +6506,45 @@
    "claims": [
     "P348"
    ]
+  },
+  {
+   "spike": "219",
+   "date": "2026-12-11",
+   "commit": "(this commit)",
+   "question": "Does a learned association inherit its partner's circular geometry?",
+   "overall": "BROKEN",
+   "verdicts": [
+    {
+     "id": "H219.1",
+     "verdict": "BROKEN",
+     "measured": "mean inheritance (A) 0.018",
+     "bar": ">= 0.50"
+    },
+    {
+     "id": "H219.2",
+     "verdict": "BROKEN",
+     "measured": "A − B = −0.094",
+     "bar": ">= 0.30"
+    },
+    {
+     "id": "H219.3",
+     "verdict": "BROKEN",
+     "measured": "C − A = −0.006",
+     "bar": ">= 0.10"
+    }
+   ],
+   "learned": "With unordered label outputs, a two-way association is learned as two independent lookups; nothing in the cheapest description couples a shape's code to its partner colour, so no geometry is inherited.",
+   "gaps_moved": [
+    {
+     "gap": "A11",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Label-output association does not inherit geometry (P349)"
+    }
+   ],
+   "claims": [
+    "P349"
+   ]
   }
  ]
 }

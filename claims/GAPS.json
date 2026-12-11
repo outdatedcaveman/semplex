@@ -434,7 +434,7 @@
    "title": "Concept geometry from symmetry (C29) across models and brains",
    "status": "PARTIAL",
    "leverage": "HIGH",
-   "have": "Spike 53: circles for cyclic families in 14 models' static weights; category block structure and shared brain–model geometry (THINGS-fMRI, 3 subjects); the tensor-product row refuted for lexical composition (additive instead); shared structure finer than the 17-category skeleton. Spike 54: semantic products in Neuronpedia sparse codes are also mainly additive (tensor residue carries the cycle at p < 0.05 in 71%). Spike 55: fairness verdict readable in only 2 of 7 sources, so C30 untested. Spike 56: small models' own fairness verdicts are nearly invariant under permuting persons (names 3–5% of verdict variance vs 33–40% of state; C30 supported approximately). Spike 108 (Plato's Key on the atlas, P232): one Procrustes rotation + scale fitted on seen inputs writes a donor net's held-out answer into a recipient (71-75% on disagreement inputs vs 50-56% controls; 0.95 overall), across seeds, tanh/ReLU and width 8/32; ridge is no better; chains keep 101%; circuit answers transfer more easily (+0.14). Spike 112 (P235): the circuit bias of rotated-key transfer survives control for recipient margin (+0.128 stratified, positive in 4/4 bins). Spike 115 (P238): rotated-key transfer holds at n = 8 (0.75 vs 0.50) and on six real datasets (0.78 vs 0.47-0.50); the circuit bias holds at n = 8 (+0.12 margin-controlled), half as large on real data (+0.05). Spike 121 (P243, joint Synesism bet B2, refuted and replicated): Plato's-Key transfer does not split by symmetry partner (0.74-0.78 either way vs 0.5 controls).",
+   "have": "Spike 53: circles for cyclic families in 14 models' static weights; category block structure and shared brain–model geometry (THINGS-fMRI, 3 subjects); the tensor-product row refuted for lexical composition (additive instead); shared structure finer than the 17-category skeleton. Spike 54: semantic products in Neuronpedia sparse codes are also mainly additive (tensor residue carries the cycle at p < 0.05 in 71%). Spike 55: fairness verdict readable in only 2 of 7 sources, so C30 untested. Spike 56: small models' own fairness verdicts are nearly invariant under permuting persons (names 3–5% of verdict variance vs 33–40% of state; C30 supported approximately). Spike 108 (Plato's Key on the atlas, P232): one Procrustes rotation + scale fitted on seen inputs writes a donor net's held-out answer into a recipient (71-75% on disagreement inputs vs 50-56% controls; 0.95 overall), across seeds, tanh/ReLU and width 8/32; ridge is no better; chains keep 101%; circuit answers transfer more easily (+0.14). Spike 112 (P235): the circuit bias of rotated-key transfer survives control for recipient margin (+0.128 stratified, positive in 4/4 bins). Spike 115 (P238): rotated-key transfer holds at n = 8 (0.75 vs 0.50) and on six real datasets (0.78 vs 0.47-0.50); the circuit bias holds at n = 8 (+0.12 margin-controlled), half as large on real data (+0.05). Spike 121 (P243, joint Synesism bet B2, refuted and replicated): Plato's-Key transfer does not split by symmetry partner (0.74-0.78 either way vs 0.5 controls). Spike 219 (P349): a two-way shape–colour association learned by a small MLP with label outputs does NOT inherit the colour circle (inheritance ρ 0.02 vs 0.11 for a no-circle control; weight decay 0.01). Unlike macaque aIT/TP (Loggia et al. 2026), the two directions are learned as separate lookups.",
    "claims": [
     "P179",
     "P180",
@@ -446,11 +446,12 @@
     "P233",
     "P235",
     "P238",
-    "P243"
+    "P243",
+    "P349"
    ],
    "missing": "A symmetry group that accounts for the residual brain–model agreement; an account of composition (sum plus structured residue) derived from statistics; C30 in larger models and contested cases; a predictive test of geometry from measured co-occurrence symmetry.",
    "closes_when": "A pre-registered test predicts a family's geometry from its measured co-occurrence symmetry before looking, in activations and cortex, including a product family.",
-   "next": "C30 at scale (larger models, more frames, contested cases); derive additive-plus-residue composition from co-occurrence statistics"
+   "next": "Repeat with a predictive objective (cue → the partner's input representation, as in recall), which gives the shared-code solution a lower path norm."
   },
   {
    "id": "A12",
