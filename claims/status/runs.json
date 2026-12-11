@@ -1688,5 +1688,15 @@
   "learned": "Cross-architecture key transfer is high (0.84) but is not higher where the two learners' laws agree; it is higher where they disagree, so 'convergence where dictionaries agree' is wrong as stated.",
   "moved": "U1: PARTIAL → PARTIAL (C1 convergence prediction refuted (P355))",
   "claims": "P355"
+ },
+ {
+  "spike": "225",
+  "date": "2026-12-11",
+  "commit": "(this commit)",
+  "question": "Does beta keep growing as log t (prospective at 16k, 64k steps)?",
+  "overall": "NEITHER (1 held, 1 neither)",
+  "learned": "Beta rises sub-logarithmically and saturates (GD 3.46 -> 3.79 over 4k-64k; Adam plateaus at 3.95): neither a constant nor an unbounded annealing schedule.",
+  "moved": "U1: PARTIAL → PARTIAL (Beta(t) saturates (P356))",
+  "claims": "P356"
  }
 ]

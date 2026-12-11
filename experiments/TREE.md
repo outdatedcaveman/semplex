@@ -221,5 +221,6 @@ Run in parallel by Gemini from the Spike 10c state; renumbered at the merge (ori
 ├ 222 [U1/E2] β ∝ a⁻² (init-measure derivation)                         frozen: H222.2 broken; H222.1 neither; H222.3 held (P352)
 ├ 223 [U1/E2] functional form: PN vs margin vs log PN                   frozen: H223.2 held; H223.1 broken (P353)
 ├ 224 [U1/E2] β as annealing inverse temperature (GD vs Adam)            frozen: H224.1, H224.3 held; H224.2 neither (P354)
-└ 226 [U1/A11] law overlap predicts Plato's Key transfer (C1)            frozen: H226.1–2 broken (P355)
+├ 226 [U1/A11] law overlap predicts Plato's Key transfer (C1)            frozen: H226.1–2 broken (P355)
+└ 225 [U1/E2] β ∝ log t, prospective to 64k steps                        frozen: H225.1 neither; H225.2 held (P356)
 ```

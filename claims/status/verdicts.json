@@ -4110,5 +4110,21 @@
   "verdict": "BROKEN",
   "measured": "top − bottom overlap tercile = −0.13",
   "bar": ">= 0.10"
+ },
+ {
+  "key": "225:H225.1",
+  "spike": "225",
+  "id": "H225.1",
+  "verdict": "NEITHER",
+  "measured": "rel. error at 16k/64k: GD 0.060/0.112, Adam 0.035/0.070; growth continues",
+  "bar": "all within 0.10 held; beta(64k) <= beta(4k) broken"
+ },
+ {
+  "key": "225:H225.2",
+  "spike": "225",
+  "id": "H225.2",
+  "verdict": "HELD",
+  "measured": "beta(4k) within 0.05% of P354",
+  "bar": "within 3%"
  }
 ]

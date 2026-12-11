@@ -6773,6 +6773,39 @@
    "claims": [
     "P355"
    ]
+  },
+  {
+   "spike": "225",
+   "date": "2026-12-11",
+   "commit": "(this commit)",
+   "question": "Does beta keep growing as log t (prospective at 16k, 64k steps)?",
+   "overall": "NEITHER (1 held, 1 neither)",
+   "verdicts": [
+    {
+     "id": "H225.1",
+     "verdict": "NEITHER",
+     "measured": "rel. error at 16k/64k: GD 0.060/0.112, Adam 0.035/0.070; growth continues",
+     "bar": "all within 0.10 held; beta(64k) <= beta(4k) broken"
+    },
+    {
+     "id": "H225.2",
+     "verdict": "HELD",
+     "measured": "beta(4k) within 0.05% of P354",
+     "bar": "within 3%"
+    }
+   ],
+   "learned": "Beta rises sub-logarithmically and saturates (GD 3.46 -> 3.79 over 4k-64k; Adam plateaus at 3.95): neither a constant nor an unbounded annealing schedule.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Beta(t) saturates (P356)"
+    }
+   ],
+   "claims": [
+    "P356"
+   ]
   }
  ]
 }
