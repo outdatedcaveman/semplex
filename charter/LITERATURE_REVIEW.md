@@ -805,3 +805,62 @@ Ark, WhiteMatter, Loop2Vec, EMS, SWE-PreTrain, Adam-mini and representation size
 - **Here.** The Crofton identity behind §1.1 is standard and independent of the paper. It says that hyperplane cuts (threshold units) measure mean width, which gives a set-level, label-free price of a meaning in a representation. That extends P303 from pairs to classes. A cheap mean-width extraction certificate is proposed (F1).
 - **Negative check.** Rank and spectral prices cannot lower-bound threshold-circuit size, because one greater-than gate has full communication rank. So B3 gets nothing directly.
 - **Full mapping:** `research/EUCLIDEAN_SPECTRUM_NOTE.md`.
+
+### Sources read on 2026-12-11 (user-supplied batch of 22)
+
+**Depth of reading.** Each source is read at a stated depth; nothing below rests on an unread part.
+- **arXiv items:** the abstract; for 2603.28764 and 2611.35517, also the alphaXiv full report or the key sections.
+- **Buehler, "By their own making":** the abstract, all three propositions, §2.4.1 and the conclusions, about 10% of a 290k-character text.
+- **Q0 preprint:** the abstract, introduction and conclusion.
+- **Repositories and blogs:** the README or page as fetched.
+- **Current Biology and Science papers:** abstract only (PubMed and Crossref; the publisher pages returned 403).
+- **Nature s41467-026-80046-1:** already integrated (Sylte et al., 2026-12-06 batch).
+
+**Directly useful for semplex**
+
+- **Cayco-Gajic & Pellegrino, arXiv 2603.28764, "Metric similarity analysis" (MSA).** It compares networks by the *intrinsic* geometry of their hidden layers:
+  - the pullback metric G = JᵀJ, compared by a bounded spectral-ratio pseudo-distance;
+  - it is invariant to rotations of state space and to the input coordinates;
+  - it separates rich from lazy networks where Procrustes, CKA, RSA and CCA call them near-identical.
+
+  **Here:** this is the geometric counterpart of the unified law's dictionary claim (P344: one law, with laziness moving weight from path norm to kernel). It also suggests a sharp test: MSA distance between rich and lazy nets should track the law's kernel share across α. Their pullback metric JᵀJ is the per-input tangent-kernel block, so the comparison lives in the same object as our kernel term. *Proposed spike (U1):* MSA vs the fitted (β, κ) across the Spike 214 α ladder.
+- **Bu, Han, Allen-Zhu & Cutkosky, arXiv 2611.35517, "Universal scaling law."**
+  - Full loss trajectories, evaluation metrics and parameter norms collapse onto one universal curve.
+  - The curve has a closed form derived from convex-optimisation bounds (Defazio et al.): "deep learning is convex-like".
+
+  **Here:** a route to the open step of `research/DERIVATION_SELECTION_LAW.md`. If trajectories are convex-like, then the sharpening of the law with training time (β(t), P341) and the norm growth that sets the path-norm energy (P346) should have closed forms in the learning-rate schedule. It also notes that parameter norms scale universally, consistent with the path-norm energy being width-invariant (P345, β flat in width).
+- **Pengzhang91 / Wang & Zhang, `lean-ir-tool` (Apache-2.0).**
+  - It writes a Lean theorem's type as controlled English using Grammatical Framework.
+  - It re-parses that English uniquely back into a proposition, which the Lean kernel checks is definitionally equal to the original.
+  - The trusted base is about 150 lines plus GF and the kernel.
+
+  **Here (E4, "no claim stated stronger than its support"):** our Lean-backed claims (P291, P296, P299/P300, P303) are stated in English in `claims/REGISTER.md`, and nothing yet checks that wording against the theorem. Running the IR tool on those declarations would give a kernel-checked English reading to compare with each claim row. *Action:* pilot it on `proofs/lean` for P296 and P303.
+- **Loggia, Feibes, Duffield, Kasi & Conway, *Curr Biol* 36:6141 (2026), "Object-concept primitives across the macaque brain."** Monkeys learned colour–shape pairs over years. In anterior IT and the temporal pole, **the geometry of the shape representations came to match the colour-circle geometry of the associated colours**. Cross-feature decoding was absent in retinotopic cortex.
+
+  **Here (A11, concept geometry from symmetry, C29):** independent primate evidence that a learned association *inherits* the circular geometry of its partner. This is what C29 predicts for cyclic families, and it suggests a direct model test: pair arbitrary shapes with hues in a small network and test whether the shape code becomes a circle.
+- **Weller, Boratko, Naim & Lee, arXiv 2508.21038, "Theoretical limitations of embedding-based retrieval" (LIMIT).** The number of distinct top-k sets that a single-vector embedding can return is bounded by its dimension, via sign-rank. Even free, test-set-optimised embeddings fail simple tasks.
+
+  **Here:** the same sign-rank arithmetic as our threshold-circuit atlas: a top-k query is a linear threshold over documents. It also backs, from theory, the harness decision to put bm25 (sparse) search in front of the mind's memory (egon#38).
+
+**Useful as context (semplex F3 and U1)**
+
+- **Hong & Stauffer, *Science* (2026), doi:10.1126/science.aeh5125, "Neural correlates of combinatorial reasoning in the dorsolateral prefrontal cortex."** Macaques solve combinatorial optimisation by estimating an **upper bound**: the best achievable outcome given the options seen so far, a branch-and-bound signature. dlPFC neurons encode it even on first exposure. **Here:** primate evidence of algorithmic, bound-based search. Relevant to F3's human and animal Occam protocol as a design precedent: the task can be built so that a bound-based strategy and a frequency strategy predict different choices.
+- **Fajas Descamps, Koller, Sergo & Duranthon, arXiv 2612.12049, "Phase transitions in depth of deductive reasoning."** In Sudoku on random graphs, lowering the hint density moves reasoning depth sharply from T ~ log N to much deeper, with a cavity-method location of the transition. **Here:** a statistical-physics model of *depth as a resource*. It parallels Nerode depth (P303, P342: deep distinctions are geometrically cheap and merge first) and could supply controlled depth tasks for F1.
+- **Buehler, "By their own making: shared representations, emergent capabilities, and the discovery regime in science" (alphaXiv 2611, unrefereed).** The two-regime compression claim: across Qwen3 sizes, syntactic NLL falls first, and above 4B content NLL falls 4.4× faster. **Here:** a scale-axis analogue of our time-axis finding (frequency/surface first, meanings later; P334, P341).
+  - **Caution:** the paper cites a "∼17-million-line Lean formalization of the Riemann Hypothesis" (Alpöge and Claude, November 2026) as established. That is extraordinary and unverified here, so nothing rests on this paper.
+- **Collinson, Eckhardt & Pym, arXiv 2605.05368, an inferentialist account of information through proof-theoretic semantics.** It defines an "inferon", replacing truth with inferability in Dretske's account. **Here:** close in spirit to THEORY §3.2 (representation = inquiry = testing). Noted for the protocol-frame line; also relevant to Synesism D-12.
+- **Song et al., arXiv 2612.11363.** RL gains depend on "coordination quality" (explicit structural dependencies between subproblems) rather than on success coverage. Noted; F2-adjacent.
+- **Universal Brain (facebookresearch/universal-brain; code MIT, weights CC BY-NC).** One encoder across EEG, MEG, iEEG, fMRI and fNIRS (113k hours), first on NeuralBench (self-reported). **Here:** a possible source of brain embeddings for A11's brain–model geometry comparisons (non-commercial research use only).
+- **Weight Space Labs, Theta embeddings (HF dataset, MIT).** 128-d embeddings of 50,000 public models from three Theta backbones. **Here:** a ready population for testing whether weight-space neighbours share function. A10-adjacent, low priority.
+
+**Engineering and harness (not theory; mapped to Egon in ai-ensemble `ARCHITECTURE-BATCH-2026-12-11.md`)**
+
+- RSI-Exam (2612.12838): hidden-input verification of self-improvement; every system drops on hidden inputs.
+- Async attention (2612.13771).
+- StepJEPA (2611.40377).
+- Nemotron-Cascade (2512.13607).
+- `lxe/inference-optimization` (CC0 technique corpus).
+- KTransformers (Apache-2.0, CPU/GPU MoE offload).
+- Dexter-1 0.8B (a computer-use pointer model; vendor-only evaluation, numbers not attributable to the small model alone).
+- hyperspaceai/agi: **not adopted**. Self-reported, unreviewed agent output with inconsistent numbers, and a token/points incentive layer.
+- Q0 completeness in Isabelle/HOL (Boserup, Huerta y Munive & Schlichtkrull, CPP 2027 preprint, 14 pp): the first formalised completeness proof for a higher-order logic, via abstract consistency properties. Relevant to Synesism's foundations, not to semplex.
