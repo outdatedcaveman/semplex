@@ -462,6 +462,8 @@ Using explicit finite rational/real discrete distributions over `Fin n`:
 
 **The form is a description length (Spike 223, P353).** Selection is log-linear in the path norm itself (best in 14 of 16 sets), not in the margin 1/PN (which loses in all 11 rich sets). Three derivations of β ≈ 3.3 have been refuted: unit recruitment, init measure and margin noise.
 
+**β anneals (Spike 224, P354).** β rises monotonically through training for GD and Adam (to 3.46 and 3.50 at 4,000 steps). Exploratory: it grows about 0.19 per doubling of steps, the logarithmic annealing schedule, so '3.3' may be the value at our training length rather than a constant. A prospective test at 16k and 64k steps is next.
+
 **Refuted derivation step (Spike 215, P345).** β does not fall with width (1.70 → 1.84 over widths 4–64), so it is not a per-unit recruitment probability. κ rises with width (0.72 → 1.41), as kernel concentration predicts.
 
 **Refuted application (Spike 213, P343).** A selector that picks the trained seed closest to the flow ties the standard most-central-seed selector on real data (−0.002). Consistent with the law: seeds already sample its distribution, so F2 gains must come from changing that distribution.

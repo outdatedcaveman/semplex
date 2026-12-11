@@ -1668,5 +1668,15 @@
   "learned": "Selection is log-linear in the path norm itself (a description length), not in the margin 1/PN; the max-margin-plus-noise derivation of beta is refuted.",
   "moved": "U1: PARTIAL → PARTIAL (Functional form fixed: linear in PN (P353))",
   "claims": "P353"
+ },
+ {
+  "spike": "224",
+  "date": "2026-12-11",
+  "commit": "(this commit)",
+  "question": "Is beta the inverse temperature of an annealed sampler, one curve in training progress for GD and Adam?",
+  "overall": "HELD (2 of 3; 1 neither)",
+  "learned": "Beta anneals: it rises monotonically through training for both optimisers; exploratory: roughly +0.19/0.16 per doubling of steps (logarithmic annealing), so the 'constant' 3.3 may be a value at ~4000 steps.",
+  "moved": "U1: PARTIAL → PARTIAL (Beta anneals with training (P354))",
+  "claims": "P354"
  }
 ]

@@ -4070,5 +4070,29 @@
   "verdict": "HELD",
   "measured": "PN best or within 0.005 in 14 of 16",
   "bar": ">= 14 of 16"
+ },
+ {
+  "key": "224:H224.1",
+  "spike": "224",
+  "id": "H224.1",
+  "verdict": "HELD",
+  "measured": "rho(step, beta) = 1.0 for GD and Adam",
+  "bar": ">= 0.9"
+ },
+ {
+  "key": "224:H224.2",
+  "spike": "224",
+  "id": "H224.2",
+  "verdict": "NEITHER",
+  "measured": "collapse deviation vs training loss 0.153",
+  "bar": "<= 0.15 held; > 0.40 broken"
+ },
+ {
+  "key": "224:H224.3",
+  "spike": "224",
+  "id": "H224.3",
+  "verdict": "HELD",
+  "measured": "final beta 3.46 (GD), 3.50 (Adam)",
+  "bar": "within 20% of 3.3"
  }
 ]
