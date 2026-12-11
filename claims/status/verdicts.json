@@ -3974,5 +3974,29 @@
   "verdict": "BROKEN",
   "measured": "C − A = −0.006",
   "bar": ">= 0.10"
+ },
+ {
+  "key": "220:H220.1",
+  "spike": "220",
+  "id": "H220.1",
+  "verdict": "HELD",
+  "measured": "layer-1 inheritance (A) 0.896",
+  "bar": ">= 0.50"
+ },
+ {
+  "key": "220:H220.2",
+  "spike": "220",
+  "id": "H220.2",
+  "verdict": "HELD",
+  "measured": "A − B = 0.853",
+  "bar": ">= 0.30"
+ },
+ {
+  "key": "220:H220.3",
+  "spike": "220",
+  "id": "H220.3",
+  "verdict": "HELD",
+  "measured": "recall − label (Spike 219) = 0.878",
+  "bar": ">= 0.30"
  }
 ]

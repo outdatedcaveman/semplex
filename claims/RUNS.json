@@ -6545,6 +6545,45 @@
    "claims": [
     "P349"
    ]
+  },
+  {
+   "spike": "220",
+   "date": "2026-12-11",
+   "commit": "(this commit)",
+   "question": "Does recalling the partner's representation make an association inherit its geometry?",
+   "overall": "HELD",
+   "verdicts": [
+    {
+     "id": "H220.1",
+     "verdict": "HELD",
+     "measured": "layer-1 inheritance (A) 0.896",
+     "bar": ">= 0.50"
+    },
+    {
+     "id": "H220.2",
+     "verdict": "HELD",
+     "measured": "A − B = 0.853",
+     "bar": ">= 0.30"
+    },
+    {
+     "id": "H220.3",
+     "verdict": "HELD",
+     "measured": "recall − label (Spike 219) = 0.878",
+     "bar": ">= 0.30"
+    }
+   ],
+   "learned": "The objective decides whether an association inherits its partner's geometry: recall (latent prediction) yields a shared concept code with the partner's circle; label association does not.",
+   "gaps_moved": [
+    {
+     "gap": "A11",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Mechanism for concept-geometry inheritance (P350)"
+    }
+   ],
+   "claims": [
+    "P350"
+   ]
   }
  ]
 }

@@ -460,6 +460,10 @@ Using explicit finite rational/real discrete distributions over `Fin n`:
 
 **Refuted application (Spike 213, P343).** A selector that picks the trained seed closest to the flow ties the standard most-central-seed selector on real data (−0.002). Consistent with the law: seeds already sample its distribution, so F2 gains must come from changing that distribution.
 
+### Concept geometry is inherited through recall (Spikes 219–220, P349–P350)
+
+A two-way association inherits the partner's geometry only when it is learned by recalling the partner's representation (ρ 0.90), not by labelling (ρ 0.02). This is a mechanism for the macaque colour–shape result (Loggia et al. 2026). It fits the unified law: under recall, one shared code per concept is the cheap description.
+
 ### Syntax and semantics (the unification line, from 2026-12-06)
 
 The programme's founding position, against the Chomskyan independence thesis, is that syntax and semantics are logically connected at the core. Two first tests:

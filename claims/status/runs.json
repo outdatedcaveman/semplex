@@ -1628,5 +1628,15 @@
   "learned": "With unordered label outputs, a two-way association is learned as two independent lookups; nothing in the cheapest description couples a shape's code to its partner colour, so no geometry is inherited.",
   "moved": "A11: PARTIAL → PARTIAL (Label-output association does not inherit geometry (P349))",
   "claims": "P349"
+ },
+ {
+  "spike": "220",
+  "date": "2026-12-11",
+  "commit": "(this commit)",
+  "question": "Does recalling the partner's representation make an association inherit its geometry?",
+  "overall": "HELD",
+  "learned": "The objective decides whether an association inherits its partner's geometry: recall (latent prediction) yields a shared concept code with the partner's circle; label association does not.",
+  "moved": "A11: PARTIAL → PARTIAL (Mechanism for concept-geometry inheritance (P350))",
+  "claims": "P350"
  }
 ]
