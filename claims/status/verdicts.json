@@ -3998,5 +3998,37 @@
   "verdict": "HELD",
   "measured": "recall − label (Spike 219) = 0.878",
   "bar": ">= 0.30"
+ },
+ {
+  "key": "221:H221.1",
+  "spike": "221",
+  "id": "H221.1",
+  "verdict": "HELD",
+  "measured": "6 of 6 GD sets within 0.10 of refit (max gap 0.015)",
+  "bar": ">= 5 of 6"
+ },
+ {
+  "key": "221:H221.2",
+  "spike": "221",
+  "id": "H221.2",
+  "verdict": "HELD",
+  "measured": "beta_refit 2.75–3.33, max/min 1.21",
+  "bar": "<= 1.5"
+ },
+ {
+  "key": "221:H221.3",
+  "spike": "221",
+  "id": "H221.3",
+  "verdict": "HELD",
+  "measured": "ReLU: ll(PN) − ll(circuit+kernel) = +0.87; beta 3.62",
+  "bar": ">= 0.5"
+ },
+ {
+  "key": "221:H221.4",
+  "spike": "221",
+  "id": "H221.4",
+  "verdict": "NEITHER",
+  "measured": "gain_K alpha30 0.332, alpha1 0.097",
+  "bar": "alpha30 >= 0.10 and alpha1 < 0.05"
  }
 ]

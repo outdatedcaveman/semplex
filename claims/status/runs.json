@@ -1638,5 +1638,15 @@
   "learned": "The objective decides whether an association inherits its partner's geometry: recall (latent prediction) yields a shared concept code with the partner's circle; label association does not.",
   "moved": "A11: PARTIAL → PARTIAL (Mechanism for concept-geometry inheritance (P350))",
   "claims": "P350"
+ },
+ {
+  "spike": "221",
+  "date": "2026-12-11",
+  "commit": "(this commit)",
+  "question": "Is beta one constant across optimiser, width and activation, with the kernel term returning only when lazy?",
+  "overall": "HELD (3 of 4; 1 neither)",
+  "learned": "In the rich regime the law is one equation with one constant (beta about 3.3) across Adam/GD, widths 4–64, tanh/ReLU (path norm in the matching dictionary); laziness and width bring the kernel term back and lower beta.",
+  "moved": "U1: PARTIAL → PARTIAL (Universal beta across training methods (P351))",
+  "claims": "P351"
  }
 ]

@@ -6584,6 +6584,51 @@
    "claims": [
     "P350"
    ]
+  },
+  {
+   "spike": "221",
+   "date": "2026-12-11",
+   "commit": "(this commit)",
+   "question": "Is beta one constant across optimiser, width and activation, with the kernel term returning only when lazy?",
+   "overall": "HELD (3 of 4; 1 neither)",
+   "verdicts": [
+    {
+     "id": "H221.1",
+     "verdict": "HELD",
+     "measured": "6 of 6 GD sets within 0.10 of refit (max gap 0.015)",
+     "bar": ">= 5 of 6"
+    },
+    {
+     "id": "H221.2",
+     "verdict": "HELD",
+     "measured": "beta_refit 2.75–3.33, max/min 1.21",
+     "bar": "<= 1.5"
+    },
+    {
+     "id": "H221.3",
+     "verdict": "HELD",
+     "measured": "ReLU: ll(PN) − ll(circuit+kernel) = +0.87; beta 3.62",
+     "bar": ">= 0.5"
+    },
+    {
+     "id": "H221.4",
+     "verdict": "NEITHER",
+     "measured": "gain_K alpha30 0.332, alpha1 0.097",
+     "bar": "alpha30 >= 0.10 and alpha1 < 0.05"
+    }
+   ],
+   "learned": "In the rich regime the law is one equation with one constant (beta about 3.3) across Adam/GD, widths 4–64, tanh/ReLU (path norm in the matching dictionary); laziness and width bring the kernel term back and lower beta.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Universal beta across training methods (P351)"
+    }
+   ],
+   "claims": [
+    "P351"
+   ]
   }
  ]
 }

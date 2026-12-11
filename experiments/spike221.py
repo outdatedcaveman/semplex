@@ -83,7 +83,7 @@ def analyse():
     bs = [s["beta_refit"] for s in S]; ratio = round(max(bs) / min(bs), 6)
     dR = round(res["sets"]["R"]["ll_refit"] - res["sets"]["R"]["ll_m4"], 6)
     g30 = round(res["sets"]["L30"]["gain_K"], 6); g1 = round(res["sets"]["S6"]["gain_K"], 6)
-    res.update({"n_transfer_ok": n_ok, "beta_ratio": ratio, "relu_pn_minus_m4": dR, "gainK_alpha30": g30, "gainK_alpha1": g1})
+    res.update({"n_transfer_ok": int(n_ok), "beta_ratio": ratio, "relu_pn_minus_m4": dR, "gainK_alpha30": g30, "gainK_alpha1": g1})
     res["verdicts"] = {"H221.1": "HELD" if n_ok >= 5 else ("BROKEN" if n_ok <= 2 else "NEITHER"),
                        "H221.2": "HELD" if ratio <= 1.5 else ("BROKEN" if ratio > 2.5 else "NEITHER"),
                        "H221.3": "HELD" if dR >= 0.5 else ("BROKEN" if dR <= 0 else "NEITHER"),

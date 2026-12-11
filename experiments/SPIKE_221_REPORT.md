@@ -36,3 +36,7 @@ A unified law needs one sharpness across training methods. The dictionary pictur
 | H221.4 | The kernel term returns only when training is lazy | gain_K at α = 30 ≥ 0.10 and gain_K at α = 1 (S6) < 0.05 | gain_K(α = 30) ≤ gain_K(α = 1) |
 
 Anything between the two bounds is NEITHER. Verdicts compare values rounded to 6 decimals.
+
+## Bug fixed before any verdict
+
+The first `analyse` crashed while serialising: `n_transfer_ok` was a numpy int64. It is now cast to int. No result had been written or seen.

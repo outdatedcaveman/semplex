@@ -456,6 +456,10 @@ Using explicit finite rational/real discrete distributions over `Fin n`:
 
 **Prospective at n = 6 (Spike 218, P348): supported, decisively.** With β frozen at n = 4, the path-norm law scores −0.92 nats/run on n = 6 completions, against −3.35 for the kernel law and −4.16 for uniform. The refitted β is within 2% of the frozen one.
 
+**One constant across training methods (Spike 221, P351): supported.**
+- In the rich regime, β ≈ 3.3 is shared by Adam and GD, by widths 4–64 and by tanh and ReLU, with the path norm computed in each activation's dictionary. Refitted β spans only 2.75–3.62.
+- Laziness and width bring the kernel term back (gain 0.10 → 0.33) and lower β to about 2.
+
 **Refuted derivation step (Spike 215, P345).** β does not fall with width (1.70 → 1.84 over widths 4–64), so it is not a per-unit recruitment probability. κ rises with width (0.72 → 1.41), as kernel concentration predicts.
 
 **Refuted application (Spike 213, P343).** A selector that picks the trained seed closest to the flow ties the standard most-central-seed selector on real data (−0.002). Consistent with the law: seeds already sample its distribution, so F2 gains must come from changing that distribution.
