@@ -15,7 +15,7 @@ OUT = ROOT / "experiments" / "results" / "spike258.json"
 
 def run():
     import torch
-    torch.manual_seed(25_800); torch.set_num_threads(2); RAW.mkdir(parents=True, exist_ok=True)
+    torch.manual_seed(25_800); torch.set_num_threads(2); OUT_RAW.mkdir(parents=True, exist_ok=True)
     T = json.loads((S139.RAW / "runs.json").read_text())["tasks"][:NT]; B = NT * SEEDS
     bits = torch.tensor([[(x >> i) & 1 for i in range(n)] for x in range(K)])                       # (16, 4)
     Y = torch.tensor([[(f >> x) & 1 for x in range(K)] for f, _, _ in T for _ in range(SEEDS)], dtype=torch.float32)

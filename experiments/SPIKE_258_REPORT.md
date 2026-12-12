@@ -18,3 +18,7 @@
 Anything between the bounds is NEITHER.
 
 **Guard:** if any checkpoint fits fewer than 50% of runs, every verdict is NO VERDICT.
+
+## Pre-run fix
+
+The first launch crashed before any training on an undefined name (`RAW` instead of `OUT_RAW`, left over from adapting Spike 228's code). Fixed and relaunched; nothing else changed.
