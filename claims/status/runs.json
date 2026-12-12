@@ -1878,5 +1878,25 @@
   "learned": "The transformer behaves like a smoother of its init tangent kernel (informative, TF kernel > MLP kernel) but nothing beats multiscale TV; no hidden per-task structure is detectable with 5 seeds.",
   "moved": "U1: PARTIAL → PARTIAL (Transformer = flat smoother selection (P374))",
   "claims": "P374"
+ },
+ {
+  "spike": "246",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "Does the mechanism-reuse bias fall with conflict size, and persist at heavy conflict?",
+  "overall": "HELD (3 of 3)",
+  "learned": "Mechanism reuse is graded: the bias shrinks smoothly with how much of the donor must be rewritten but persists (78% at half the seen cells).",
+  "moved": "U1: PARTIAL → PARTIAL (Graded mechanism reuse (P375))",
+  "claims": "P375"
+ },
+ {
+  "spike": "247",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "Does weight tying move transformer selection towards circuit cost or sharpen it (n = 4)?",
+  "overall": "BROKEN (2 of 2)",
+  "learned": "Weight tying leaves the transformer's selection unchanged at n = 4; margin-flow prediction 3 fails in this setting.",
+  "moved": "U1: PARTIAL → PARTIAL (Tying does not change the energy at n = 4 (P376))",
+  "claims": "P376"
  }
 ]

@@ -4534,5 +4534,45 @@
   "verdict": "BROKEN",
   "measured": "LOO ceiling -2.033, below best law (d -0.40)",
   "bar": ">= 0.30 held; < 0.10 broken"
+ },
+ {
+  "key": "246:H246.1",
+  "spike": "246",
+  "id": "H246.1",
+  "verdict": "HELD",
+  "measured": "agree k1..k6 = 0.957, 0.878, 0.817, 0.785 (strictly decreasing)",
+  "bar": "strictly decreasing held; any rise > 0.02 broken"
+ },
+ {
+  "key": "246:H246.2",
+  "spike": "246",
+  "id": "H246.2",
+  "verdict": "HELD",
+  "measured": "k6 - fresh = 0.785 - 0.525 = +0.26",
+  "bar": ">= 0.10 held; <= 0.02 broken"
+ },
+ {
+  "key": "246:H246.3",
+  "spike": "246",
+  "id": "H246.3",
+  "verdict": "HELD",
+  "measured": "reuse-term gains 2.15, 1.37, 1.10, 0.84 nats/run",
+  "bar": "all >= 0.10 held; any < 0.03 broken"
+ },
+ {
+  "key": "247:H247.1",
+  "spike": "247",
+  "id": "H247.1",
+  "verdict": "BROKEN",
+  "measured": "Delta_LOOP - Delta_STD = -0.003",
+  "bar": ">= 0.10 held; <= 0 broken"
+ },
+ {
+  "key": "247:H247.2",
+  "spike": "247",
+  "id": "H247.2",
+  "verdict": "BROKEN",
+  "measured": "agreement LOOP - STD = -0.014",
+  "bar": ">= 0.05 held; <= 0 broken"
  }
 ]
