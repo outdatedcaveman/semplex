@@ -1,0 +1,36 @@
+# The selection law as the margin flow's distribution over KKT points (2026-12-12)
+
+**Status:** conjecture, under test in Spikes 234 onwards. It is written down before the tests so that it can be refuted.
+
+## The claim
+
+For an architecture A trained by gradient flow on an exponential-tailed loss (logistic or cross-entropy), unseen inputs are completed by sampling
+
+  P(f) ∝ exp(−β(τ) · R_A(f)),
+
+with two ingredients:
+
+- **R_A(f), the representation cost:** the minimum squared parameter norm with which A computes f. For two-layer homogeneous nets at balanced scaling, R_A is exactly 2·PN(f), the ℓ₁ path norm. That is the energy of P346–P353.
+- **β(τ), the directional convergence:** the extent to which the flow has converged in direction, at flow time τ = lr·t.
+
+The mechanism: after the seen data are fitted, the logistic gradient does not vanish. The parameters grow, and their direction converges to a KKT point of min ‖θ‖² subject to margins ≥ 1 (Lyu & Li 2020; Soudry et al. 2018 for linear models). Convergence is slow, logarithmic in τ. Held-out labels can flip late, whenever the current direction's nearest KKT point changes. Different seeds converge to different local KKT points. The distribution over them, weighted by basin volume, is the law, and β∞ is finite because the KKT points are local, not global.
+
+## What this explains
+
+- **Why the energy is the path norm for MLPs** (P346–P353) and something else for transformers (P357, P360) and GRUs (P361–P363): each architecture has its own representation cost.
+- **Why β depends only on τ = lr·t** (P359): β is a property of the gradient flow, not of the optimiser's step count.
+- **Why β rises sub-logarithmically and saturates** (P354, P356): directional convergence is O(1/log τ).
+- **Why an inherited init does not help** (P358): long margin flow forgets init except for which basin it picks, and the energy belongs to the architecture.
+- **Why selecting among seeds cannot beat their consensus** (P343): seeds are samples from the KKT distribution.
+- **Why weight sharing helps out-of-distribution** (Karpathy-100K: a 10-step looped transformer at 100K parameters beats a 260K transformer on a shifted held-out set): tying weights lowers the representation cost of iterative, algorithmic functions.
+
+## Risky predictions (each falsifiable)
+
+1. **Squared loss freezes β (Spike 234).** With squared loss the gradient vanishes at interpolation, so there is no margin flow, and β stops rising once the data are fitted.
+2. **Measured representation cost explains transformers (Spike 235).** A transformer's R_A(g), measured as the minimum weight norm found by weight-decayed training to compute g exactly, predicts its completions better than any hand-made smoothness cost (P360: total variation reaches 1.17 nats/run against 1.77 for the MLP).
+3. **Weight tying moves the energy (later).** A looped (weight-tied) transformer's completions move from smoothing (total variation) towards short-algorithm costs (path norm / factor complexity).
+4. **β(τ) = β∞ − c / log τ (later, prospectively).**
+
+## The lever this gives F2
+
+Once training is long, the law's sampling distribution is set by R_A, not by init. To change what a learner generalises to, change its representation cost: by architecture (weight tying, recurrence) or by a reparameterisation whose min-norm solutions match the task family's description length. Changing the init does not do it.
