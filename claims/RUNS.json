@@ -8040,6 +8040,39 @@
    "claims": [
     "P389"
    ]
+  },
+  {
+   "spike": "262",
+   "date": "2026-12-12",
+   "commit": "(this commit)",
+   "question": "When does the transformer's sensitivity law form during early training?",
+   "overall": "NEITHER (2 neither)",
+   "verdicts": [
+    {
+     "id": "H262.1",
+     "verdict": "NEITHER",
+     "measured": "beta_TV 1.02 (step 50) to 1.04 (1500); ratio 1.02",
+     "bar": ">= 1.30 held; <= 1.0 broken"
+    },
+    {
+     "id": "H262.2",
+     "verdict": "NEITHER",
+     "measured": "21.8% of runs fitted at step 50 change their completion by 1500",
+     "bar": "<= 20% held; >= 50% broken"
+    }
+   ],
+   "learned": "The transformer law is set during the ~50-step fitting transient and frozen thereafter (like squared-loss MLPs); there is no post-interpolation sharpening.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Transformer law formed at fitting (P390)"
+    }
+   ],
+   "claims": [
+    "P390"
+   ]
   }
  ]
 }

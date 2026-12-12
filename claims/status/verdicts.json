@@ -4822,5 +4822,21 @@
   "verdict": "HELD",
   "measured": "ll(PN) - ll(prior_MLP) = +0.87",
   "bar": ">= 0.30 held; <= 0 broken"
+ },
+ {
+  "key": "262:H262.1",
+  "spike": "262",
+  "id": "H262.1",
+  "verdict": "NEITHER",
+  "measured": "beta_TV 1.02 (step 50) to 1.04 (1500); ratio 1.02",
+  "bar": ">= 1.30 held; <= 1.0 broken"
+ },
+ {
+  "key": "262:H262.2",
+  "spike": "262",
+  "id": "H262.2",
+  "verdict": "NEITHER",
+  "measured": "21.8% of runs fitted at step 50 change their completion by 1500",
+  "bar": "<= 20% held; >= 50% broken"
  }
 ]
