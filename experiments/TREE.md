@@ -242,5 +242,9 @@ Run in parallel by Gemini from the Spike 10c state; renumbered at the merge (ori
 ├ 241 [U1/F1] scale-free path costs for transformers                      frozen: H241.3 held; H241.1–2 broken (P373)
 ├ 244 [U1/F1] kernel costs for transformers; seed-noise ceiling           frozen: H244.2 neither; H244.1, H244.3 broken (P374)
 ├ 246 [U1/F2] mechanism-reuse dose-response                               frozen: H246.1–3 held (P375)
-└ 247 [U1/F2] weight tying on n = 4 tasks                                  frozen: H247.1–2 broken (P376)
+├ 247 [U1/F2] weight tying on n = 4 tasks                                  frozen: H247.1–2 broken (P376)
+├ 248 [U1/F2] edit cost predicts mechanism reuse                          frozen: H248.1–2 held; H248.3 neither (P377)
+├ 249 [U1/E2] normalised nets, fixed output scale                         frozen: H249.1–3 broken (P378)
+├ 250 [U1/E2] Adam under smoothing vs GD margin curve                     frozen: H250.1–2 held (P379)
+└ 251 [U1/F1] transformers, 30 seeds per task                             frozen: H251.2 held; H251.1 broken (P380)
 ```

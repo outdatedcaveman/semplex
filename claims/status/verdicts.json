@@ -4574,5 +4574,85 @@
   "verdict": "BROKEN",
   "measured": "agreement LOOP - STD = -0.014",
   "bar": ">= 0.05 held; <= 0 broken"
+ },
+ {
+  "key": "248:H248.1",
+  "spike": "248",
+  "id": "H248.1",
+  "verdict": "HELD",
+  "measured": "ll(E) - ll(PN) = +1.20",
+  "bar": ">= 0.50 held; < 0.10 broken"
+ },
+ {
+  "key": "248:H248.2",
+  "spike": "248",
+  "id": "H248.2",
+  "verdict": "HELD",
+  "measured": "ll(E) - ll(PN+Ham) = +0.11",
+  "bar": ">= -0.10 held; < -0.50 broken"
+ },
+ {
+  "key": "248:H248.3",
+  "spike": "248",
+  "id": "H248.3",
+  "verdict": "NEITHER",
+  "measured": "agreement errors 0.11 (k2), 0.05 (k6)",
+  "bar": "both <= 0.05 held; any > 0.15 broken"
+ },
+ {
+  "key": "249:H249.1",
+  "spike": "249",
+  "id": "H249.1",
+  "verdict": "BROKEN",
+  "measured": "beta rises 0.30, 0.36, 0.09 (s = 2, 4, 8)",
+  "bar": "all <= 0.05 held; any > 0.15 broken"
+ },
+ {
+  "key": "249:H249.2",
+  "spike": "249",
+  "id": "H249.2",
+  "verdict": "BROKEN",
+  "measured": "beta(16k) = 3.16, 2.79, 2.20 (decreasing in s)",
+  "bar": "increasing held; reversal > 0.05 broken"
+ },
+ {
+  "key": "249:H249.3",
+  "spike": "249",
+  "id": "H249.3",
+  "verdict": "BROKEN",
+  "measured": "curve errors 0.18, 0.13, 0.65",
+  "bar": "all <= 0.10 held; any > 0.25 broken"
+ },
+ {
+  "key": "250:H250.1",
+  "spike": "250",
+  "id": "H250.1",
+  "verdict": "HELD",
+  "measured": "Adam below GD curve by 0.26, 0.26, 0.21",
+  "bar": "all >= 0.06 held; all <= 0.03 broken"
+ },
+ {
+  "key": "250:H250.2",
+  "spike": "250",
+  "id": "H250.2",
+  "verdict": "HELD",
+  "measured": "Adam law beta = 0.54 + 1.12 ln m, R2 0.988",
+  "bar": "R2 >= 0.90 held; < 0.70 broken"
+ },
+ {
+  "key": "251:H251.1",
+  "spike": "251",
+  "id": "H251.1",
+  "verdict": "BROKEN",
+  "measured": "ceiling - best law = 0.07 nats/run",
+  "bar": ">= 0.30 held; < 0.10 broken"
+ },
+ {
+  "key": "251:H251.2",
+  "spike": "251",
+  "id": "H251.2",
+  "verdict": "HELD",
+  "measured": "beta_TV 1.05 (30 seeds) vs 1.15 (5 seeds), 9% apart",
+  "bar": "<= 20% held; > 40% broken"
  }
 ]

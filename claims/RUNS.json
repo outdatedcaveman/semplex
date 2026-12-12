@@ -7562,6 +7562,150 @@
    "claims": [
     "P376"
    ]
+  },
+  {
+   "spike": "248",
+   "date": "2026-12-12",
+   "commit": "(this commit)",
+   "question": "Does the edit cost on top of the pretrained function predict mechanism reuse without a fitted term?",
+   "overall": "HELD (2 held, 1 neither)",
+   "verdicts": [
+    {
+     "id": "H248.1",
+     "verdict": "HELD",
+     "measured": "ll(E) - ll(PN) = +1.20",
+     "bar": ">= 0.50 held; < 0.10 broken"
+    },
+    {
+     "id": "H248.2",
+     "verdict": "HELD",
+     "measured": "ll(E) - ll(PN+Ham) = +0.11",
+     "bar": ">= -0.10 held; < -0.50 broken"
+    },
+    {
+     "id": "H248.3",
+     "verdict": "NEITHER",
+     "measured": "agreement errors 0.11 (k2), 0.05 (k6)",
+     "bar": "both <= 0.05 held; any > 0.15 broken"
+    }
+   ],
+   "learned": "The edit cost (path norm of the correction to the pretrained output) predicts reuse with one parameter, better than the fitted descriptive law.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Reuse predicted by edit cost (P377)"
+    }
+   ],
+   "claims": [
+    "P377"
+   ]
+  },
+  {
+   "spike": "249",
+   "date": "2026-12-12",
+   "commit": "(this commit)",
+   "question": "In normalised nets with fixed output scale, does beta freeze and rise with the scale, as the margin law predicts?",
+   "overall": "BROKEN (3 of 3)",
+   "verdicts": [
+    {
+     "id": "H249.1",
+     "verdict": "BROKEN",
+     "measured": "beta rises 0.30, 0.36, 0.09 (s = 2, 4, 8)",
+     "bar": "all <= 0.05 held; any > 0.15 broken"
+    },
+    {
+     "id": "H249.2",
+     "verdict": "BROKEN",
+     "measured": "beta(16k) = 3.16, 2.79, 2.20 (decreasing in s)",
+     "bar": "increasing held; reversal > 0.05 broken"
+    },
+    {
+     "id": "H249.3",
+     "verdict": "BROKEN",
+     "measured": "curve errors 0.18, 0.13, 0.65",
+     "bar": "all <= 0.10 held; any > 0.25 broken"
+    }
+   ],
+   "learned": "Margin is not the universal state variable: at fixed norms beta still rises with time and falls with output scale (lazy-regime effect).",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Margin law refuted as universal (P378)"
+    }
+   ],
+   "claims": [
+    "P378"
+   ]
+  },
+  {
+   "spike": "250",
+   "date": "2026-12-12",
+   "commit": "(this commit)",
+   "question": "Does Adam lie on GD's beta(margin) curve under label smoothing?",
+   "overall": "HELD (2 of 2)",
+   "verdicts": [
+    {
+     "id": "H250.1",
+     "verdict": "HELD",
+     "measured": "Adam below GD curve by 0.26, 0.26, 0.21",
+     "bar": "all >= 0.06 held; all <= 0.03 broken"
+    },
+    {
+     "id": "H250.2",
+     "verdict": "HELD",
+     "measured": "Adam law beta = 0.54 + 1.12 ln m, R2 0.988",
+     "bar": "R2 >= 0.90 held; < 0.70 broken"
+    }
+   ],
+   "learned": "Adam has its own log-margin law with GD's slope (~1) and a lower intercept.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Optimiser-specific intercept, shared slope (P379)"
+    }
+   ],
+   "claims": [
+    "P379"
+   ]
+  },
+  {
+   "spike": "251",
+   "date": "2026-12-12",
+   "commit": "(this commit)",
+   "question": "With 30 seeds per task, is there transformer task-specific structure beyond the cost laws?",
+   "overall": "BROKEN (1 broken, 1 held)",
+   "verdicts": [
+    {
+     "id": "H251.1",
+     "verdict": "BROKEN",
+     "measured": "ceiling - best law = 0.07 nats/run",
+     "bar": ">= 0.30 held; < 0.10 broken"
+    },
+    {
+     "id": "H251.2",
+     "verdict": "HELD",
+     "measured": "beta_TV 1.05 (30 seeds) vs 1.15 (5 seeds), 9% apart",
+     "bar": "<= 20% held; > 40% broken"
+    }
+   ],
+   "learned": "Transformer selection is flat over a smoothness energy; no hidden per-task structure.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Transformer flatness confirmed (P380)"
+    }
+   ],
+   "claims": [
+    "P380"
+   ]
   }
  ]
 }

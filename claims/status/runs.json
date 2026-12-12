@@ -1898,5 +1898,45 @@
   "learned": "Weight tying leaves the transformer's selection unchanged at n = 4; margin-flow prediction 3 fails in this setting.",
   "moved": "U1: PARTIAL → PARTIAL (Tying does not change the energy at n = 4 (P376))",
   "claims": "P376"
+ },
+ {
+  "spike": "248",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "Does the edit cost on top of the pretrained function predict mechanism reuse without a fitted term?",
+  "overall": "HELD (2 held, 1 neither)",
+  "learned": "The edit cost (path norm of the correction to the pretrained output) predicts reuse with one parameter, better than the fitted descriptive law.",
+  "moved": "U1: PARTIAL → PARTIAL (Reuse predicted by edit cost (P377))",
+  "claims": "P377"
+ },
+ {
+  "spike": "249",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "In normalised nets with fixed output scale, does beta freeze and rise with the scale, as the margin law predicts?",
+  "overall": "BROKEN (3 of 3)",
+  "learned": "Margin is not the universal state variable: at fixed norms beta still rises with time and falls with output scale (lazy-regime effect).",
+  "moved": "U1: PARTIAL → PARTIAL (Margin law refuted as universal (P378))",
+  "claims": "P378"
+ },
+ {
+  "spike": "250",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "Does Adam lie on GD's beta(margin) curve under label smoothing?",
+  "overall": "HELD (2 of 2)",
+  "learned": "Adam has its own log-margin law with GD's slope (~1) and a lower intercept.",
+  "moved": "U1: PARTIAL → PARTIAL (Optimiser-specific intercept, shared slope (P379))",
+  "claims": "P379"
+ },
+ {
+  "spike": "251",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "With 30 seeds per task, is there transformer task-specific structure beyond the cost laws?",
+  "overall": "BROKEN (1 broken, 1 held)",
+  "learned": "Transformer selection is flat over a smoothness energy; no hidden per-task structure.",
+  "moved": "U1: PARTIAL → PARTIAL (Transformer flatness confirmed (P380))",
+  "claims": "P380"
  }
 ]
