@@ -257,5 +257,6 @@ Run in parallel by Gemini from the Spike 10c state; renumbered at the merge (ori
 ├ 259 [U1/F1] Ising locality of completions                               frozen: no verdict (guard)
 ├ 260 [U1/E2] noise as selection temperature; error threshold             frozen: H260.1 held; H260.2 broken (P388)
 ├ 261 [U1/F1] random-init prior vs trained completions                    frozen: H261.2 held; H261.1 broken (P389)
-└ 262 [U1/F1] early dynamics of the transformer law                       frozen: H262.1–2 neither (P390)
+├ 262 [U1/F1] early dynamics of the transformer law                       frozen: H262.1–2 neither (P390)
+└ 263 [U1/F1] fitting speed and transformer β                             frozen: no verdict, fast arm unfit (P391)
 ```

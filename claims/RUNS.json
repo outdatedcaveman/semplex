@@ -8073,6 +8073,33 @@
    "claims": [
     "P390"
    ]
+  },
+  {
+   "spike": "263",
+   "date": "2026-12-12",
+   "commit": "(this commit)",
+   "question": "Does the fitting speed (learning rate) set transformer beta?",
+   "overall": "NO VERDICT (guard)",
+   "verdicts": [
+    {
+     "id": "H263.1",
+     "verdict": "NO VERDICT",
+     "measured": "lr 3e-2 fit 0.458 (excluded); exploratory beta 1.13 (3e-4) vs 1.06 (3e-3)",
+     "bar": "guard: both arms fit >= 50%"
+    }
+   ],
+   "learned": "High lr does not fit; a slower lr sharpens transformer selection only ~7% while held-out margins grow nearly as much as seen ones.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "No information (P391)"
+    }
+   ],
+   "claims": [
+    "P391"
+   ]
   }
  ]
 }

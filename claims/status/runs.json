@@ -2048,5 +2048,15 @@
   "learned": "The transformer law is set during the ~50-step fitting transient and frozen thereafter (like squared-loss MLPs); there is no post-interpolation sharpening.",
   "moved": "U1: PARTIAL → PARTIAL (Transformer law formed at fitting (P390))",
   "claims": "P390"
+ },
+ {
+  "spike": "263",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "Does the fitting speed (learning rate) set transformer beta?",
+  "overall": "NO VERDICT (guard)",
+  "learned": "High lr does not fit; a slower lr sharpens transformer selection only ~7% while held-out margins grow nearly as much as seen ones.",
+  "moved": "U1: PARTIAL → PARTIAL (No information (P391))",
+  "claims": "P391"
  }
 ]

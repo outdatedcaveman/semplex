@@ -4838,5 +4838,13 @@
   "verdict": "NEITHER",
   "measured": "21.8% of runs fitted at step 50 change their completion by 1500",
   "bar": "<= 20% held; >= 50% broken"
+ },
+ {
+  "key": "263:H263.1",
+  "spike": "263",
+  "id": "H263.1",
+  "verdict": "NO VERDICT",
+  "measured": "lr 3e-2 fit 0.458 (excluded); exploratory beta 1.13 (3e-4) vs 1.06 (3e-3)",
+  "bar": "guard: both arms fit >= 50%"
  }
 ]
