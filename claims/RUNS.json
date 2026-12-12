@@ -7844,6 +7844,169 @@
    "claims": [
     "P384"
    ]
+  },
+  {
+   "spike": "256",
+   "date": "2026-12-12",
+   "commit": "(this commit)",
+   "question": "Does removing layer norm move the transformer energy towards the path norm?",
+   "overall": "NEITHER (2 neither)",
+   "verdicts": [
+    {
+     "id": "H256.1",
+     "verdict": "NEITHER",
+     "measured": "Delta shift +0.11",
+     "bar": ">= 0.30 held; <= 0 broken"
+    },
+    {
+     "id": "H256.2",
+     "verdict": "NEITHER",
+     "measured": "ll(PN) +0.07",
+     "bar": ">= 0.20 held; <= 0 broken"
+    }
+   ],
+   "learned": "Layer norm is a minor part of the transformer's sensitivity bias.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "LN minor (P385)"
+    }
+   ],
+   "claims": [
+    "P385"
+   ]
+  },
+  {
+   "spike": "257",
+   "date": "2026-12-12",
+   "commit": "(this commit)",
+   "question": "Is per-candidate sharpness the transformer's selection energy?",
+   "overall": "BROKEN (1 broken, 1 neither)",
+   "verdicts": [
+    {
+     "id": "H257.1",
+     "verdict": "BROKEN",
+     "measured": "ll(sharp) -2.72 vs uniform -2.77, TV -1.72",
+     "bar": ">= ll(TV) held; <= uniform + 0.30 broken"
+    },
+    {
+     "id": "H257.2",
+     "verdict": "NEITHER",
+     "measured": "rho(sharp, TV) = 0.42",
+     "bar": ">= 0.50 held; < 0.20 broken"
+    }
+   ],
+   "learned": "Per-candidate sharpness is not the energy.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Sharpness refuted (P386)"
+    }
+   ],
+   "claims": [
+    "P386"
+   ]
+  },
+  {
+   "spike": "258",
+   "date": "2026-12-12",
+   "commit": "(this commit)",
+   "question": "Does transformer beta anneal with long training?",
+   "overall": "HELD (1 held, 1 neither)",
+   "verdicts": [
+    {
+     "id": "H258.1",
+     "verdict": "NEITHER",
+     "measured": "beta ratio 12k/1.5k = 1.01",
+     "bar": ">= 1.20 held; <= 1 broken"
+    },
+    {
+     "id": "H258.2",
+     "verdict": "HELD",
+     "measured": "|Delta change| = 0.012",
+     "bar": "<= 0.10 held; > 0.30 broken"
+    }
+   ],
+   "learned": "Transformer completion law fixed early; no annealing.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "No transformer annealing (P387)"
+    }
+   ],
+   "claims": [
+    "P387"
+   ]
+  },
+  {
+   "spike": "259",
+   "date": "2026-12-12",
+   "commit": "(this commit)",
+   "question": "Is the transformer law Ising-local (correlations decaying with distance) vs MLP?",
+   "overall": "NO VERDICT (guard)",
+   "verdicts": [
+    {
+     "id": "H259.1",
+     "verdict": "NO VERDICT",
+     "measured": "TF d1 0.31 vs d2+ 0.19 (n 48/111); MLP n1 = 10 < 30",
+     "bar": "guard: >= 30 pairs per group"
+    },
+    {
+     "id": "H259.2",
+     "verdict": "NO VERDICT",
+     "measured": "R_tf 0.62 vs R_mlp 1.29 (exploratory)",
+     "bar": "guard"
+    }
+   ],
+   "learned": "MLP completions too deterministic for the pair statistic; transformer point estimates point to locality (exploratory).",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "No information (Spike 259)"
+    }
+   ],
+   "claims": []
+  },
+  {
+   "spike": "260",
+   "date": "2026-12-12",
+   "commit": "(this commit)",
+   "question": "Does training noise act as selection temperature, with an error threshold?",
+   "overall": "HELD (1 held, 1 broken)",
+   "verdicts": [
+    {
+     "id": "H260.1",
+     "verdict": "HELD",
+     "measured": "beta 3.36, 2.70, 1.58, 0.99, 0.85 (T 1e-5 to 1e-1)",
+     "bar": "strictly decreasing held; increase > 0.05 broken"
+    },
+    {
+     "id": "H260.2",
+     "verdict": "BROKEN",
+     "measured": "fit 1.0, 1.0, 1.0, 0.997, 0.853 (gradual)",
+     "bar": "drop >= 0.90 to <= 0.50 held; gradual or none broken"
+    }
+   ],
+   "learned": "Noise is a selection temperature; the fit loss is gradual, not an Eigen-like threshold.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Noise = temperature (P388)"
+    }
+   ],
+   "claims": [
+    "P388"
+   ]
   }
  ]
 }

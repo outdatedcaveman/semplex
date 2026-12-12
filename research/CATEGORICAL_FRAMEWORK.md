@@ -59,3 +59,8 @@ The refuted weight-tying test (P376) is consistent: tying changed the algebra, b
 Darwinian neurodynamics: replication noise moves a neural population from memory, through evolution (search), to an Eigen error catastrophe. In the law, training noise should act as temperature: β falls with noise, and past a threshold selection collapses because the data are no longer held.
 
 **Prediction (Spike 260).** Gradient noise of temperature T lowers β monotonically, and the fit rate collapses abruptly at an error threshold.
+
+## Results
+
+- §3 Ising locality: NO VERDICT (Spike 259; MLP pairs too few). Exploratory: the transformer distant/near correlation ratio is 0.62, against 1.29 for MLPs.
+- §7 noise as temperature: β falls monotonically with gradient-noise temperature (P388), with no sharp error threshold.

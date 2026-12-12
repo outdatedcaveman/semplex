@@ -40,3 +40,12 @@ In each case P(f) ∝ exp(−β·E_A(f)): one law, with the energy fixed by the 
 2. Removing layer norm from the transformer moves its energy towards the path norm.
 3. A transformer's sharpness (the flip rate under relative weight noise), measured per candidate, explains its completions and tracks sensitivity.
 4. Transformer β anneals with longer training, as in MLPs (P354): the flat law is partly short training.
+
+## Results (Spikes 255–260)
+
+- **Supported (P384).** The transformer energy is the sensitivity / low-degree bias. Transformers pick minimum-degree interpolators 27% of the time (MLPs 21%, chance 7%), and normalised MLPs shift towards sensitivity (though partly via laziness).
+- **Not supported: the scale-invariance mechanism.**
+  - Removing layer norm shifts the transformer only 0.11 towards the path norm (P385).
+  - Per-candidate sharpness explains nothing (P386).
+- **Transformer β does not anneal (P387):** the law is fixed early, with no late margin flow.
+- **Revised conjecture.** The low-sensitivity bias comes from the token/attention architecture itself, and is committed early in training. The candidate state is the basin volume from random init (how often training reaches g), not the cost of a single fitted solution. That is consistent with Bhattamishra et al.'s finding that *random* transformers are already biased towards low sensitivity. Next: isolate attention; measure when held-out decisions commit; measure the random-init basin volume.

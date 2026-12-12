@@ -1978,5 +1978,55 @@
   "learned": "Normalisation shifts the energy towards sensitivity (partly via laziness); transformers are min-degree interpolators more than MLPs: our TV law is the known sensitivity/low-degree bias.",
   "moved": "U1: PARTIAL → PARTIAL (Transformer energy identified with sensitivity/low degree (P384))",
   "claims": "P384"
+ },
+ {
+  "spike": "256",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "Does removing layer norm move the transformer energy towards the path norm?",
+  "overall": "NEITHER (2 neither)",
+  "learned": "Layer norm is a minor part of the transformer's sensitivity bias.",
+  "moved": "U1: PARTIAL → PARTIAL (LN minor (P385))",
+  "claims": "P385"
+ },
+ {
+  "spike": "257",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "Is per-candidate sharpness the transformer's selection energy?",
+  "overall": "BROKEN (1 broken, 1 neither)",
+  "learned": "Per-candidate sharpness is not the energy.",
+  "moved": "U1: PARTIAL → PARTIAL (Sharpness refuted (P386))",
+  "claims": "P386"
+ },
+ {
+  "spike": "258",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "Does transformer beta anneal with long training?",
+  "overall": "HELD (1 held, 1 neither)",
+  "learned": "Transformer completion law fixed early; no annealing.",
+  "moved": "U1: PARTIAL → PARTIAL (No transformer annealing (P387))",
+  "claims": "P387"
+ },
+ {
+  "spike": "259",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "Is the transformer law Ising-local (correlations decaying with distance) vs MLP?",
+  "overall": "NO VERDICT (guard)",
+  "learned": "MLP completions too deterministic for the pair statistic; transformer point estimates point to locality (exploratory).",
+  "moved": "U1: PARTIAL → PARTIAL (No information (Spike 259))",
+  "claims": ""
+ },
+ {
+  "spike": "260",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "Does training noise act as selection temperature, with an error threshold?",
+  "overall": "HELD (1 held, 1 broken)",
+  "learned": "Noise is a selection temperature; the fit loss is gradual, not an Eigen-like threshold.",
+  "moved": "U1: PARTIAL → PARTIAL (Noise = temperature (P388))",
+  "claims": "P388"
  }
 ]

@@ -4726,5 +4726,85 @@
   "verdict": "HELD",
   "measured": "MDI rate TF 0.272 vs MLP 0.211 (chance 0.071)",
   "bar": ">= 0.05 held; <= 0 broken"
+ },
+ {
+  "key": "256:H256.1",
+  "spike": "256",
+  "id": "H256.1",
+  "verdict": "NEITHER",
+  "measured": "Delta shift +0.11",
+  "bar": ">= 0.30 held; <= 0 broken"
+ },
+ {
+  "key": "256:H256.2",
+  "spike": "256",
+  "id": "H256.2",
+  "verdict": "NEITHER",
+  "measured": "ll(PN) +0.07",
+  "bar": ">= 0.20 held; <= 0 broken"
+ },
+ {
+  "key": "257:H257.1",
+  "spike": "257",
+  "id": "H257.1",
+  "verdict": "BROKEN",
+  "measured": "ll(sharp) -2.72 vs uniform -2.77, TV -1.72",
+  "bar": ">= ll(TV) held; <= uniform + 0.30 broken"
+ },
+ {
+  "key": "257:H257.2",
+  "spike": "257",
+  "id": "H257.2",
+  "verdict": "NEITHER",
+  "measured": "rho(sharp, TV) = 0.42",
+  "bar": ">= 0.50 held; < 0.20 broken"
+ },
+ {
+  "key": "258:H258.1",
+  "spike": "258",
+  "id": "H258.1",
+  "verdict": "NEITHER",
+  "measured": "beta ratio 12k/1.5k = 1.01",
+  "bar": ">= 1.20 held; <= 1 broken"
+ },
+ {
+  "key": "258:H258.2",
+  "spike": "258",
+  "id": "H258.2",
+  "verdict": "HELD",
+  "measured": "|Delta change| = 0.012",
+  "bar": "<= 0.10 held; > 0.30 broken"
+ },
+ {
+  "key": "259:H259.1",
+  "spike": "259",
+  "id": "H259.1",
+  "verdict": "NO VERDICT",
+  "measured": "TF d1 0.31 vs d2+ 0.19 (n 48/111); MLP n1 = 10 < 30",
+  "bar": "guard: >= 30 pairs per group"
+ },
+ {
+  "key": "259:H259.2",
+  "spike": "259",
+  "id": "H259.2",
+  "verdict": "NO VERDICT",
+  "measured": "R_tf 0.62 vs R_mlp 1.29 (exploratory)",
+  "bar": "guard"
+ },
+ {
+  "key": "260:H260.1",
+  "spike": "260",
+  "id": "H260.1",
+  "verdict": "HELD",
+  "measured": "beta 3.36, 2.70, 1.58, 0.99, 0.85 (T 1e-5 to 1e-1)",
+  "bar": "strictly decreasing held; increase > 0.05 broken"
+ },
+ {
+  "key": "260:H260.2",
+  "spike": "260",
+  "id": "H260.2",
+  "verdict": "BROKEN",
+  "measured": "fit 1.0, 1.0, 1.0, 0.997, 0.853 (gradual)",
+  "bar": "drop >= 0.90 to <= 0.50 held; gradual or none broken"
  }
 ]
