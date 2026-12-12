@@ -942,3 +942,22 @@ What was read: arXiv abstract pages; Crossref, PubMed and publisher metadata (Ce
     - a ready way to compute after-training kernels for the convergence (C1) and abstraction (E4) tests;
     - a check of whether trained transformers' lens maps are smoother-like (P360, P374).
   - The licences are mixed, per lens.
+
+### Sources read on 2026-12-12, fourth batch (transformer theory search, plus one user-supplied link)
+
+Mouseion was searched first. It holds Abbe et al. 2022 ("Learning to reason with neural networks", 2205.13647), but none of the three papers below.
+
+- **Abbe, Bengio, Lotfi & Rizk, "Generalization on the Unseen, Logic Reasoning and Degree Curriculum" (ICML 2023; arXiv 2301.13105; abstract).** For sparse Boolean functions, Transformers, random features and linear nets trained by (S)GD learn a min-degree interpolator on unseen inputs: minimal Fourier mass on high-degree characters.
+  - **What it changes here:** it is the theory behind our transformer law. Our held-out completions are exactly their GOTU setting, and the multiscale-TV law spans the Fourier level energies. Spike 255 measures the minimum-degree-interpolator rate directly: transformers 27%, MLPs 21%, chance 7%.
+- **Hahn & Rofin, "Why are Sensitive Functions Hard for Transformers?" (ACL 2024; arXiv 2402.09963; abstract).** Under the transformer architecture the loss landscape is constrained by input-space sensitivity: sensitive functions inhabit isolated (sharp) points, giving a low-sensitivity and low-degree bias.
+  - **What it changes here:** it supplies the mechanism for the transformer energy. Total variation on the cube = 2ⁿ⁻¹ × average sensitivity. It also explains why norm-based costs fail (P365, P373): the relevant geometry is sharpness, not norm. This is tested in Spikes 256–257.
+- **Bhattamishra, Patel, Kanade & Blunsom, "Simplicity Bias in Transformers and their Ability to Learn Sparse Boolean Functions" (ACL 2023; arXiv 2211.12316; abstract).** Random and trained transformers are biased towards low-sensitivity functions, more than LSTMs. This is consistent with P357 and P363: the recurrent law favours description length, the transformer law sensitivity.
+- **Kanishk Paul, "arc-agi3-world-models" (GitHub; README read; user-supplied).** Eight months of small ARC agents.
+  - **Results reported:**
+    - Zerostar: 49.5% and 7 wins on the 25 public ARC-AGI-3 games; Kaggle 28.40 public / 31.70 private.
+    - 0SR, a pretrain-free program-search solver: 76/400 on ARC-AGI-1 and 7/120 on ARC-AGI-2, in 93 KB of C.
+    - Category-theory world models (TCCA, Categorical Cat) scored low.
+  - **What it changes here:**
+    - **semplex (F3/E2):** the tiny program-search solver is an explicit description-length learner, the selection law with an exact minimum-description prior, and its competitiveness at near-zero compute is evidence for the Occam end of the law. Its failures, such as rules mistaken from HUD animations (the "IWM" run), are the screen-to-state problem: the dictionary matters before the prior can act.
+    - **Egon/harness:** an example of small-agent exploration and replay loops on a budget.
+  - Self-reported results with offline verification scripts in the repository; not re-run here.

@@ -2911,7 +2911,7 @@ Progress counts a closed gap as 1 and a partial one as ½. It measures the gap l
 
 - Claims: 383. Other: 128; Empirical: 117; Refuted: 49; Proved in Lean: 38; Exploratory: 19; Proved on paper: 12; Kernel-checked: 6; Conjecture: 5; Method note: 5; Computed: 4.
 - Problems: 0. Claims stated stronger than their support: 49.
-- Frozen spike files (rule 2): 740.
+- Frozen spike files (rule 2): 742.
 
 Weakest links (fixing one lifts every note that rests on it):
 
