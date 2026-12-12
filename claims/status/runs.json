@@ -1868,5 +1868,15 @@
   "learned": "No per-candidate fitting cost of the transformer (norm, distance, time) predicts its completions; the same costs track the MLP energy.",
   "moved": "U1: PARTIAL → PARTIAL (Transformer energy not a per-candidate fitting cost (P373))",
   "claims": "P373"
+ },
+ {
+  "spike": "244",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "Do tangent-kernel or Hamming-kernel RKHS costs explain transformer completions; how much per-task structure is left?",
+  "overall": "BROKEN (2 broken, 1 neither)",
+  "learned": "The transformer behaves like a smoother of its init tangent kernel (informative, TF kernel > MLP kernel) but nothing beats multiscale TV; no hidden per-task structure is detectable with 5 seeds.",
+  "moved": "U1: PARTIAL → PARTIAL (Transformer = flat smoother selection (P374))",
+  "claims": "P374"
  }
 ]

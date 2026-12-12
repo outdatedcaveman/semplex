@@ -239,5 +239,6 @@ Run in parallel by Gemini from the Spike 10c state; renumbered at the merge (ori
 ├ 240 [U1/E2] dense β(margin) calibration; Adam prospective              frozen: H240.3 held; H240.1–2 neither (P370)
 ├ 243 [U1/F2] subliminal completion via mechanism reuse                   frozen: H243.1–3 held (P371)
 ├ 242 [U1/F2] tying test with ALiBi                                        frozen: no verdict, nothing fits (P372)
-└ 241 [U1/F1] scale-free path costs for transformers                      frozen: H241.3 held; H241.1–2 broken (P373)
+├ 241 [U1/F1] scale-free path costs for transformers                      frozen: H241.3 held; H241.1–2 broken (P373)
+└ 244 [U1/F1] kernel costs for transformers; seed-noise ceiling           frozen: H244.2 neither; H244.1, H244.3 broken (P374)
 ```

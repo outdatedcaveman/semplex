@@ -4510,5 +4510,29 @@
   "verdict": "HELD",
   "measured": "rho(R_dist MLP, PN) = 0.80",
   "bar": ">= 0.7 held; < 0.4 broken"
+ },
+ {
+  "key": "244:H244.1",
+  "spike": "244",
+  "id": "H244.1",
+  "verdict": "BROKEN",
+  "measured": "ll(Theta_TF) -1.774 vs L_TV -1.720, L_MS -1.637",
+  "bar": ">= L_MS + 0.10 held; <= L_TV broken"
+ },
+ {
+  "key": "244:H244.2",
+  "spike": "244",
+  "id": "H244.2",
+  "verdict": "NEITHER",
+  "measured": "ll(Hamming, l=0.5) -1.671 vs L_MS -1.637 (d -0.033)",
+  "bar": ">= L_MS + 0.10 held; <= L_TV broken"
+ },
+ {
+  "key": "244:H244.3",
+  "spike": "244",
+  "id": "H244.3",
+  "verdict": "BROKEN",
+  "measured": "LOO ceiling -2.033, below best law (d -0.40)",
+  "bar": ">= 0.30 held; < 0.10 broken"
  }
 ]

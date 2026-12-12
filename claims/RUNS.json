@@ -7451,6 +7451,45 @@
    "claims": [
     "P373"
    ]
+  },
+  {
+   "spike": "244",
+   "date": "2026-12-12",
+   "commit": "(this commit)",
+   "question": "Do tangent-kernel or Hamming-kernel RKHS costs explain transformer completions; how much per-task structure is left?",
+   "overall": "BROKEN (2 broken, 1 neither)",
+   "verdicts": [
+    {
+     "id": "H244.1",
+     "verdict": "BROKEN",
+     "measured": "ll(Theta_TF) -1.774 vs L_TV -1.720, L_MS -1.637",
+     "bar": ">= L_MS + 0.10 held; <= L_TV broken"
+    },
+    {
+     "id": "H244.2",
+     "verdict": "NEITHER",
+     "measured": "ll(Hamming, l=0.5) -1.671 vs L_MS -1.637 (d -0.033)",
+     "bar": ">= L_MS + 0.10 held; <= L_TV broken"
+    },
+    {
+     "id": "H244.3",
+     "verdict": "BROKEN",
+     "measured": "LOO ceiling -2.033, below best law (d -0.40)",
+     "bar": ">= 0.30 held; < 0.10 broken"
+    }
+   ],
+   "learned": "The transformer behaves like a smoother of its init tangent kernel (informative, TF kernel > MLP kernel) but nothing beats multiscale TV; no hidden per-task structure is detectable with 5 seeds.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Transformer = flat smoother selection (P374)"
+    }
+   ],
+   "claims": [
+    "P374"
+   ]
   }
  ]
 }
