@@ -7106,6 +7106,45 @@
    "claims": [
     "P364"
    ]
+  },
+  {
+   "spike": "235",
+   "date": "2026-12-12",
+   "commit": "(this commit)",
+   "question": "Does a transformer's measured representation cost (min weight norm under weight decay) explain its completions, with an MLP calibration?",
+   "overall": "BROKEN (1 held, 2 broken)",
+   "verdicts": [
+    {
+     "id": "H235.1",
+     "verdict": "BROKEN",
+     "measured": "ll(R_TF) - ll(L_MS) = -1.12; R_TF -2.76 vs TV -1.72",
+     "bar": ">= 0.10 held; <= ll(TV) broken"
+    },
+    {
+     "id": "H235.2",
+     "verdict": "BROKEN",
+     "measured": "transformers: R_TF - R_MLP = -0.90; MLPs: R_MLP - R_TF = +1.68",
+     "bar": "both >= 0.10 held; either <= 0 broken"
+    },
+    {
+     "id": "H235.3",
+     "verdict": "HELD",
+     "measured": "MLP: ll(R_MLP) - ll(PN) = -0.092; rho(R_MLP, PN) = 0.97",
+     "bar": ">= -0.15 held; < -0.40 broken"
+    }
+   ],
+   "learned": "Measured min weight norm recovers the MLP energy (rho 0.97 with PN) but the transformer's final weight norm under layer norm carries no selection information.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Representation cost confirmed for MLPs, failed as measured for transformers (P365)"
+    }
+   ],
+   "claims": [
+    "P365"
+   ]
   }
  ]
 }

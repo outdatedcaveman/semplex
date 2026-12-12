@@ -4302,5 +4302,29 @@
   "verdict": "HELD",
   "measured": "beta_MSE / beta_logistic at tau 1600 = 0.47",
   "bar": "<= 0.8 held; >= 1 broken"
+ },
+ {
+  "key": "235:H235.1",
+  "spike": "235",
+  "id": "H235.1",
+  "verdict": "BROKEN",
+  "measured": "ll(R_TF) - ll(L_MS) = -1.12; R_TF -2.76 vs TV -1.72",
+  "bar": ">= 0.10 held; <= ll(TV) broken"
+ },
+ {
+  "key": "235:H235.2",
+  "spike": "235",
+  "id": "H235.2",
+  "verdict": "BROKEN",
+  "measured": "transformers: R_TF - R_MLP = -0.90; MLPs: R_MLP - R_TF = +1.68",
+  "bar": "both >= 0.10 held; either <= 0 broken"
+ },
+ {
+  "key": "235:H235.3",
+  "spike": "235",
+  "id": "H235.3",
+  "verdict": "HELD",
+  "measured": "MLP: ll(R_MLP) - ll(PN) = -0.092; rho(R_MLP, PN) = 0.97",
+  "bar": ">= -0.15 held; < -0.40 broken"
  }
 ]

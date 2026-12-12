@@ -1778,5 +1778,15 @@
   "learned": "The law's sharpening is produced by the exponential-tail loss's margin flow after interpolation; with squared loss completions freeze at interpolation and beta stays at less than half the logistic value.",
   "moved": "U1: PARTIAL → PARTIAL (Mechanism of beta identified: margin flow (P364))",
   "claims": "P364"
+ },
+ {
+  "spike": "235",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "Does a transformer's measured representation cost (min weight norm under weight decay) explain its completions, with an MLP calibration?",
+  "overall": "BROKEN (1 held, 2 broken)",
+  "learned": "Measured min weight norm recovers the MLP energy (rho 0.97 with PN) but the transformer's final weight norm under layer norm carries no selection information.",
+  "moved": "U1: PARTIAL → PARTIAL (Representation cost confirmed for MLPs, failed as measured for transformers (P365))",
+  "claims": "P365"
  }
 ]

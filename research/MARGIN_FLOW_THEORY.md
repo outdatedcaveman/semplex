@@ -34,3 +34,11 @@ The mechanism: after the seen data are fitted, the logistic gradient does not va
 ## The lever this gives F2
 
 Once training is long, the law's sampling distribution is set by R_A, not by init. To change what a learner generalises to, change its representation cost: by architecture (weight tying, recurrence) or by a reparameterisation whose min-norm solutions match the task family's description length. Changing the init does not do it.
+
+## Results so far
+
+- **Prediction 1 HELD** (Spike 234, P364): squared loss freezes β at interpolation (1.63 at every checkpoint), while logistic β rises to 3.50.
+- **Prediction 2 BROKEN as operationalised** (Spike 235, P365):
+  - the measured weight norm recovers the MLP energy (ρ 0.97 with PN);
+  - the layer-normed transformer's final norm carries no selection information.
+  - The claim needs a scale-free definition of representation cost before it can be retested.

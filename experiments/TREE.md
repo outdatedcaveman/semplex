@@ -230,5 +230,6 @@ Run in parallel by Gemini from the Spike 10c state; renumbered at the merge (ori
 ├ 231 [U1/R1] GRUs continue Sturmian prefixes by factor complexity      frozen: H231.1, H231.3 held; H231.2 broken (degenerate fit) (P361)
 ├ 232 [U1/R1] penalised refit: complexity vs Markov                       frozen: H232.1–3 held (P362)
 ├ 233 [U1/R1] decorrelated prefixes: complexity vs frequency             frozen: H233.1–3 held (P363)
-└ 234 [U1/E2] squared loss freezes β? (margin-flow mechanism)            frozen: H234.1–2 held (P364)
+├ 234 [U1/E2] squared loss freezes β? (margin-flow mechanism)            frozen: H234.1–2 held (P364)
+└ 235 [U1/F1] measured representation cost as the energy (TF vs MLP)     frozen: H235.3 held; H235.1–2 broken (P365)
 ```
