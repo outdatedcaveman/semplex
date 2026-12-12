@@ -227,5 +227,6 @@ Run in parallel by Gemini from the Spike 10c state; renumbered at the merge (ori
 ├ 229 [F2/U1] inherited first-layer dictionary on real data (F2a)        frozen: H229.1–3 broken (P358)
 ├ 227 [U1/E2] β = β(lr·t)? saturating ceiling β∞                       frozen: H227.1 held; H227.2 neither (P359)
 ├ 230 [U1/F1] transformer energy: multiscale smoother vs set function     frozen: H230.3 held; H230.1 neither; H230.2, H230.4 broken (P360)
-└ 231 [U1/R1] GRUs continue Sturmian prefixes by factor complexity      frozen: H231.1, H231.3 held; H231.2 broken (degenerate fit) (P361)
+├ 231 [U1/R1] GRUs continue Sturmian prefixes by factor complexity      frozen: H231.1, H231.3 held; H231.2 broken (degenerate fit) (P361)
+└ 232 [U1/R1] penalised refit: complexity vs Markov                       frozen: H232.1–3 held (P362)
 ```

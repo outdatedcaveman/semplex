@@ -4238,5 +4238,29 @@
   "verdict": "HELD",
   "measured": "true Sturmian continuation in 68.9% of fitted runs (fit rate 0.94)",
   "bar": ">= 50% held; < 20% broken"
+ },
+ {
+  "key": "232:H232.1",
+  "spike": "232",
+  "id": "H232.1",
+  "verdict": "HELD",
+  "measured": "ll(FC+MK) - ll(MK) = +0.629 (lambda 1)",
+  "bar": ">= 0.10 held; < 0.03 broken"
+ },
+ {
+  "key": "232:H232.2",
+  "spike": "232",
+  "id": "H232.2",
+  "verdict": "HELD",
+  "measured": "ll(FC) - ll(MK) = +0.606",
+  "bar": ">= -0.10 held; <= -0.50 broken"
+ },
+ {
+  "key": "232:H232.3",
+  "spike": "232",
+  "id": "H232.3",
+  "verdict": "HELD",
+  "measured": "H232.1 HELD at lambda 0.1, 1, 10",
+  "bar": "same verdict at all lambda"
  }
 ]

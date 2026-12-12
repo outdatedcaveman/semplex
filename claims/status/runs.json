@@ -1748,5 +1748,15 @@
   "learned": "GRUs extend Sturmian words (69% exact continuation of 8 symbols); a complexity law explains choices far above uniform. The 'adds to Markov' test was ruined by MLE divergence under separation; follow-up with a penalised fit.",
   "moved": "U1: PARTIAL → PARTIAL (Law extends to free-running sequence generation (P361))",
   "claims": "P361"
+ },
+ {
+  "spike": "232",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "With a penalised fit, does factor complexity add to an order-3 Markov law for GRU continuations of Sturmian prefixes?",
+  "overall": "HELD (3 of 3)",
+  "learned": "Complexity, not n-gram frequency, governs free-running GRU continuations; P361's broken H231.2 was a fitting artefact (MLE divergence under separation).",
+  "moved": "U1: PARTIAL → PARTIAL (Complexity dominates frequency in sequence generation (P362))",
+  "claims": "P362"
  }
 ]
