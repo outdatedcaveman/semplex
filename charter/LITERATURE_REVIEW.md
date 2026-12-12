@@ -884,3 +884,13 @@ Ark, WhiteMatter, Loop2Vec, EMS, SWE-PreTrain, Adam-mini and representation size
 - *Tools:* the strongly polynomial LP read as facial reduction (MOSEK, on the unrefereed OpenAI claim); Lean proofs of JAX code (`pmocz/noether`); words of low factor complexity (2603.07816, 2506.12150); approximate graph symmetries (2612.16632).
 
 **Not used:** CLA-1 (a self-report with no evidence), Tsuki, MoE routing predictability, MES-KV and copula-veto pruning (engineering). 2612.16429 and 2612.17293 are noted for Synesism.
+
+### Sources read on 2026-12-12 (two user-supplied links)
+
+- **Singer, W., "Convergent paths in exploring neuronal dynamics", *Cognitive Neurodynamics* (2026), doi 10.1007/s11571-026-10608-y.** Read: the Crossref metadata and abstract only; the Springer page asked for a login. A review in Walter Freeman's legacy of how cortical dynamics (oscillation, synchrony, high-dimensional transient states) carry computation. **What it changes here:** nothing directly. It supports the programme's framing that what a substrate selects is set by its own dynamics and dictionary. That claim is now measured directly in Spike 228 (P357): transformers and MLPs select by different energies on the same tasks. The review offers no quantity that semplex can test.
+- **Bao, Zhang, Zhang, Lou, Wen & Luo, "Is complex agentic memory always needed? Naive RAG is stronger than we thought", arXiv 2610.30755 (Oct 2026); code at github.com/Litmeb/RAW-RAG (reached through a Substack redirect).** Read: the abstract, Figures 1–2, the introduction, and §6 (limitations and conclusion). The method sections, appendices and prompts were not read.
+  - **Findings:** dense retrieval plus reranking over raw conversation history ranks first in 6 of 7 benchmark–model settings (LoCoMo, LongMemEval, MEME, MemoryAgentBench), +0.13 to +5.53 points over the best agentic memory system. Ingestion is 10–83× cheaper (BEAM-1M: 0.3 h). Mem0 proposes UPDATE/DELETE on only 2–4% of writes, and fewer take effect. Even complete access to transformed memory stores leaves an accuracy gap to raw evidence: the needed evidence includes the relations and dependency paths, not only the answer values.
+  - **What it changes here:**
+    - (a) Not the learning theory.
+    - (b) The shared-mind design (Egon). This is direct evidence for keeping raw session evidence (transcripts, tool outputs) retrievable alongside the distilled memories, and for adding a raw-history retrieval baseline before more memory transformation. Every capsule failure this week was distilled memory that did not surface at need.
+    - (c) A methodological parallel with P343/P357: the transformed representation (a summary, or a chosen seed) cannot add information that the raw sample already contains.
