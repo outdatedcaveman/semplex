@@ -6878,6 +6878,39 @@
    "claims": [
     "P358"
    ]
+  },
+  {
+   "spike": "227",
+   "date": "2026-12-12",
+   "commit": "(this commit)",
+   "question": "Does beta depend on training only through flow time lr*t, and does a saturating fit put beta_inf in [3.8, 4.6]?",
+   "overall": "HELD (1 held, 1 neither)",
+   "verdicts": [
+    {
+     "id": "H227.1",
+     "verdict": "HELD",
+     "measured": "rel. error vs lr-0.3 curve at t/2: 0.003, 0.001, 0.001",
+     "bar": "<= 0.05 held; > 0.15 broken"
+    },
+    {
+     "id": "H227.2",
+     "verdict": "NEITHER",
+     "measured": "beta_inf 4.73 (c 3.56, gamma 0.14)",
+     "bar": "[3.8, 4.6] held; outside [3.5, 5.5] broken"
+    }
+   ],
+   "learned": "Beta follows the gradient-flow clock tau = lr*t to within 0.3%; the saturating ceiling is not pinned (fit 4.73 with small gamma).",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "beta = beta(lr*t) (P359); ceiling unpinned"
+    }
+   ],
+   "claims": [
+    "P359"
+   ]
   }
  ]
 }

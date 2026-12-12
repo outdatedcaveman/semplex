@@ -1718,5 +1718,15 @@
   "learned": "A synthetic-circuit dictionary prior slightly hurts real-data generalisation; inherited directions are no better than norm-matched random ones. F2 via an inherited init from synthetic tasks is refuted.",
   "moved": "F2: PARTIAL → PARTIAL (F2a (inherited init from synthetic circuits) refuted (P358))",
   "claims": "P358"
+ },
+ {
+  "spike": "227",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "Does beta depend on training only through flow time lr*t, and does a saturating fit put beta_inf in [3.8, 4.6]?",
+  "overall": "HELD (1 held, 1 neither)",
+  "learned": "Beta follows the gradient-flow clock tau = lr*t to within 0.3%; the saturating ceiling is not pinned (fit 4.73 with small gamma).",
+  "moved": "U1: PARTIAL → PARTIAL (beta = beta(lr*t) (P359); ceiling unpinned)",
+  "claims": "P359"
  }
 ]

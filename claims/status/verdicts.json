@@ -4166,5 +4166,21 @@
   "verdict": "BROKEN",
   "measured": "pooled d(I-R) -0.005, 95% CI [-0.009, -0.001]",
   "bar": "mean >= 0.01 with CI > 0 held; CI <= 0 broken"
+ },
+ {
+  "key": "227:H227.1",
+  "spike": "227",
+  "id": "H227.1",
+  "verdict": "HELD",
+  "measured": "rel. error vs lr-0.3 curve at t/2: 0.003, 0.001, 0.001",
+  "bar": "<= 0.05 held; > 0.15 broken"
+ },
+ {
+  "key": "227:H227.2",
+  "spike": "227",
+  "id": "H227.2",
+  "verdict": "NEITHER",
+  "measured": "beta_inf 4.73 (c 3.56, gamma 0.14)",
+  "bar": "[3.8, 4.6] held; outside [3.5, 5.5] broken"
  }
 ]
