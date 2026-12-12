@@ -929,3 +929,16 @@ What was read: arXiv abstract pages; Crossref, PubMed and publisher metadata (Ce
 - **Engineering:**
   - Helldez, BigMoeOnEdge (GitHub README): llama.cpp-based MoE inference that streams experts from flash; relevant to the harness, not the theory.
   - Barry, "Eliminating nondeterminism in LLM inference via integer-only arithmetic" (nathan.rs, Nov 2026; full post): integer-only matmul, softmax, norm and RoPE give bit-identical outputs across batch sizes and devices. It matters for our reproducibility only if spikes move to GPU; the current numpy/torch-CPU runs are fixed-order and seeded.
+
+### Sources read on 2026-12-12, third batch (2 user-supplied links)
+
+- **Loshchilov & Ginsburg, "Training nGPT" (arXiv 2608.01284v4; abstract).** A normalised transformer: parameter and activation vectors live on the unit hypersphere. Its recipe (logit gradient preconditioning, logarithmic LR decay, GatedAdamW, angular update control) reaches the loss of an unnormalised 30B-total-parameter hybrid Mamba-2–Transformer MoE with about half the tokens.
+  - **What it changes here:**
+    - In nGPT weight norms are fixed, so a representation cost measured by norms (P365, P373) is meaningless by construction. Its energy must live in angles.
+    - The margin-flow mechanism (P364, P368, P370) predicts that sharpness is set by the learned logit scales that replace norm growth, not by training time.
+    - A concrete test: in a normalised MLP/transformer, β should track the logit-scale parameter.
+- **Neuronpedia, "jacobian-lens" (Hugging Face; model card read).** Pre-fitted Jacobian lenses, J++ lenses and R-lenses for about 30 open models (Gemma 2/3/4, Llama 3.x, OLMo 3, GPT-2, Pythia, gpt-oss), fitted with Anthropic's Jacobian Lens library on wikitext.
+  - **What it changes here:** Jacobians are the ingredients of the tangent kernel used in P374. The lenses give layer-to-output linear maps of large trained models, which serve two uses:
+    - a ready way to compute after-training kernels for the convergence (C1) and abstraction (E4) tests;
+    - a check of whether trained transformers' lens maps are smoother-like (P360, P374).
+  - The licences are mixed, per lens.
