@@ -468,6 +468,8 @@ Using explicit finite rational/real discrete distributions over `Fin n`:
 
 **The transformer's energy, refined (Spike 230, P360).** Smoothness at distances 1–4 improves on distance 1 alone a little (+0.08 nats/run); a permutation-symmetry (set-function) cost adds nothing, despite mean pooling. All costs together leave the transformer law at 1.17 nats/run above uniform against 1.77 for the MLP. Its seeds also agree less (exploratory), so the transformer selects more flatly: a lower effective β, not only a different energy.
 
+**Sequences (Spike 231, P361).** The law reaches free-running generation: GRUs trained on Sturmian prefixes extend them with the true, minimal-complexity continuation in 69% of runs (chance 1/256). A factor-complexity law beats uniform by 1.70 nats/decision. Whether complexity adds to an n-gram (frequency) law is still open; that test was degenerate (unpenalised MLE under separation).
+
 **Refuted application (Spike 229, P358).** Initialising the first layer from units of nets trained on synthetic threshold circuits does not improve real-data generalisation: pooled −0.005 (CI −0.009 to −0.001), and inherited directions do not beat norm-matched random ones. A synthetic-family dictionary prior is not the right prior for these real tasks.
 
 **Refuted derivation step (Spike 215, P345).** β does not fall with width (1.70 → 1.84 over widths 4–64), so it is not a per-unit recruitment probability. κ rises with width (0.72 → 1.41), as kernel concentration predicts.

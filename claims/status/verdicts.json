@@ -4214,5 +4214,29 @@
   "verdict": "BROKEN",
   "measured": "transformer ll(ALL) - uniform = 1.17 (MLP PN: 1.77)",
   "bar": ">= 1.5 held; < 1.2 broken"
+ },
+ {
+  "key": "231:H231.1",
+  "spike": "231",
+  "id": "H231.1",
+  "verdict": "HELD",
+  "measured": "ll(FC) - ll(uniform) = +1.70 nats/decision",
+  "bar": ">= 1.0 held; < 0.3 broken"
+ },
+ {
+  "key": "231:H231.2",
+  "spike": "231",
+  "id": "H231.2",
+  "verdict": "BROKEN",
+  "measured": "ll(FC+MK) - ll(MK) = -2.09 (unpenalised MLE diverged on one fold: theta_FC 20.2 vs 0.69)",
+  "bar": ">= 0.10 held; < 0.03 broken"
+ },
+ {
+  "key": "231:H231.3",
+  "spike": "231",
+  "id": "H231.3",
+  "verdict": "HELD",
+  "measured": "true Sturmian continuation in 68.9% of fitted runs (fit rate 0.94)",
+  "bar": ">= 50% held; < 20% broken"
  }
 ]

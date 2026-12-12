@@ -1738,5 +1738,15 @@
   "learned": "Multiscale smoothing helps transformers a little (+0.08); a set-function cost does not. The transformer law stays weaker; exploratory: its seeds agree less (52% vs 70%), pointing to a flatter selection (lower beta).",
   "moved": "U1: PARTIAL → PARTIAL (Transformer energy multiscale-smoother-like, law flatter (P360))",
   "claims": "P360"
+ },
+ {
+  "spike": "231",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "Do GRUs continue Sturmian prefixes by minimal factor complexity, beyond an order-3 Markov baseline (R1)?",
+  "overall": "HELD (2 held, 1 broken)",
+  "learned": "GRUs extend Sturmian words (69% exact continuation of 8 symbols); a complexity law explains choices far above uniform. The 'adds to Markov' test was ruined by MLE divergence under separation; follow-up with a penalised fit.",
+  "moved": "U1: PARTIAL → PARTIAL (Law extends to free-running sequence generation (P361))",
+  "claims": "P361"
  }
 ]

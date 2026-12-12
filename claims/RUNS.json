@@ -6956,6 +6956,45 @@
    "claims": [
     "P360"
    ]
+  },
+  {
+   "spike": "231",
+   "date": "2026-12-12",
+   "commit": "(this commit)",
+   "question": "Do GRUs continue Sturmian prefixes by minimal factor complexity, beyond an order-3 Markov baseline (R1)?",
+   "overall": "HELD (2 held, 1 broken)",
+   "verdicts": [
+    {
+     "id": "H231.1",
+     "verdict": "HELD",
+     "measured": "ll(FC) - ll(uniform) = +1.70 nats/decision",
+     "bar": ">= 1.0 held; < 0.3 broken"
+    },
+    {
+     "id": "H231.2",
+     "verdict": "BROKEN",
+     "measured": "ll(FC+MK) - ll(MK) = -2.09 (unpenalised MLE diverged on one fold: theta_FC 20.2 vs 0.69)",
+     "bar": ">= 0.10 held; < 0.03 broken"
+    },
+    {
+     "id": "H231.3",
+     "verdict": "HELD",
+     "measured": "true Sturmian continuation in 68.9% of fitted runs (fit rate 0.94)",
+     "bar": ">= 50% held; < 20% broken"
+    }
+   ],
+   "learned": "GRUs extend Sturmian words (69% exact continuation of 8 symbols); a complexity law explains choices far above uniform. The 'adds to Markov' test was ruined by MLE divergence under separation; follow-up with a penalised fit.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Law extends to free-running sequence generation (P361)"
+    }
+   ],
+   "claims": [
+    "P361"
+   ]
   }
  ]
 }
