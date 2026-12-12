@@ -44,3 +44,4 @@ Once training is long, the law's sampling distribution is set by R_A, not by ini
   - The claim needs a scale-free definition of representation cost before it can be retested.
 - **Dose-response HELD** (Spike 238, P368): label smoothing freezes β at a level that increases as ε → 0 (1.99, 2.45, 2.86; unsmoothed 3.65).
   - Exploratory: β ≈ 1.20 + 0.99·ln m, with m the loss-optimal margin. Candidate law: **β = β₀ + ln(attained margin)**. With the logistic margin growing like log τ, this predicts β ~ log log τ, which is P356's sub-logarithmic, saturating-looking rise.
+- **Margin → β, prospective: NEITHER** (Spike 239, P369). The smoothing-calibrated law predicts logistic β from the measured mean margin within 3.3–5.7% (bar 5%). It underpredicts systematically (slope 1.25 vs 0.99). The margin carries most of β but not all.

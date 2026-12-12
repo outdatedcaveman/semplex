@@ -4398,5 +4398,21 @@
   "verdict": "HELD",
   "measured": "eps 0.2 / unsmoothed = 0.54",
   "bar": "<= 0.85 held; >= 1 broken"
+ },
+ {
+  "key": "239:H239.1",
+  "spike": "239",
+  "id": "H239.1",
+  "verdict": "NEITHER",
+  "measured": "mean-margin errors 0.033, 0.057, 0.057",
+  "bar": "all <= 0.05 held; any > 0.15 broken"
+ },
+ {
+  "key": "239:H239.2",
+  "spike": "239",
+  "id": "H239.2",
+  "verdict": "NEITHER",
+  "measured": "min-margin errors 0.104, 0.109, 0.098",
+  "bar": "all <= 0.05 held; any > 0.15 broken"
  }
 ]

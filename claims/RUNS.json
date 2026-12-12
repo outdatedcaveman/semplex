@@ -7262,6 +7262,39 @@
    "claims": [
     "P368"
    ]
+  },
+  {
+   "spike": "239",
+   "date": "2026-12-12",
+   "commit": "(this commit)",
+   "question": "Does the attained margin predict logistic beta via the law frozen from label smoothing (beta = 1.198 + 0.988 ln m)?",
+   "overall": "NEITHER (2 neither)",
+   "verdicts": [
+    {
+     "id": "H239.1",
+     "verdict": "NEITHER",
+     "measured": "mean-margin errors 0.033, 0.057, 0.057",
+     "bar": "all <= 0.05 held; any > 0.15 broken"
+    },
+    {
+     "id": "H239.2",
+     "verdict": "NEITHER",
+     "measured": "min-margin errors 0.104, 0.109, 0.098",
+     "bar": "all <= 0.05 held; any > 0.15 broken"
+    }
+   ],
+   "learned": "Margin predicts beta to ~6% when extrapolated beyond calibration, with systematic underprediction (slope 1.25 vs 0.99): strong but incomplete.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "beta-margin law approximate (P369)"
+    }
+   ],
+   "claims": [
+    "P369"
+   ]
   }
  ]
 }
