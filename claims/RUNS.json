@@ -7412,6 +7412,45 @@
    "claims": [
     "P372"
    ]
+  },
+  {
+   "spike": "241",
+   "date": "2026-12-12",
+   "commit": "(this commit)",
+   "question": "Do scale-free training-path costs (distance from init, time to fit) explain transformer completions?",
+   "overall": "BROKEN (1 held, 2 broken)",
+   "verdicts": [
+    {
+     "id": "H241.1",
+     "verdict": "BROKEN",
+     "measured": "best TF cost (time) -2.69 vs L_MS -1.64 (d -1.05); <= L_TV",
+     "bar": ">= 0.10 held; <= ll(TV) broken"
+    },
+    {
+     "id": "H241.2",
+     "verdict": "BROKEN",
+     "measured": "TF time - MLP time on TF completions = -0.14",
+     "bar": ">= 0.10 held; <= 0 broken"
+    },
+    {
+     "id": "H241.3",
+     "verdict": "HELD",
+     "measured": "rho(R_dist MLP, PN) = 0.80",
+     "bar": ">= 0.7 held; < 0.4 broken"
+    }
+   ],
+   "learned": "No per-candidate fitting cost of the transformer (norm, distance, time) predicts its completions; the same costs track the MLP energy.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Transformer energy not a per-candidate fitting cost (P373)"
+    }
+   ],
+   "claims": [
+    "P373"
+   ]
   }
  ]
 }

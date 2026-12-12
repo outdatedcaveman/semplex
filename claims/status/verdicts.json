@@ -4486,5 +4486,29 @@
   "verdict": "NO VERDICT",
   "measured": "fit 1.0% (std), 7.3% (loop)",
   "bar": "guard: fit >= 50%"
+ },
+ {
+  "key": "241:H241.1",
+  "spike": "241",
+  "id": "H241.1",
+  "verdict": "BROKEN",
+  "measured": "best TF cost (time) -2.69 vs L_MS -1.64 (d -1.05); <= L_TV",
+  "bar": ">= 0.10 held; <= ll(TV) broken"
+ },
+ {
+  "key": "241:H241.2",
+  "spike": "241",
+  "id": "H241.2",
+  "verdict": "BROKEN",
+  "measured": "TF time - MLP time on TF completions = -0.14",
+  "bar": ">= 0.10 held; <= 0 broken"
+ },
+ {
+  "key": "241:H241.3",
+  "spike": "241",
+  "id": "H241.3",
+  "verdict": "HELD",
+  "measured": "rho(R_dist MLP, PN) = 0.80",
+  "bar": ">= 0.7 held; < 0.4 broken"
  }
 ]

@@ -1858,5 +1858,15 @@
   "learned": "Small causal transformers cannot fit the length-48 prefixes with ALiBi either; the tying test must move to a setting where they fit.",
   "moved": "U1: PARTIAL → PARTIAL (No information (P372))",
   "claims": "P372"
+ },
+ {
+  "spike": "241",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "Do scale-free training-path costs (distance from init, time to fit) explain transformer completions?",
+  "overall": "BROKEN (1 held, 2 broken)",
+  "learned": "No per-candidate fitting cost of the transformer (norm, distance, time) predicts its completions; the same costs track the MLP energy.",
+  "moved": "U1: PARTIAL → PARTIAL (Transformer energy not a per-candidate fitting cost (P373))",
+  "claims": "P373"
  }
 ]
