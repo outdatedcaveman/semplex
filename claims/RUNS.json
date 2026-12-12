@@ -7295,6 +7295,84 @@
    "claims": [
     "P369"
    ]
+  },
+  {
+   "spike": "240",
+   "date": "2026-12-12",
+   "commit": "(this commit)",
+   "question": "Is beta one function of attained margin across smoothing levels, and does the curve predict Adam?",
+   "overall": "NEITHER (1 held, 2 neither)",
+   "verdicts": [
+    {
+     "id": "H240.1",
+     "verdict": "NEITHER",
+     "measured": "R2 0.979, max residual 0.059",
+     "bar": "R2 >= 0.95 and residuals <= 0.05 held; R2 < 0.80 broken"
+    },
+    {
+     "id": "H240.2",
+     "verdict": "NEITHER",
+     "measured": "Adam errors 0.132, 0.125 (beta below prediction)",
+     "bar": "both <= 0.05 held; any > 0.15 broken"
+    },
+    {
+     "id": "H240.3",
+     "verdict": "HELD",
+     "measured": "GD retrodiction errors 0.001, 0.021, 0.019",
+     "bar": "all <= 0.05 held; any > 0.15 broken"
+    }
+   ],
+   "learned": "For GD, smoothing and training time move beta along one margin axis (beta = 1.15 + 1.07 ln m); Adam's l2 margin overstates its sharpness by ~12%.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "beta = f(margin) for GD; Adam departs (P370)"
+    }
+   ],
+   "claims": [
+    "P370"
+   ]
+  },
+  {
+   "spike": "243",
+   "date": "2026-12-12",
+   "commit": "(this commit)",
+   "question": "Does a pretrained mechanism bias held-out completions (subliminal completion), and does removing it remove the bias?",
+   "overall": "HELD (3 of 3)",
+   "verdicts": [
+    {
+     "id": "H243.1",
+     "verdict": "HELD",
+     "measured": "agree(REUSE) - agree(FRESH) = 0.882 - 0.510 = +0.372",
+     "bar": ">= 0.10 held; <= 0.02 broken"
+    },
+    {
+     "id": "H243.2",
+     "verdict": "HELD",
+     "measured": "CONTROL - FRESH = -0.003; REUSE - CONTROL = +0.375",
+     "bar": "<= 0.03 and >= 0.07 held"
+    },
+    {
+     "id": "H243.3",
+     "verdict": "HELD",
+     "measured": "ll(PN+Ham) - ll(PN) = +1.53 nats/run",
+     "bar": ">= 0.10 held; < 0.03 broken"
+    }
+   ],
+   "learned": "Mechanism reuse is the selection law on a dictionary that already contains A: completions drift to A's held labels (88% vs 51%), entirely through the first-layer mechanism.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Law explains subliminal completion via mechanism reuse (P371)"
+    }
+   ],
+   "claims": [
+    "P371"
+   ]
   }
  ]
 }

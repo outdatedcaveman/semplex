@@ -235,5 +235,7 @@ Run in parallel by Gemini from the Spike 10c state; renumbered at the merge (ori
 ├ 236 [U1/F2] weight tying: frequency vs description length (causal TF)  frozen: void, untrained positions (P366)
 ├ 237 [U1/F2] NoPE redo of 236                                            frozen: no verdict, nothing fits (P367)
 ├ 238 [U1/E2] label smoothing caps β (dose-response)                     frozen: H238.1–3 held (P368)
-└ 239 [U1/E2] attained margin predicts β (prospective)                    frozen: H239.1–2 neither (P369)
+├ 239 [U1/E2] attained margin predicts β (prospective)                    frozen: H239.1–2 neither (P369)
+├ 240 [U1/E2] dense β(margin) calibration; Adam prospective              frozen: H240.3 held; H240.1–2 neither (P370)
+└ 243 [U1/F2] subliminal completion via mechanism reuse                   frozen: H243.1–3 held (P371)
 ```
