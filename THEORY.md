@@ -466,6 +466,8 @@ Using explicit finite rational/real discrete distributions over `Fin n`:
 
 **The energy belongs to the architecture (Spike 228, P357).** On the same n = 4 tasks, transformers complete by total variation on the cube (the number of edges a completion cuts; +0.23 nats/run over the path norm), while MLPs complete by the path norm (+1.21 over total variation). The law's form exp(−β·cost) is shared; its energy is each architecture's own dictionary: a local smoother for attention, a sparse circuit for the MLP.
 
+**The transformer's energy, refined (Spike 230, P360).** Smoothness at distances 1–4 improves on distance 1 alone a little (+0.08 nats/run); a permutation-symmetry (set-function) cost adds nothing, despite mean pooling. All costs together leave the transformer law at 1.17 nats/run above uniform against 1.77 for the MLP. Its seeds also agree less (exploratory), so the transformer selects more flatly: a lower effective β, not only a different energy.
+
 **Refuted application (Spike 229, P358).** Initialising the first layer from units of nets trained on synthetic threshold circuits does not improve real-data generalisation: pooled −0.005 (CI −0.009 to −0.001), and inherited directions do not beat norm-matched random ones. A synthetic-family dictionary prior is not the right prior for these real tasks.
 
 **Refuted derivation step (Spike 215, P345).** β does not fall with width (1.70 → 1.84 over widths 4–64), so it is not a per-unit recruitment probability. κ rises with width (0.72 → 1.41), as kernel concentration predicts.

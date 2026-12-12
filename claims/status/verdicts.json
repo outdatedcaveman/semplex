@@ -4182,5 +4182,37 @@
   "verdict": "NEITHER",
   "measured": "beta_inf 4.73 (c 3.56, gamma 0.14)",
   "bar": "[3.8, 4.6] held; outside [3.5, 5.5] broken"
+ },
+ {
+  "key": "230:H230.1",
+  "spike": "230",
+  "id": "H230.1",
+  "verdict": "NEITHER",
+  "measured": "ll(MS) - ll(TV) = +0.082",
+  "bar": ">= 0.10 held; < 0.03 broken"
+ },
+ {
+  "key": "230:H230.2",
+  "spike": "230",
+  "id": "H230.2",
+  "verdict": "BROKEN",
+  "measured": "ll(SYM+TV) - ll(TV) = +0.013",
+  "bar": ">= 0.10 held; < 0.03 broken"
+ },
+ {
+  "key": "230:H230.3",
+  "spike": "230",
+  "id": "H230.3",
+  "verdict": "HELD",
+  "measured": "MLP ll(PN+SYM) - ll(PN) = +0.004",
+  "bar": "< 0.05 held; >= 0.10 broken"
+ },
+ {
+  "key": "230:H230.4",
+  "spike": "230",
+  "id": "H230.4",
+  "verdict": "BROKEN",
+  "measured": "transformer ll(ALL) - uniform = 1.17 (MLP PN: 1.77)",
+  "bar": ">= 1.5 held; < 1.2 broken"
  }
 ]

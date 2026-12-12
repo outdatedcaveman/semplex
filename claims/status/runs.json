@@ -1728,5 +1728,15 @@
   "learned": "Beta follows the gradient-flow clock tau = lr*t to within 0.3%; the saturating ceiling is not pinned (fit 4.73 with small gamma).",
   "moved": "U1: PARTIAL → PARTIAL (beta = beta(lr*t) (P359); ceiling unpinned)",
   "claims": "P359"
+ },
+ {
+  "spike": "230",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "Is the transformer's selection energy a multiscale smoother or a permutation-symmetric (set-function) cost?",
+  "overall": "BROKEN (1 held, 1 neither, 2 broken)",
+  "learned": "Multiscale smoothing helps transformers a little (+0.08); a set-function cost does not. The transformer law stays weaker; exploratory: its seeds agree less (52% vs 70%), pointing to a flatter selection (lower beta).",
+  "moved": "U1: PARTIAL → PARTIAL (Transformer energy multiscale-smoother-like, law flatter (P360))",
+  "claims": "P360"
  }
 ]

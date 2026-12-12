@@ -6911,6 +6911,51 @@
    "claims": [
     "P359"
    ]
+  },
+  {
+   "spike": "230",
+   "date": "2026-12-12",
+   "commit": "(this commit)",
+   "question": "Is the transformer's selection energy a multiscale smoother or a permutation-symmetric (set-function) cost?",
+   "overall": "BROKEN (1 held, 1 neither, 2 broken)",
+   "verdicts": [
+    {
+     "id": "H230.1",
+     "verdict": "NEITHER",
+     "measured": "ll(MS) - ll(TV) = +0.082",
+     "bar": ">= 0.10 held; < 0.03 broken"
+    },
+    {
+     "id": "H230.2",
+     "verdict": "BROKEN",
+     "measured": "ll(SYM+TV) - ll(TV) = +0.013",
+     "bar": ">= 0.10 held; < 0.03 broken"
+    },
+    {
+     "id": "H230.3",
+     "verdict": "HELD",
+     "measured": "MLP ll(PN+SYM) - ll(PN) = +0.004",
+     "bar": "< 0.05 held; >= 0.10 broken"
+    },
+    {
+     "id": "H230.4",
+     "verdict": "BROKEN",
+     "measured": "transformer ll(ALL) - uniform = 1.17 (MLP PN: 1.77)",
+     "bar": ">= 1.5 held; < 1.2 broken"
+    }
+   ],
+   "learned": "Multiscale smoothing helps transformers a little (+0.08); a set-function cost does not. The transformer law stays weaker; exploratory: its seeds agree less (52% vs 70%), pointing to a flatter selection (lower beta).",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Transformer energy multiscale-smoother-like, law flatter (P360)"
+    }
+   ],
+   "claims": [
+    "P360"
+   ]
   }
  ]
 }
