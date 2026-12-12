@@ -2,6 +2,21 @@
 
 Updated at the end of each work session. The newest entry is first. Numbers are on the status board (`STATUS.md`).
 
+## 2026-12-12, after Spikes 227–233: the law's clock, its architecture-specific energy, and sequences
+
+**What changed.**
+- **β runs on the gradient-flow clock (Spike 227, P359).** Halving the learning rate gives the same β at twice the steps, within 0.3%. β is a function of τ = lr·t, a flow quantity. It levels off; the ceiling (fit ≈ 4.7) is not yet pinned.
+- **The energy belongs to the architecture (Spikes 228, 230, P357, P360).** On the same tasks, MLPs select by path norm and transformers by local, multiscale smoothness (cube total variation, +0.08 for distances 2–4), not by permutation symmetry. The transformer law is flatter: its seeds agree 52% of the time against 70% for MLPs.
+- **Sequences (Spikes 231–233, P361–P363).** Free-running GRUs extend words by minimal description length. They reproduce Sturmian continuations in 69% of runs. On prefixes where complexity and n-gram frequency disagree, they choose minimal complexity in 81% of runs and the frequency favourite in 2.6%, even when a Markov chain generated the prefix. The description-length term dominates the data-statistics term, more sharply than in P341.
+- **Refuted:** an inherited first-layer dictionary from synthetic circuits does not help on real data (Spike 229, P358; pooled −0.005). The lever F2 needs is a prior matched to the real task family, not any prior.
+- **A method lesson (P361).** An unpenalised log-linear fit diverges under separation and can turn a strong effect into a BROKEN verdict. Laws with near-deterministic choices now use a pre-registered ridge.
+
+**How close to a definitive theory.** The law's form holds in every setting tested: MLPs, GRUs (state and sequence), transformers, n = 4 and n = 6. Its two parameters now have physical readings: the energy is the architecture's dictionary, and β is a flow-time quantity. Still missing:
+- a derivation of β(τ) and its ceiling;
+- the transformer's exact energy (1.17 vs 1.77 nats/run explained);
+- the GRU's own complexity measure (factor complexity against Lempel–Ziv against minimal automaton);
+- an F2 gain on real data.
+
 ## 2026-12-10, after Spikes 209–215: a unified selection law
 
 **Goal scores:** see `STATUS.md`. New gap U1 (unified law, E2) opened at PARTIAL.

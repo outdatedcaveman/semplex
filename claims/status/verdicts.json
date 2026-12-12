@@ -4262,5 +4262,29 @@
   "verdict": "HELD",
   "measured": "H232.1 HELD at lambda 0.1, 1, 10",
   "bar": "same verdict at all lambda"
+ },
+ {
+  "key": "233:H233.1",
+  "spike": "233",
+  "id": "H233.1",
+  "verdict": "HELD",
+  "measured": "ll(FC) - ll(MK) = +1.70 nats/decision",
+  "bar": ">= 0.10 held; <= -0.10 broken"
+ },
+ {
+  "key": "233:H233.2",
+  "spike": "233",
+  "id": "H233.2",
+  "verdict": "HELD",
+  "measured": "ll(FC+MK) - ll(MK) = +1.69",
+  "bar": ">= 0.10 held; < 0.03 broken"
+ },
+ {
+  "key": "233:H233.3",
+  "spike": "233",
+  "id": "H233.3",
+  "verdict": "HELD",
+  "measured": "share min-FC 0.806 vs Markov-argmax 0.026 (d 0.78)",
+  "bar": ">= 0.10 held; <= -0.10 broken"
  }
 ]

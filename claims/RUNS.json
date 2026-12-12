@@ -7034,6 +7034,45 @@
    "claims": [
     "P362"
    ]
+  },
+  {
+   "spike": "233",
+   "date": "2026-12-12",
+   "commit": "(this commit)",
+   "question": "When minimal-complexity and Markov-modal continuations disagree, which do GRUs follow?",
+   "overall": "HELD (3 of 3)",
+   "verdicts": [
+    {
+     "id": "H233.1",
+     "verdict": "HELD",
+     "measured": "ll(FC) - ll(MK) = +1.70 nats/decision",
+     "bar": ">= 0.10 held; <= -0.10 broken"
+    },
+    {
+     "id": "H233.2",
+     "verdict": "HELD",
+     "measured": "ll(FC+MK) - ll(MK) = +1.69",
+     "bar": ">= 0.10 held; < 0.03 broken"
+    },
+    {
+     "id": "H233.3",
+     "verdict": "HELD",
+     "measured": "share min-FC 0.806 vs Markov-argmax 0.026 (d 0.78)",
+     "bar": ">= 0.10 held; <= -0.10 broken"
+    }
+   ],
+   "learned": "The confound is removed: GRUs choose minimal-description continuations (81%) over frequency-favoured ones (2.6%), even on Markov-generated prefixes (48% vs 6%).",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Description-length law in sequence generation, deconfounded (P363)"
+    }
+   ],
+   "claims": [
+    "P363"
+   ]
   }
  ]
 }

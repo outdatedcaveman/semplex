@@ -1758,5 +1758,15 @@
   "learned": "Complexity, not n-gram frequency, governs free-running GRU continuations; P361's broken H231.2 was a fitting artefact (MLE divergence under separation).",
   "moved": "U1: PARTIAL → PARTIAL (Complexity dominates frequency in sequence generation (P362))",
   "claims": "P362"
+ },
+ {
+  "spike": "233",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "When minimal-complexity and Markov-modal continuations disagree, which do GRUs follow?",
+  "overall": "HELD (3 of 3)",
+  "learned": "The confound is removed: GRUs choose minimal-description continuations (81%) over frequency-favoured ones (2.6%), even on Markov-generated prefixes (48% vs 6%).",
+  "moved": "U1: PARTIAL → PARTIAL (Description-length law in sequence generation, deconfounded (P363))",
+  "claims": "P363"
  }
 ]
