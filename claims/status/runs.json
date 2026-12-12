@@ -1788,5 +1788,15 @@
   "learned": "Measured min weight norm recovers the MLP energy (rho 0.97 with PN) but the transformer's final weight norm under layer norm carries no selection information.",
   "moved": "U1: PARTIAL → PARTIAL (Representation cost confirmed for MLPs, failed as measured for transformers (P365))",
   "claims": "P365"
+ },
+ {
+  "spike": "236",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "Does weight tying move a causal transformer from frequency to description length on decorrelated prefixes?",
+  "overall": "BROKEN (1 held vacuously, 2 broken; design flaw)",
+  "learned": "Void test: continuations used never-trained position embeddings (seed agreement 12-13%); nothing learned about tying. Rerun position-free.",
+  "moved": "U1: PARTIAL → PARTIAL (No information (design flaw, P366))",
+  "claims": "P366"
  }
 ]

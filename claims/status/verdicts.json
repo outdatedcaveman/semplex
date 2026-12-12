@@ -4326,5 +4326,29 @@
   "verdict": "HELD",
   "measured": "MLP: ll(R_MLP) - ll(PN) = -0.092; rho(R_MLP, PN) = 0.97",
   "bar": ">= -0.15 held; < -0.40 broken"
+ },
+ {
+  "key": "236:H236.1",
+  "spike": "236",
+  "id": "H236.1",
+  "verdict": "HELD",
+  "measured": "Delta_STD = -0.031 (both laws near uniform)",
+  "bar": "<= 0 held; >= 0.5 broken"
+ },
+ {
+  "key": "236:H236.2",
+  "spike": "236",
+  "id": "H236.2",
+  "verdict": "BROKEN",
+  "measured": "Delta_LOOP - Delta_STD = -0.054",
+  "bar": ">= 0.30 held; <= 0 broken"
+ },
+ {
+  "key": "236:H236.3",
+  "spike": "236",
+  "id": "H236.3",
+  "verdict": "BROKEN",
+  "measured": "share_minFC loop - std = -0.002 (0.025 vs 0.027)",
+  "bar": ">= 0.10 held; <= 0 broken"
  }
 ]

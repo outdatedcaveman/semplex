@@ -90,6 +90,20 @@ Progress counts a closed gap as 1 and a partial one as ½. It measures the gap l
 
 ## 4. Run reports, newest first
 
+### Spike 236: Does weight tying move a causal transformer from frequency to description length on decorrelated prefixes?
+
+2026-12-12 · commit `(this commit)` · overall **BROKEN (1 held vacuously, 2 broken; design flaw)** · report `experiments/SPIKE_236_REPORT.md` · claims P366
+
+| Hypothesis | Verdict | Measured | Criterion |
+|---|---|---|---|
+| H236.1 | **HELD** | Delta_STD = -0.031 (both laws near uniform) | <= 0 held; >= 0.5 broken |
+| H236.2 | **BROKEN** | Delta_LOOP - Delta_STD = -0.054 | >= 0.30 held; <= 0 broken |
+| H236.3 | **BROKEN** | share_minFC loop - std = -0.002 (0.025 vs 0.027) | >= 0.10 held; <= 0 broken |
+
+**Learned.** Void test: continuations used never-trained position embeddings (seed agreement 12-13%); nothing learned about tying. Rerun position-free.
+
+- Gap U1: PARTIAL → PARTIAL. No information (design flaw, P366).
+
 ### Spike 235: Does a transformer's measured representation cost (min weight norm under weight decay) explain its completions, with an MLP calibration?
 
 2026-12-12 · commit `(this commit)` · overall **BROKEN (1 held, 2 broken)** · report `experiments/SPIKE_235_REPORT.md` · claims P365
@@ -2663,9 +2677,9 @@ Progress counts a closed gap as 1 and a partial one as ½. It measures the gap l
 
 ## 6. Ledger health
 
-- Claims: 365. Empirical: 117; Other: 110; Refuted: 49; Proved in Lean: 38; Exploratory: 19; Proved on paper: 12; Kernel-checked: 6; Conjecture: 5; Method note: 5; Computed: 4.
+- Claims: 366. Empirical: 117; Other: 111; Refuted: 49; Proved in Lean: 38; Exploratory: 19; Proved on paper: 12; Kernel-checked: 6; Conjecture: 5; Method note: 5; Computed: 4.
 - Problems: 0. Claims stated stronger than their support: 49.
-- Frozen spike files (rule 2): 704.
+- Frozen spike files (rule 2): 706.
 
 Weakest links (fixing one lifts every note that rests on it):
 

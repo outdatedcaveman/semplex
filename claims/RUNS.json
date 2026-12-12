@@ -7145,6 +7145,45 @@
    "claims": [
     "P365"
    ]
+  },
+  {
+   "spike": "236",
+   "date": "2026-12-12",
+   "commit": "(this commit)",
+   "question": "Does weight tying move a causal transformer from frequency to description length on decorrelated prefixes?",
+   "overall": "BROKEN (1 held vacuously, 2 broken; design flaw)",
+   "verdicts": [
+    {
+     "id": "H236.1",
+     "verdict": "HELD",
+     "measured": "Delta_STD = -0.031 (both laws near uniform)",
+     "bar": "<= 0 held; >= 0.5 broken"
+    },
+    {
+     "id": "H236.2",
+     "verdict": "BROKEN",
+     "measured": "Delta_LOOP - Delta_STD = -0.054",
+     "bar": ">= 0.30 held; <= 0 broken"
+    },
+    {
+     "id": "H236.3",
+     "verdict": "BROKEN",
+     "measured": "share_minFC loop - std = -0.002 (0.025 vs 0.027)",
+     "bar": ">= 0.10 held; <= 0 broken"
+    }
+   ],
+   "learned": "Void test: continuations used never-trained position embeddings (seed agreement 12-13%); nothing learned about tying. Rerun position-free.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "No information (design flaw, P366)"
+    }
+   ],
+   "claims": [
+    "P366"
+   ]
   }
  ]
 }
