@@ -6806,6 +6806,39 @@
    "claims": [
     "P356"
    ]
+  },
+  {
+   "spike": "228",
+   "date": "2026-12-12",
+   "commit": "(this commit)",
+   "question": "Is a transformer's selection energy total variation (a local smoother) rather than the MLP path norm?",
+   "overall": "HELD (2 of 2)",
+   "verdicts": [
+    {
+     "id": "H228.1",
+     "verdict": "HELD",
+     "measured": "transformers: ll(TV) - ll(PN) = +0.229 nats/run (fit rate 1.0)",
+     "bar": ">= 0.10 held; PN better by 0.10 broken"
+    },
+    {
+     "id": "H228.2",
+     "verdict": "HELD",
+     "measured": "MLPs: ll(PN) - ll(TV) = +1.208 nats/run",
+     "bar": ">= 0.10 held; TV >= PN broken"
+    }
+   ],
+   "learned": "The selection law's form is shared but its energy is architecture-specific: transformers follow cube total variation (local smoother), MLPs the path norm. The transformer law is weaker (1.05 vs 1.77 nats above uniform).",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Transformer dictionary identified as a local smoother (P357)"
+    }
+   ],
+   "claims": [
+    "P357"
+   ]
   }
  ]
 }

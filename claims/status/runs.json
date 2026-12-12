@@ -1698,5 +1698,15 @@
   "learned": "Beta rises sub-logarithmically and saturates (GD 3.46 -> 3.79 over 4k-64k; Adam plateaus at 3.95): neither a constant nor an unbounded annealing schedule.",
   "moved": "U1: PARTIAL → PARTIAL (Beta(t) saturates (P356))",
   "claims": "P356"
+ },
+ {
+  "spike": "228",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "Is a transformer's selection energy total variation (a local smoother) rather than the MLP path norm?",
+  "overall": "HELD (2 of 2)",
+  "learned": "The selection law's form is shared but its energy is architecture-specific: transformers follow cube total variation (local smoother), MLPs the path norm. The transformer law is weaker (1.05 vs 1.77 nats above uniform).",
+  "moved": "U1: PARTIAL → PARTIAL (Transformer dictionary identified as a local smoother (P357))",
+  "claims": "P357"
  }
 ]

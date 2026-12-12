@@ -4126,5 +4126,21 @@
   "verdict": "HELD",
   "measured": "beta(4k) within 0.05% of P354",
   "bar": "within 3%"
+ },
+ {
+  "key": "228:H228.1",
+  "spike": "228",
+  "id": "H228.1",
+  "verdict": "HELD",
+  "measured": "transformers: ll(TV) - ll(PN) = +0.229 nats/run (fit rate 1.0)",
+  "bar": ">= 0.10 held; PN better by 0.10 broken"
+ },
+ {
+  "key": "228:H228.2",
+  "spike": "228",
+  "id": "H228.2",
+  "verdict": "HELD",
+  "measured": "MLPs: ll(PN) - ll(TV) = +1.208 nats/run",
+  "bar": ">= 0.10 held; TV >= PN broken"
  }
 ]
