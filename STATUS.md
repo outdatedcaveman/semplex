@@ -90,6 +90,20 @@ Progress counts a closed gap as 1 and a partial one as ½. It measures the gap l
 
 ## 4. Run reports, newest first
 
+### Spike 237: NoPE redo: does weight tying move a causal transformer from frequency to description length?
+
+2026-12-12 · commit `(this commit)` · overall **NO VERDICT (fit guard)** · report `experiments/SPIKE_237_REPORT.md` · claims P367
+
+| Hypothesis | Verdict | Measured | Criterion |
+|---|---|---|---|
+| H237.1 | **NO VERDICT** | fit 0.0% (std), 0.3% (loop) | guard: fit >= 50% |
+| H237.2 | **NO VERDICT** | fit guard failed | guard |
+| H237.3 | **NO VERDICT** | fit guard failed | guard |
+
+**Learned.** Position-free causal transformers (d 32) cannot fit length-48 binary prefixes (loss ~0.59); the tying test needs extrapolating relative positions.
+
+- Gap U1: PARTIAL → PARTIAL. No information (P367).
+
 ### Spike 236: Does weight tying move a causal transformer from frequency to description length on decorrelated prefixes?
 
 2026-12-12 · commit `(this commit)` · overall **BROKEN (1 held vacuously, 2 broken; design flaw)** · report `experiments/SPIKE_236_REPORT.md` · claims P366
@@ -2677,9 +2691,9 @@ Progress counts a closed gap as 1 and a partial one as ½. It measures the gap l
 
 ## 6. Ledger health
 
-- Claims: 366. Empirical: 117; Other: 111; Refuted: 49; Proved in Lean: 38; Exploratory: 19; Proved on paper: 12; Kernel-checked: 6; Conjecture: 5; Method note: 5; Computed: 4.
+- Claims: 367. Empirical: 117; Other: 112; Refuted: 49; Proved in Lean: 38; Exploratory: 19; Proved on paper: 12; Kernel-checked: 6; Conjecture: 5; Method note: 5; Computed: 4.
 - Problems: 0. Claims stated stronger than their support: 49.
-- Frozen spike files (rule 2): 706.
+- Frozen spike files (rule 2): 708.
 
 Weakest links (fixing one lifts every note that rests on it):
 

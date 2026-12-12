@@ -4350,5 +4350,29 @@
   "verdict": "BROKEN",
   "measured": "share_minFC loop - std = -0.002 (0.025 vs 0.027)",
   "bar": ">= 0.10 held; <= 0 broken"
+ },
+ {
+  "key": "237:H237.1",
+  "spike": "237",
+  "id": "H237.1",
+  "verdict": "NO VERDICT",
+  "measured": "fit 0.0% (std), 0.3% (loop)",
+  "bar": "guard: fit >= 50%"
+ },
+ {
+  "key": "237:H237.2",
+  "spike": "237",
+  "id": "H237.2",
+  "verdict": "NO VERDICT",
+  "measured": "fit guard failed",
+  "bar": "guard"
+ },
+ {
+  "key": "237:H237.3",
+  "spike": "237",
+  "id": "H237.3",
+  "verdict": "NO VERDICT",
+  "measured": "fit guard failed",
+  "bar": "guard"
  }
 ]

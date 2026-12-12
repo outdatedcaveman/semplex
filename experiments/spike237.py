@@ -59,6 +59,8 @@ def arm_stats(arm, base):
             if fit[i * SEEDS + j]:
                 cnt[cont[i * SEEDS + j]] += 1
         rows.append({**b, "cnt": cnt})
+    if fit.mean() < 0.5:  # pre-verdict fix: with almost no fitted runs the guard fails and laws cannot be fitted
+        return {"fit": float(fit.mean()), "agree": None, "ll": None, "delta": float("nan"), "share_minFC": float("nan"), "share_MKmax": float("nan")}
     ll = {nm: S232.heldout(rows, names, 1.0)[0] for nm, names in (("MK", ["MK"]), ("FC", ["FC"]))}
     tot = sum(r["cnt"].sum() for r in rows)
     agree = float(np.mean([(np.bincount(cont[i * SEEDS:(i + 1) * SEEDS][fit[i * SEEDS:(i + 1) * SEEDS]], minlength=256) ** 2).sum() / max(1, fit[i * SEEDS:(i + 1) * SEEDS].sum()) ** 2 for i in range(len(base))]))
@@ -71,7 +73,7 @@ def analyse():
     T = S233.tasks()
     base = [{"task": i, "FC": np.array([S231.fc(S231.word(t["prefix"], c)) for c in range(256)]),
              "MK": np.array([S231.mk(t["prefix"], c) for c in range(256)])} for i, t in enumerate(T)]
-    A = {a: arm_stats(a, base) for a in ("std", "loop")}; ok = min(A[a]["fit"] for a in A) >= 0.5 and min(A[a]["agree"] for a in A) >= 0.3; r6 = lambda x: round(x, 6)
+    A = {a: arm_stats(a, base) for a in ("std", "loop")}; ok = min(A[a]["fit"] for a in A) >= 0.5 and min(A[a]["agree"] or 0 for a in A) >= 0.3; r6 = lambda x: round(x, 6)
     dS = A["std"]["delta"]; dd = A["loop"]["delta"] - dS; ds = A["loop"]["share_minFC"] - A["std"]["share_minFC"]
     nv = lambda s: "NO VERDICT" if not ok else s
     v = {"H237.1": nv("HELD" if dS <= 0 else "BROKEN" if r6(dS) >= 0.5 else "NEITHER"),

@@ -1798,5 +1798,15 @@
   "learned": "Void test: continuations used never-trained position embeddings (seed agreement 12-13%); nothing learned about tying. Rerun position-free.",
   "moved": "U1: PARTIAL → PARTIAL (No information (design flaw, P366))",
   "claims": "P366"
+ },
+ {
+  "spike": "237",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "NoPE redo: does weight tying move a causal transformer from frequency to description length?",
+  "overall": "NO VERDICT (fit guard)",
+  "learned": "Position-free causal transformers (d 32) cannot fit length-48 binary prefixes (loss ~0.59); the tying test needs extrapolating relative positions.",
+  "moved": "U1: PARTIAL → PARTIAL (No information (P367))",
+  "claims": "P367"
  }
 ]

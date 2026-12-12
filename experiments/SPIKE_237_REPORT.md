@@ -32,3 +32,7 @@ Anything between the bounds is NEITHER.
 - in each arm, two seeds of the same task pick the same continuation at least 30% of the time. This catches noise-dominated continuations like Spike 236's (12–13%).
 
 **Caveat stated in advance:** tying is still confounded with parameter count.
+
+## Pre-verdict analysis fix
+
+Neither arm fit the prefixes (STD 0.0%, LOOP 0.3%; training loss about 0.59 at 2,000 steps). The analysis then crashed: fitting laws on folds with no fitted runs is impossible. The fix makes `arm_stats` return early when an arm fits fewer than 50% of runs, so the pre-registered guard applies. No criterion changed.

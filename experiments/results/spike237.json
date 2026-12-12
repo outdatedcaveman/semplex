@@ -1,0 +1,27 @@
+{
+ "arms": {
+  "std": {
+   "fit": 0.0,
+   "agree": null,
+   "ll": null,
+   "delta": NaN,
+   "share_minFC": NaN,
+   "share_MKmax": NaN
+  },
+  "loop": {
+   "fit": 0.0033333333333333335,
+   "agree": null,
+   "ll": null,
+   "delta": NaN,
+   "share_minFC": NaN,
+   "share_MKmax": NaN
+  }
+ },
+ "d_delta": NaN,
+ "d_share": NaN,
+ "verdicts": {
+  "H237.1": "NO VERDICT",
+  "H237.2": "NO VERDICT",
+  "H237.3": "NO VERDICT"
+ }
+}
