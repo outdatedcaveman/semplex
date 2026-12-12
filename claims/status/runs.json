@@ -1968,5 +1968,15 @@
   "learned": "Edit cost predicts completions but not real-data transfer among these six datasets.",
   "moved": "F2: PARTIAL → PARTIAL (Edit-cost donor selection does not help (P383))",
   "claims": "P383"
+ },
+ {
+  "spike": "255",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "Does normalisation move MLP energy towards sensitivity; are transformers min-degree interpolators more than MLPs?",
+  "overall": "HELD (2 of 2)",
+  "learned": "Normalisation shifts the energy towards sensitivity (partly via laziness); transformers are min-degree interpolators more than MLPs: our TV law is the known sensitivity/low-degree bias.",
+  "moved": "U1: PARTIAL → PARTIAL (Transformer energy identified with sensitivity/low degree (P384))",
+  "claims": "P384"
  }
 ]

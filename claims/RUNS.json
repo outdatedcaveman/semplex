@@ -7811,6 +7811,39 @@
    "claims": [
     "P383"
    ]
+  },
+  {
+   "spike": "255",
+   "date": "2026-12-12",
+   "commit": "(this commit)",
+   "question": "Does normalisation move MLP energy towards sensitivity; are transformers min-degree interpolators more than MLPs?",
+   "overall": "HELD (2 of 2)",
+   "verdicts": [
+    {
+     "id": "H255.1",
+     "verdict": "HELD",
+     "measured": "Delta(U) - mean Delta(normalised) = 0.94 - 0.63 = 0.31",
+     "bar": ">= 0.30 held; <= 0 broken"
+    },
+    {
+     "id": "H255.2",
+     "verdict": "HELD",
+     "measured": "MDI rate TF 0.272 vs MLP 0.211 (chance 0.071)",
+     "bar": ">= 0.05 held; <= 0 broken"
+    }
+   ],
+   "learned": "Normalisation shifts the energy towards sensitivity (partly via laziness); transformers are min-degree interpolators more than MLPs: our TV law is the known sensitivity/low-degree bias.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Transformer energy identified with sensitivity/low degree (P384)"
+    }
+   ],
+   "claims": [
+    "P384"
+   ]
   }
  ]
 }

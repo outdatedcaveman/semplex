@@ -249,5 +249,6 @@ Run in parallel by Gemini from the Spike 10c state; renumbered at the merge (ori
 ├ 251 [U1/F1] transformers, 30 seeds per task                             frozen: H251.2 held; H251.1 broken (P380)
 ├ 252 [U1/E2] directional convergence as β's state variable               frozen: H252.1–2 broken (P381)
 ├ 253 [U1/F1] transformer readout scale as laziness lever                 frozen: H253.1–2 neither (P382)
-└ 254 [F2]    edit-cost donor selection on real data (basin switch)       frozen: H254.2 broken; H254.1, H254.3 neither (P383)
+├ 254 [F2]    edit-cost donor selection on real data (basin switch)       frozen: H254.2 broken; H254.1, H254.3 neither (P383)
+└ 255 [U1/F1] normalisation → sensitivity; min-degree interpolator rates    frozen: H255.1–2 held (P384)
 ```

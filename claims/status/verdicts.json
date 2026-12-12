@@ -4710,5 +4710,21 @@
   "verdict": "NEITHER",
   "measured": "mean within-split rho(E, acc) = -0.06",
   "bar": "<= -0.30 held; >= 0 broken"
+ },
+ {
+  "key": "255:H255.1",
+  "spike": "255",
+  "id": "H255.1",
+  "verdict": "HELD",
+  "measured": "Delta(U) - mean Delta(normalised) = 0.94 - 0.63 = 0.31",
+  "bar": ">= 0.30 held; <= 0 broken"
+ },
+ {
+  "key": "255:H255.2",
+  "spike": "255",
+  "id": "H255.2",
+  "verdict": "HELD",
+  "measured": "MDI rate TF 0.272 vs MLP 0.211 (chance 0.071)",
+  "bar": ">= 0.05 held; <= 0 broken"
  }
 ]
