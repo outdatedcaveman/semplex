@@ -246,5 +246,8 @@ Run in parallel by Gemini from the Spike 10c state; renumbered at the merge (ori
 ├ 248 [U1/F2] edit cost predicts mechanism reuse                          frozen: H248.1–2 held; H248.3 neither (P377)
 ├ 249 [U1/E2] normalised nets, fixed output scale                         frozen: H249.1–3 broken (P378)
 ├ 250 [U1/E2] Adam under smoothing vs GD margin curve                     frozen: H250.1–2 held (P379)
-└ 251 [U1/F1] transformers, 30 seeds per task                             frozen: H251.2 held; H251.1 broken (P380)
+├ 251 [U1/F1] transformers, 30 seeds per task                             frozen: H251.2 held; H251.1 broken (P380)
+├ 252 [U1/E2] directional convergence as β's state variable               frozen: H252.1–2 broken (P381)
+├ 253 [U1/F1] transformer readout scale as laziness lever                 frozen: H253.1–2 neither (P382)
+└ 254 [F2]    edit-cost donor selection on real data (basin switch)       frozen: H254.2 broken; H254.1, H254.3 neither (P383)
 ```

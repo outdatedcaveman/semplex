@@ -55,3 +55,6 @@ Once training is long, the law's sampling distribution is set by R_A, not by ini
 - **The margin is not the universal state variable** (Spike 249, P378). With fixed norms and a fixed output scale, β still rises with time and falls as the scale grows. The margin law holds for unnormalised GD and smoothing only. Revised reading: β tracks the flow's directional (angular) convergence, and the output scale acts as laziness. For unnormalised nets the margin is a proxy for both.
 - **Shared unit slope** (Spike 250, P379). GD: β = 1.15 + 1.07·ln m. Adam: β = 0.54 + 1.12·ln m. So P(f) ∝ e^(−a·PN)·m^(−PN), with an optimiser-specific a.
 - **Transformers are flat, not hidden** (Spike 251, P380). With 30 seeds the per-task ceiling is only 0.07 above the smoothness law.
+- **Directional convergence BROKEN as the state variable** (Spike 252, P381): ρ(β, log θ) = −0.15 across regimes. The most converged arm has the lowest β. β depends on the regime (laziness) and on time jointly; a single scalar has not been found.
+- **Transformer readout scale is not a lever** (Spike 253, P382).
+- **The edit cost does not transfer to real-data donor choice** (Spike 254, P383).

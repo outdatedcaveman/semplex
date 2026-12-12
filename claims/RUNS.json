@@ -7706,6 +7706,111 @@
    "claims": [
     "P380"
    ]
+  },
+  {
+   "spike": "252",
+   "date": "2026-12-12",
+   "commit": "(this commit)",
+   "question": "Does the directional convergence of the function (angle between outputs at t and t/2) predict beta across regimes?",
+   "overall": "BROKEN (2 of 2)",
+   "verdicts": [
+    {
+     "id": "H252.1",
+     "verdict": "BROKEN",
+     "measured": "rho(beta, log theta) = -0.15",
+     "bar": "<= -0.80 held; > -0.40 broken"
+    },
+    {
+     "id": "H252.2",
+     "verdict": "BROKEN",
+     "measured": "LOAO errors 0.40, 0.16, 0.14, 0.63",
+     "bar": "all <= 0.10 held; any > 0.25 broken"
+    }
+   ],
+   "learned": "Neither margin nor directional convergence is a regime-free state variable for beta; the training regime (laziness) matters jointly with time.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "beta state variable still open (P381)"
+    }
+   ],
+   "claims": [
+    "P381"
+   ]
+  },
+  {
+   "spike": "253",
+   "date": "2026-12-12",
+   "commit": "(this commit)",
+   "question": "Does the transformer readout scale change selection sharpness?",
+   "overall": "NEITHER (2 neither)",
+   "verdicts": [
+    {
+     "id": "H253.1",
+     "verdict": "NEITHER",
+     "measured": "beta_TV(0.25)/beta_TV(1) = 1.03",
+     "bar": ">= 1.30 held; <= 1 broken"
+    },
+    {
+     "id": "H253.2",
+     "verdict": "NEITHER",
+     "measured": "beta_TV(4)/beta_TV(1) = 0.99",
+     "bar": "<= 0.80 held; >= 1 broken"
+    }
+   ],
+   "learned": "Transformer beta is insensitive to readout scale (layer norm decouples it).",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Transformer readout scale not a lever (P382)"
+    }
+   ],
+   "claims": [
+    "P382"
+   ]
+  },
+  {
+   "spike": "254",
+   "date": "2026-12-12",
+   "commit": "(this commit)",
+   "question": "Does edit-cost donor selection improve real-data generalisation (F2)?",
+   "overall": "BROKEN (1 broken, 2 neither)",
+   "verdicts": [
+    {
+     "id": "H254.1",
+     "verdict": "NEITHER",
+     "measured": "sel - fresh: +0.006, +0.002, -0.012, +0.023, +0.003, -0.002",
+     "bar": ">= 0.01 in 4/6 held; <= 0 in 3/6 broken"
+    },
+    {
+     "id": "H254.2",
+     "verdict": "BROKEN",
+     "measured": "sel - random: 0.000, +0.001, -0.007, +0.020, +0.005, -0.003 (<= 0 in 3/6)",
+     "bar": ">= 0.01 in 4/6 held; <= 0 in 3/6 broken"
+    },
+    {
+     "id": "H254.3",
+     "verdict": "NEITHER",
+     "measured": "mean within-split rho(E, acc) = -0.06",
+     "bar": "<= -0.30 held; >= 0 broken"
+    }
+   ],
+   "learned": "Edit cost predicts completions but not real-data transfer among these six datasets.",
+   "gaps_moved": [
+    {
+     "gap": "F2",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Edit-cost donor selection does not help (P383)"
+    }
+   ],
+   "claims": [
+    "P383"
+   ]
   }
  ]
 }

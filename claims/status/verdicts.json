@@ -4654,5 +4654,61 @@
   "verdict": "HELD",
   "measured": "beta_TV 1.05 (30 seeds) vs 1.15 (5 seeds), 9% apart",
   "bar": "<= 20% held; > 40% broken"
+ },
+ {
+  "key": "252:H252.1",
+  "spike": "252",
+  "id": "H252.1",
+  "verdict": "BROKEN",
+  "measured": "rho(beta, log theta) = -0.15",
+  "bar": "<= -0.80 held; > -0.40 broken"
+ },
+ {
+  "key": "252:H252.2",
+  "spike": "252",
+  "id": "H252.2",
+  "verdict": "BROKEN",
+  "measured": "LOAO errors 0.40, 0.16, 0.14, 0.63",
+  "bar": "all <= 0.10 held; any > 0.25 broken"
+ },
+ {
+  "key": "253:H253.1",
+  "spike": "253",
+  "id": "H253.1",
+  "verdict": "NEITHER",
+  "measured": "beta_TV(0.25)/beta_TV(1) = 1.03",
+  "bar": ">= 1.30 held; <= 1 broken"
+ },
+ {
+  "key": "253:H253.2",
+  "spike": "253",
+  "id": "H253.2",
+  "verdict": "NEITHER",
+  "measured": "beta_TV(4)/beta_TV(1) = 0.99",
+  "bar": "<= 0.80 held; >= 1 broken"
+ },
+ {
+  "key": "254:H254.1",
+  "spike": "254",
+  "id": "H254.1",
+  "verdict": "NEITHER",
+  "measured": "sel - fresh: +0.006, +0.002, -0.012, +0.023, +0.003, -0.002",
+  "bar": ">= 0.01 in 4/6 held; <= 0 in 3/6 broken"
+ },
+ {
+  "key": "254:H254.2",
+  "spike": "254",
+  "id": "H254.2",
+  "verdict": "BROKEN",
+  "measured": "sel - random: 0.000, +0.001, -0.007, +0.020, +0.005, -0.003 (<= 0 in 3/6)",
+  "bar": ">= 0.01 in 4/6 held; <= 0 in 3/6 broken"
+ },
+ {
+  "key": "254:H254.3",
+  "spike": "254",
+  "id": "H254.3",
+  "verdict": "NEITHER",
+  "measured": "mean within-split rho(E, acc) = -0.06",
+  "bar": "<= -0.30 held; >= 0 broken"
  }
 ]
