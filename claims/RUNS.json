@@ -8007,6 +8007,39 @@
    "claims": [
     "P388"
    ]
+  },
+  {
+   "spike": "261",
+   "date": "2026-12-12",
+   "commit": "(this commit)",
+   "question": "Is the transformer law its random-init prior conditioned on the data; does training reshape the MLP law?",
+   "overall": "HELD (1 held, 1 broken)",
+   "verdicts": [
+    {
+     "id": "H261.1",
+     "verdict": "BROKEN",
+     "measured": "ll(prior_TF) -2.06 vs L_TV -1.72 (d -0.34; coverage 32%)",
+     "bar": ">= L_TV held; <= L_TV - 0.30 broken"
+    },
+    {
+     "id": "H261.2",
+     "verdict": "HELD",
+     "measured": "ll(PN) - ll(prior_MLP) = +0.87",
+     "bar": ">= 0.30 held; <= 0 broken"
+    }
+   ],
+   "learned": "The transformer law is written by early training, not inherited from the init prior; MLP training reshapes its prior strongly.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Transformer law not the init prior (P389)"
+    }
+   ],
+   "claims": [
+    "P389"
+   ]
   }
  ]
 }

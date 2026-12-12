@@ -4806,5 +4806,21 @@
   "verdict": "BROKEN",
   "measured": "fit 1.0, 1.0, 1.0, 0.997, 0.853 (gradual)",
   "bar": "drop >= 0.90 to <= 0.50 held; gradual or none broken"
+ },
+ {
+  "key": "261:H261.1",
+  "spike": "261",
+  "id": "H261.1",
+  "verdict": "BROKEN",
+  "measured": "ll(prior_TF) -2.06 vs L_TV -1.72 (d -0.34; coverage 32%)",
+  "bar": ">= L_TV held; <= L_TV - 0.30 broken"
+ },
+ {
+  "key": "261:H261.2",
+  "spike": "261",
+  "id": "H261.2",
+  "verdict": "HELD",
+  "measured": "ll(PN) - ll(prior_MLP) = +0.87",
+  "bar": ">= 0.30 held; <= 0 broken"
  }
 ]

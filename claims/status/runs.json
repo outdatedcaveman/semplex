@@ -2028,5 +2028,15 @@
   "learned": "Noise is a selection temperature; the fit loss is gradual, not an Eigen-like threshold.",
   "moved": "U1: PARTIAL → PARTIAL (Noise = temperature (P388))",
   "claims": "P388"
+ },
+ {
+  "spike": "261",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "Is the transformer law its random-init prior conditioned on the data; does training reshape the MLP law?",
+  "overall": "HELD (1 held, 1 broken)",
+  "learned": "The transformer law is written by early training, not inherited from the init prior; MLP training reshapes its prior strongly.",
+  "moved": "U1: PARTIAL → PARTIAL (Transformer law not the init prior (P389))",
+  "claims": "P389"
  }
 ]
