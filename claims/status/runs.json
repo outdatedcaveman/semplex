@@ -1848,5 +1848,15 @@
   "learned": "Mechanism reuse is the selection law on a dictionary that already contains A: completions drift to A's held labels (88% vs 51%), entirely through the first-layer mechanism.",
   "moved": "U1: PARTIAL → PARTIAL (Law explains subliminal completion via mechanism reuse (P371))",
   "claims": "P371"
+ },
+ {
+  "spike": "242",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "ALiBi redo: does weight tying move a causal transformer towards description length?",
+  "overall": "NO VERDICT (fit guard)",
+  "learned": "Small causal transformers cannot fit the length-48 prefixes with ALiBi either; the tying test must move to a setting where they fit.",
+  "moved": "U1: PARTIAL → PARTIAL (No information (P372))",
+  "claims": "P372"
  }
 ]

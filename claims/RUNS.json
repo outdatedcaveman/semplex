@@ -7373,6 +7373,45 @@
    "claims": [
     "P371"
    ]
+  },
+  {
+   "spike": "242",
+   "date": "2026-12-12",
+   "commit": "(this commit)",
+   "question": "ALiBi redo: does weight tying move a causal transformer towards description length?",
+   "overall": "NO VERDICT (fit guard)",
+   "verdicts": [
+    {
+     "id": "H242.1",
+     "verdict": "NO VERDICT",
+     "measured": "fit 1.0% (std), 7.3% (loop)",
+     "bar": "guard: fit >= 50%"
+    },
+    {
+     "id": "H242.2",
+     "verdict": "NO VERDICT",
+     "measured": "fit 1.0% (std), 7.3% (loop)",
+     "bar": "guard: fit >= 50%"
+    },
+    {
+     "id": "H242.3",
+     "verdict": "NO VERDICT",
+     "measured": "fit 1.0% (std), 7.3% (loop)",
+     "bar": "guard: fit >= 50%"
+    }
+   ],
+   "learned": "Small causal transformers cannot fit the length-48 prefixes with ALiBi either; the tying test must move to a setting where they fit.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "No information (P372)"
+    }
+   ],
+   "claims": [
+    "P372"
+   ]
   }
  ]
 }

@@ -90,6 +90,20 @@ Progress counts a closed gap as 1 and a partial one as ½. It measures the gap l
 
 ## 4. Run reports, newest first
 
+### Spike 242: ALiBi redo: does weight tying move a causal transformer towards description length?
+
+2026-12-12 · commit `(this commit)` · overall **NO VERDICT (fit guard)** · report `experiments/SPIKE_242_REPORT.md` · claims P372
+
+| Hypothesis | Verdict | Measured | Criterion |
+|---|---|---|---|
+| H242.1 | **NO VERDICT** | fit 1.0% (std), 7.3% (loop) | guard: fit >= 50% |
+| H242.2 | **NO VERDICT** | fit 1.0% (std), 7.3% (loop) | guard: fit >= 50% |
+| H242.3 | **NO VERDICT** | fit 1.0% (std), 7.3% (loop) | guard: fit >= 50% |
+
+**Learned.** Small causal transformers cannot fit the length-48 prefixes with ALiBi either; the tying test must move to a setting where they fit.
+
+- Gap U1: PARTIAL → PARTIAL. No information (P372).
+
 ### Spike 243: Does a pretrained mechanism bias held-out completions (subliminal completion), and does removing it remove the bias?
 
 2026-12-12 · commit `(this commit)` · overall **HELD (3 of 3)** · report `experiments/SPIKE_243_REPORT.md` · claims P371
@@ -2746,9 +2760,9 @@ Progress counts a closed gap as 1 and a partial one as ½. It measures the gap l
 
 ## 6. Ledger health
 
-- Claims: 371. Empirical: 117; Other: 116; Refuted: 49; Proved in Lean: 38; Exploratory: 19; Proved on paper: 12; Kernel-checked: 6; Conjecture: 5; Method note: 5; Computed: 4.
+- Claims: 372. Empirical: 117; Other: 117; Refuted: 49; Proved in Lean: 38; Exploratory: 19; Proved on paper: 12; Kernel-checked: 6; Conjecture: 5; Method note: 5; Computed: 4.
 - Problems: 0. Claims stated stronger than their support: 49.
-- Frozen spike files (rule 2): 716.
+- Frozen spike files (rule 2): 718.
 
 Weakest links (fixing one lifts every note that rests on it):
 

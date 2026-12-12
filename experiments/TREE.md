@@ -237,5 +237,6 @@ Run in parallel by Gemini from the Spike 10c state; renumbered at the merge (ori
 ├ 238 [U1/E2] label smoothing caps β (dose-response)                     frozen: H238.1–3 held (P368)
 ├ 239 [U1/E2] attained margin predicts β (prospective)                    frozen: H239.1–2 neither (P369)
 ├ 240 [U1/E2] dense β(margin) calibration; Adam prospective              frozen: H240.3 held; H240.1–2 neither (P370)
-└ 243 [U1/F2] subliminal completion via mechanism reuse                   frozen: H243.1–3 held (P371)
+├ 243 [U1/F2] subliminal completion via mechanism reuse                   frozen: H243.1–3 held (P371)
+└ 242 [U1/F2] tying test with ALiBi                                        frozen: no verdict, nothing fits (P372)
 ```
