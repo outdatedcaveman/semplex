@@ -7073,6 +7073,39 @@
    "claims": [
     "P363"
    ]
+  },
+  {
+   "spike": "234",
+   "date": "2026-12-12",
+   "commit": "(this commit)",
+   "question": "Does squared loss (no margin flow after interpolation) freeze beta?",
+   "overall": "HELD (2 of 2)",
+   "verdicts": [
+    {
+     "id": "H234.1",
+     "verdict": "HELD",
+     "measured": "beta_MSE 1.633 at tau 100, 400, 1600 (rise 0.000); logistic rises +0.288",
+     "bar": "rise <= 0.05 held; >= 0.15 broken"
+    },
+    {
+     "id": "H234.2",
+     "verdict": "HELD",
+     "measured": "beta_MSE / beta_logistic at tau 1600 = 0.47",
+     "bar": "<= 0.8 held; >= 1 broken"
+    }
+   ],
+   "learned": "The law's sharpening is produced by the exponential-tail loss's margin flow after interpolation; with squared loss completions freeze at interpolation and beta stays at less than half the logistic value.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Mechanism of beta identified: margin flow (P364)"
+    }
+   ],
+   "claims": [
+    "P364"
+   ]
   }
  ]
 }

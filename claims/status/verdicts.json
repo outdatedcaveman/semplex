@@ -4286,5 +4286,21 @@
   "verdict": "HELD",
   "measured": "share min-FC 0.806 vs Markov-argmax 0.026 (d 0.78)",
   "bar": ">= 0.10 held; <= -0.10 broken"
+ },
+ {
+  "key": "234:H234.1",
+  "spike": "234",
+  "id": "H234.1",
+  "verdict": "HELD",
+  "measured": "beta_MSE 1.633 at tau 100, 400, 1600 (rise 0.000); logistic rises +0.288",
+  "bar": "rise <= 0.05 held; >= 0.15 broken"
+ },
+ {
+  "key": "234:H234.2",
+  "spike": "234",
+  "id": "H234.2",
+  "verdict": "HELD",
+  "measured": "beta_MSE / beta_logistic at tau 1600 = 0.47",
+  "bar": "<= 0.8 held; >= 1 broken"
  }
 ]
