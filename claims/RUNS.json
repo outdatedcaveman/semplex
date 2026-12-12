@@ -6839,6 +6839,45 @@
    "claims": [
     "P357"
    ]
+  },
+  {
+   "spike": "229",
+   "date": "2026-12-12",
+   "commit": "(this commit)",
+   "question": "Does a first-layer dictionary inherited from nets trained on synthetic threshold circuits improve held-out accuracy on real data (F2a)?",
+   "overall": "BROKEN (3 of 3)",
+   "verdicts": [
+    {
+     "id": "H229.1",
+     "verdict": "BROKEN",
+     "measured": "d(I-R) per dataset: +0.000, -0.002, -0.012, -0.006, -0.003, -0.008 (<= 0 in 5 of 6)",
+     "bar": ">= 0.01 in 4/6 held; <= 0 in 3/6 broken"
+    },
+    {
+     "id": "H229.2",
+     "verdict": "BROKEN",
+     "measured": "d(I-M): -0.004, +0.001, -0.008, -0.010, +0.001, -0.002 (<= 0 in 4 of 6)",
+     "bar": ">= 0.01 in 4/6 held; <= 0 in 3/6 broken"
+    },
+    {
+     "id": "H229.3",
+     "verdict": "BROKEN",
+     "measured": "pooled d(I-R) -0.005, 95% CI [-0.009, -0.001]",
+     "bar": "mean >= 0.01 with CI > 0 held; CI <= 0 broken"
+    }
+   ],
+   "learned": "A synthetic-circuit dictionary prior slightly hurts real-data generalisation; inherited directions are no better than norm-matched random ones. F2 via an inherited init from synthetic tasks is refuted.",
+   "gaps_moved": [
+    {
+     "gap": "F2",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "F2a (inherited init from synthetic circuits) refuted (P358)"
+    }
+   ],
+   "claims": [
+    "P358"
+   ]
   }
  ]
 }

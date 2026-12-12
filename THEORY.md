@@ -466,6 +466,8 @@ Using explicit finite rational/real discrete distributions over `Fin n`:
 
 **The energy belongs to the architecture (Spike 228, P357).** On the same n = 4 tasks, transformers complete by total variation on the cube (the number of edges a completion cuts; +0.23 nats/run over the path norm), while MLPs complete by the path norm (+1.21 over total variation). The law's form exp(−β·cost) is shared; its energy is each architecture's own dictionary: a local smoother for attention, a sparse circuit for the MLP.
 
+**Refuted application (Spike 229, P358).** Initialising the first layer from units of nets trained on synthetic threshold circuits does not improve real-data generalisation: pooled −0.005 (CI −0.009 to −0.001), and inherited directions do not beat norm-matched random ones. A synthetic-family dictionary prior is not the right prior for these real tasks.
+
 **Refuted derivation step (Spike 215, P345).** β does not fall with width (1.70 → 1.84 over widths 4–64), so it is not a per-unit recruitment probability. κ rises with width (0.72 → 1.41), as kernel concentration predicts.
 
 **Refuted application (Spike 213, P343).** A selector that picks the trained seed closest to the flow ties the standard most-central-seed selector on real data (−0.002). Consistent with the law: seeds already sample its distribution, so F2 gains must come from changing that distribution.

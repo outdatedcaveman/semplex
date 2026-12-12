@@ -4142,5 +4142,29 @@
   "verdict": "HELD",
   "measured": "MLPs: ll(PN) - ll(TV) = +1.208 nats/run",
   "bar": ">= 0.10 held; TV >= PN broken"
+ },
+ {
+  "key": "229:H229.1",
+  "spike": "229",
+  "id": "H229.1",
+  "verdict": "BROKEN",
+  "measured": "d(I-R) per dataset: +0.000, -0.002, -0.012, -0.006, -0.003, -0.008 (<= 0 in 5 of 6)",
+  "bar": ">= 0.01 in 4/6 held; <= 0 in 3/6 broken"
+ },
+ {
+  "key": "229:H229.2",
+  "spike": "229",
+  "id": "H229.2",
+  "verdict": "BROKEN",
+  "measured": "d(I-M): -0.004, +0.001, -0.008, -0.010, +0.001, -0.002 (<= 0 in 4 of 6)",
+  "bar": ">= 0.01 in 4/6 held; <= 0 in 3/6 broken"
+ },
+ {
+  "key": "229:H229.3",
+  "spike": "229",
+  "id": "H229.3",
+  "verdict": "BROKEN",
+  "measured": "pooled d(I-R) -0.005, 95% CI [-0.009, -0.001]",
+  "bar": "mean >= 0.01 with CI > 0 held; CI <= 0 broken"
  }
 ]

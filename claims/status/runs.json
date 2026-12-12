@@ -1708,5 +1708,15 @@
   "learned": "The selection law's form is shared but its energy is architecture-specific: transformers follow cube total variation (local smoother), MLPs the path norm. The transformer law is weaker (1.05 vs 1.77 nats above uniform).",
   "moved": "U1: PARTIAL → PARTIAL (Transformer dictionary identified as a local smoother (P357))",
   "claims": "P357"
+ },
+ {
+  "spike": "229",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "Does a first-layer dictionary inherited from nets trained on synthetic threshold circuits improve held-out accuracy on real data (F2a)?",
+  "overall": "BROKEN (3 of 3)",
+  "learned": "A synthetic-circuit dictionary prior slightly hurts real-data generalisation; inherited directions are no better than norm-matched random ones. F2 via an inherited init from synthetic tasks is refuted.",
+  "moved": "F2: PARTIAL → PARTIAL (F2a (inherited init from synthetic circuits) refuted (P358))",
+  "claims": "P358"
  }
 ]
