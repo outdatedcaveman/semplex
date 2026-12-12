@@ -2058,5 +2058,15 @@
   "learned": "High lr does not fit; a slower lr sharpens transformer selection only ~7% while held-out margins grow nearly as much as seen ones.",
   "moved": "U1: PARTIAL → PARTIAL (No information (P391))",
   "claims": "P391"
+ },
+ {
+  "spike": "264",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "Does an architecture generalise where the truth is cheap under its own energy (alignment principle)?",
+  "overall": "HELD (2 of 2)",
+  "learned": "Generalisation is alignment between the learner's energy and the target's structure; each law predicts its architecture's per-task accuracy.",
+  "moved": "U1: PARTIAL → PARTIAL (Alignment principle (P392))",
+  "claims": "P392"
  }
 ]

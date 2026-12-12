@@ -8100,6 +8100,39 @@
    "claims": [
     "P391"
    ]
+  },
+  {
+   "spike": "264",
+   "date": "2026-12-12",
+   "commit": "(this commit)",
+   "question": "Does an architecture generalise where the truth is cheap under its own energy (alignment principle)?",
+   "overall": "HELD (2 of 2)",
+   "verdicts": [
+    {
+     "id": "H264.1",
+     "verdict": "HELD",
+     "measured": "rho(acc_TF - acc_MLP, rank_PN - rank_TV) = 0.51",
+     "bar": ">= 0.30 held; <= 0 broken"
+    },
+    {
+     "id": "H264.2",
+     "verdict": "HELD",
+     "measured": "rho(pred, acc) = 0.75 (TF), 0.89 (MLP)",
+     "bar": "both >= 0.50 held; either < 0.20 broken"
+    }
+   ],
+   "learned": "Generalisation is alignment between the learner's energy and the target's structure; each law predicts its architecture's per-task accuracy.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Alignment principle (P392)"
+    }
+   ],
+   "claims": [
+    "P392"
+   ]
   }
  ]
 }

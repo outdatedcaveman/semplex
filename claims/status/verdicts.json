@@ -4846,5 +4846,21 @@
   "verdict": "NO VERDICT",
   "measured": "lr 3e-2 fit 0.458 (excluded); exploratory beta 1.13 (3e-4) vs 1.06 (3e-3)",
   "bar": "guard: both arms fit >= 50%"
+ },
+ {
+  "key": "264:H264.1",
+  "spike": "264",
+  "id": "H264.1",
+  "verdict": "HELD",
+  "measured": "rho(acc_TF - acc_MLP, rank_PN - rank_TV) = 0.51",
+  "bar": ">= 0.30 held; <= 0 broken"
+ },
+ {
+  "key": "264:H264.2",
+  "spike": "264",
+  "id": "H264.2",
+  "verdict": "HELD",
+  "measured": "rho(pred, acc) = 0.75 (TF), 0.89 (MLP)",
+  "bar": "both >= 0.50 held; either < 0.20 broken"
  }
 ]

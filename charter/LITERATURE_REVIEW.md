@@ -961,3 +961,15 @@ Mouseion was searched first. It holds Abbe et al. 2022 ("Learning to reason with
     - **semplex (F3/E2):** the tiny program-search solver is an explicit description-length learner, the selection law with an exact minimum-description prior, and its competitiveness at near-zero compute is evidence for the Occam end of the law. Its failures, such as rules mistaken from HUD animations (the "IWM" run), are the screen-to-state problem: the dictionary matters before the prior can act.
     - **Egon/harness:** an example of small-agent exploration and replay loops on a budget.
   - Self-reported results with offline verification scripts in the repository; not re-run here.
+- **Brill, Rahman & Greenspan, "Interpretability needs a model of natural data structure" (LessWrong, 10 Dec 2026; user-supplied).** Read: the full post through the data-models section (sparse atomic models, data manifolds); the remaining model classes were skimmed.
+  - **Claim:** validating interpretability needs a data model that captures all essential structure of natural data. They catalogue:
+    - **input structure:** local, compositional, symmetric, formatted;
+    - **data-distribution structure:** contingent, continuous, sparse, taxonomic, inexhaustible, correlated;
+    - **target-function structure:** computable (compositionally sparse), learnable, abstractable.
+  - Each standard data model (toy superposition, quanta, Santa Fe process, manifolds, …) captures only a few, and pathologies such as SAE feature absorption arise when the structures interact.
+  - **What it changes here:** it is the data-side complement of the selection law. Our law says what each learner prefers, E_A; their catalogue says what natural targets are like. Spike 264 (P392) tests the join, the **alignment principle**: on the same tasks, transformers beat MLPs where the truth is cheaper under sensitivity than under path norm (ρ 0.51), and each law predicts its architecture's per-task accuracy (ρ 0.75 and 0.89).
+  - **Mapping:**
+    - local / continuous ↔ the transformer's sensitivity bias;
+    - compositionally sparse / computable ↔ path norm and description length;
+    - abstractable / taxonomic ↔ causal abstraction (E4).
+  - **Next:** synthetic data models with controlled structure, to predict architecture rankings prospectively.
