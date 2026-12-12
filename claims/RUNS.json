@@ -7223,6 +7223,45 @@
    "claims": [
     "P367"
    ]
+  },
+  {
+   "spike": "238",
+   "date": "2026-12-12",
+   "commit": "(this commit)",
+   "question": "Does label smoothing (finite optimal margin) cap beta, monotonically in epsilon?",
+   "overall": "HELD (3 of 3)",
+   "verdicts": [
+    {
+     "id": "H238.1",
+     "verdict": "HELD",
+     "measured": "eps 0.2: beta 1.988 at 4k and 16k (rise 0.000)",
+     "bar": "<= 0.05 held; >= 0.15 broken"
+    },
+    {
+     "id": "H238.2",
+     "verdict": "HELD",
+     "measured": "beta(16k): 1.99 < 2.45 < 2.86 < 3.65 (unsmoothed)",
+     "bar": "strictly increasing held; adjacent reversal > 0.05 broken"
+    },
+    {
+     "id": "H238.3",
+     "verdict": "HELD",
+     "measured": "eps 0.2 / unsmoothed = 0.54",
+     "bar": "<= 0.85 held; >= 1 broken"
+    }
+   ],
+   "learned": "Beta is capped by the reachable margin; exploratory: beta ~ 1.20 + 0.99 ln(margin cap) across the three caps.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "beta set by attained margin (P368)"
+    }
+   ],
+   "claims": [
+    "P368"
+   ]
   }
  ]
 }

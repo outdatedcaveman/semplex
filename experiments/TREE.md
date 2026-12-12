@@ -233,5 +233,6 @@ Run in parallel by Gemini from the Spike 10c state; renumbered at the merge (ori
 ├ 234 [U1/E2] squared loss freezes β? (margin-flow mechanism)            frozen: H234.1–2 held (P364)
 ├ 235 [U1/F1] measured representation cost as the energy (TF vs MLP)     frozen: H235.3 held; H235.1–2 broken (P365)
 ├ 236 [U1/F2] weight tying: frequency vs description length (causal TF)  frozen: void, untrained positions (P366)
-└ 237 [U1/F2] NoPE redo of 236                                            frozen: no verdict, nothing fits (P367)
+├ 237 [U1/F2] NoPE redo of 236                                            frozen: no verdict, nothing fits (P367)
+└ 238 [U1/E2] label smoothing caps β (dose-response)                     frozen: H238.1–3 held (P368)
 ```

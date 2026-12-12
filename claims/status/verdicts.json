@@ -4374,5 +4374,29 @@
   "verdict": "NO VERDICT",
   "measured": "fit guard failed",
   "bar": "guard"
+ },
+ {
+  "key": "238:H238.1",
+  "spike": "238",
+  "id": "H238.1",
+  "verdict": "HELD",
+  "measured": "eps 0.2: beta 1.988 at 4k and 16k (rise 0.000)",
+  "bar": "<= 0.05 held; >= 0.15 broken"
+ },
+ {
+  "key": "238:H238.2",
+  "spike": "238",
+  "id": "H238.2",
+  "verdict": "HELD",
+  "measured": "beta(16k): 1.99 < 2.45 < 2.86 < 3.65 (unsmoothed)",
+  "bar": "strictly increasing held; adjacent reversal > 0.05 broken"
+ },
+ {
+  "key": "238:H238.3",
+  "spike": "238",
+  "id": "H238.3",
+  "verdict": "HELD",
+  "measured": "eps 0.2 / unsmoothed = 0.54",
+  "bar": "<= 0.85 held; >= 1 broken"
  }
 ]

@@ -1808,5 +1808,15 @@
   "learned": "Position-free causal transformers (d 32) cannot fit length-48 binary prefixes (loss ~0.59); the tying test needs extrapolating relative positions.",
   "moved": "U1: PARTIAL → PARTIAL (No information (P367))",
   "claims": "P367"
+ },
+ {
+  "spike": "238",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "Does label smoothing (finite optimal margin) cap beta, monotonically in epsilon?",
+  "overall": "HELD (3 of 3)",
+  "learned": "Beta is capped by the reachable margin; exploratory: beta ~ 1.20 + 0.99 ln(margin cap) across the three caps.",
+  "moved": "U1: PARTIAL → PARTIAL (beta set by attained margin (P368))",
+  "claims": "P368"
  }
 ]
