@@ -9,3 +9,5 @@ Full batch width 8 as in 121201. Tanh seed 121302 and ReLU seed 121303, 32 start
 H1 mean sign(C) times observed shift >= .05 HELD, <=0 BROKEN. H2 MAE(F) minus MAE(C) >= .02 HELD, <=0 BROKEN. H3 MAE(C) minus MAE(W) >= .01 HELD, <=0 BROKEN. H4 min(MAE(P), MAE(I), MAE(Z)) minus MAE(W) >= .02 HELD, <=0 BROKEN. Otherwise NEITHER. Store raw predictions, fit masks, held logits and observed shifts. Selection covers a finite residual population only.
 
 Pre-outcome implementation note. Spike 155 imports an optional SAT backend through an unrelated dependency. The prediction script inlines its dictionary and LP with the specified little-endian signed grid. The first import stopped before selection. No criteria changed.
+
+Before verdicts, the first training job stopped at ReLU initialization with a missing sqrt import. Tanh fit 4084/4096 before interruption. Only the import was added. Repeat both arms with the committed predictions and original seeds.
