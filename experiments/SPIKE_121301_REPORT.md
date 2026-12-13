@@ -7,3 +7,5 @@ Compare right minus left frequency of one. Predict using (C) count proportion, (
 Full batch width 8 as in 121201. Tanh seed 121302 and ReLU seed 121303, 32 starts per table per arm. Same initialization, Adam and 600 steps. ReLU derivative zero at zero. Report only pairs with at least 16 strictly fitting seeds per table in both arms. Below 16 such pairs give NO VERDICT. Use equal pair weights. Report all arms separately, use the worse arm for each hypothesis. No seed-level inference.
 
 H1 mean sign(C) times observed shift >= .05 HELD, <=0 BROKEN. H2 MAE(F) minus MAE(C) >= .02 HELD, <=0 BROKEN. H3 MAE(C) minus MAE(W) >= .01 HELD, <=0 BROKEN. H4 min(MAE(P), MAE(I), MAE(Z)) minus MAE(W) >= .02 HELD, <=0 BROKEN. Otherwise NEITHER. Store raw predictions, fit masks, held logits and observed shifts. Selection covers a finite residual population only.
+
+Pre-outcome implementation note. Spike 155 imports an optional SAT backend through an unrelated dependency. The prediction script inlines its dictionary and LP with the specified little-endian signed grid. The first import stopped before selection. No criteria changed.
