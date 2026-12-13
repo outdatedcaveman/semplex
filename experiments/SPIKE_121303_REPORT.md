@@ -10,3 +10,12 @@ Keep C,W,I,P,Z,F. Add R from the signed LP of 121302 with the same 512 normalize
 4. Gain of W on tanh and R on ReLU against best common rule among all seven, equal arm weights, >= .005.
 
 HELD at or above each bar, BROKEN at or below zero and NEITHER between. Report all four even if the matched rule fails. No significance or transfer claim.
+
+## Recorded outcomes
+
+- H121303.1 HELD. activation interaction 0.06821310. Criterion >=0.04 held, <=0 broken.
+- H121303.2 HELD. ReLU dictionary gain 0.01457707. Criterion >=0.01 held, <=0 broken.
+- H121303.3 HELD. dictionary interaction 0.05881576. Criterion >=0.02 held, <=0 broken.
+- H121303.4 HELD. policy gain 0.01481235. Criterion >=0.005 held, <=0 broken.
+
+All 142 pairs qualified. With matched starts the interaction was 0.06821, ReLU gained 0.01458 with its matched dictionary, and the W/R policy gained 0.01481 over the best common rule. This repeats the same tasks. See [the complete comparison](../research/MEASURE-1213.md).

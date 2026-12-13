@@ -2128,5 +2128,15 @@
   "learned": "On 78 disjoint pairs the activation interaction held (0.04996) and ReLU favored path norm by 0.04067. The tanh gain (0.00929) and policy gain (0.00465) missed their cutoffs.",
   "moved": "U1: PARTIAL → PARTIAL (On 78 disjoint pairs the activation interaction held (0.04996) and ReLU favored path norm by 0.04067. The tanh gain (0.00929) and policy gain (0.00465) missed their cutoffs.)",
   "claims": "P398"
+ },
+ {
+  "spike": "121303",
+  "date": "2026-12-13",
+  "commit": "(this commit)",
+  "question": "Do matched starts preserve the interaction and does matching the dictionary improve the switch?",
+  "overall": "HELD, HELD, HELD, HELD",
+  "learned": "All 142 pairs qualified. With matched starts the interaction was 0.06821, ReLU gained 0.01458 with its matched dictionary, and the W/R policy gained 0.01481 over the best common rule. This repeats the same tasks.",
+  "moved": "U1: PARTIAL → PARTIAL (All 142 pairs qualified. With matched starts the interaction was 0.06821, ReLU gained 0.01458 with its matched dictionary, and the W/R policy gained 0.01481 over the best common rule. This repeats the same tasks.)",
+  "claims": "P399"
  }
 ]

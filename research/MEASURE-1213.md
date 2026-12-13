@@ -47,3 +47,14 @@ The Synesism companion P0LearnerMeasure.agda uses the existing finite-face resol
 The two registration commits were 0436685 and 1e24bb3. Predictions were committed at 7728150 and 23049a9. The missing square-root import for ReLU was corrected at 82d74b3 before verdicts. Use a scratch export that excludes the four new JSON files and keeps all earlier results. Run python -m experiments.spike121301 predict followed by python -m experiments.spike121301 run, then repeat with 121302. Compare with the frozen JSON. The scripts use exclusive creation. Predictions, masks, held logits, losses and shift records are in experiments/results/spike12130*.json. The audit independently recomputed the losses, counts from masks and signs, held-out orbit exclusions, and equality with each prediction commit.
 
 P uses the Spike 155 finite tanh dictionary at 512 directions for both arms. Its LP is exact for that dictionary up to solver tolerances. It is an approximation to unrestricted path norm. Test the interaction against activation-matched dictionaries, identical paired initializations across arms, extra optimizers, and a different dimension. Include fitted and failed runs separately. The present data do not isolate initialization from optimization dynamics.
+
+## Matched starts and dictionaries (121303)
+
+Predictions committed at 2ec02e7 after preregistration d18bf33. The two training loops use the same NumPy generator, seed, shapes, draws and optimizer. Of 9,088 paired starts, 9,068 tanh and 8,998 ReLU fits passed, with 8,979 joint successes. All 142 pairs met the per-table minimum. Mean absolute errors for the right-minus-left change were
+
+| Arm | Count | Box | Incidence | Tanh LP | ReLU LP | Zero | Fixed |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| tanh | .30139 | .22092 | .39435 | .23597 | .28020 | .30097 | .44364 |
+| ReLU | .23220 | .23669 | .30760 | .18353 | .16895 | .19939 | .42292 |
+
+The best shared rule was the tanh LP (.20975). Using box weights on tanh and the ReLU LP on ReLU reduced equal-arm error to .19493. Including failed fits gave gains of .06962, .01414, .05880 and .01453 in hypothesis order. All still clear the four bars. Scoring independently from per-start masks and logits reproduced all 14 MAEs. The same tasks are reused. Calibration, optimizer dependence and transfer to another dimension remain open. The finite dictionary tests a specific predictive rule, with no identification of the training mechanism.

@@ -4998,5 +4998,37 @@
   "verdict": "NEITHER",
   "measured": "policy gain 0.00464547",
   "bar": ">=0.005 held, <=0 broken"
+ },
+ {
+  "key": "121303:H121303.1",
+  "spike": "121303",
+  "id": "H121303.1",
+  "verdict": "HELD",
+  "measured": "activation interaction 0.06821310",
+  "bar": ">=0.04 held, <=0 broken"
+ },
+ {
+  "key": "121303:H121303.2",
+  "spike": "121303",
+  "id": "H121303.2",
+  "verdict": "HELD",
+  "measured": "ReLU dictionary gain 0.01457707",
+  "bar": ">=0.01 held, <=0 broken"
+ },
+ {
+  "key": "121303:H121303.3",
+  "spike": "121303",
+  "id": "H121303.3",
+  "verdict": "HELD",
+  "measured": "dictionary interaction 0.05881576",
+  "bar": ">=0.02 held, <=0 broken"
+ },
+ {
+  "key": "121303:H121303.4",
+  "spike": "121303",
+  "id": "H121303.4",
+  "verdict": "HELD",
+  "measured": "policy gain 0.01481235",
+  "bar": ">=0.005 held, <=0 broken"
  }
 ]

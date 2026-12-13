@@ -524,3 +524,7 @@ All 1,536 fitted seeds agreed with the count winner, but every first shell was u
 ## Activation and finite measure, 13 December
 
 Spikes 121301 and 121302 (P397 and P398) refute a universal advantage of the box-weighted gate count within this two-arm test. A change of activation shifted relative MAE in the predicted direction on unseen pairs. The proposed predictor switch failed to clear its preregistered improvement threshold. The quantity forced by normalized additivity is cardinality of a specified realization fibre. What counts as an atom still needs an independent explanation. See [the measure study](research/MEASURE-1213.md).
+
+## Matched activation control
+
+Spike 121303 (P399) supports conditioning the predictor on the activation on the same four-bit tasks. Its strongest rule uses weighted gate counts on tanh and the ReLU dictionary on ReLU. Different scales and finite direction sets may contribute. There is no universal identification of gate counts with learner probabilities.
