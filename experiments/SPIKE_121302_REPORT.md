@@ -1,0 +1,5 @@
+# Spike 121302. Does the activation change which description wins?
+
+Follows: 121301. Its tanh MAE was smaller with W than P, whereas ReLU favored P. Test this exploratory split on every remaining pair (indices 64 onward of the same shuffled sequence, no replacements). Exclude all previous task orbits. Freeze predictions first. No temperature fits. Reuse the exact measures, fit filter, scoring, optimizer and architectures from 121301 with fresh seeds 121304 (tanh) and 121305 (ReLU). Under 32 mutually eligible pairs give NO VERDICT on all. Report the original four diagnostics for comparability only.
+
+Let D = MAE(P) minus MAE(W) for each arm. H1 interaction D(tanh) minus D(ReLU) >= .04 HELD, <=0 BROKEN. H2 tanh advantage D(tanh) >= .01 HELD, <=0 BROKEN. H3 ReLU advantage -D(ReLU) >= .03 HELD, <=0 BROKEN. H4 use W on tanh and P on ReLU. The best common rule among C,W,I,P,Z,F by equal-arm MAE minus this policy's equal-arm MAE >= .005 HELD, <=0 BROKEN. Otherwise NEITHER. A positive interaction alone cannot establish a crossover. All conclusions are descriptive for the unused part of this four-bit dictionary.
