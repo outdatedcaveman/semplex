@@ -528,3 +528,7 @@ Spikes 121301 and 121302 (P397 and P398) refute a universal advantage of the box
 ## Matched activation control
 
 Spike 121303 (P399) supports conditioning the predictor on the activation on the same four-bit tasks. Its strongest rule uses weighted gate counts on tanh and the ReLU dictionary on ReLU. Different scales and finite direction sets may contribute. There is no universal identification of gate counts with learner probabilities.
+
+## Five-input transfer test
+
+Spike 121304 (P400) refutes transfer of the 121303 switching advantage to this five-input finite dictionary under either optimizer. Shared W won both comparisons. The matching effect between the two LPs survived. Gate width, sampling and dimension changed together.

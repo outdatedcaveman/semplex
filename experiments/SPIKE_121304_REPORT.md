@@ -14,3 +14,16 @@ For each optimizer independently, use right minus left changes and MAE over elig
 4. min over seven k of (t[k]+r[k])/2 minus (t[W]+r[R])/2 >= .005.
 
 HELD at or above the bar, BROKEN at or below zero, otherwise NEITHER. Report each arm even if inconclusive. This is transfer across a changed dimension and finite gate family. An optimizer difference on distinct fit subsets cannot identify an optimizer effect.
+
+## Recorded outcomes
+
+- H121304.1 NEITHER. adam activation interaction 0.00555777. Criterion >=0.04 held, <=0 broken.
+- H121304.2 HELD. adam ReLU dictionary gain 0.01374604. Criterion >=0.01 held, <=0 broken.
+- H121304.3 HELD. adam dictionary interaction 0.02652293. Criterion >=0.02 held, <=0 broken.
+- H121304.4 BROKEN. adam policy gain -0.01089819. Criterion >=0.005 held, <=0 broken.
+- H121304.5 HELD. rmsprop activation interaction 0.04783181. Criterion >=0.04 held, <=0 broken.
+- H121304.6 HELD. rmsprop ReLU dictionary gain 0.01039547. Criterion >=0.01 held, <=0 broken.
+- H121304.7 HELD. rmsprop dictionary interaction 0.02080986. Criterion >=0.02 held, <=0 broken.
+- H121304.8 BROKEN. rmsprop policy gain -0.00348601. Criterion >=0.005 held, <=0 broken.
+
+On 48 five-input pairs, matching the ReLU dictionary beat the tanh dictionary under both optimizers. The activation switch lost to shared box weights in both. The original interaction held under RMSProp only. See [the complete comparison](../research/MEASURE-1213.md).

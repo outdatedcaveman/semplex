@@ -2138,5 +2138,15 @@
   "learned": "All 142 pairs qualified. With matched starts the interaction was 0.06821, ReLU gained 0.01458 with its matched dictionary, and the W/R policy gained 0.01481 over the best common rule. This repeats the same tasks.",
   "moved": "U1: PARTIAL → PARTIAL (All 142 pairs qualified. With matched starts the interaction was 0.06821, ReLU gained 0.01458 with its matched dictionary, and the W/R policy gained 0.01481 over the best common rule. This repeats the same tasks.)",
   "claims": "P399"
+ },
+ {
+  "spike": "121304",
+  "date": "2026-12-13",
+  "commit": "(this commit)",
+  "question": "Do the matched-dictionary results transfer to five inputs and a second optimizer?",
+  "overall": "NEITHER, HELD, HELD, BROKEN, HELD, HELD, HELD, BROKEN",
+  "learned": "On 48 five-input pairs, matching the ReLU dictionary beat the tanh dictionary under both optimizers. The activation switch lost to shared box weights in both. The original interaction held under RMSProp only.",
+  "moved": "U1: PARTIAL → PARTIAL (On 48 five-input pairs, matching the ReLU dictionary beat the tanh dictionary under both optimizers. The activation switch lost to shared box weights in both. The original interaction held under RMSProp only.)",
+  "claims": "P400"
  }
 ]

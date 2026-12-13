@@ -58,3 +58,18 @@ Predictions committed at 2ec02e7 after preregistration d18bf33. The two training
 | ReLU | .23220 | .23669 | .30760 | .18353 | .16895 | .19939 | .42292 |
 
 The best shared rule was the tanh LP (.20975). Using box weights on tanh and the ReLU LP on ReLU reduced equal-arm error to .19493. Including failed fits gave gains of .06962, .01414, .05880 and .01453 in hypothesis order. All still clear the four bars. Scoring independently from per-start masks and logits reproduced all 14 MAEs. The same tasks are reused. Calibration, optimizer dependence and transfer to another dimension remain open. The finite dictionary tests a specific predictive rule, with no identification of the training mechanism.
+
+## Five inputs and two optimizers (121304)
+
+Preregistration e163eb1 and prediction freeze 6785638. The 6,986 nonconstant gates from the smaller integer box yielded 319 eligible candidate pairs under the sampling scheme. We took the first 48 shuffled pairs. Independent recounting restricted AND to supersets of each output and OR to subsets. Every count and ticket sum matched for all 192 completions. The coordinate orbits are disjoint and both tables of each pair have the same shell profile.
+
+| Optimizer and activation | Count | Box | Incidence | Tanh LP | ReLU LP | Zero | Fixed |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Adam tanh | .30178 | .26715 | .37643 | .30825 | .32103 | .33659 | .40690 |
+| Adam ReLU | .18689 | .16372 | .28438 | .19926 | .18551 | .21875 | .42708 |
+| RMSProp tanh | .31968 | .26649 | .39857 | .33169 | .34210 | .35872 | .40430 |
+| RMSProp ReLU | .19385 | .17817 | .30760 | .19553 | .18514 | .22005 | .43490 |
+
+Adam fit 3,071 tanh and 3,070 ReLU starts out of 3,072, with 3,069 joint successes. RMSProp fit all starts. Every pair qualified in both arms. Independently recomputing from raw held logits and masks reproduced every MAE. All-start scores were unchanged to displayed precision. Training times in order were 40.47, 22.24, 35.74 and 22.48 seconds on this host.
+
+**What transfers?** Changing the dictionary from tanh to ReLU helped predict the ReLU arm with either optimizer. The box rule beat both LPs in all four rows. Switching from the box rule to ReLU LP on ReLU increased equal-arm error by .01090 with Adam and .00349 with RMSProp. This contradicts a general switching advantage. The experiment changed dimension, box width, selection and the ratio of width to task size. A fixed-dictionary comparison is needed to separate these explanations. These results are descriptive for this sample.

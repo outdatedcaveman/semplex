@@ -8406,6 +8406,75 @@
    "claims": [
     "P399"
    ]
+  },
+  {
+   "spike": "121304",
+   "date": "2026-12-13",
+   "commit": "(this commit)",
+   "question": "Do the matched-dictionary results transfer to five inputs and a second optimizer?",
+   "overall": "NEITHER, HELD, HELD, BROKEN, HELD, HELD, HELD, BROKEN",
+   "verdicts": [
+    {
+     "id": "H121304.1",
+     "verdict": "NEITHER",
+     "measured": "adam activation interaction 0.00555777",
+     "bar": ">=0.04 held, <=0 broken"
+    },
+    {
+     "id": "H121304.2",
+     "verdict": "HELD",
+     "measured": "adam ReLU dictionary gain 0.01374604",
+     "bar": ">=0.01 held, <=0 broken"
+    },
+    {
+     "id": "H121304.3",
+     "verdict": "HELD",
+     "measured": "adam dictionary interaction 0.02652293",
+     "bar": ">=0.02 held, <=0 broken"
+    },
+    {
+     "id": "H121304.4",
+     "verdict": "BROKEN",
+     "measured": "adam policy gain -0.01089819",
+     "bar": ">=0.005 held, <=0 broken"
+    },
+    {
+     "id": "H121304.5",
+     "verdict": "HELD",
+     "measured": "rmsprop activation interaction 0.04783181",
+     "bar": ">=0.04 held, <=0 broken"
+    },
+    {
+     "id": "H121304.6",
+     "verdict": "HELD",
+     "measured": "rmsprop ReLU dictionary gain 0.01039547",
+     "bar": ">=0.01 held, <=0 broken"
+    },
+    {
+     "id": "H121304.7",
+     "verdict": "HELD",
+     "measured": "rmsprop dictionary interaction 0.02080986",
+     "bar": ">=0.02 held, <=0 broken"
+    },
+    {
+     "id": "H121304.8",
+     "verdict": "BROKEN",
+     "measured": "rmsprop policy gain -0.00348601",
+     "bar": ">=0.005 held, <=0 broken"
+    }
+   ],
+   "learned": "On 48 five-input pairs, matching the ReLU dictionary beat the tanh dictionary under both optimizers. The activation switch lost to shared box weights in both. The original interaction held under RMSProp only.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "On 48 five-input pairs, matching the ReLU dictionary beat the tanh dictionary under both optimizers. The activation switch lost to shared box weights in both. The original interaction held under RMSProp only."
+    }
+   ],
+   "claims": [
+    "P400"
+   ]
   }
  ]
 }
