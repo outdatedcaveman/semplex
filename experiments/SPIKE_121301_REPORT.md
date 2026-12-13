@@ -11,3 +11,12 @@ H1 mean sign(C) times observed shift >= .05 HELD, <=0 BROKEN. H2 MAE(F) minus MA
 Pre-outcome implementation note. Spike 155 imports an optional SAT backend through an unrelated dependency. The prediction script inlines its dictionary and LP with the specified little-endian signed grid. The first import stopped before selection. No criteria changed.
 
 Before verdicts, the first training job stopped at ReLU initialization with a missing sqrt import. Tanh fit 4084/4096 before interruption. Only the import was added. Repeat both arms with the committed predictions and original seeds.
+
+## Recorded outcomes
+
+- H121301.1 HELD. signed count effect 0.07588307. Criterion >=0.05 held, <=0 broken.
+- H121301.2 HELD. fixed minus count MAE 0.14733431. Criterion >=0.02 held, <=0 broken.
+- H121301.3 BROKEN. count minus weighted MAE -0.00220375. Criterion >=0.01 held, <=0 broken.
+- H121301.4 BROKEN. best control minus weighted MAE -0.06225235. Criterion >=0.02 held, <=0 broken.
+
+On 64 randomly oriented pairs the count signal held, but zero shift beat count MAE in both arms. Weighting beat counts on tanh only. Path norm won on ReLU. See [the complete comparison](../research/MEASURE-1213.md).

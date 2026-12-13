@@ -8271,6 +8271,96 @@
    "claims": [
     "P396"
    ]
+  },
+  {
+   "spike": "121301",
+   "date": "2026-12-13",
+   "commit": "(this commit)",
+   "question": "Do parameter counts win the blind comparison under both activations?",
+   "overall": "HELD, HELD, BROKEN, BROKEN",
+   "verdicts": [
+    {
+     "id": "H121301.1",
+     "verdict": "HELD",
+     "measured": "signed count effect 0.07588307",
+     "bar": ">=0.05 held, <=0 broken"
+    },
+    {
+     "id": "H121301.2",
+     "verdict": "HELD",
+     "measured": "fixed minus count MAE 0.14733431",
+     "bar": ">=0.02 held, <=0 broken"
+    },
+    {
+     "id": "H121301.3",
+     "verdict": "BROKEN",
+     "measured": "count minus weighted MAE -0.00220375",
+     "bar": ">=0.01 held, <=0 broken"
+    },
+    {
+     "id": "H121301.4",
+     "verdict": "BROKEN",
+     "measured": "best control minus weighted MAE -0.06225235",
+     "bar": ">=0.02 held, <=0 broken"
+    }
+   ],
+   "learned": "On 64 randomly oriented pairs the count signal held, but zero shift beat count MAE in both arms. Weighting beat counts on tanh only. Path norm won on ReLU.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "On 64 randomly oriented pairs the count signal held, but zero shift beat count MAE in both arms. Weighting beat counts on tanh only. Path norm won on ReLU."
+    }
+   ],
+   "claims": [
+    "P397"
+   ]
+  },
+  {
+   "spike": "121302",
+   "date": "2026-12-13",
+   "commit": "(this commit)",
+   "question": "Does changing activation change the relative advantage of weighted descriptions?",
+   "overall": "HELD, NEITHER, HELD, NEITHER",
+   "verdicts": [
+    {
+     "id": "H121302.1",
+     "verdict": "HELD",
+     "measured": "activation interaction 0.04995735",
+     "bar": ">=0.04 held, <=0 broken"
+    },
+    {
+     "id": "H121302.2",
+     "verdict": "NEITHER",
+     "measured": "tanh weighted gain 0.00929095",
+     "bar": ">=0.01 held, <=0 broken"
+    },
+    {
+     "id": "H121302.3",
+     "verdict": "HELD",
+     "measured": "ReLU path gain 0.04066640",
+     "bar": ">=0.03 held, <=0 broken"
+    },
+    {
+     "id": "H121302.4",
+     "verdict": "NEITHER",
+     "measured": "policy gain 0.00464547",
+     "bar": ">=0.005 held, <=0 broken"
+    }
+   ],
+   "learned": "On 78 disjoint pairs the activation interaction held (0.04996) and ReLU favored path norm by 0.04067. The tanh gain (0.00929) and policy gain (0.00465) missed their cutoffs.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "On 78 disjoint pairs the activation interaction held (0.04996) and ReLU favored path norm by 0.04067. The tanh gain (0.00929) and policy gain (0.00465) missed their cutoffs."
+    }
+   ],
+   "claims": [
+    "P398"
+   ]
   }
  ]
 }

@@ -2108,5 +2108,25 @@
   "learned": "On 23 eligible disjoint pairs, the observed mean change was 0.45589686435584054 and the count predictor MAE minus zero-change MAE was -0.07908165907504336.",
   "moved": "U1: PARTIAL → PARTIAL (On 23 eligible disjoint pairs, the observed mean change was 0.45589686435584054 and the count predictor MAE minus zero-change MAE was -0.07908165907504336.)",
   "claims": "P396"
+ },
+ {
+  "spike": "121301",
+  "date": "2026-12-13",
+  "commit": "(this commit)",
+  "question": "Do parameter counts win the blind comparison under both activations?",
+  "overall": "HELD, HELD, BROKEN, BROKEN",
+  "learned": "On 64 randomly oriented pairs the count signal held, but zero shift beat count MAE in both arms. Weighting beat counts on tanh only. Path norm won on ReLU.",
+  "moved": "U1: PARTIAL → PARTIAL (On 64 randomly oriented pairs the count signal held, but zero shift beat count MAE in both arms. Weighting beat counts on tanh only. Path norm won on ReLU.)",
+  "claims": "P397"
+ },
+ {
+  "spike": "121302",
+  "date": "2026-12-13",
+  "commit": "(this commit)",
+  "question": "Does changing activation change the relative advantage of weighted descriptions?",
+  "overall": "HELD, NEITHER, HELD, NEITHER",
+  "learned": "On 78 disjoint pairs the activation interaction held (0.04996) and ReLU favored path norm by 0.04067. The tanh gain (0.00929) and policy gain (0.00465) missed their cutoffs.",
+  "moved": "U1: PARTIAL → PARTIAL (On 78 disjoint pairs the activation interaction held (0.04996) and ReLU favored path norm by 0.04067. The tanh gain (0.00929) and policy gain (0.00465) missed their cutoffs.)",
+  "claims": "P398"
  }
 ]

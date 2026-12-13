@@ -1,0 +1,49 @@
+# Which objects should a theory of learning count?
+
+13 December 2026 • Spikes [121301](../experiments/SPIKE_121301_REPORT.md) and [121302](../experiments/SPIKE_121302_REPORT.md) • U1 remains partial
+
+Changing the activation changed the relative errors of two frozen predictors on fresh pairs. ReLU favored a path-cost predictor. Switching predictors for the two activations saved 0.00465 mean absolute error on the reserved pairs, below the registered 0.005 criterion. For a single predictor on these pairs, use path cost. The direction of the interaction warrants an independent test at a new dimension.
+
+## From structural observations to a test
+
+[The earlier argument](INTERVENTION-1212.md) makes a zero-shift prediction for any fixed radial Gaussian regression kernel with scalar noise and a fully observed complement. Rearranging labels within Hamming shells preserves the prediction at the origin. It can change which gates realize either completion. Here selection and pair orientation ignore the strength and direction of all the competing predictions. The assignment was algorithmically blinded. The analyst could inspect the locked predictions.
+
+Each table has two admissible non-threshold completions, represented by distinct unordered pairs of threshold truth tables with AND or OR. Remove the old task orbits, fix the antipodal label to zero, and retain one table per coordinate orbit. Shuffle within shell profiles and pair adjacent representatives. Discard an unpaired last representative in odd groups. All 142 pairs qualified. Use 64 first and reserve the other 78. Stage two addresses an interaction identified in stage one and uses fresh starts. The reserve uses the same four-bit population, training and dictionary.
+
+| Loss on right minus left shift | 64 tanh | 64 ReLU | 78 tanh | 78 ReLU |
+|---|---:|---:|---:|---:|
+| C · equal mass per gate pair | .29470 | .20144 | .30896 | .24651 |
+| W · finite parameter multiplicity | **.21038** | .20364 | **.23477** | .25195 |
+| P · path cost | .22685 | **.14139** | .24406 | **.21128** |
+| I · parity of incident squares | .39193 | .27203 | .40961 | .34359 |
+| F · count direction with fixed size | .44204 | .40788 | .45385 | .42417 |
+| Z · zero shift | .28931 | .16711 | .29873 | .23087 |
+
+MAE gives each pair equal weight. Of 18,176 starts, 18,042 fit every training label. Frequencies condition on those successful fits. The 64-pair fits were 4,084 tanh and 4,047 ReLU. The 78-pair fits were 4,980 and 4,931. The observations are paired tasks. Treating thousands of starts as independent task replicates would understate uncertainty.
+
+In the first run the signed count effect and improvement over a fixed half-step held. The claims of universal weighted improvement over counts and over the controls both broke. Even zero shift beat C on absolute error in every column. The positive direction statistic does not certify calibration.
+
+On the reserved pairs let D be error of P minus error of W. D(tanh) minus D(ReLU) was .04996, above .04. ReLU's gain .04067 cleared .03. The tanh gain .00929 missed .01. The proposed switching gain missed its threshold too. Both are NEITHER. The latter two tests are mathematically dependent when P is the best common rule, since then switching saves exactly half the tanh gain. An exploratory leave-one-pair-out audit put the interaction in [.03788, .05813]. Its sign survived every deletion. Its threshold did not. This range is a sensitivity check, not a confidence interval.
+
+## The measure and an explicit reversal
+
+For a finite set of elementary draws and a deterministic realization map, the conditional probability of a completion is its number of compatible draws divided by the total compatible draws, assuming equally likely draws and a positive denominator. A finite randomized optimizer with fixed seeds similarly induces a distribution by counting the successful seed fibres. The open prediction problem is to compute those weights before training.
+
+For W, draw each gate from tickets. One ticket is supplied for each admissible nonconstant gate, plus one per affine parameter vector in the integer box [−3,3]⁵ and shared tie convention that realizes it. Inputs are signed. Select gates independently and condition on distinct truth tables. Choose AND or OR fairly. For a fixed unordered distinct pair with multiplicities a and b, the two orders give 2ab draws. This common factor cancels after conditioning. Repeated gates would require a different stabilizer. Coordinate permutations preserve the integer box and the signed design. Negating all parameters and reversing the tie convention complements a gate. De Morgan duality then exchanges AND and OR. C and W both respect these symmetries.
+
+Table 2724 was picked after inspection as an illustration. An independent scalar enumeration reproduced exactly four descriptions, all AND. The two rows are gates 2734 and 2735, the columns are 65524 and 65525. Each entry is the number of parameter pairs contributing to that completion.
+
+| | 65524 (8 tickets) | 65525 (29 tickets) |
+|---|---:|---:|
+| 2734 (5 tickets) | 40 for zero | 145 for zero |
+| 2735 (141 tickets) | 1,128 for zero | 4,089 for one |
+
+Uniform gate-pair counting gives 1/4. Parameter counting gives 4,089/5,402 = .75694. The observed frequencies were 31/32 and 24/32. Changing the base ticket count per gate from one to k gives a one-minus-zero mass difference of 2800 − 22k − 2k². It favors one for every integer k from zero through 32, then favors zero from 33 onward. This sensitivity is a concrete prediction about representations, with no claim that the training algorithm samples this box.
+
+The Synesism companion P0LearnerMeasure.agda uses the existing finite-face resolution theorem and free commutative monoid. An additive Nat-valued measure normalized on the empty object and one generator agrees with cardinality globally. The sum over gate fibres is forced once independent ticket counts and the description partition have been fixed. The formal rectangle takes the four multiplicities as data. It does not formalize the enumeration or select the atom space. Deriving that space from optimizer dynamics is the remaining explanatory step.
+
+## Reproduction and limits
+
+The two registration commits were 0436685 and 1e24bb3. Predictions were committed at 7728150 and 23049a9. The missing square-root import for ReLU was corrected at 82d74b3 before verdicts. Use a scratch export that excludes the four new JSON files and keeps all earlier results. Run python -m experiments.spike121301 predict followed by python -m experiments.spike121301 run, then repeat with 121302. Compare with the frozen JSON. The scripts use exclusive creation. Predictions, masks, held logits, losses and shift records are in experiments/results/spike12130*.json. The audit independently recomputed the losses, counts from masks and signs, held-out orbit exclusions, and equality with each prediction commit.
+
+P uses the Spike 155 finite tanh dictionary at 512 directions for both arms. Its LP is exact for that dictionary up to solver tolerances. It is an approximation to unrestricted path norm. Test the interaction against activation-matched dictionaries, identical paired initializations across arms, extra optimizers, and a different dimension. Include fitted and failed runs separately. The present data do not isolate initialization from optimization dynamics.
