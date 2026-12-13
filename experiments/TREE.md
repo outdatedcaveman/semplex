@@ -261,3 +261,7 @@ Run in parallel by Gemini from the Spike 10c state; renumbered at the merge (ori
 ├ 263 [U1/F1] fitting speed and transformer β                             frozen: no verdict, fast arm unfit (P391)
 └ 264 [U1/F2] alignment principle: energy vs truth, per task               frozen: H264.1–2 held (P392)
 ```
+- 121201 (P393, U1) follows 210. All 1,536 fitted seeds agreed with the count winner, but every first shell was unanimous. Seven symmetry classes motivate a stricter test. HELD, HELD.
+- 121202 (P394, F2) follows HNG.1. On Pythia-14m, protecting 0 and 5 scored 43/64 against 47/64 for plain directional sensitivity and 43/64 for perturbation magnitude. Clean scored 48/64. Normalization lost both comparisons. BROKEN, BROKEN.
+- 121203 (P395, U1) follows 121201. Across 48 distinct task orbits and 1,533 fitted seeds, count predictions beat the fixed Gaussian model on 45 tasks. On 36 sign conflicts, average support was 89.39%. HELD, HELD, HELD.
+- 121204 (P396, U1) follows 121203. On 23 eligible disjoint pairs, the observed mean change was 0.45589686435584054 and the count predictor MAE minus zero-change MAE was -0.07908165907504336. HELD, HELD.

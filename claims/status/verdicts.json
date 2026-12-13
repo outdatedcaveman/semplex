@@ -4862,5 +4862,77 @@
   "verdict": "HELD",
   "measured": "rho(pred, acc) = 0.75 (TF), 0.89 (MLP)",
   "bar": "both >= 0.50 held; either < 0.20 broken"
+ },
+ {
+  "key": "121201:H121201.1",
+  "spike": "121201",
+  "id": "H121201.1",
+  "verdict": "HELD",
+  "measured": "log gain vs uniform +0.686809 nats",
+  "bar": ">=0.02 held, <=0 broken"
+ },
+ {
+  "key": "121201:H121201.2",
+  "spike": "121201",
+  "id": "H121201.2",
+  "verdict": "HELD",
+  "measured": "log gain vs GP +0.066097 nats",
+  "bar": ">=0.02 held, <=0 broken"
+ },
+ {
+  "key": "121202:H121202.1",
+  "spike": "121202",
+  "id": "H121202.1",
+  "verdict": "BROKEN",
+  "measured": "accuracy gap -0.06250",
+  "bar": ">=0.03 held, <=0 broken"
+ },
+ {
+  "key": "121202:H121202.2",
+  "spike": "121202",
+  "id": "H121202.2",
+  "verdict": "BROKEN",
+  "measured": "flip gap +0.03125",
+  "bar": "<=-0.03 held, >=0 broken"
+ },
+ {
+  "key": "121203:H121203.1",
+  "spike": "121203",
+  "id": "H121203.1",
+  "verdict": "HELD",
+  "measured": "log gain vs uniform +0.303011 nats",
+  "bar": ">=0.02 held, <=0 broken"
+ },
+ {
+  "key": "121203:H121203.2",
+  "spike": "121203",
+  "id": "H121203.2",
+  "verdict": "HELD",
+  "measured": "log gain vs GP +0.549733 nats",
+  "bar": ">=0.02 held, <=0 broken"
+ },
+ {
+  "key": "121203:H121203.3",
+  "spike": "121203",
+  "id": "H121203.3",
+  "verdict": "HELD",
+  "measured": "opposed share 0.893901 over 36 tasks",
+  "bar": ">=0.60 held, <=0.50 broken, >=8 conflicts"
+ },
+ {
+  "key": "121204:H121204.1",
+  "spike": "121204",
+  "id": "H121204.1",
+  "verdict": "HELD",
+  "measured": "change 0.45589686435584054",
+  "bar": ">=0.15 held, <=0 broken, >=6 pairs"
+ },
+ {
+  "key": "121204:H121204.2",
+  "spike": "121204",
+  "id": "H121204.2",
+  "verdict": "HELD",
+  "measured": "MAE gap -0.07908165907504336",
+  "bar": "<=-0.03 held, >=0 broken, >=6 pairs"
  }
 ]

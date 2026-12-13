@@ -973,3 +973,7 @@ Mouseion was searched first. It holds Abbe et al. 2022 ("Learning to reason with
     - compositionally sparse / computable ↔ path norm and description length;
     - abstractable / taxonomic ↔ causal abstraction (E4).
   - **Next:** synthetic data models with controlled structure, to predict architecture rankings prospectively.
+
+## December 12 · arithmetic tensor geometry and local observations
+
+Partial readings of all twelve [OpenAI manuscripts](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/history.md) in families 382–384. The individual reading notes and PDF hashes are in the Synesism companion, hott-ultimate/OPENAI-MATH-2026-12-12.md. The tensor geometry manuscripts make the cost of a representation depend on placement, allowed transformations and controlled errors. The periods paper poses a propagation question for relations along an orbit. The finite analog explored in research/INTERVENTION-1212.md is which predictors stay invariant on the fibers of a coarse observation. The experiment uses elementary symmetry of a covariance matrix and does not depend on the number-theoretic results. The remaining papers concern complex and p-adic transcendence, height bounds, exceptional sets and zeta functions. None supplies a learning-theory mechanism for the frequencies in 121201–121204.

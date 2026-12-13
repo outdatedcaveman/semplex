@@ -2068,5 +2068,45 @@
   "learned": "Generalisation is alignment between the learner's energy and the target's structure; each law predicts its architecture's per-task accuracy.",
   "moved": "U1: PARTIAL → PARTIAL (Alignment principle (P392))",
   "claims": "P392"
+ },
+ {
+  "spike": "121201",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "Do description counts predict tied-cost completions?",
+  "overall": "HELD, HELD",
+  "learned": "All 1,536 fitted seeds agreed with the count winner, but every first shell was unanimous. Seven symmetry classes motivate a stricter test.",
+  "moved": "U1: PARTIAL → PARTIAL (All 1,536 fitted seeds agreed with the count winner, but every first shell was unanimous. Seven symmetry classes motivate a stricter test.)",
+  "claims": "P393"
+ },
+ {
+  "spike": "121202",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "Does margin normalization improve equal-budget protection?",
+  "overall": "BROKEN, BROKEN",
+  "learned": "On Pythia-14m, protecting 0 and 5 scored 43/64 against 47/64 for plain directional sensitivity and 43/64 for perturbation magnitude. Clean scored 48/64. Normalization lost both comparisons.",
+  "moved": "F2: PARTIAL → PARTIAL (On Pythia-14m, protecting 0 and 5 scored 43/64 against 47/64 for plain directional sensitivity and 43/64 for perturbation magnitude. Clean scored 48/64. Normalization lost both comparisons.)",
+  "claims": "P394"
+ },
+ {
+  "spike": "121203",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "Do counts prevail with tied nearest neighbors?",
+  "overall": "HELD, HELD, HELD",
+  "learned": "Across 48 distinct task orbits and 1,533 fitted seeds, count predictions beat the fixed Gaussian model on 45 tasks. On 36 sign conflicts, average support was 89.39%.",
+  "moved": "U1: PARTIAL → PARTIAL (Across 48 distinct task orbits and 1,533 fitted seeds, count predictions beat the fixed Gaussian model on 45 tasks. On 36 sign conflicts, average support was 89.39%.)",
+  "claims": "P395"
+ },
+ {
+  "spike": "121204",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "Do shell-preserving edits change completion frequencies as predicted?",
+  "overall": "HELD, HELD",
+  "learned": "On 23 eligible disjoint pairs, the observed mean change was 0.45589686435584054 and the count predictor MAE minus zero-change MAE was -0.07908165907504336.",
+  "moved": "U1: PARTIAL → PARTIAL (On 23 eligible disjoint pairs, the observed mean change was 0.45589686435584054 and the count predictor MAE minus zero-change MAE was -0.07908165907504336.)",
+  "claims": "P396"
  }
 ]
