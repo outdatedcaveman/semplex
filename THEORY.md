@@ -532,3 +532,7 @@ Spike 121303 (P399) supports conditioning the predictor on the activation on the
 ## Five-input transfer test
 
 Spike 121304 (P400) refutes transfer of the 121303 switching advantage to this five-input finite dictionary under either optimizer. Shared W won both comparisons. The matching effect between the two LPs survived. Gate width, sampling and dimension changed together.
+
+## Exact two-gate representation cost (P401, P402)
+
+Keeping the left gate accessible and varying the right weight vector defines a linear observation problem. The row space of all target and operation slices is the minimal common space of right linear measurements. The finite panel in [the rank calculation](research/TENSOR-1214.md) exhibits genuine sharing. Any interpretation as the organizing principle of gradient descent remains open.

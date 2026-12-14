@@ -10,3 +10,12 @@ For each operation, form the binary matrix of gate pairs yielding that completio
 4. Maximum per-completion sum of operation ranks certified ≥ 32 HELD, < 8 BROKEN, otherwise NEITHER.
 
 Before verdict, verify grouped counts against the immutable ledger and independently replay the minor certificates using direct gate truth operations. Any implementation defect invalidates the measurement pending a logged correction. Output is experiments/results/spike121401.json.
+
+## Recorded outcomes
+
+- H121401.1 HELD. Measured 384/384. Criterion 384 held, else broken.
+- H121401.2 HELD. Measured 44334/2979 = 14.882175. Criterion >=4 held, <=1 broken.
+- H121401.3 HELD. Measured 2772/2979 = 0.930514. Criterion >=.8 held, <.5 broken.
+- H121401.4 HELD. Measured 162. Criterion >=32 held, <8 broken.
+
+On 192 fixed completions all 384 counts and masses matched. The 44,334 ordered entries grouped into 2,979 rectangles, with certified rank sum at least 2,772. See [the proof and replay](../research/TENSOR-1214.md).

@@ -8475,6 +8475,90 @@
    "claims": [
     "P400"
    ]
+  },
+  {
+   "spike": "121401",
+   "date": "2026-12-14",
+   "commit": "(this commit)",
+   "question": "Do identical-row rectangles compress the two-gate slices with an exact lower certificate?",
+   "overall": "HELD, HELD, HELD, HELD",
+   "verdicts": [
+    {
+     "id": "H121401.1",
+     "verdict": "HELD",
+     "measured": "384/384",
+     "bar": "384 held, else broken"
+    },
+    {
+     "id": "H121401.2",
+     "verdict": "HELD",
+     "measured": "44334/2979 = 14.882175",
+     "bar": ">=4 held, <=1 broken"
+    },
+    {
+     "id": "H121401.3",
+     "verdict": "HELD",
+     "measured": "2772/2979 = 0.930514",
+     "bar": ">=.8 held, <.5 broken"
+    },
+    {
+     "id": "H121401.4",
+     "verdict": "HELD",
+     "measured": "162",
+     "bar": ">=32 held, <8 broken"
+    }
+   ],
+   "learned": "On 192 fixed completions all 384 counts and masses matched. The 44,334 ordered entries grouped into 2,979 rectangles, with certified rank sum at least 2,772.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "On 192 fixed completions all 384 counts and masses matched. The 44,334 ordered entries grouped into 2,979 rectangles, with certified rank sum at least 2,772."
+    }
+   ],
+   "claims": [
+    "P401"
+   ]
+  },
+  {
+   "spike": "121402",
+   "date": "2026-12-14",
+   "commit": "(this commit)",
+   "question": "How many shared right coordinates recover all responses to arbitrary rational reweightings?",
+   "overall": "NEITHER, HELD, HELD",
+   "verdicts": [
+    {
+     "id": "H121402.1",
+     "verdict": "NEITHER",
+     "measured": "2124/2772 = 0.766234",
+     "bar": "<=.75 held, >=1 broken"
+    },
+    {
+     "id": "H121402.2",
+     "verdict": "HELD",
+     "measured": "all pivots preserved and 192/192 masses exact",
+     "bar": "both required, else broken"
+    },
+    {
+     "id": "H121402.3",
+     "verdict": "HELD",
+     "measured": "2772",
+     "bar": "2772 held, >2772 broken"
+    }
+   ],
+   "learned": "The shared rank is 2,124 versus 2,772 separate. Reweighting preserved rank and all 192 masses. The 23.38% saving missed the 25% criterion.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "The shared rank is 2,124 versus 2,772 separate. Reweighting preserved rank and all 192 masses. The 23.38% saving missed the 25% criterion."
+    }
+   ],
+   "claims": [
+    "P402"
+   ]
   }
  ]
 }

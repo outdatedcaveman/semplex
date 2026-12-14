@@ -7,3 +7,11 @@ Follows: 121401. Compute the exact rational rank of the combined unfolding with 
 3. For each of the 384 separate blocks compute rational rank. If the sum equals 2772, HELD. If it exceeds 2772, BROKEN. A lower sum is a verification error, to investigate before a verdict.
 
 The optimality statement applies only to a shared **linear** right encoding that recovers every left response for arbitrary right weights over Q. Nonlinear circuits, a single frozen weight vector and learner generalization are outside scope.
+
+## Recorded outcomes
+
+- H121402.1 NEITHER. Measured 2124/2772 = 0.766234. Criterion <=.75 held, >=1 broken.
+- H121402.2 HELD. Measured all pivots preserved and 192/192 masses exact. Criterion both required, else broken.
+- H121402.3 HELD. Measured 2772. Criterion 2772 held, >2772 broken.
+
+The shared rank is 2,124 versus 2,772 separate. Reweighting preserved rank and all 192 masses. The 23.38% saving missed the 25% criterion. See [the proof and replay](../research/TENSOR-1214.md).

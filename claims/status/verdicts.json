@@ -5094,5 +5094,61 @@
   "verdict": "BROKEN",
   "measured": "rmsprop policy gain -0.00348601",
   "bar": ">=0.005 held, <=0 broken"
+ },
+ {
+  "key": "121401:H121401.1",
+  "spike": "121401",
+  "id": "H121401.1",
+  "verdict": "HELD",
+  "measured": "384/384",
+  "bar": "384 held, else broken"
+ },
+ {
+  "key": "121401:H121401.2",
+  "spike": "121401",
+  "id": "H121401.2",
+  "verdict": "HELD",
+  "measured": "44334/2979 = 14.882175",
+  "bar": ">=4 held, <=1 broken"
+ },
+ {
+  "key": "121401:H121401.3",
+  "spike": "121401",
+  "id": "H121401.3",
+  "verdict": "HELD",
+  "measured": "2772/2979 = 0.930514",
+  "bar": ">=.8 held, <.5 broken"
+ },
+ {
+  "key": "121401:H121401.4",
+  "spike": "121401",
+  "id": "H121401.4",
+  "verdict": "HELD",
+  "measured": "162",
+  "bar": ">=32 held, <8 broken"
+ },
+ {
+  "key": "121402:H121402.1",
+  "spike": "121402",
+  "id": "H121402.1",
+  "verdict": "NEITHER",
+  "measured": "2124/2772 = 0.766234",
+  "bar": "<=.75 held, >=1 broken"
+ },
+ {
+  "key": "121402:H121402.2",
+  "spike": "121402",
+  "id": "H121402.2",
+  "verdict": "HELD",
+  "measured": "all pivots preserved and 192/192 masses exact",
+  "bar": "both required, else broken"
+ },
+ {
+  "key": "121402:H121402.3",
+  "spike": "121402",
+  "id": "H121402.3",
+  "verdict": "HELD",
+  "measured": "2772",
+  "bar": "2772 held, >2772 broken"
  }
 ]
