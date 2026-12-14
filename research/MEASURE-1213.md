@@ -73,3 +73,20 @@ Preregistration e163eb1 and prediction freeze 6785638. The 6,986 nonconstant gat
 Adam fit 3,071 tanh and 3,070 ReLU starts out of 3,072, with 3,069 joint successes. RMSProp fit all starts. Every pair qualified in both arms. Independently recomputing from raw held logits and masks reproduced every MAE. All-start scores were unchanged to displayed precision. Training times in order were 40.47, 22.24, 35.74 and 22.48 seconds on this host.
 
 **What transfers?** Changing the dictionary from tanh to ReLU helped predict the ReLU arm with either optimizer. The box rule beat both LPs in all four rows. Switching from the box rule to ReLU LP on ReLU increased equal-arm error by .01090 with Adam and .00349 with RMSProp. This contradicts a general switching advantage. The experiment changed dimension, box width, selection and the ratio of width to task size. A fixed-dictionary comparison is needed to separate these explanations. These results are descriptive for this sample.
+
+## How accurately must we count?
+
+Post hoc sensitivity analysis, no new fits. The question comes from [Tindall et al.](https://arxiv.org/abs/2612.13693). If an approximate partition sum replaces the exact count, how small must its error be for the ranking to survive? Here each completion has a positive integer mass. The calculation applies to arbitrary approximations satisfying the bounds, with no assertion that belief propagation supplies them.
+
+Keep all observations and competing rules fixed. Independently multiply each mass by a factor between 1/k and k. For masses a and b, W = b/(a+b) lies in [b/(a k²+b), b k²/(a+b k²)] after perturbation. Both endpoints are attained. Subtract the left table's upper bound from the right table's lower bound for the smallest shift and reverse for the largest. Absolute error is convex, so take the worse endpoint. Every table occurs once. Thus every worst pair can be realized simultaneously within one arm. The worst mean is continuous and nondecreasing because the allowed boxes nest. Across arms the adversaries may differ.
+
+| Arm | Closest fixed rival | MAE W | MAE rival | W strictly wins through k | Tie or loss possible by k |
+|---|---|---:|---:|---:|---:|
+| Adam tanh | C | .267151 | .301783 | 1.058985 | 1.058986 |
+| Adam ReLU | R | .163718 | .185514 | 1.036803 | 1.036804 |
+| RMSProp tanh | C | .266490 | .319678 | 1.091688 | 1.091689 |
+| RMSProp ReLU | R | .178166 | .185138 | 1.011633 | 1.011634 |
+
+Run [the certificate](../experiments/mass_budget_121304.py) with Python 3.10+ from any directory. It checks the formula against 16 corners on small cases, reconstructs all 28 scores and brackets each first tie using rational arithmetic. W and C use integer masses and counts. Real-valued competing predictions use the decimal representations of the saved floats. All-start and training uncertainty are outside this calculation. So are constraints coupling errors through a shared gate dictionary.
+
+A common multiplicative error within a table cancels exactly. This suggests approximating the **ratio** directly. On these 96 tables a sufficient condition is absolute log-odds error at most 2 log(1.011633) per table. This is an accuracy target for evaluating a compressed rule, derived on this sample. It is neither a generalization estimate nor evidence that a compressed rule meets it.
