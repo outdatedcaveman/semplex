@@ -536,3 +536,7 @@ Spike 121304 (P400) refutes transfer of the 121303 switching advantage to this f
 ## Exact two-gate representation cost (P401, P402)
 
 Keeping the left gate accessible and varying the right weight vector defines a linear observation problem. The row space of all target and operation slices is the minimal common space of right linear measurements. The finite panel in [the rank calculation](research/TENSOR-1214.md) exhibits genuine sharing. Any interpretation as the organizing principle of gradient descent remains open.
+
+### Symmetry and transfer (P403)
+
+A fixed group action restricts admissible gate weights to a subspace spanned by orbit indicators. Each compatible-partner row then acts through its vector of orbit counts. Once the old panel attains full column rank in these coordinates, arbitrary new targets need no new right linear measurements within this subspace. The old five-bit panel saturates this bound at dimension 19. The learner's selection of admissible weights remains open. See [proof and conditions](research/TENSOR-1214.md).

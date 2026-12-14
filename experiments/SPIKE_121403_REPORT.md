@@ -10,3 +10,12 @@ Use all 192 old completions as the training panel. New targets are sampled using
 4. Unrestricted joint rank grows by at least 256 HELD, by zero BROKEN, otherwise NEITHER.
 
 Use exact sparse integer rank and an independent modular lower check. Independently re-evaluate each new count and mass by target-filtered truth operations. Freeze old coordinates before inspecting fresh targets. The result concerns a restricted input family and permits new target-specific decoder coefficients. Do not infer generalization of a trained network.
+
+## Recorded outcomes
+
+- H121403.1 HELD. Measured 19 orbits, all 69860 generator edges valid. Criterion <=64 held, >128 or symmetry failure broken.
+- H121403.2 HELD. Measured 192 of 192 exact. Criterion 192 held, otherwise broken.
+- H121403.3 HELD. Measured 0 new dimensions. Criterion zero held, >=4 broken.
+- H121403.4 HELD. Measured 900 new dimensions. Criterion >=256 held, zero broken.
+
+The old panel already spans all 19 invariant right coordinates. On 192 fresh targets from disjoint signed-cube and complement orbits, every mass was exact. Unrestricted rank rose from 2,124 to 3,024. See [the independent replay and general argument](../research/TENSOR-1214.md).

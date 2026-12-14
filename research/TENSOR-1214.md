@@ -37,3 +37,22 @@ The count is exact for every completion in this panel. In particular it spends n
 From the Semplex root run `python -m experiments.verify_tensor1214` for the fast independent check. It evaluates feasible pairs directly, replays the odd minors, and uses exact integer elimination with short rows first and rare columns as pivots. It verifies the count and rank conclusions. To replay every construction and the coefficient-by-coefficient decoder test, run `python -m experiments.spike121401` and `python -m experiments.spike121402`. Both compare their serialized outputs with the frozen files. The full decoder construction is slower because it also retains and checks rational combinations.
 
 The next test is prospective. Freeze a row basis on one set of targets, hold dictionary and dimension fixed, and measure rank growth and mass error on disjoint targets. The present panel establishes no out-of-sample advantage.
+
+## Symmetry gives a reusable 19-coordinate code
+
+[121403](../experiments/SPIKE_121403_REPORT.md) restricts the variable right weights to functions constant on the orbits of signed input permutations and output complementation. The left gate is still observed and the left weights need no symmetry. The original tickets satisfy the restriction. On bipolar inputs, signed permutations permute or negate the entries of the weight vector while preserving the bias. Negating all coefficients including the bias and exchanging strict and non-strict thresholds complements the output. Both comparison conventions occur in the finite dictionary. These transformations permute the parameter tickets, and the extra unit ticket per gate respects the same symmetry.
+
+### Why this covers all targets for this gate dictionary
+
+Let J send a vector of orbit values to the weight at each gate. Every row r in any future target slice acts as (rJ) on the orbit values. Entry j of rJ counts compatible partners in orbit j. This gives a uniform upper bound of 19 coordinates, including for target slices never seen. A nonzero minor modulo 65537 of the old panel restricted to these columns proves the rational rank is already 19. Thus the old rows form a spanning family for every future restricted row. Nineteen is minimal for a shared linear encoding on this invariant space. This does not bound the cost of obtaining rJ for a new target.
+
+The symmetry condition is essential. Take a gate orbit containing a compatible and an incompatible partner for a fixed row. The two unit weights on these partners have identical orbit totals but yield different responses. In particular the unrestricted ranks in this experiment exclude a universal 19-dimensional linear encoding on arbitrary right weights.
+
+| Right weight domain | Old rank | Joint rank with 192 fresh targets | Growth |
+|---|---:|---:|---:|
+| All rational vectors | 2,124 | 3,024 | 900 |
+| All orbit-constant rational vectors | 19 | 19 | 0 |
+
+All four preregistered tests held. Commit 4f3612d fixed the protocol. Commit a883e19 froze the full gate partition, weight vector and old projected basis before target selection. Every new target was outside the signed-input and output-complement orbits of the old panel and the other new targets. The direct truth-table count and weighted mass agreed on all 192. No neural network was trained. The result transfers a linear representation of the counting problem within a fixed dictionary. It neither infers that dictionary from training nor predicts fresh learning frequencies.
+
+Run `python -m experiments.verify_orbits121403` for the independent replay. It enumerates all 7,680 group actions explicitly, verifies the full partition and orbit exclusions, obtains a full minor using another prime, and recomputes unrestricted ranks by integer elimination. The frozen pipeline is `python -m experiments.spike121403 freeze` then `python -m experiments.spike121403 test`.

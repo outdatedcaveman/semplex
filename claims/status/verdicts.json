@@ -5150,5 +5150,37 @@
   "verdict": "HELD",
   "measured": "2772",
   "bar": "2772 held, >2772 broken"
+ },
+ {
+  "key": "121403:H121403.1",
+  "spike": "121403",
+  "id": "H121403.1",
+  "verdict": "HELD",
+  "measured": "19 orbits, all 69860 generator edges valid",
+  "bar": "<=64 held, >128 or symmetry failure broken"
+ },
+ {
+  "key": "121403:H121403.2",
+  "spike": "121403",
+  "id": "H121403.2",
+  "verdict": "HELD",
+  "measured": "192 of 192 exact",
+  "bar": "192 held, otherwise broken"
+ },
+ {
+  "key": "121403:H121403.3",
+  "spike": "121403",
+  "id": "H121403.3",
+  "verdict": "HELD",
+  "measured": "0 new dimensions",
+  "bar": "zero held, >=4 broken"
+ },
+ {
+  "key": "121403:H121403.4",
+  "spike": "121403",
+  "id": "H121403.4",
+  "verdict": "HELD",
+  "measured": "900 new dimensions",
+  "bar": ">=256 held, zero broken"
  }
 ]

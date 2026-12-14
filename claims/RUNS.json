@@ -8559,6 +8559,51 @@
    "claims": [
     "P402"
    ]
+  },
+  {
+   "spike": "121403",
+   "date": "2026-12-14",
+   "commit": "(this commit)",
+   "question": "Does a symmetry-restricted common right basis transfer to new five-cube targets?",
+   "overall": "HELD, HELD, HELD, HELD",
+   "verdicts": [
+    {
+     "id": "H121403.1",
+     "verdict": "HELD",
+     "measured": "19 orbits, all 69860 generator edges valid",
+     "bar": "<=64 held, >128 or symmetry failure broken"
+    },
+    {
+     "id": "H121403.2",
+     "verdict": "HELD",
+     "measured": "192 of 192 exact",
+     "bar": "192 held, otherwise broken"
+    },
+    {
+     "id": "H121403.3",
+     "verdict": "HELD",
+     "measured": "0 new dimensions",
+     "bar": "zero held, >=4 broken"
+    },
+    {
+     "id": "H121403.4",
+     "verdict": "HELD",
+     "measured": "900 new dimensions",
+     "bar": ">=256 held, zero broken"
+    }
+   ],
+   "learned": "The old panel already spans all 19 invariant right coordinates. On 192 fresh targets from disjoint signed-cube and complement orbits, every mass was exact. Unrestricted rank rose from 2,124 to 3,024.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "The old panel already spans all 19 invariant right coordinates. On 192 fresh targets from disjoint signed-cube and complement orbits, every mass was exact. Unrestricted rank rose from 2,124 to 3,024."
+    }
+   ],
+   "claims": [
+    "P403"
+   ]
   }
  ]
 }

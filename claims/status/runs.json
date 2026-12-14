@@ -2168,5 +2168,15 @@
   "learned": "The shared rank is 2,124 versus 2,772 separate. Reweighting preserved rank and all 192 masses. The 23.38% saving missed the 25% criterion.",
   "moved": "U1: PARTIAL → PARTIAL (The shared rank is 2,124 versus 2,772 separate. Reweighting preserved rank and all 192 masses. The 23.38% saving missed the 25% criterion.)",
   "claims": "P402"
+ },
+ {
+  "spike": "121403",
+  "date": "2026-12-14",
+  "commit": "(this commit)",
+  "question": "Does a symmetry-restricted common right basis transfer to new five-cube targets?",
+  "overall": "HELD, HELD, HELD, HELD",
+  "learned": "The old panel already spans all 19 invariant right coordinates. On 192 fresh targets from disjoint signed-cube and complement orbits, every mass was exact. Unrestricted rank rose from 2,124 to 3,024.",
+  "moved": "U1: PARTIAL → PARTIAL (The old panel already spans all 19 invariant right coordinates. On 192 fresh targets from disjoint signed-cube and complement orbits, every mass was exact. Unrestricted rank rose from 2,124 to 3,024.)",
+  "claims": "P403"
  }
 ]
