@@ -27,3 +27,7 @@ Anything between the bounds is NEITHER.
 ## Pre-run change (before any task was generated or learner trained)
 
 The first task-generation run hit its 40-minute limit without saving: path-norm LPs with the 2,000-direction dictionary were too slow. Task classification now uses Spike 155's dictionary with 500 directions × 4 scales (2,000 atoms). No criterion changed.
+
+## Second pre-run change (still before any learner run)
+
+After 400 tries the LOCAL family (truth = unique TV minimum and PN rank ≥ 4) had no tasks and CIRCUIT had 4. At n = 4 the two costs are strongly correlated, so the strict families are almost empty. The criteria are relaxed to "unique minimum under one cost and not the minimum under the other" (rank ≥ 2 under the other cost). Generation stops at 50 per family or 20,000 tries. Added guard: if either family has fewer than 20 tasks, both verdicts are NO VERDICT. The family sizes and the number of tries are reported.

@@ -21,16 +21,16 @@ def tasks():
     if cache.exists():
         return json.loads(cache.read_text())
     Phi, cost = S155.dictionary(500); rng = np.random.default_rng(26_500); fam = {"LOCAL": [], "CIRCUIT": []}; tried = 0
-    while min(len(v) for v in fam.values()) < 50:
+    while min(len(v) for v in fam.values()) < 50 and tried < 20000:
         tried += 1; ones = int(rng.integers(6, 11)); f = int(sum(1 << int(x) for x in rng.choice(K, ones, replace=False)))
         seen = rng.choice(K, 12, replace=False); c = int(sum(1 << int(x) for x in seen)); held = [x for x in range(K) if not (c >> x) & 1]
         comps = [(f & c) | sum(((m >> k) & 1) << held[k] for k in range(4)) for m in range(16)]; ti = comps.index(f)
         tv = np.array([S230.tvr(g, 1) for g in comps])
         if (tv == tv.min()).sum() == 1 and tv.argmin() == ti and len(fam["LOCAL"]) < 50:
             pn = np.array([S155.lp_predict(g, (1 << K) - 1, Phi, cost)[1] for g in comps], float)
-            if rank_of(pn, ti) >= 4:
+            if rank_of(pn, ti) >= 2:
                 fam["LOCAL"].append({"f": f, "c": c, "comps": comps, "tv": tv.tolist(), "pn": pn.tolist()})
-        elif len(fam["CIRCUIT"]) < 50 and rank_of(tv, ti) >= 4:
+        elif len(fam["CIRCUIT"]) < 50 and rank_of(tv, ti) >= 2:
             pn = np.array([S155.lp_predict(g, (1 << K) - 1, Phi, cost)[1] for g in comps], float)
             if (pn == pn.min()).sum() == 1 and pn.argmin() == ti:
                 fam["CIRCUIT"].append({"f": f, "c": c, "comps": comps, "tv": tv.tolist(), "pn": pn.tolist()})
@@ -104,9 +104,9 @@ def acc(path):
 
 
 def analyse():
-    am, fm = acc(RAW / "mlp.json"); at, ft = acc(RAW / "tf.json"); ok = min(fm, ft) >= 0.8
+    am, fm = acc(RAW / "mlp.json"); at, ft = acc(RAW / "tf.json"); F_ = tasks(); ok = min(fm, ft) >= 0.8 and min(len(F_["LOCAL"]), len(F_["CIRCUIT"])) >= 20
     dL = at["LOCAL"] - am["LOCAL"]; dC = at["CIRCUIT"] - am["CIRCUIT"]; inter = dL - dC; r6 = lambda x: round(x, 6); nv = lambda s: "NO VERDICT" if not ok else s
-    res = {"tried": tasks()["tried"], "acc_mlp": am, "acc_tf": at, "fit": {"mlp": fm, "tf": ft}, "d_local": dL, "d_circuit": dC, "interaction": inter,
+    res = {"tried": tasks()["tried"], "n_local": len(F_["LOCAL"]), "n_circuit": len(F_["CIRCUIT"]), "acc_mlp": am, "acc_tf": at, "fit": {"mlp": fm, "tf": ft}, "d_local": dL, "d_circuit": dC, "interaction": inter,
            "verdicts": {"H265.1": nv("HELD" if r6(inter) >= 0.15 else "BROKEN" if inter <= 0 else "NEITHER"),
                         "H265.2": nv("HELD" if r6(dL) >= 0.05 and r6(-dC) >= 0.05 else "BROKEN" if dL < 0 or dC > 0 else "NEITHER")}}
     OUT.write_text(json.dumps(res, indent=1)); print(json.dumps(res, indent=1))
