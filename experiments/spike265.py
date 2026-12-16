@@ -20,7 +20,7 @@ def tasks():
     cache = RAW / "tasks.json"
     if cache.exists():
         return json.loads(cache.read_text())
-    Phi, cost = S155.dictionary(2000); rng = np.random.default_rng(26_500); fam = {"LOCAL": [], "CIRCUIT": []}; tried = 0
+    Phi, cost = S155.dictionary(500); rng = np.random.default_rng(26_500); fam = {"LOCAL": [], "CIRCUIT": []}; tried = 0
     while min(len(v) for v in fam.values()) < 50:
         tried += 1; ones = int(rng.integers(6, 11)); f = int(sum(1 << int(x) for x in rng.choice(K, ones, replace=False)))
         seen = rng.choice(K, 12, replace=False); c = int(sum(1 << int(x) for x in seen)); held = [x for x in range(K) if not (c >> x) & 1]

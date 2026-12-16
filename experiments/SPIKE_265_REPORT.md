@@ -23,3 +23,7 @@
 Anything between the bounds is NEITHER.
 
 **Guard:** if either architecture fits fewer than 80% of runs, both verdicts are NO VERDICT.
+
+## Pre-run change (before any task was generated or learner trained)
+
+The first task-generation run hit its 40-minute limit without saving: path-norm LPs with the 2,000-direction dictionary were too slow. Task classification now uses Spike 155's dictionary with 500 directions × 4 scales (2,000 atoms). No criterion changed.
