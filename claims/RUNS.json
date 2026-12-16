@@ -8604,6 +8604,39 @@
    "claims": [
     "P403"
    ]
+  },
+  {
+   "spike": "266",
+   "date": "2026-12-16",
+   "commit": "(this commit)",
+   "question": "Does one temperature between counting and minimising (soft Kan extension) beat both ends?",
+   "overall": "NEITHER (2 neither)",
+   "verdicts": [
+    {
+     "id": "H266.1",
+     "verdict": "NEITHER",
+     "measured": "beta* = 0 for both arms on selection; gain over ends 0.000",
+     "bar": "both >= 0.005 held; either < 0 broken"
+    },
+    {
+     "id": "H266.2",
+     "verdict": "NEITHER",
+     "measured": "beta*_tanh = beta*_relu = 0",
+     "bar": "tanh < relu held; tanh > relu broken"
+    }
+   ],
+   "learned": "With integer-gate costs the soft extension's best temperature is counting; the minimising end of that family is a poor cost (the continuous path norm is the one that works).",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Soft Kan extension with integer gate costs: counting wins (P404)"
+    }
+   ],
+   "claims": [
+    "P404"
+   ]
   }
  ]
 }

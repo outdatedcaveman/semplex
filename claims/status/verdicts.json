@@ -5182,5 +5182,21 @@
   "verdict": "HELD",
   "measured": "900 new dimensions",
   "bar": ">=256 held, zero broken"
+ },
+ {
+  "key": "266:H266.1",
+  "spike": "266",
+  "id": "H266.1",
+  "verdict": "NEITHER",
+  "measured": "beta* = 0 for both arms on selection; gain over ends 0.000",
+  "bar": "both >= 0.005 held; either < 0 broken"
+ },
+ {
+  "key": "266:H266.2",
+  "spike": "266",
+  "id": "H266.2",
+  "verdict": "NEITHER",
+  "measured": "beta*_tanh = beta*_relu = 0",
+  "bar": "tanh < relu held; tanh > relu broken"
  }
 ]

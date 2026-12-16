@@ -2178,5 +2178,15 @@
   "learned": "The old panel already spans all 19 invariant right coordinates. On 192 fresh targets from disjoint signed-cube and complement orbits, every mass was exact. Unrestricted rank rose from 2,124 to 3,024.",
   "moved": "U1: PARTIAL → PARTIAL (The old panel already spans all 19 invariant right coordinates. On 192 fresh targets from disjoint signed-cube and complement orbits, every mass was exact. Unrestricted rank rose from 2,124 to 3,024.)",
   "claims": "P403"
+ },
+ {
+  "spike": "266",
+  "date": "2026-12-16",
+  "commit": "(this commit)",
+  "question": "Does one temperature between counting and minimising (soft Kan extension) beat both ends?",
+  "overall": "NEITHER (2 neither)",
+  "learned": "With integer-gate costs the soft extension's best temperature is counting; the minimising end of that family is a poor cost (the continuous path norm is the one that works).",
+  "moved": "U1: PARTIAL → PARTIAL (Soft Kan extension with integer gate costs: counting wins (P404))",
+  "claims": "P404"
  }
 ]

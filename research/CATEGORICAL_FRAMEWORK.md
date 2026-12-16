@@ -82,3 +82,5 @@ Both views are the same construction. Take the soft Kan extension in the semirin
 So "count or minimise" is a choice of temperature in one enriched Kan extension. Tanh learners sit nearer the counting end and ReLU learners nearer the minimising end, consistent with P397–P400 and with the activation dependence of β (P351). **Next test:** fit the soft extension with a single β per activation over enumerated descriptions. It should beat both pure counting and pure path cost on Codex's held-out pairs.
 
 **Claim IDs:** Codex used P393–P403. New claims from this session start at P404.
+
+**Result (Spike 266, P404).** Over Codex's two-gate integer descriptions, the soft extension's selected temperature is β = 0 (counting) for both activations, and the minimising end of that family predicts poorly. The interpolation is exact (β = 0 reproduces W bit for bit), but the minimum-cost limit that works for ReLU is the continuous path norm, not integer gate cost. Next: the soft extension over the continuous dictionary, an entropy-regularised version of the path-norm LP.
