@@ -64,3 +64,21 @@ Darwinian neurodynamics: replication noise moves a neural population from memory
 
 - §3 Ising locality: NO VERDICT (Spike 259; MLP pairs too few). Exploratory: the transformer distant/near correlation ratio is 0.62, against 1.29 for MLPs.
 - §7 noise as temperature: β falls monotonically with gradient-noise temperature (P388), with no sharp error threshold.
+
+## 8. Counting and minimising are one Kan extension in two semirings (integrating Codex's Dec 12–14 work)
+
+Codex's local branch `codex/dec12-semplex` (integrated on 2026-12-16; claims P393–P403, spikes 121201–121403; `research/INTERVENTION-1212.md`, `MEASURE-1213.md`, `TENSOR-1214.md`) studies the measure side.
+- A completion's probability is its number of compatible parameter draws (finite multiplicity).
+- On fresh pairs, path cost predicts ReLU nets best and parameter multiplicity predicts tanh nets best (P397–P400).
+- The exact tensor and rank results (P401–P403) give a minimal shared linear representation of the counts.
+
+Both views are the same construction. Take the soft Kan extension in the semiring ([0, ∞), +, ×):
+
+  P(f) ∝ Σ_{θ ∈ r⁻¹(f)} exp(−β·c(θ)).
+
+- At β = 0 it is pure counting: the volume of the fibre (Codex's W and C measures, Mingard's volume).
+- As β → ∞ it tends to the tropical (min, +) Kan extension exp(−β·inf c), the representation cost of §1.
+
+So "count or minimise" is a choice of temperature in one enriched Kan extension. Tanh learners sit nearer the counting end and ReLU learners nearer the minimising end, consistent with P397–P400 and with the activation dependence of β (P351). **Next test:** fit the soft extension with a single β per activation over enumerated descriptions. It should beat both pure counting and pure path cost on Codex's held-out pairs.
+
+**Claim IDs:** Codex used P393–P403. New claims from this session start at P404.
