@@ -8637,6 +8637,39 @@
    "claims": [
     "P404"
    ]
+  },
+  {
+   "spike": "265",
+   "date": "2026-12-16",
+   "commit": "(this commit)",
+   "question": "Prospectively: does each architecture win on the target family that is cheap under its own energy?",
+   "overall": "HELD (2 of 2)",
+   "verdicts": [
+    {
+     "id": "H265.1",
+     "verdict": "HELD",
+     "measured": "interaction 0.429 (TF-MLP: LOCAL +0.172, CIRCUIT -0.257)",
+     "bar": ">= 0.15 held; <= 0 broken"
+    },
+    {
+     "id": "H265.2",
+     "verdict": "HELD",
+     "measured": "TF wins LOCAL by 0.172; MLP wins CIRCUIT by 0.257",
+     "bar": "both >= 0.05 held; either reversed broken"
+    }
+   ],
+   "learned": "The alignment principle predicts architecture rankings before training; sensitivity-cheap-but-circuit-expensive truths are ~40x rarer at n = 4.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Prospective alignment (P405)"
+    }
+   ],
+   "claims": [
+    "P405"
+   ]
   }
  ]
 }

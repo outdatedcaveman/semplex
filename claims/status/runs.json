@@ -2188,5 +2188,15 @@
   "learned": "With integer-gate costs the soft extension's best temperature is counting; the minimising end of that family is a poor cost (the continuous path norm is the one that works).",
   "moved": "U1: PARTIAL → PARTIAL (Soft Kan extension with integer gate costs: counting wins (P404))",
   "claims": "P404"
+ },
+ {
+  "spike": "265",
+  "date": "2026-12-16",
+  "commit": "(this commit)",
+  "question": "Prospectively: does each architecture win on the target family that is cheap under its own energy?",
+  "overall": "HELD (2 of 2)",
+  "learned": "The alignment principle predicts architecture rankings before training; sensitivity-cheap-but-circuit-expensive truths are ~40x rarer at n = 4.",
+  "moved": "U1: PARTIAL → PARTIAL (Prospective alignment (P405))",
+  "claims": "P405"
  }
 ]

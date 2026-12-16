@@ -260,7 +260,8 @@ Run in parallel by Gemini from the Spike 10c state; renumbered at the merge (ori
 ├ 262 [U1/F1] early dynamics of the transformer law                       frozen: H262.1–2 neither (P390)
 ├ 263 [U1/F1] fitting speed and transformer β                             frozen: no verdict, fast arm unfit (P391)
 ├ 264 [U1/F2] alignment principle: energy vs truth, per task               frozen: H264.1–2 held (P392)
-└ 266 [U1/E2] soft Kan extension: counting ↔ minimising                    frozen: H266.1–2 neither (P404)
+├ 266 [U1/E2] soft Kan extension: counting ↔ minimising                    frozen: H266.1–2 neither (P404)
+└ 265 [U1/F2] prospective alignment: LOCAL vs CIRCUIT families           frozen: H265.1–2 held (P405)
 ```
 - 121201 (P393, U1) follows 210. All 1,536 fitted seeds agreed with the count winner, but every first shell was unanimous. Seven symmetry classes motivate a stricter test. HELD, HELD.
 - 121202 (P394, F2) follows HNG.1. On Pythia-14m, protecting 0 and 5 scored 43/64 against 47/64 for plain directional sensitivity and 43/64 for perturbation magnitude. Clean scored 48/64. Normalization lost both comparisons. BROKEN, BROKEN.
