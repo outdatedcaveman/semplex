@@ -8670,6 +8670,39 @@
    "claims": [
     "P405"
    ]
+  },
+  {
+   "spike": "267",
+   "date": "2026-12-16",
+   "commit": "(this commit)",
+   "question": "On 16-bit strings, do transformers win local-pattern tasks and MLPs win few-position circuit tasks?",
+   "overall": "BROKEN (2 of 2)",
+   "verdicts": [
+    {
+     "id": "H267.1",
+     "verdict": "BROKEN",
+     "measured": "interaction -0.040",
+     "bar": ">= 0.10 held; <= 0 broken"
+    },
+    {
+     "id": "H267.2",
+     "verdict": "BROKEN",
+     "measured": "TF-MLP LOCAL -0.011, CIRCUIT +0.029 (both reversed)",
+     "bar": "TF +0.03 on LOCAL and MLP +0.03 on CIRCUIT held; either reversed broken"
+    }
+   ],
+   "learned": "Surface locality is not the transformer's energy: 3-juntas are cheap for both learners and the transformer wins them; window counts are hard for both. Families must be defined by computed energies (as in Spike 265).",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Alignment needs energy-defined families (P406)"
+    }
+   ],
+   "claims": [
+    "P406"
+   ]
   }
  ]
 }

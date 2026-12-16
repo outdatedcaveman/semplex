@@ -2198,5 +2198,15 @@
   "learned": "The alignment principle predicts architecture rankings before training; sensitivity-cheap-but-circuit-expensive truths are ~40x rarer at n = 4.",
   "moved": "U1: PARTIAL → PARTIAL (Prospective alignment (P405))",
   "claims": "P405"
+ },
+ {
+  "spike": "267",
+  "date": "2026-12-16",
+  "commit": "(this commit)",
+  "question": "On 16-bit strings, do transformers win local-pattern tasks and MLPs win few-position circuit tasks?",
+  "overall": "BROKEN (2 of 2)",
+  "learned": "Surface locality is not the transformer's energy: 3-juntas are cheap for both learners and the transformer wins them; window counts are hard for both. Families must be defined by computed energies (as in Spike 265).",
+  "moved": "U1: PARTIAL → PARTIAL (Alignment needs energy-defined families (P406))",
+  "claims": "P406"
  }
 ]

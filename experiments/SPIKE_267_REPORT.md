@@ -28,3 +28,17 @@
 Anything between the bounds is NEITHER.
 
 **Guard:** if either architecture fits fewer than 80% of runs, both verdicts are NO VERDICT.
+
+## Results (2026-12-16)
+
+| | LOCAL (pattern count ≥ k) | CIRCUIT (3-position thresholds) |
+|---|---|---|
+| MLP (tanh, width 64) | 0.739 | 0.961 |
+| Transformer (16 tokens) | 0.728 | **0.989** |
+
+Fit 1.0 for both learners. d_local = −0.011, d_circuit = +0.029, interaction **−0.040**.
+
+- **H267.1 BROKEN:** the interaction is −0.040 (held needed ≥ 0.10; broken ≤ 0).
+- **H267.2 BROKEN:** both signs are reversed. The transformer is slightly worse on LOCAL and better on CIRCUIT.
+
+**Reading.** The families were labelled by intuition ("locality" vs "circuit"), not by the two energies as in Spike 265. A 3-position threshold is a 3-junta. It is cheap under *both* energies: low sensitivity and low degree for the transformer, a small path norm for the MLP. The transformer, whose energy also favours few relevant coordinates, wins it. The counting tasks are global sums over windows. They are translation-invariant but have high total influence, so neither learner extrapolates them from 200 strings. The failure says the alignment principle must be applied with each family defined by the learner energies themselves (Spike 265, P405). The surface notion of "locality" is not a proxy for transformer energy.
