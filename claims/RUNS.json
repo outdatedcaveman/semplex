@@ -8814,6 +8814,45 @@
    "claims": [
     "P409"
    ]
+  },
+  {
+   "spike": "268",
+   "date": "2026-12-19",
+   "commit": "(this commit)",
+   "question": "At n = 16, does alignment hold when families are defined by computed energies (path-norm residual on total influence)?",
+   "overall": "HELD (2), NEITHER (1)",
+   "verdicts": [
+    {
+     "id": "H268.1",
+     "verdict": "HELD",
+     "measured": "interaction 0.251",
+     "bar": ">= 0.10 held; <= 0 broken"
+    },
+    {
+     "id": "H268.2",
+     "verdict": "HELD",
+     "measured": "TF wins LOCAL by 0.049; MLP wins CIRCUIT by 0.202",
+     "bar": "both >= 0.03 held; either reversed broken"
+    },
+    {
+     "id": "H268.3",
+     "verdict": "NEITHER",
+     "measured": "rho 0.299",
+     "bar": ">= 0.30 held; <= 0 broken"
+    }
+   ],
+   "learned": "Energy-defined families restore alignment at n = 16 (0.25 vs -0.04 with intuitive families); the MLP side is parity-dominated, recovering the transformer's sensitivity bias from the energies.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Alignment holds at n = 16 with energy-defined families (P410)"
+    }
+   ],
+   "claims": [
+    "P410"
+   ]
   }
  ]
 }

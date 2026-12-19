@@ -54,3 +54,35 @@ Anything between the bounds is NEITHER.
 - PN is an estimate from one penalised fit, not a certified minimum.
 - I(f) is the absolute sensitivity of the truth, not its rank among the interpolants of the training data.
 - A broken result would say either that these absolute proxies are not the selection energies at n = 16, or that alignment fails there. The design cannot separate those two readings.
+
+## Results (2026-12-19)
+
+**Run note.** The first pipeline run was stopped by the 2-hour background limit during transformer training, after the pool, the tasks and the MLP runs had been saved. The transformer stage was re-run unchanged with the same seed; no outcome had been seen.
+
+**Pool.** 258 candidates were produced: some generators could not reach 40 distinct tables within the positive-rate band. All 258 path-norm fits reached ≥ 0.99 accuracy. The fitted slope of log PN on log I is 1.36.
+
+**Families (chosen by the residual alone):**
+- LOCAL: count 10, tree 7, window 2, thr2 1.
+- CIRCUIT: parity 15, cjunta 3, junta 1, tree 1.
+
+**Held-out accuracy.** Every run of both learners fitted (fit 1.0 / 1.0).
+
+| | LOCAL | CIRCUIT |
+|---|---|---|
+| MLP | 0.800 | **0.990** |
+| Transformer | **0.849** | 0.788 |
+
+d_local = +0.049, d_circuit = −0.202, interaction **0.251**.
+
+- **H268.1 HELD:** interaction 0.251 ≥ 0.10.
+- **H268.2 HELD:** the transformer wins LOCAL by 0.049 and the MLP wins CIRCUIT by 0.202 (both ≥ 0.03).
+- **H268.3 NEITHER:** ρ(residual, TF − MLP) = 0.299 (held ≥ 0.30; broken ≤ 0).
+
+**Exploratory split (no verdict).**
+- CIRCUIT parities (15): transformer 0.717, MLP 0.986.
+- CIRCUIT non-parities (5): both 1.000.
+- LOCAL: transformer 0.849, MLP 0.800.
+
+The MLP's CIRCUIT advantage comes entirely from the parities. The residual put them in the MLP family because their path norm is low relative to their sensitivity. This is the transformer's known sensitivity bias (Hahn & Rofin 2024), recovered here from the energies rather than assumed.
+
+**Reading.** With families defined by computed energies, the alignment principle holds at n = 16: interaction 0.25, where Spike 267's intuitive families gave −0.04. But the CIRCUIT side is essentially one function class (parity). The residual's per-task rank correlation falls just short of its bar.

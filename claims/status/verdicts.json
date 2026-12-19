@@ -5294,5 +5294,29 @@
   "verdict": "BROKEN",
   "measured": "beta* tanh 4, relu 2",
   "bar": "tanh < relu held; > broken"
+ },
+ {
+  "key": "268:H268.1",
+  "spike": "268",
+  "id": "H268.1",
+  "verdict": "HELD",
+  "measured": "interaction 0.251",
+  "bar": ">= 0.10 held; <= 0 broken"
+ },
+ {
+  "key": "268:H268.2",
+  "spike": "268",
+  "id": "H268.2",
+  "verdict": "HELD",
+  "measured": "TF wins LOCAL by 0.049; MLP wins CIRCUIT by 0.202",
+  "bar": "both >= 0.03 held; either reversed broken"
+ },
+ {
+  "key": "268:H268.3",
+  "spike": "268",
+  "id": "H268.3",
+  "verdict": "NEITHER",
+  "measured": "rho 0.299",
+  "bar": ">= 0.30 held; <= 0 broken"
  }
 ]

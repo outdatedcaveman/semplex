@@ -2238,5 +2238,15 @@
   "learned": "ReLU learners follow the minimising (tropical) end of their own continuous dictionary: held-out MAE 0.161 at beta 4, the best ReLU predictor so far. The continuous tanh dictionary carries no signal (0.300 = zero shift); tanh's law lives in discrete gate multiplicity.",
   "moved": "U1: PARTIAL → PARTIAL (Dictionary, not temperature, separates tanh and ReLU laws (P409))",
   "claims": "P409"
+ },
+ {
+  "spike": "268",
+  "date": "2026-12-19",
+  "commit": "(this commit)",
+  "question": "At n = 16, does alignment hold when families are defined by computed energies (path-norm residual on total influence)?",
+  "overall": "HELD (2), NEITHER (1)",
+  "learned": "Energy-defined families restore alignment at n = 16 (0.25 vs -0.04 with intuitive families); the MLP side is parity-dominated, recovering the transformer's sensitivity bias from the energies.",
+  "moved": "U1: PARTIAL → PARTIAL (Alignment holds at n = 16 with energy-defined families (P410))",
+  "claims": "P410"
  }
 ]
