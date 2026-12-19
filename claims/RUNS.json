@@ -8703,6 +8703,45 @@
    "claims": [
     "P406"
    ]
+  },
+  {
+   "spike": "270",
+   "date": "2026-12-19",
+   "commit": "(this commit)",
+   "question": "Is AGOP concept energy, measured early, a leading indicator of which completion a learner chooses and so of alignment?",
+   "overall": "BROKEN (3 of 3)",
+   "verdicts": [
+    {
+     "id": "H270.1",
+     "verdict": "BROKEN",
+     "measured": "rho MLP 0.441, TF -0.093",
+     "bar": ">= 0.30 both held; <= 0 either broken"
+    },
+    {
+     "id": "H270.2",
+     "verdict": "BROKEN",
+     "measured": "rho -0.086",
+     "bar": ">= 0.30 held; <= 0 broken"
+    },
+    {
+     "id": "H270.3",
+     "verdict": "BROKEN",
+     "measured": "CE vs early outputs: MLP 0.44 vs 0.84; TF -0.09 vs 0.97",
+     "bar": "CE higher in both held; lower in both broken"
+    }
+   ],
+   "learned": "The completion is fixed by 10% of training (early outputs predict final at 0.84-0.97); the input AGOP does not lead it, and the transformer's relaxed-embedding AGOP carries no completion information.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "AGOP concept energy is not the carrier of the selection energy at n = 4 (P407)"
+    }
+   ],
+   "claims": [
+    "P407"
+   ]
   }
  ]
 }

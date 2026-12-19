@@ -2208,5 +2208,15 @@
   "learned": "Surface locality is not the transformer's energy: 3-juntas are cheap for both learners and the transformer wins them; window counts are hard for both. Families must be defined by computed energies (as in Spike 265).",
   "moved": "U1: PARTIAL → PARTIAL (Alignment needs energy-defined families (P406))",
   "claims": "P406"
+ },
+ {
+  "spike": "270",
+  "date": "2026-12-19",
+  "commit": "(this commit)",
+  "question": "Is AGOP concept energy, measured early, a leading indicator of which completion a learner chooses and so of alignment?",
+  "overall": "BROKEN (3 of 3)",
+  "learned": "The completion is fixed by 10% of training (early outputs predict final at 0.84-0.97); the input AGOP does not lead it, and the transformer's relaxed-embedding AGOP carries no completion information.",
+  "moved": "U1: PARTIAL → PARTIAL (AGOP concept energy is not the carrier of the selection energy at n = 4 (P407))",
+  "claims": "P407"
  }
 ]

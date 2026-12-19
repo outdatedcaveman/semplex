@@ -5230,5 +5230,29 @@
   "verdict": "BROKEN",
   "measured": "TF-MLP LOCAL -0.011, CIRCUIT +0.029 (both reversed)",
   "bar": "TF +0.03 on LOCAL and MLP +0.03 on CIRCUIT held; either reversed broken"
+ },
+ {
+  "key": "270:H270.1",
+  "spike": "270",
+  "id": "H270.1",
+  "verdict": "BROKEN",
+  "measured": "rho MLP 0.441, TF -0.093",
+  "bar": ">= 0.30 both held; <= 0 either broken"
+ },
+ {
+  "key": "270:H270.2",
+  "spike": "270",
+  "id": "H270.2",
+  "verdict": "BROKEN",
+  "measured": "rho -0.086",
+  "bar": ">= 0.30 held; <= 0 broken"
+ },
+ {
+  "key": "270:H270.3",
+  "spike": "270",
+  "id": "H270.3",
+  "verdict": "BROKEN",
+  "measured": "CE vs early outputs: MLP 0.44 vs 0.84; TF -0.09 vs 0.97",
+  "bar": "CE higher in both held; lower in both broken"
  }
 ]

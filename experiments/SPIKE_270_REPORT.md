@@ -45,3 +45,27 @@ Anything between the bounds is NEITHER.
 **Checks before the run:**
 - The concept matrix of a dictator is e₀e₀ᵀ, and that of 4-bit parity is the identity.
 - The MLP's analytic input gradient matches finite differences to within 3·10⁻¹⁰.
+
+## Results (2026-12-19)
+
+Every run of both learners fitted (fit 1.0 / 1.0).
+
+| | MLP | Transformer |
+|---|---|---|
+| ρ(early CE advantage, final held acc) | 0.441 | **−0.093** |
+| ρ(early held acc, final held acc) | 0.838 | 0.972 |
+| CE advantage at 5% → 100% | 0.054 → 0.049 | −0.005 → −0.004 |
+| Early CE advantage, LOCAL / CIRCUIT | 0.069 / 0.038 | −0.010 / −0.007 |
+
+ρ(early ΔCE, final Δacc) = −0.086.
+
+- **H270.1 BROKEN:** the MLP passes (0.44), but the transformer's ρ is ≤ 0.
+- **H270.2 BROKEN:** ρ = −0.086 ≤ 0.
+- **H270.3 BROKEN:** in both learners, the early held-cell outputs predict the final completion better than the concept energy does (0.84 vs 0.44; 0.97 vs −0.09).
+
+**Reading:**
+- **The completion is chosen early.** At 10% of training, the held-cell outputs already rank-predict the final ones at ρ 0.84–0.97. There is no window in which the AGOP leads the outputs.
+- **For the MLP,** the input-gradient geometry carries some truth information (ρ 0.44). But its CE advantage is *higher* on LOCAL tasks, where the MLP generalises worse, so it does not carry the alignment.
+- **For the transformer,** the AGOP of the relaxed-embedding input carries no completion information (CE advantage ≈ 0 throughout). Interpolating between token embeddings may be off the learner's manifold. If so, the input-gradient AGOP is not the transformer's feature operator at this scale.
+
+Wang et al.'s leading-indicator effect (concept energy peaking before decodability) is not reproduced on the 4-cube.
