@@ -5270,5 +5270,29 @@
   "verdict": "NEITHER",
   "measured": "rho 0.165",
   "bar": ">= 0.30 held; <= 0 broken"
+ },
+ {
+  "key": "269:H269.1",
+  "spike": "269",
+  "id": "H269.1",
+  "verdict": "BROKEN",
+  "measured": "gain over ends: tanh -0.0001, relu -0.016",
+  "bar": ">= 0.005 both held; < 0 either broken"
+ },
+ {
+  "key": "269:H269.2",
+  "spike": "269",
+  "id": "H269.2",
+  "verdict": "NEITHER",
+  "measured": "gain over Spike 266: tanh -0.066, relu +0.075",
+  "bar": ">= 0.005 both held; < 0 both broken"
+ },
+ {
+  "key": "269:H269.3",
+  "spike": "269",
+  "id": "H269.3",
+  "verdict": "BROKEN",
+  "measured": "beta* tanh 4, relu 2",
+  "bar": "tanh < relu held; > broken"
  }
 ]

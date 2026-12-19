@@ -2228,5 +2228,15 @@
   "learned": "Holonomy is already substantial between seeds of one recipe (0.36 of random's 1.0); crossing architectures adds 16%. The curved part is mostly seed-specific at n = 4.",
   "moved": "C1: (unchanged) → (unchanged) (Convergence measured as holonomy flatness: curved within architectures (P408))",
   "claims": "P408"
+ },
+ {
+  "spike": "269",
+  "date": "2026-12-19",
+  "commit": "(this commit)",
+  "question": "Over a continuous unit dictionary, does an intermediate temperature of the soft Kan extension (counting to minimising) predict learners' held-cell shifts best?",
+  "overall": "BROKEN (2), NEITHER (1)",
+  "learned": "ReLU learners follow the minimising (tropical) end of their own continuous dictionary: held-out MAE 0.161 at beta 4, the best ReLU predictor so far. The continuous tanh dictionary carries no signal (0.300 = zero shift); tanh's law lives in discrete gate multiplicity.",
+  "moved": "U1: PARTIAL → PARTIAL (Dictionary, not temperature, separates tanh and ReLU laws (P409))",
+  "claims": "P409"
  }
 ]

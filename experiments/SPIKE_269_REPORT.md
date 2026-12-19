@@ -54,3 +54,27 @@ Anything between the bounds is NEITHER.
 **Pre-run fixes, made on 20 tables at 8 sweeps with no comparison to any target:**
 - Incremental z drift and near-zero coefficients produced overflow. Fixed by refreshing z every sweep, a 10⁻⁸ coefficient threshold, a 10⁻⁹ tolerance, and a strictly interior LP start.
 - Chains and sweeps were set to fit about 2 hours of CPU.
+
+## Results (2026-12-19)
+
+**Mixing.** The mean first-half/second-half gap in p_β was 0.010–0.018 across all β and both dictionaries.
+
+**Held-out MAE (121302, 78 pairs):**
+
+| β | 0 | 0.25 | 0.5 | 1 | 2 | 4 |
+|---|---|---|---|---|---|---|
+| tanh | 0.300 | 0.301 | 0.302 | 0.303 | 0.302 | 0.300 |
+| ReLU | 0.197 | 0.193 | 0.189 | 0.187 | 0.177 | **0.161** |
+
+β* was selected on 121301: tanh 4, ReLU 2.
+
+- **H269.1 BROKEN:** the tanh β* is an end (gain −0.0001). The ReLU β* of 2 loses to β = 4 on held-out pairs (gain −0.016).
+- **H269.2 NEITHER:**
+  - ReLU beats Spike 266 by 0.075 (0.177 vs 0.252).
+  - tanh is worse than Spike 266 by 0.066 (0.300 vs 0.235).
+- **H269.3 BROKEN:** β*_tanh = 4 > β*_relu = 2.
+
+**Reading:**
+- **ReLU:** the continuous soft extension improves monotonically towards the minimising end. At β = 4 its held-out MAE of 0.161 is the best predictor of the ReLU learners' shifts recorded so far. It beats Codex's P (0.211) and zero shift (0.231). ReLU learners sit at the tropical end, in their own dictionary, with no intermediate temperature: they minimise the path norm.
+- **tanh:** the continuous tanh dictionary carries almost no information at any β (0.300 ≈ zero shift 0.299). Codex's integer multiplicity (Spike 266 β = 0, 0.235) and path cost (0.244) both do better. For tanh the counting measure that works is over discrete gate descriptions, not over the continuous output-weight cone. This is consistent with Codex's finding that multiplicity wins for tanh and path cost for ReLU (P393–P400).
+- **No single temperature serves both learners.** They differ in which dictionary carries the law, not only in β.

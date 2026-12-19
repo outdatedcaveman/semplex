@@ -84,3 +84,6 @@ So "count or minimise" is a choice of temperature in one enriched Kan extension.
 **Claim IDs:** Codex used P393–P403. New claims from this session start at P404.
 
 **Result (Spike 266, P404).** Over Codex's two-gate integer descriptions, the soft extension's selected temperature is β = 0 (counting) for both activations, and the minimising end of that family predicts poorly. The interpolation is exact (β = 0 reproduces W bit for bit), but the minimum-cost limit that works for ReLU is the continuous path norm, not integer gate cost. Next: the soft extension over the continuous dictionary, an entropy-regularised version of the path-norm LP.
+
+
+**Spike 269 (P409), continuous dictionary.** The soft extension over the output weights of a fixed unit dictionary interpolates cone measure (β = 0) and path-norm LP (β → ∞). ReLU learners follow the minimising end of their own dictionary (held-out MAE falling monotonically to 0.161 at β = 4, the best ReLU predictor so far). The continuous tanh dictionary is uninformative at every β. So the semiring interpolation is real, but which *dictionary* is extended matters more than the temperature: continuous path norm for ReLU, discrete gate multiplicity for tanh.

@@ -8775,6 +8775,45 @@
    "claims": [
     "P408"
    ]
+  },
+  {
+   "spike": "269",
+   "date": "2026-12-19",
+   "commit": "(this commit)",
+   "question": "Over a continuous unit dictionary, does an intermediate temperature of the soft Kan extension (counting to minimising) predict learners' held-cell shifts best?",
+   "overall": "BROKEN (2), NEITHER (1)",
+   "verdicts": [
+    {
+     "id": "H269.1",
+     "verdict": "BROKEN",
+     "measured": "gain over ends: tanh -0.0001, relu -0.016",
+     "bar": ">= 0.005 both held; < 0 either broken"
+    },
+    {
+     "id": "H269.2",
+     "verdict": "NEITHER",
+     "measured": "gain over Spike 266: tanh -0.066, relu +0.075",
+     "bar": ">= 0.005 both held; < 0 both broken"
+    },
+    {
+     "id": "H269.3",
+     "verdict": "BROKEN",
+     "measured": "beta* tanh 4, relu 2",
+     "bar": "tanh < relu held; > broken"
+    }
+   ],
+   "learned": "ReLU learners follow the minimising (tropical) end of their own continuous dictionary: held-out MAE 0.161 at beta 4, the best ReLU predictor so far. The continuous tanh dictionary carries no signal (0.300 = zero shift); tanh's law lives in discrete gate multiplicity.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Dictionary, not temperature, separates tanh and ReLU laws (P409)"
+    }
+   ],
+   "claims": [
+    "P409"
+   ]
   }
  ]
 }
