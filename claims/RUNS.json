@@ -8742,6 +8742,39 @@
    "claims": [
     "P407"
    ]
+  },
+  {
+   "spike": "271",
+   "date": "2026-12-19",
+   "commit": "(this commit)",
+   "question": "Is the Procrustes (Plato's key) connection flat within an architecture and curved across, and does its curvature track where completions part?",
+   "overall": "NEITHER (2 of 2)",
+   "verdicts": [
+    {
+     "id": "H271.1",
+     "verdict": "NEITHER",
+     "measured": "ratio mixed/within 1.160 (0.414/0.357; random 1.005)",
+     "bar": ">= 1.2 held; <= 1.0 broken"
+    },
+    {
+     "id": "H271.2",
+     "verdict": "NEITHER",
+     "measured": "rho 0.165",
+     "bar": ">= 0.30 held; <= 0 broken"
+    }
+   ],
+   "learned": "Holonomy is already substantial between seeds of one recipe (0.36 of random's 1.0); crossing architectures adds 16%. The curved part is mostly seed-specific at n = 4.",
+   "gaps_moved": [
+    {
+     "gap": "C1",
+     "from": "(unchanged)",
+     "to": "(unchanged)",
+     "why": "Convergence measured as holonomy flatness: curved within architectures (P408)"
+    }
+   ],
+   "claims": [
+    "P408"
+   ]
   }
  ]
 }

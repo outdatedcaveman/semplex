@@ -263,7 +263,8 @@ Run in parallel by Gemini from the Spike 10c state; renumbered at the merge (ori
 ├ 266 [U1/E2] soft Kan extension: counting ↔ minimising                    frozen: H266.1–2 neither (P404)
 ├ 265 [U1/F2] prospective alignment: LOCAL vs CIRCUIT families           frozen: H265.1–2 held (P405)
 ├ 267 [U1/F2] 16-bit alignment, intuitive locality families              frozen: H267.1–2 broken (P406)
-└ 270 [U1/F2] AGOP concept energy as a leading indicator                  frozen: H270.1–3 broken (P407)
+├ 270 [U1/F2] AGOP concept energy as a leading indicator                  frozen: H270.1–3 broken (P407)
+└ 271 [C1/U1] Plato's-key holonomy across MLPs and transformers           frozen: H271.1–2 neither (P408)
 ```
 - 121201 (P393, U1) follows 210. All 1,536 fitted seeds agreed with the count winner, but every first shell was unanimous. Seven symmetry classes motivate a stricter test. HELD, HELD.
 - 121202 (P394, F2) follows HNG.1. On Pythia-14m, protecting 0 and 5 scored 43/64 against 47/64 for plain directional sensitivity and 43/64 for perturbation magnitude. Clean scored 48/64. Normalization lost both comparisons. BROKEN, BROKEN.

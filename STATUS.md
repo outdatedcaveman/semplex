@@ -67,7 +67,7 @@ Progress counts a closed gap as 1 and a partial one as ½. It measures the gap l
 
 | Gap | Serves | State | What we have | Claims |
 |---|---|---|---|---|
-| **C1** Theorem 15 in Lean | E4 | CLOSED | Two halves are proved: step and trajectory equivariance for GD and AdamW in a discrete model (P160), and Gaussian invariance with pushforward for any measurable equivariant step (P169, isolated Mathlib project). Bridge proved (P275, `proofs/lean-mathlib/AdamWBridge.lean`): Theorem 15 for the concrete AdamW step on R^n (central-difference gradient, elementwise moments, bias correction, decoupled weight decay), with only loss measurability and invariance as hypotheses; standard axioms only. Analytic-gradient version proved (P277, `AdamWAnalytic.lean`): partial-derivative gradient of any continuous invariant loss, no differentiability assumed; plus a general theorem for any measurable equivariant gradient map. | P069, P160, P169, P275, P277 |
+| **C1** Theorem 15 in Lean | E4 | CLOSED | Two halves are proved: step and trajectory equivariance for GD and AdamW in a discrete model (P160), and Gaussian invariance with pushforward for any measurable equivariant step (P169, isolated Mathlib project). Bridge proved (P275, `proofs/lean-mathlib/AdamWBridge.lean`): Theorem 15 for the concrete AdamW step on R^n (central-difference gradient, elementwise moments, bias correction, decoupled weight decay), with only loss measurability and invariance as hypotheses; standard axioms only. Analytic-gradient version proved (P277, `AdamWAnalytic.lean`): partial-derivative gradient of any continuous invariant loss, no differentiability assumed; plus a general theorem for any measurable equivariant gradient map. Spike 271 (P408): Procrustes holonomy between n = 4 learners — within-architecture κ 0.36, mixed 0.41, random 1.0; weak link to disagreement (ρ 0.17). | P069, P160, P169, P275, P277, P408 |
 | **C2** No-transfer lemma in Lean | E4 | CLOSED | Proved in Lean (Gemini G4), with a correction: the lemma needs an invariance hypothesis, and a Lean counterexample shows it fails without one. P077 is restated. | P077, P161 |
 | **C3** Statistical lift (C1) with real probability | E4 | OPEN | Arithmetic scaffolding in Lean; 0/48 false rejections in an exploratory run. | P139, P137 |
 | **C4** C4 converse and C3 rank bound | E4 | OPEN | One inclusion of C4; a lower bound for C3. | P134, P136 |
@@ -89,6 +89,19 @@ Progress counts a closed gap as 1 and a partial one as ½. It measures the gap l
 | **F3** Settle a question outside ML: syntax–semantics autonomy, meaning from form, Occam in cognition | E5 | PARTIAL | Learners' representations are semantic (Nerode-organised, P294, P297, P298) and their competence tracks semantic geometry (P302, P305); syntax fills in only inside a meaning. Against strong autonomy of syntax, in these learners structure and meaning are measured to be one geometry. Completion follows fewer meanings in aggregate (P306), confounded with majority. Spike 183 (P313): on automata built so that fewer meanings goes against a 60-85% majority and against the truth, GRUs still complete toward fewer meanings 70% of the time. Spike 201 (P331): a brief frequency phase (70% majority at step 30) precedes meaning-minimisation, which is in place by step 300 (exploratory timing). Spike 197 (P330): the drift test was inconclusive (units did not drift). Spike 205 (P334): frequency first (96% majority at step 10), meanings by step 300 (+0.33), prospectively. Spike 204 (P333): GRU units resist drift even under turnover bursts. Spike 208 (P338): no drift under changing data either: three manipulations, units stable at 0.95-0.97. | P294, P297, P302, P305, P306, P313, P330, P331, P333, P334, P338 |
 
 ## 4. Run reports, newest first
+
+### Spike 271: Is the Procrustes (Plato's key) connection flat within an architecture and curved across, and does its curvature track where completions part?
+
+2026-12-19 · commit `(this commit)` · overall **NEITHER (2 of 2)** · report `experiments/SPIKE_271_REPORT.md` · claims P408
+
+| Hypothesis | Verdict | Measured | Criterion |
+|---|---|---|---|
+| H271.1 | **NEITHER** | ratio mixed/within 1.160 (0.414/0.357; random 1.005) | >= 1.2 held; <= 1.0 broken |
+| H271.2 | **NEITHER** | rho 0.165 | >= 0.30 held; <= 0 broken |
+
+**Learned.** Holonomy is already substantial between seeds of one recipe (0.36 of random's 1.0); crossing architectures adds 16%. The curved part is mostly seed-specific at n = 4.
+
+- Gap C1: (unchanged) → (unchanged). Convergence measured as holonomy flatness: curved within architectures (P408).
 
 ### Spike 270: Is AGOP concept energy, measured early, a leading indicator of which completion a learner chooses and so of alignment?
 
@@ -3252,9 +3265,9 @@ Progress counts a closed gap as 1 and a partial one as ½. It measures the gap l
 
 ## 6. Ledger health
 
-- Claims: 407. Other: 141; Empirical: 128; Refuted: 49; Proved in Lean: 38; Exploratory: 19; Proved on paper: 12; Kernel-checked: 6; Conjecture: 5; Method note: 5; Computed: 4.
+- Claims: 408. Other: 142; Empirical: 128; Refuted: 49; Proved in Lean: 38; Exploratory: 19; Proved on paper: 12; Kernel-checked: 6; Conjecture: 5; Method note: 5; Computed: 4.
 - Problems: 0. Claims stated stronger than their support: 49.
-- Frozen spike files (rule 2): 795.
+- Frozen spike files (rule 2): 797.
 
 Weakest links (fixing one lifts every note that rests on it):
 

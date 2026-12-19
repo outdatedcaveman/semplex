@@ -43,3 +43,28 @@ Anything between the bounds is NEITHER.
 - Three isometric copies give κ = 9·10⁻¹⁶.
 
 **Caveat:** the principal coordinates use all 16 representations, held inputs included. No labels enter, but the maps are fitted on seen inputs only.
+
+## Results (2026-12-19)
+
+All 92 tasks were usable: every run of both learners fitted (fit 1.0 / 1.0).
+
+| | κ |
+|---|---|
+| Within-architecture triangles | 0.357 |
+| Mixed triangles | 0.414 |
+| Random orthogonal maps | 1.005 |
+
+- **H271.1 NEITHER:** κ(mixed) / κ(within) = 1.160 (held ≥ 1.2; broken ≤ 1.0).
+- **H271.2 NEITHER:** ρ(excess curvature, disagreement) = 0.165 (held ≥ 0.30; broken ≤ 0).
+
+**Family means (no verdict):**
+
+| | Within κ | Mixed κ | Excess | Disagreement |
+|---|---|---|---|---|
+| LOCAL | 0.369 | 0.417 | 0.048 | 0.304 |
+| CIRCUIT | 0.348 | 0.412 | 0.065 | 0.350 |
+
+**Reading:**
+- **The connection is far from random but not flat, even within one architecture.** Seeds of the same recipe already give holonomy κ ≈ 0.36. Crossing the architecture boundary adds only 16% more.
+- **Most of the curvature is seed-specific, not architecture-specific.** On the 4-cube the "Platonic" flat part does not separate cleanly by learner family.
+- **The excess curvature leans the right way on disagreement** (ρ 0.17), but too weakly to say the parting of completions lives in the curved directions.

@@ -5254,5 +5254,21 @@
   "verdict": "BROKEN",
   "measured": "CE vs early outputs: MLP 0.44 vs 0.84; TF -0.09 vs 0.97",
   "bar": "CE higher in both held; lower in both broken"
+ },
+ {
+  "key": "271:H271.1",
+  "spike": "271",
+  "id": "H271.1",
+  "verdict": "NEITHER",
+  "measured": "ratio mixed/within 1.160 (0.414/0.357; random 1.005)",
+  "bar": ">= 1.2 held; <= 1.0 broken"
+ },
+ {
+  "key": "271:H271.2",
+  "spike": "271",
+  "id": "H271.2",
+  "verdict": "NEITHER",
+  "measured": "rho 0.165",
+  "bar": ">= 0.30 held; <= 0 broken"
  }
 ]

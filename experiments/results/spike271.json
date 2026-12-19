@@ -1,0 +1,31 @@
+{
+ "fit": {
+  "mlp": 1.0,
+  "tf": 1.0
+ },
+ "n_tasks": 92,
+ "curv_within": 0.35720136156924803,
+ "curv_mixed": 0.41423549133435045,
+ "curv_random": 1.0049010609622624,
+ "ratio_mixed_within": 1.15966940751441,
+ "rho_excess_vs_disagreement": 0.1653372790116311,
+ "within_by_arch_note": "within pools MLP-only and TF-only triples",
+ "family": {
+  "LOCAL": {
+   "within": 0.3685898642464255,
+   "mixed": 0.41669631585901595,
+   "excess": 0.04810645161259046,
+   "disagree": 0.30357142857142855
+  },
+  "CIRCUIT": {
+   "within": 0.3476350193204189,
+   "mixed": 0.4121683987336314,
+   "excess": 0.06453337941321252,
+   "disagree": 0.35
+  }
+ },
+ "verdicts": {
+  "H271.1": "NEITHER",
+  "H271.2": "NEITHER"
+ }
+}

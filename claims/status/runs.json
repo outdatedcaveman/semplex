@@ -2218,5 +2218,15 @@
   "learned": "The completion is fixed by 10% of training (early outputs predict final at 0.84-0.97); the input AGOP does not lead it, and the transformer's relaxed-embedding AGOP carries no completion information.",
   "moved": "U1: PARTIAL → PARTIAL (AGOP concept energy is not the carrier of the selection energy at n = 4 (P407))",
   "claims": "P407"
+ },
+ {
+  "spike": "271",
+  "date": "2026-12-19",
+  "commit": "(this commit)",
+  "question": "Is the Procrustes (Plato's key) connection flat within an architecture and curved across, and does its curvature track where completions part?",
+  "overall": "NEITHER (2 of 2)",
+  "learned": "Holonomy is already substantial between seeds of one recipe (0.36 of random's 1.0); crossing architectures adds 16%. The curved part is mostly seed-specific at n = 4.",
+  "moved": "C1: (unchanged) → (unchanged) (Convergence measured as holonomy flatness: curved within architectures (P408))",
+  "claims": "P408"
  }
 ]
