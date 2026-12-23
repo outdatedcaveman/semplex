@@ -1,0 +1,84 @@
+{
+  "n_seeds": 5,
+  "summary": {
+    "nextlat_task_acc": 0.2554,
+    "nextlat_bg_acc": 1.0,
+    "nextlat_erank": 2.9184177292873317,
+    "nextlat_bg_energy": 0.9465611521897717,
+    "nextlat_task_energy": 0.0054994874844072495,
+    "separated_task_acc": 1.0,
+    "separated_bg_acc": 0.2572,
+    "separated_erank": 2.998029213124704,
+    "separated_bg_energy": 0.0002552225671758334,
+    "separated_task_energy": 0.9989245864469491,
+    "nerode_acc_gain": 0.7445999999999999,
+    "bg_leak_drop": 0.7428
+  },
+  "per_seed": [
+    {
+      "seed": 0,
+      "nextlat_task_acc": 0.243,
+      "nextlat_bg_acc": 1.0,
+      "nextlat_erank": 2.9427196555777178,
+      "nextlat_bg_energy": 0.9443859429990499,
+      "nextlat_task_energy": 0.003038525416190926,
+      "separated_task_acc": 1.0,
+      "separated_bg_acc": 0.244,
+      "separated_erank": 2.9992222906311965,
+      "separated_bg_energy": 0.00025449350363090066,
+      "separated_task_energy": 0.9991491247167525
+    },
+    {
+      "seed": 1,
+      "nextlat_task_acc": 0.252,
+      "nextlat_bg_acc": 1.0,
+      "nextlat_erank": 2.9085381924748366,
+      "nextlat_bg_energy": 0.9432018303060316,
+      "nextlat_task_energy": 0.006663322351404116,
+      "separated_task_acc": 1.0,
+      "separated_bg_acc": 0.428,
+      "separated_erank": 2.9956480037609032,
+      "separated_bg_energy": 0.0001438536890651507,
+      "separated_task_energy": 0.9990438062050567
+    },
+    {
+      "seed": 2,
+      "nextlat_task_acc": 0.275,
+      "nextlat_bg_acc": 1.0,
+      "nextlat_erank": 2.7960813812557905,
+      "nextlat_bg_energy": 0.9550668788015213,
+      "nextlat_task_energy": 0.006846316175293895,
+      "separated_task_acc": 1.0,
+      "separated_bg_acc": 0.096,
+      "separated_erank": 2.9991207292736046,
+      "separated_bg_energy": 0.00026095980094323356,
+      "separated_task_energy": 0.999023408721173
+    },
+    {
+      "seed": 3,
+      "nextlat_task_acc": 0.258,
+      "nextlat_bg_acc": 1.0,
+      "nextlat_erank": 2.967829655298459,
+      "nextlat_bg_energy": 0.9556987515305324,
+      "nextlat_task_energy": 0.0033286449768817647,
+      "separated_task_acc": 1.0,
+      "separated_bg_acc": 0.229,
+      "separated_erank": 2.9984664820067297,
+      "separated_bg_energy": 0.00016127178329846436,
+      "separated_task_energy": 0.9989376415344884
+    },
+    {
+      "seed": 4,
+      "nextlat_task_acc": 0.249,
+      "nextlat_bg_acc": 1.0,
+      "nextlat_erank": 2.976919761829855,
+      "nextlat_bg_energy": 0.9344523573117228,
+      "nextlat_task_energy": 0.007620628502265546,
+      "separated_task_acc": 1.0,
+      "separated_bg_acc": 0.289,
+      "separated_erank": 2.997688559951087,
+      "separated_bg_energy": 0.00045553405894141794,
+      "separated_task_energy": 0.9984689510572746
+    }
+  ]
+}
