@@ -1,0 +1,427 @@
+{
+  "experiment": "spike_vecmath_deletion_xray_rosetta",
+  "papers": [
+    "#01 Cale VECMATH",
+    "#14 aktor-lab/weight-xray",
+    "#43 Rosetta Neurons"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "elapsed_s": 37.71,
+  "part_a_vecmath_summary": {
+    "ref_acc": 1.0,
+    "naive": {
+      "kl_all": 0.02946820351500057,
+      "kl_top10": 0.06780078542324286,
+      "kl_bot50": 0.010905564055098614,
+      "acc": 0.9964999999999999
+    },
+    "v_known": {
+      "kl_all": 0.0004215461445877659,
+      "kl_top10": 9.903334658601083e-05,
+      "kl_bot50": 0.0006037499044159073,
+      "acc": 1.0
+    },
+    "v_kl": {
+      "kl_all": 0.0004224199175654036,
+      "kl_top10": 9.780021644126016e-05,
+      "kl_bot50": 0.0006089373648966228,
+      "acc": 1.0
+    }
+  },
+  "part_b_xray_summary": {
+    "all_exact_det": true,
+    "all_paired_det": true,
+    "all_trap_det": true,
+    "all_outlier_det": true,
+    "lossless_exact_max_diff": 0.0,
+    "paired_near_max_diff": 7.141083348471966e-06,
+    "naive_unpaired_max_diff": 1.9733522643058141,
+    "safety_ratio_unpaired_over_paired": 273843.5321962041
+  },
+  "part_c_rosetta_summary": [
+    {
+      "W": 16,
+      "rosetta_count": 8.4,
+      "rosetta_frac": 0.525,
+      "sel_rosetta": 0.7839459195658648,
+      "sel_non_rosetta": 0.5155453578800457,
+      "polarization_gap": 0.26840056168581905
+    },
+    {
+      "W": 32,
+      "rosetta_count": 10.0,
+      "rosetta_frac": 0.3125,
+      "sel_rosetta": 0.777569404664047,
+      "sel_non_rosetta": 0.48923735178969885,
+      "polarization_gap": 0.28833205287434815
+    },
+    {
+      "W": 64,
+      "rosetta_count": 13.2,
+      "rosetta_frac": 0.20625,
+      "sel_rosetta": 0.7613508236524472,
+      "sel_non_rosetta": 0.45899702474426884,
+      "polarization_gap": 0.3023537989081784
+    },
+    {
+      "W": 128,
+      "rosetta_count": 14.0,
+      "rosetta_frac": 0.109375,
+      "sel_rosetta": 0.7544722930339883,
+      "sel_non_rosetta": 0.421051145355257,
+      "polarization_gap": 0.33342114767873143
+    }
+  ],
+  "part_a_per_seed": [
+    {
+      "ref_acc": 1.0,
+      "naive": {
+        "kl_all": 0.06402139413376126,
+        "kl_top10": 0.22613963613181726,
+        "kl_bot50": 0.007192209089493945,
+        "acc": 0.985
+      },
+      "v_known": {
+        "kl_all": 0.00019345208434736396,
+        "kl_top10": 4.6615800342238934e-05,
+        "kl_bot50": 0.00019230680297565583,
+        "acc": 1.0
+      },
+      "v_kl": {
+        "kl_all": 0.00018851968121801153,
+        "kl_top10": 4.370269431767933e-05,
+        "kl_bot50": 0.00019184419890605573,
+        "acc": 1.0
+      }
+    },
+    {
+      "ref_acc": 1.0,
+      "naive": {
+        "kl_all": 0.031792502790752256,
+        "kl_top10": 0.02652761885904331,
+        "kl_bot50": 0.0297555995267263,
+        "acc": 1.0
+      },
+      "v_known": {
+        "kl_all": 0.0007186112096653734,
+        "kl_top10": 0.00012628297443283127,
+        "kl_bot50": 0.001226791146960096,
+        "acc": 1.0
+      },
+      "v_kl": {
+        "kl_all": 0.0007364078609623777,
+        "kl_top10": 0.00012319809735393425,
+        "kl_bot50": 0.0012692656509535256,
+        "acc": 1.0
+      }
+    },
+    {
+      "ref_acc": 1.0,
+      "naive": {
+        "kl_all": 0.01338275818387015,
+        "kl_top10": 0.00739783637689638,
+        "kl_bot50": 0.009557615771370608,
+        "acc": 1.0
+      },
+      "v_known": {
+        "kl_all": 0.0007093844729771614,
+        "kl_top10": 0.0001904624171675718,
+        "kl_bot50": 0.0008450779095513063,
+        "acc": 1.0
+      },
+      "v_kl": {
+        "kl_all": 0.0007066823068505852,
+        "kl_top10": 0.00018665299101417644,
+        "kl_bot50": 0.0008382712507805708,
+        "acc": 1.0
+      }
+    },
+    {
+      "ref_acc": 1.0,
+      "naive": {
+        "kl_all": 0.009354617485361639,
+        "kl_top10": 0.0041650471061147765,
+        "kl_bot50": 0.006014788468304164,
+        "acc": 1.0
+      },
+      "v_known": {
+        "kl_all": 0.00034959405896428696,
+        "kl_top10": 4.521093987539152e-05,
+        "kl_bot50": 0.0006013738151348417,
+        "acc": 1.0
+      },
+      "v_kl": {
+        "kl_all": 0.00034527669291739007,
+        "kl_top10": 4.760845122794544e-05,
+        "kl_bot50": 0.0005945888134781283,
+        "acc": 1.0
+      }
+    },
+    {
+      "ref_acc": 1.0,
+      "naive": {
+        "kl_all": 0.028789744981257553,
+        "kl_top10": 0.07477378864234255,
+        "kl_bot50": 0.0020076074195980527,
+        "acc": 0.9975
+      },
+      "v_known": {
+        "kl_all": 0.00013668889698464367,
+        "kl_top10": 8.659460111202061e-05,
+        "kl_bot50": 0.00015319984745763659,
+        "acc": 1.0
+      },
+      "v_kl": {
+        "kl_all": 0.00013521304587865355,
+        "kl_top10": 8.783884829256532e-05,
+        "kl_bot50": 0.0001507169103648339,
+        "acc": 1.0
+      }
+    }
+  ],
+  "part_b_per_seed": [
+    {
+      "exact_det_ok": true,
+      "paired_det_ok": true,
+      "trap_det_ok": true,
+      "outlier_det_ok": true,
+      "lossless_exact_max_diff": 0.0,
+      "paired_near_max_diff": 6.8237394543757546e-06,
+      "naive_unpaired_max_diff": 1.6055999263572076,
+      "safety_ratio_unpaired_over_paired": 235296.19457079493,
+      "neurons_saved_lossless_and_paired": 16
+    },
+    {
+      "exact_det_ok": true,
+      "paired_det_ok": true,
+      "trap_det_ok": true,
+      "outlier_det_ok": true,
+      "lossless_exact_max_diff": 0.0,
+      "paired_near_max_diff": 8.723799382437392e-06,
+      "naive_unpaired_max_diff": 2.9428588989648485,
+      "safety_ratio_unpaired_over_paired": 337336.83799393225,
+      "neurons_saved_lossless_and_paired": 16
+    },
+    {
+      "exact_det_ok": true,
+      "paired_det_ok": true,
+      "trap_det_ok": true,
+      "outlier_det_ok": true,
+      "lossless_exact_max_diff": 0.0,
+      "paired_near_max_diff": 8.473999685065792e-06,
+      "naive_unpaired_max_diff": 2.083807101822483,
+      "safety_ratio_unpaired_over_paired": 245905.96875934443,
+      "neurons_saved_lossless_and_paired": 16
+    },
+    {
+      "exact_det_ok": true,
+      "paired_det_ok": true,
+      "trap_det_ok": true,
+      "outlier_det_ok": true,
+      "lossless_exact_max_diff": 0.0,
+      "paired_near_max_diff": 6.655137475775064e-06,
+      "naive_unpaired_max_diff": 1.9038837429081,
+      "safety_ratio_unpaired_over_paired": 286077.2974019401,
+      "neurons_saved_lossless_and_paired": 16
+    },
+    {
+      "exact_det_ok": true,
+      "paired_det_ok": true,
+      "trap_det_ok": true,
+      "outlier_det_ok": true,
+      "lossless_exact_max_diff": 0.0,
+      "paired_near_max_diff": 5.0287407447058285e-06,
+      "naive_unpaired_max_diff": 1.3306116514764312,
+      "safety_ratio_unpaired_over_paired": 264601.3622550091,
+      "neurons_saved_lossless_and_paired": 16
+    }
+  ],
+  "part_c_per_seed": [
+    {
+      "widths": [
+        {
+          "W": 16,
+          "rosetta_count": 9,
+          "rosetta_frac": 0.5625,
+          "sel_rosetta": 0.7711752735650277,
+          "sel_non_rosetta": 0.5015396814159242,
+          "polarization_gap": 0.2696355921491035
+        },
+        {
+          "W": 32,
+          "rosetta_count": 7,
+          "rosetta_frac": 0.21875,
+          "sel_rosetta": 0.8447090692409728,
+          "sel_non_rosetta": 0.5214222842144429,
+          "polarization_gap": 0.32328678502652985
+        },
+        {
+          "W": 64,
+          "rosetta_count": 13,
+          "rosetta_frac": 0.203125,
+          "sel_rosetta": 0.7806781911927595,
+          "sel_non_rosetta": 0.4482374502997045,
+          "polarization_gap": 0.332440740893055
+        },
+        {
+          "W": 128,
+          "rosetta_count": 14,
+          "rosetta_frac": 0.109375,
+          "sel_rosetta": 0.7017133450644779,
+          "sel_non_rosetta": 0.42794656111867846,
+          "polarization_gap": 0.27376678394579945
+        }
+      ]
+    },
+    {
+      "widths": [
+        {
+          "W": 16,
+          "rosetta_count": 9,
+          "rosetta_frac": 0.5625,
+          "sel_rosetta": 0.7963049489029327,
+          "sel_non_rosetta": 0.5703702734000685,
+          "polarization_gap": 0.22593467550286417
+        },
+        {
+          "W": 32,
+          "rosetta_count": 13,
+          "rosetta_frac": 0.40625,
+          "sel_rosetta": 0.7373335555460719,
+          "sel_non_rosetta": 0.41569316160225367,
+          "polarization_gap": 0.32164039394381827
+        },
+        {
+          "W": 64,
+          "rosetta_count": 13,
+          "rosetta_frac": 0.203125,
+          "sel_rosetta": 0.772325146702954,
+          "sel_non_rosetta": 0.4485552369321343,
+          "polarization_gap": 0.32376990977081976
+        },
+        {
+          "W": 128,
+          "rosetta_count": 13,
+          "rosetta_frac": 0.1015625,
+          "sel_rosetta": 0.775362030496998,
+          "sel_non_rosetta": 0.4341372462258513,
+          "polarization_gap": 0.3412247842711467
+        }
+      ]
+    },
+    {
+      "widths": [
+        {
+          "W": 16,
+          "rosetta_count": 9,
+          "rosetta_frac": 0.5625,
+          "sel_rosetta": 0.7786184933232907,
+          "sel_non_rosetta": 0.46633681368964075,
+          "polarization_gap": 0.31228167963364994
+        },
+        {
+          "W": 32,
+          "rosetta_count": 12,
+          "rosetta_frac": 0.375,
+          "sel_rosetta": 0.7443462614321,
+          "sel_non_rosetta": 0.5648693336705228,
+          "polarization_gap": 0.1794769277615772
+        },
+        {
+          "W": 64,
+          "rosetta_count": 13,
+          "rosetta_frac": 0.203125,
+          "sel_rosetta": 0.7559955213292867,
+          "sel_non_rosetta": 0.4429219616303656,
+          "polarization_gap": 0.3130735596989211
+        },
+        {
+          "W": 128,
+          "rosetta_count": 14,
+          "rosetta_frac": 0.109375,
+          "sel_rosetta": 0.7482604053147314,
+          "sel_non_rosetta": 0.4016528429786817,
+          "polarization_gap": 0.34660756233604967
+        }
+      ]
+    },
+    {
+      "widths": [
+        {
+          "W": 16,
+          "rosetta_count": 6,
+          "rosetta_frac": 0.375,
+          "sel_rosetta": 0.817528191194374,
+          "sel_non_rosetta": 0.5160574479183389,
+          "polarization_gap": 0.3014707432760352
+        },
+        {
+          "W": 32,
+          "rosetta_count": 7,
+          "rosetta_frac": 0.21875,
+          "sel_rosetta": 0.8042014856216598,
+          "sel_non_rosetta": 0.49426801656070174,
+          "polarization_gap": 0.3099334690609581
+        },
+        {
+          "W": 64,
+          "rosetta_count": 12,
+          "rosetta_frac": 0.1875,
+          "sel_rosetta": 0.7899613354362974,
+          "sel_non_rosetta": 0.47608414081699674,
+          "polarization_gap": 0.3138771946193007
+        },
+        {
+          "W": 128,
+          "rosetta_count": 15,
+          "rosetta_frac": 0.1171875,
+          "sel_rosetta": 0.7766194910234572,
+          "sel_non_rosetta": 0.42137506541632197,
+          "polarization_gap": 0.3552444256071352
+        }
+      ]
+    },
+    {
+      "widths": [
+        {
+          "W": 16,
+          "rosetta_count": 9,
+          "rosetta_frac": 0.5625,
+          "sel_rosetta": 0.7561026908436992,
+          "sel_non_rosetta": 0.5234225729762567,
+          "polarization_gap": 0.23268011786744247
+        },
+        {
+          "W": 32,
+          "rosetta_count": 11,
+          "rosetta_frac": 0.34375,
+          "sel_rosetta": 0.7572566514794302,
+          "sel_non_rosetta": 0.4499339629005731,
+          "polarization_gap": 0.30732268857885714
+        },
+        {
+          "W": 64,
+          "rosetta_count": 15,
+          "rosetta_frac": 0.234375,
+          "sel_rosetta": 0.7077939236009385,
+          "sel_non_rosetta": 0.47918633404214317,
+          "polarization_gap": 0.22860758955879534
+        },
+        {
+          "W": 128,
+          "rosetta_count": 14,
+          "rosetta_frac": 0.109375,
+          "sel_rosetta": 0.7704061932702776,
+          "sel_non_rosetta": 0.4201440110367514,
+          "polarization_gap": 0.3502621822335262
+        }
+      ]
+    }
+  ]
+}
