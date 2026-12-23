@@ -1,0 +1,380 @@
+{
+  "experiment": "spike_merge_retention_and_structance",
+  "papers": [
+    "arXiv:2612.30467 (MergeWorld Retention & Allocation Law)",
+    "arXiv:2612.32776 (Shannon's Ruler / Structance)"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "elapsed_s": 36.067,
+  "part_a_disjoint_100_0": {
+    "shared_acc_merged": 1.0,
+    "excl_acc_branch_pre": 1.0,
+    "excl_acc_merged": 0.4708333333333334,
+    "excl_drop": 0.5291666666666666,
+    "delta_nll_auroc_excl_vs_shared": 1.0,
+    "delta_nll_auroc_dropped": 0.9947342941454929
+  },
+  "part_a_split_dual": {
+    "shared_acc_merged": 1.0,
+    "excl_acc_branch_pre": 1.0,
+    "excl_acc_merged": 0.5916666666666666,
+    "excl_drop": 0.4083333333333334,
+    "delta_nll_auroc_excl_vs_shared": 0.9431249999999999,
+    "delta_nll_auroc_dropped": 0.9946361081385984
+  },
+  "part_a_excl_retention_gain": 0.1208333333333333,
+  "part_b_summary": {
+    "pure_noise": {
+      "structance_mean": 0.0,
+      "ig_final_mean": 0.0
+    },
+    "half_noisy_nerode": {
+      "structance_mean": 0.060962238884524386,
+      "ig_final_mean": 0.12159260552945625
+    },
+    "det_nerode": {
+      "structance_mean": 0.7120458616930352,
+      "ig_final_mean": 0.6607006865689317
+    }
+  },
+  "part_a_per_seed": [
+    {
+      "seed": 0,
+      "disjoint_100_0": {
+        "shared_acc_merged": 1.0,
+        "excl_acc_branch_pre": 1.0,
+        "excl_acc_merged": 0.5,
+        "excl_drop": 0.5,
+        "delta_nll_auroc_excl_vs_shared": 1.0,
+        "delta_nll_auroc_dropped": 0.9928385416666666
+      },
+      "split_dual": {
+        "shared_acc_merged": 1.0,
+        "excl_acc_branch_pre": 1.0,
+        "excl_acc_merged": 0.5833333333333333,
+        "excl_drop": 0.41666666666666674,
+        "delta_nll_auroc_excl_vs_shared": 0.9302083333333333,
+        "delta_nll_auroc_dropped": 0.9977941176470588
+      },
+      "excl_retention_gain": 0.08333333333333326
+    },
+    {
+      "seed": 1,
+      "disjoint_100_0": {
+        "shared_acc_merged": 1.0,
+        "excl_acc_branch_pre": 1.0,
+        "excl_acc_merged": 0.5416666666666667,
+        "excl_drop": 0.45833333333333326,
+        "delta_nll_auroc_excl_vs_shared": 1.0,
+        "delta_nll_auroc_dropped": 0.9965564738292011
+      },
+      "split_dual": {
+        "shared_acc_merged": 1.0,
+        "excl_acc_branch_pre": 1.0,
+        "excl_acc_merged": 0.7083333333333333,
+        "excl_drop": 0.29166666666666674,
+        "delta_nll_auroc_excl_vs_shared": 0.9625,
+        "delta_nll_auroc_dropped": 0.9942084942084942
+      },
+      "excl_retention_gain": 0.16666666666666652
+    },
+    {
+      "seed": 2,
+      "disjoint_100_0": {
+        "shared_acc_merged": 1.0,
+        "excl_acc_branch_pre": 1.0,
+        "excl_acc_merged": 0.3541666666666667,
+        "excl_drop": 0.6458333333333333,
+        "delta_nll_auroc_excl_vs_shared": 1.0,
+        "delta_nll_auroc_dropped": 1.0
+      },
+      "split_dual": {
+        "shared_acc_merged": 1.0,
+        "excl_acc_branch_pre": 1.0,
+        "excl_acc_merged": 0.4791666666666667,
+        "excl_drop": 0.5208333333333333,
+        "delta_nll_auroc_excl_vs_shared": 0.9432291666666667,
+        "delta_nll_auroc_dropped": 1.0
+      },
+      "excl_retention_gain": 0.125
+    },
+    {
+      "seed": 3,
+      "disjoint_100_0": {
+        "shared_acc_merged": 1.0,
+        "excl_acc_branch_pre": 1.0,
+        "excl_acc_merged": 0.5,
+        "excl_drop": 0.5,
+        "delta_nll_auroc_excl_vs_shared": 1.0,
+        "delta_nll_auroc_dropped": 0.9954427083333334
+      },
+      "split_dual": {
+        "shared_acc_merged": 1.0,
+        "excl_acc_branch_pre": 1.0,
+        "excl_acc_merged": 0.5833333333333334,
+        "excl_drop": 0.41666666666666663,
+        "delta_nll_auroc_excl_vs_shared": 0.9338541666666667,
+        "delta_nll_auroc_dropped": 0.9933823529411765
+      },
+      "excl_retention_gain": 0.08333333333333337
+    },
+    {
+      "seed": 4,
+      "disjoint_100_0": {
+        "shared_acc_merged": 1.0,
+        "excl_acc_branch_pre": 1.0,
+        "excl_acc_merged": 0.4583333333333333,
+        "excl_drop": 0.5416666666666667,
+        "delta_nll_auroc_excl_vs_shared": 1.0,
+        "delta_nll_auroc_dropped": 0.988833746898263
+      },
+      "split_dual": {
+        "shared_acc_merged": 1.0,
+        "excl_acc_branch_pre": 1.0,
+        "excl_acc_merged": 0.6041666666666667,
+        "excl_drop": 0.39583333333333326,
+        "delta_nll_auroc_excl_vs_shared": 0.9458333333333333,
+        "delta_nll_auroc_dropped": 0.9877955758962624
+      },
+      "excl_retention_gain": 0.14583333333333343
+    }
+  ],
+  "part_b_per_seed": [
+    {
+      "seed": 0,
+      "sizes": [
+        32,
+        64,
+        128,
+        256,
+        512,
+        1024
+      ],
+      "modes": {
+        "pure_noise": {
+          "ig_curve": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "structance": 0.0
+        },
+        "half_noisy_nerode": {
+          "ig_curve": [
+            0.0,
+            0.0,
+            0.0,
+            0.02190226299885467,
+            0.11423272225632253,
+            0.12750455821332107
+          ],
+          "structance": 0.06339191032403879
+        },
+        "det_nerode": {
+          "ig_curve": [
+            0.0,
+            0.19436551119522116,
+            0.6647397675903386,
+            0.6669187951279698,
+            0.6727274093570672,
+            0.6678707174043245
+          ],
+          "structance": 0.689276938835986
+        }
+      }
+    },
+    {
+      "seed": 1,
+      "sizes": [
+        32,
+        64,
+        128,
+        256,
+        512,
+        1024
+      ],
+      "modes": {
+        "pure_noise": {
+          "ig_curve": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "structance": 0.0
+        },
+        "half_noisy_nerode": {
+          "ig_curve": [
+            0.0,
+            0.0,
+            0.0,
+            0.037134211756466695,
+            0.10499559452438734,
+            0.12323004067451349
+          ],
+          "structance": 0.06380555587559383
+        },
+        "det_nerode": {
+          "ig_curve": [
+            0.0,
+            0.5511015051225631,
+            0.6218482649161021,
+            0.6766269497507242,
+            0.6742202033385748,
+            0.6706896569698967
+          ],
+          "structance": 0.7681116578822548
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "sizes": [
+        32,
+        64,
+        128,
+        256,
+        512,
+        1024
+      ],
+      "modes": {
+        "pure_noise": {
+          "ig_curve": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "structance": 0.0
+        },
+        "half_noisy_nerode": {
+          "ig_curve": [
+            0.0,
+            0.0,
+            0.0,
+            0.01987601127793026,
+            0.13251839836791313,
+            0.14653353511429756
+          ],
+          "structance": 0.07187697724809756
+        },
+        "det_nerode": {
+          "ig_curve": [
+            0.0,
+            0.47689299626341863,
+            0.659140253581898,
+            0.6500897305436368,
+            0.6696108910601837,
+            0.6698187123092431
+          ],
+          "structance": 0.7515365354376503
+        }
+      }
+    },
+    {
+      "seed": 3,
+      "sizes": [
+        32,
+        64,
+        128,
+        256,
+        512,
+        1024
+      ],
+      "modes": {
+        "pure_noise": {
+          "ig_curve": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "structance": 0.0
+        },
+        "half_noisy_nerode": {
+          "ig_curve": [
+            0.0,
+            0.0,
+            0.0,
+            0.06586949700661038,
+            0.06887460723592731,
+            0.11717635937721405
+          ],
+          "structance": 0.060574067260444064
+        },
+        "det_nerode": {
+          "ig_curve": [
+            0.0,
+            0.14812276002673597,
+            0.6576901754771842,
+            0.6549525572921105,
+            0.667111625179032,
+            0.6607471923748409
+          ],
+          "structance": 0.6705224105740353
+        }
+      }
+    },
+    {
+      "seed": 4,
+      "sizes": [
+        32,
+        64,
+        128,
+        256,
+        512,
+        1024
+      ],
+      "modes": {
+        "pure_noise": {
+          "ig_curve": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "structance": 0.0
+        },
+        "half_noisy_nerode": {
+          "ig_curve": [
+            0.0,
+            0.0,
+            0.0,
+            0.00930394875079843,
+            0.08500383828040625,
+            0.0935185342679351
+          ],
+          "structance": 0.04516268371444768
+        },
+        "det_nerode": {
+          "ig_curve": [
+            0.0,
+            0.2943826385988905,
+            0.5823534598450155,
+            0.6611774839591252,
+            0.6590010327866735,
+            0.6343771537863536
+          ],
+          "structance": 0.6807817657352501
+        }
+      }
+    }
+  ]
+}

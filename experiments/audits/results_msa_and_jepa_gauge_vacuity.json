@@ -1,0 +1,151 @@
+{
+  "experiment": "spike_msa_and_jepa_gauge_vacuity",
+  "papers": [
+    "arXiv:2611.16182 (Same-State Pairs Make One JEPA Proof of PRH Vacuous)",
+    "arXiv:2603.28764 (Geometry-aware similarity metrics: MSA)"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "elapsed_s": 2.024,
+  "part_a_summary": {
+    "cov_err_z1": 4.134283174318166e-15,
+    "cov_err_z2": 4.134283174318166e-15,
+    "same_state_loss_z1": 0.0,
+    "same_state_loss_z2": 0.0,
+    "unanchored_2k_residual": 4.0,
+    "expected_2k": 4.0,
+    "anchored_procrustes_mse": 1.4764369130074524e-29,
+    "dynamics_aligned_task_mse": 4.691522536111018e-31
+  },
+  "part_b_summary": {
+    "msa_isometric_rot": 1.0,
+    "cka_isometric_rot": 1.0,
+    "msa_clean_vs_small_extra_coord": 0.9999481028530905,
+    "cka_clean_vs_10x_nuisance": 0.050572660283271995,
+    "msa_rich_vs_lazy": 0.8560977354788776,
+    "cka_rich_vs_lazy": 0.8696637855626544,
+    "msa_lazy_vs_aniso_warp": 0.6001867022966169,
+    "cka_lazy_vs_aniso_warp": 0.608591906088343,
+    "msa_rich_vs_target": 0.8958387606827488,
+    "cka_rich_vs_target": 0.2356135290109343
+  },
+  "part_a_per_seed": [
+    {
+      "cov_err_z1": 4.5683281164856296e-15,
+      "cov_err_z2": 4.5683281164856296e-15,
+      "same_state_loss_z1": 0.0,
+      "same_state_loss_z2": 0.0,
+      "unanchored_2k_residual": 4.0,
+      "expected_2k": 4.0,
+      "anchored_procrustes_mse": 1.7922043274779815e-29,
+      "dynamics_aligned_task_mse": 5.073472527930361e-31
+    },
+    {
+      "cov_err_z1": 3.623202814700288e-15,
+      "cov_err_z2": 3.623202814700288e-15,
+      "same_state_loss_z1": 0.0,
+      "same_state_loss_z2": 0.0,
+      "unanchored_2k_residual": 4.0,
+      "expected_2k": 4.0,
+      "anchored_procrustes_mse": 1.1836924969524377e-29,
+      "dynamics_aligned_task_mse": 3.084116555160306e-31
+    },
+    {
+      "cov_err_z1": 3.818914404777781e-15,
+      "cov_err_z2": 3.818914404777781e-15,
+      "same_state_loss_z1": 0.0,
+      "same_state_loss_z2": 0.0,
+      "unanchored_2k_residual": 4.0,
+      "expected_2k": 4.0,
+      "anchored_procrustes_mse": 1.4104809088026228e-29,
+      "dynamics_aligned_task_mse": 7.467979933273856e-31
+    },
+    {
+      "cov_err_z1": 4.290873151696627e-15,
+      "cov_err_z2": 4.290873151696627e-15,
+      "same_state_loss_z1": 0.0,
+      "same_state_loss_z2": 0.0,
+      "unanchored_2k_residual": 4.0,
+      "expected_2k": 4.0,
+      "anchored_procrustes_mse": 1.442772279926788e-29,
+      "dynamics_aligned_task_mse": 7.721284710998155e-31
+    },
+    {
+      "cov_err_z1": 4.370097383930507e-15,
+      "cov_err_z2": 4.370097383930507e-15,
+      "same_state_loss_z1": 0.0,
+      "same_state_loss_z2": 0.0,
+      "unanchored_2k_residual": 4.0,
+      "expected_2k": 4.0,
+      "anchored_procrustes_mse": 1.553034551877432e-29,
+      "dynamics_aligned_task_mse": 1.107589531924138e-32
+    }
+  ],
+  "part_b_per_seed": [
+    {
+      "msa_isometric_rot": 1.0,
+      "cka_isometric_rot": 0.9999999999999996,
+      "msa_clean_vs_small_extra_coord": 0.9999884638368853,
+      "cka_clean_vs_10x_nuisance": 0.05032071949781915,
+      "msa_rich_vs_lazy": 0.8203760250493948,
+      "cka_rich_vs_lazy": 0.8663714108175935,
+      "msa_lazy_vs_aniso_warp": 0.5708396371461517,
+      "cka_lazy_vs_aniso_warp": 0.5439082886987242,
+      "msa_rich_vs_target": 0.9018684520708539,
+      "cka_rich_vs_target": 0.22608632747221263
+    },
+    {
+      "msa_isometric_rot": 1.0,
+      "cka_isometric_rot": 0.9999999999999994,
+      "msa_clean_vs_small_extra_coord": 0.9999783484960081,
+      "cka_clean_vs_10x_nuisance": 0.026016007949937067,
+      "msa_rich_vs_lazy": 0.8014638847711845,
+      "cka_rich_vs_lazy": 0.7878019378636749,
+      "msa_lazy_vs_aniso_warp": 0.4847866155854939,
+      "cka_lazy_vs_aniso_warp": 0.6005119446798199,
+      "msa_rich_vs_target": 0.8772246800489415,
+      "cka_rich_vs_target": 0.22893630019914896
+    },
+    {
+      "msa_isometric_rot": 1.0,
+      "cka_isometric_rot": 0.9999999999999999,
+      "msa_clean_vs_small_extra_coord": 0.9999892695123325,
+      "cka_clean_vs_10x_nuisance": 0.03593095795965534,
+      "msa_rich_vs_lazy": 0.8414972078853229,
+      "cka_rich_vs_lazy": 0.8180923291197223,
+      "msa_lazy_vs_aniso_warp": 0.5009422269747221,
+      "cka_lazy_vs_aniso_warp": 0.45134458120743687,
+      "msa_rich_vs_target": 0.8968339738878839,
+      "cka_rich_vs_target": 0.2697713598071845
+    },
+    {
+      "msa_isometric_rot": 1.0,
+      "cka_isometric_rot": 1.0000000000000002,
+      "msa_clean_vs_small_extra_coord": 0.9999846333903617,
+      "cka_clean_vs_10x_nuisance": 0.027158951225253643,
+      "msa_rich_vs_lazy": 0.8844827503351972,
+      "cka_rich_vs_lazy": 0.9230746875278608,
+      "msa_lazy_vs_aniso_warp": 0.6279834236250759,
+      "cka_lazy_vs_aniso_warp": 0.7213499659774,
+      "msa_rich_vs_target": 0.9116832563361391,
+      "cka_rich_vs_target": 0.2290524429944975
+    },
+    {
+      "msa_isometric_rot": 1.0,
+      "cka_isometric_rot": 1.0000000000000004,
+      "msa_clean_vs_small_extra_coord": 0.9997997990298648,
+      "cka_clean_vs_10x_nuisance": 0.11343666478369478,
+      "msa_rich_vs_lazy": 0.9326688093532886,
+      "cka_rich_vs_lazy": 0.9529785624844207,
+      "msa_lazy_vs_aniso_warp": 0.8163816081516408,
+      "cka_lazy_vs_aniso_warp": 0.7258447498783338,
+      "msa_rich_vs_target": 0.8915834410699258,
+      "cka_rich_vs_target": 0.22422121458162772
+    }
+  ]
+}
