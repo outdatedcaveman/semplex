@@ -102,3 +102,38 @@ def kl(p: dict, q: dict) -> float:
                 return math.inf
             out += pv * math.log(pv / qv)
     return out
+
+
+def prequential_log_evalue(counts: dict, pred_null: dict, alpha0: float = 1.0,
+                           prior_counts: dict | None = None, rng=None) -> tuple[float, dict]:
+    """Log of an exact prequential Dirichlet-Laplace likelihood-ratio e-variable.
+
+    Processes samples sequentially. Before seeing sample t, the alternative predictive
+    distribution is `q_t(c) = (seen(c) + alpha0) / (n_seen + K * alpha0)` over the fixed
+    cell universe `cells = sorted(pred_null ∪ counts ∪ prior_counts)`. Because `q_t`
+    depends only on strictly past observations and sums to 1,
+        E_{P_0}[q_t(X_t) / p_0(X_t) | F_{t-1}] = sum_{c: p_0(c) > 0} q_t(c) <= 1,
+    making `E_t = exp(log_e)` an exact test supermartingale governed by
+    `proofs/lean/Theory.lean::sequential_lr_ville_bound`.
+    """
+    seen = {c: int(v) for c, v in (prior_counts or {}).items()}
+    cells = sorted(set(pred_null) | set(counts) | set(seen))
+    k = max(len(cells), 1)
+    n_seen = sum(seen.values())
+    samples = []
+    for c in sorted(counts):
+        cnt = int(counts[c])
+        if cnt > 0:
+            samples.extend([c] * cnt)
+    if rng is not None:
+        rng.shuffle(samples)
+    log_e = 0.0
+    for c in samples:
+        p0 = pred_null.get(c, 0.0)
+        if p0 <= 0.0:
+            return math.inf, seen
+        q_c = (seen.get(c, 0) + alpha0) / (n_seen + k * alpha0)
+        log_e += math.log(q_c) - math.log(p0)
+        seen[c] = seen.get(c, 0) + 1
+        n_seen += 1
+    return log_e, seen

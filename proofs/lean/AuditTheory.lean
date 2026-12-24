@@ -54,3 +54,5 @@ open PFT
 #print axioms applyStop_preserves_supermartingale
 #print axioms optional_stopping_supermartingale
 #print axioms ville_anytime_valid_bound
+#print axioms lr_step_isSupermartingale
+#print axioms sequential_lr_ville_bound

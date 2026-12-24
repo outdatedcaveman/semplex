@@ -203,22 +203,27 @@ def prove_equivalence(claim, time_limit=60.0):
 
 
 def rup_to_lrat(clauses, lemmas):
-    """Convert a RUP proof (list of clauses) into hint-indexed LRAT steps [(clause, [cid, ...]), ...]."""
+    """Convert a RUP proof (list of clauses) into backward-pruned hint-indexed LRAT steps
+    [(clause, [cid, ...]), ...]. Only clause IDs needed for the conflict are emitted."""
     db = [list(c) for c in clauses]
     lrat = []
     for C in lemmas:
         # `false_lits` are literals falsified by the current trail.
         # Initial trail is [-l for l in C], which falsifies every l in C.
         false_lits = set(C)
-        hints = []
+        reason = {}  # falsified literal (-u) -> (cid, other_lits)
+        prop_steps = []
+        conflict_info = None
         while True:
             conflict_cid = None
             unit_cid = None
             unit_lit = None
+            unit_cl = None
             for cid, cl in enumerate(db):
                 rem = [l for l in cl if l not in false_lits]
                 if not rem:
                     conflict_cid = cid
+                    conflict_info = (cid, cl)
                     break
                 if len(rem) == 1 and unit_cid is None:
                     u = rem[0]
@@ -226,13 +231,27 @@ def rup_to_lrat(clauses, lemmas):
                     if (-u) not in false_lits:
                         unit_cid = cid
                         unit_lit = u
+                        unit_cl = cl
             if conflict_cid is not None:
-                hints.append(conflict_cid)
                 break
             if unit_cid is None:
                 raise ValueError(f"RUP lemma {C} failed unit propagation during LRAT conversion")
-            hints.append(unit_cid)
+            reason[-unit_lit] = (unit_cid, [l for l in unit_cl if l != unit_lit])
+            prop_steps.append(unit_cid)
             false_lits.add(-unit_lit)
+        # Backward cone-of-influence pruning from conflict clause
+        needed = set()
+        stack = [l for l in conflict_info[1] if l in reason]
+        seen_lits = set(stack)
+        while stack:
+            lit = stack.pop()
+            cid, ants = reason[lit]
+            needed.add(cid)
+            for a in ants:
+                if a in reason and a not in seen_lits:
+                    seen_lits.add(a)
+                    stack.append(a)
+        hints = [cid for cid in prop_steps if cid in needed] + [conflict_info[0]]
         lrat.append((list(C), hints))
         db.append(list(C))
         if not C:
@@ -350,10 +369,117 @@ def _lean_tnet_miter(vars_list, tns, ref_body):
     return nxt2, clauses
 
 
-def prove_tnet_equivalence_lrat(net, ref_expr, vars_list, time_limit=60.0):
-    """Untrusted SAT search returning hint-indexed LRAT proof matching `Cerp.tseitinTNetMiter`."""
+def _pb_min_max(ins, ws):
+    """Mirror Lean `Cerp.pbMinMax`."""
+    if not ins or not ws:
+        return 0, 0
+    mn, mx = _pb_min_max(ins[1:], ws[1:])
+    w = int(ws[0])
+    return (mn, mx + w) if w >= 0 else (mn + w, mx)
+
+
+def _add_unique_int(x, xs):
+    return xs if x in xs else [x] + xs
+
+
+def _add_if_range(mn, mx, s, acc):
+    return _add_unique_int(s, acc) if (mn < s and s <= mx) else acc
+
+
+def _next_thresholds(w, mn, mx, ss):
+    if not ss:
+        return []
+    s = ss[0]
+    acc = _next_thresholds(w, mn, mx, ss[1:])
+    acc = _add_if_range(mn, mx, s, acc)
+    return _add_if_range(mn, mx, s - w, acc)
+
+
+def _resolve_lit(s, mn, mx, true_lit, tbl):
+    if s <= mn:
+        return true_lit
+    if mx < s:
+        return -true_lit
+    for k, v in tbl:
+        if s == k:
+            return v
+    return -true_lit
+
+
+def _pb_layer_encode(i, mn, mx, true_lit, next_tbl, w, ss, nxt):
+    if not ss:
+        return [], [], nxt
+    s = ss[0]
+    tbl_rest, c_rest, nxt1 = _pb_layer_encode(i, mn, mx, true_lit, next_tbl, w, ss[1:], nxt)
+    hi = _resolve_lit(s - w, mn, mx, true_lit, next_tbl)
+    lo = _resolve_lit(s, mn, mx, true_lit, next_tbl)
+    if hi == lo:
+        return [(s, hi)] + tbl_rest, c_rest, nxt1
+    out = nxt1
+    c = i + 1
+    gate = [[-c, -out, hi], [-c, out, -hi], [c, -out, lo], [c, out, -lo]]
+    return [(s, out)] + tbl_rest, c_rest + gate, nxt1 + 1
+
+
+def _pb_to_cnf_layers(true_lit, ins, ws, ss, nxt):
+    if not ins or not ws:
+        return [], [], nxt
+    mn_r, mx_r = _pb_min_max(ins[1:], ws[1:])
+    ss_next = _next_thresholds(int(ws[0]), mn_r, mx_r, ss)
+    next_tbl, c_next, nxt1 = _pb_to_cnf_layers(true_lit, ins[1:], ws[1:], ss_next, nxt)
+    cur_tbl, c_cur, nxt2 = _pb_layer_encode(ins[0], mn_r, mx_r, true_lit, next_tbl, int(ws[0]), ss, nxt1)
+    return cur_tbl, c_next + c_cur, nxt2
+
+
+def _pb_to_cnf_dp(ins, ws, t, nxt):
+    """Mirror Lean `Cerp.pbToCNF` polynomial suffix-DP BDD PB->CNF encoder."""
+    t = int(t)
+    mn, mx = _pb_min_max(ins, ws)
+    true_lit = nxt
+    c_const = [[true_lit]]
+    nxt0 = nxt + 1
+    if t <= mn:
+        return true_lit, c_const, nxt0
+    if mx < t:
+        return -true_lit, c_const, nxt0
+    tbl, c, nxt1 = _pb_to_cnf_layers(true_lit, ins, ws, [t], nxt0)
+    return _resolve_lit(t, mn, mx, true_lit, tbl), c_const + c, nxt1
+
+
+def _lean_tnet_miter_dp(vars_list, tns, ref_body):
+    """Produce the exact CNF emitted by Lean's `Cerp.tseitinTNetMiterDP`."""
+    n = len(vars_list)
+    m = len(tns)
+    nxt = n + m + 1
+    c_net = []
+    o_net = 0
+    for k, nd in enumerate(tns):
+        o, c, nxt = _pb_to_cnf_dp(nd["ins"], nd["ws"], nd["t"], nxt)
+        w = n + k + 1
+        c_net.extend(c)
+        c_net.append([-w, o])
+        c_net.append([w, -o])
+        o_net = w
+    var_idx = {v: i for i, v in enumerate(vars_list)}
+    o_spec, c_spec, nxt2 = _lean_tseitin_encode(ref_body, var_idx, nxt)
+    clauses = (
+        c_net
+        + c_spec
+        + [[-nxt2, -o_net, -o_spec], [-nxt2, o_net, o_spec], [nxt2, -o_net, o_spec], [nxt2, o_net, -o_spec], [nxt2]]
+    )
+    return nxt2, clauses
+
+
+def prove_tnet_equivalence_lrat(net, ref_expr, vars_list, time_limit=60.0, encoding="dp"):
+    """Untrusted SAT search returning hint-indexed LRAT proof matching
+    `Cerp.tseitinTNetMiterDP` (encoding='dp', polynomial) or `Cerp.tseitinTNetMiter` (encoding='shannon')."""
     tns = _tnet_to_indexed_nodes(net, vars_list)
-    n_vars, clauses = _lean_tnet_miter(vars_list, tns, ref_expr["body"])
+    if encoding == "dp":
+        n_vars, clauses = _lean_tnet_miter_dp(vars_list, tns, ref_expr["body"])
+    elif encoding == "shannon":
+        n_vars, clauses = _lean_tnet_miter(vars_list, tns, ref_expr["body"])
+    else:
+        raise ValueError(f"Unknown PB encoding: {encoding!r}")
     s = Solver(n_vars, clauses)
     r = s.solve(time_limit)
     if r is None:

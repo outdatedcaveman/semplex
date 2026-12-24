@@ -245,8 +245,10 @@ def tnet_to_lean(net, vars_):
     return "[" + ", ".join(items) + "]"
 
 
-def verify_threshold_net_equiv(net, ref_expr, vars_, lrat_steps=None, name="tnet_equiv", native=False):
-    """Prove `∀ σ, evalTNet n tns σ = eval σ eSpec` in Lean (exhaustive or LRAT)."""
+def verify_threshold_net_equiv(net, ref_expr, vars_, lrat_steps=None, name="tnet_equiv", native=False, encoding="dp"):
+    """Prove `∀ σ, evalTNet n tns σ = eval σ eSpec` in Lean (exhaustive or LRAT).
+    When `lrat_steps` is provided, `encoding='dp'` uses polynomial `tseitinTNetMiterDP_lrat_unsat_implies_equiv`
+    and `encoding='shannon'` uses `tseitinTNetMiter_lrat_unsat_implies_equiv`."""
     n = len(vars_)
     defs = [
         f"def tns : List TNode := {tnet_to_lean(net, vars_)}",
@@ -257,10 +259,16 @@ def verify_threshold_net_equiv(net, ref_expr, vars_, lrat_steps=None, name="tnet
     if lrat_steps is None:
         proof = f"(decideTNetEquivExpr_correct {n} tns eSpec (by decide) (by decide)).mp (by {dec})"
     else:
+        if encoding == "dp":
+            thm_fn = "tseitinTNetMiterDP_lrat_unsat_implies_equiv"
+        elif encoding == "shannon":
+            thm_fn = "tseitinTNetMiter_lrat_unsat_implies_equiv"
+        else:
+            raise ValueError(f"Unknown PB encoding: {encoding!r}")
         fmt_step = lambda c, hs: f"([" + ", ".join(str(l) for l in c) + "], [" + ", ".join(str(h) for h in hs) + "])"
         Ls = "[" + ", ".join(fmt_step(c, hs) for c, hs in lrat_steps) + "]"
         defs.append(f"def Ls : List (Clause × List Nat) := {Ls}")
-        proof = f"tseitinTNetMiter_lrat_unsat_implies_equiv {n} tns eSpec Ls (by decide) (by decide) (by decide) (by {dec}) (by {dec})"
+        proof = f"{thm_fn} {n} tns eSpec Ls (by decide) (by decide) (by decide) (by {dec}) (by {dec})"
     body = "\n".join(defs) + f"\n\ntheorem {name} : {stmt} :=\n  {proof}\n"
     ok, ax, log, sha, text = _check(
         body, name, stmt, renders=("eSpec",),

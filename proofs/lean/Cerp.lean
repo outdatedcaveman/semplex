@@ -1734,4 +1734,1089 @@ theorem tseitinTNetMiter_lrat_unsat_implies_equiv (n : Nat) (ns : List TNode) (e
     exact checkLrat_sound Ls (tseitinTNetMiter n ns e).toArray
       (dbValid_of_wellFormed _ hw) hchk τ (dbSat_of_cnfSat τ _ hsat_miter)
 
+/-! ## Part E: Verified polynomial-size suffix-DP BDD PB→CNF encoding (`Q-LRAT-PB`) -/
+
+/-- Exact min and max achievable suffix sums over `(is, ws)`, matching `tnodeSum`. -/
+def pbMinMax : List Nat → List Int → (Int × Int)
+  | [], _ => (0, 0)
+  | _, [] => (0, 0)
+  | _ :: is, w :: ws =>
+      let (mn, mx) := pbMinMax is ws
+      if 0 ≤ w then (mn, mx + w) else (mn + w, mx)
+
+theorem pbMinMax_bounds (env : Nat → Bool) :
+    ∀ (is : List Nat) (ws : List Int),
+      (pbMinMax is ws).1 ≤ tnodeSum env is ws ∧ tnodeSum env is ws ≤ (pbMinMax is ws).2
+  | [], _ => by simp [pbMinMax, tnodeSum]
+  | _ :: _, [] => by simp [pbMinMax, tnodeSum]
+  | i :: is, w :: ws => by
+      have ⟨hlo, hhi⟩ := pbMinMax_bounds env is ws
+      simp only [pbMinMax, tnodeSum]
+      by_cases hw : 0 ≤ w
+      · simp only [hw, ↓reduceIte]
+        cases env i <;> simp <;> omega
+      · simp only [hw, ↓reduceIte]
+        cases env i <;> simp <;> omega
+
+def addUniqueInt (x : Int) (xs : List Int) : List Int :=
+  if memB x xs then xs else x :: xs
+
+theorem mem_addUniqueInt_iff {x y : Int} {xs : List Int} :
+    y ∈ addUniqueInt x xs ↔ y = x ∨ y ∈ xs := by
+  unfold addUniqueInt
+  by_cases h : memB x xs = true
+  · simp only [h, ↓reduceIte]
+    have hx : x ∈ xs := memB_sound h
+    constructor
+    · intro hy; exact Or.inr hy
+    · intro hor; rcases hor with rfl | hy <;> assumption
+  · simp only [Bool.eq_false_iff.mpr h, Bool.false_eq_true, ↓reduceIte, List.mem_cons]
+
+def addIfRange (mn mx s : Int) (acc : List Int) : List Int :=
+  if mn < s && s ≤ mx then addUniqueInt s acc else acc
+
+theorem mem_addIfRange_of_mem {mn mx s y : Int} {acc : List Int} (h : y ∈ acc) :
+    y ∈ addIfRange mn mx s acc := by
+  unfold addIfRange
+  split
+  · exact mem_addUniqueInt_iff.mpr (Or.inr h)
+  · exact h
+
+theorem mem_addIfRange_self {mn mx s : Int} {acc : List Int} (hlo : mn < s) (hhi : s ≤ mx) :
+    s ∈ addIfRange mn mx s acc := by
+  unfold addIfRange
+  simp [hlo, hhi, mem_addUniqueInt_iff]
+
+/-- Deduplicated nontrivial thresholds needed for the suffix after processing weight `w`. -/
+def nextThresholds (w mn mx : Int) : List Int → List Int
+  | [] => []
+  | s :: ss => addIfRange mn mx (s - w) (addIfRange mn mx s (nextThresholds w mn mx ss))
+
+theorem mem_nextThresholds_lo {w mn mx s : Int} {ss : List Int}
+    (hs : s ∈ ss) (hlo : mn < s) (hhi : s ≤ mx) :
+    s ∈ nextThresholds w mn mx ss := by
+  induction ss with
+  | nil => simp at hs
+  | cons x xs ih =>
+      simp only [nextThresholds]
+      rcases List.mem_cons.mp hs with rfl | hxs
+      · exact mem_addIfRange_of_mem (mem_addIfRange_self hlo hhi)
+      · exact mem_addIfRange_of_mem (mem_addIfRange_of_mem (ih hxs))
+
+theorem mem_nextThresholds_hi {w mn mx s : Int} {ss : List Int}
+    (hs : s ∈ ss) (hlo : mn < s - w) (hhi : s - w ≤ mx) :
+    s - w ∈ nextThresholds w mn mx ss := by
+  induction ss with
+  | nil => simp at hs
+  | cons x xs ih =>
+      simp only [nextThresholds]
+      rcases List.mem_cons.mp hs with rfl | hxs
+      · exact mem_addIfRange_self hlo hhi
+      · exact mem_addIfRange_of_mem (mem_addIfRange_of_mem (ih hxs))
+
+def tblLookup (s : Int) : List (Int × Int) → Int → Int
+  | [], fallback => fallback
+  | (k, v) :: rest, fallback => if s == k then v else tblLookup s rest fallback
+
+theorem tblLookup_spec {s : Int} {tbl : List (Int × Int)} {fallback : Int}
+    (hex : ∃ l, (s, l) ∈ tbl) : (s, tblLookup s tbl fallback) ∈ tbl := by
+  induction tbl with
+  | nil => obtain ⟨_, h⟩ := hex; simp at h
+  | cons kv rest ih =>
+      rcases kv with ⟨k, v⟩
+      simp only [tblLookup]
+      by_cases hsk : s = k
+      · subst hsk; simp
+      · have hne : (s == k) = false := by simp [hsk]
+        rw [hne]
+        have hex' : ∃ l, (s, l) ∈ rest := by
+          obtain ⟨l, hl⟩ := hex
+          rcases List.mem_cons.mp hl with heq | hr
+          · exact absurd (Prod.mk.inj heq).1 hsk
+          · exact ⟨l, hr⟩
+        exact List.mem_cons_of_mem _ (ih hex')
+
+def resolveLit (s mn mx trueLit : Int) (tbl : List (Int × Int)) : Int :=
+  if s ≤ mn then trueLit
+  else if mx < s then -trueLit
+  else tblLookup s tbl (-trueLit)
+
+/-- Layer validity: every `(s, l)` in `tbl` is a nonzero literal `< nxt` representing
+    `s ≤ tnodeSum env is ws`, and every nontrivial threshold in `ss` is bound in `tbl`. -/
+def TableValid (env : Nat → Bool) (τ : Nat → Bool) (is : List Nat) (ws : List Int)
+    (nxt : Nat) (tbl : List (Int × Int)) (ss : List Int) : Prop :=
+  (∀ s l, (s, l) ∈ tbl → l ≠ 0 ∧ l.natAbs < nxt ∧ litTrue τ l = decide (s ≤ tnodeSum env is ws)) ∧
+  (∀ s, s ∈ ss → (pbMinMax is ws).1 < s → s ≤ (pbMinMax is ws).2 → ∃ l, (s, l) ∈ tbl)
+
+theorem litTrue_congr_below {σ τ : Nat → Bool} {k : Nat}
+    (hagree : ∀ i, i < k → τ i = σ i) {l : Int} (hlt : l.natAbs < k) :
+    litTrue τ l = litTrue σ l := by
+  unfold litTrue
+  by_cases hp : 0 < l
+  · simp [hp, hagree l.natAbs hlt]
+  · simp [hp, hagree l.natAbs hlt]
+
+theorem TableValid_ext {env σ τ : Nat → Bool} {is : List Nat} {ws : List Int}
+    {nxt nxt' : Nat} {tbl : List (Int × Int)} {ss : List Int}
+    (hle : nxt ≤ nxt') (hagree : ∀ i, i < nxt → τ i = σ i)
+    (htv : TableValid env σ is ws nxt tbl ss) :
+    TableValid env τ is ws nxt' tbl ss :=
+  ⟨fun s l hm =>
+      let ⟨hne, hlt, hval⟩ := htv.1 s l hm
+      ⟨hne, Nat.lt_of_lt_of_le hlt hle, (litTrue_congr_below hagree hlt).trans hval⟩,
+   htv.2⟩
+
+theorem resolveLit_spec {env τ : Nat → Bool} {is : List Nat} {ws : List Int}
+    {nxt : Nat} {tbl : List (Int × Int)} {ss : List Int} {trueLit s : Int}
+    (htv : TableValid env τ is ws nxt tbl ss)
+    (hTne : trueLit ≠ 0) (hTlt : trueLit.natAbs < nxt) (hTval : litTrue τ trueLit = true)
+    (hcov : (pbMinMax is ws).1 < s → s ≤ (pbMinMax is ws).2 → s ∈ ss) :
+    let l := resolveLit s (pbMinMax is ws).1 (pbMinMax is ws).2 trueLit tbl
+    l ≠ 0 ∧ l.natAbs < nxt ∧ litTrue τ l = decide (s ≤ tnodeSum env is ws) := by
+  have ⟨hlo, hhi⟩ := pbMinMax_bounds env is ws
+  simp only [resolveLit]
+  by_cases h1 : s ≤ (pbMinMax is ws).1
+  · simp only [h1, ↓reduceIte]
+    exact ⟨hTne, hTlt, by rw [hTval]; symm; simp; omega⟩
+  · by_cases h2 : (pbMinMax is ws).2 < s
+    · simp only [h1, h2, ↓reduceIte]
+      refine ⟨by omega, by rw [Int.natAbs_neg]; exact hTlt, ?_⟩
+      rw [litTrue_neg τ trueLit hTne, hTval]; symm; simp; omega
+    · simp only [h1, h2, ↓reduceIte]
+      have hs : s ∈ ss := hcov (by omega) (by omega)
+      exact htv.1 s _ (tblLookup_spec (htv.2 s hs (by omega) (by omega)) (fallback := -trueLit))
+
+/-- Encode one layer `(i, w)` for thresholds `ss` given child layer `nextTbl`.
+    Performs BDD reduction (`hi == lo` emits 0 clauses and 0 variables). -/
+def pbLayerEncode (i : Nat) (mn mx trueLit : Int) (nextTbl : List (Int × Int))
+    (w : Int) : List Int → Nat → (List (Int × Int) × CNF × Nat)
+  | [], nxt => ([], [], nxt)
+  | s :: ss, nxt =>
+      let (tbl', c', nxt') := pbLayerEncode i mn mx trueLit nextTbl w ss nxt
+      let hi := resolveLit (s - w) mn mx trueLit nextTbl
+      let lo := resolveLit s mn mx trueLit nextTbl
+      if hi == lo then
+        ((s, hi) :: tbl', c', nxt')
+      else
+        let out : Int := (nxt' : Int)
+        ((s, out) :: tbl', c' ++ gateIte out ((i : Int) + 1) hi lo, nxt' + 1)
+
+theorem pbLayerEncode_complete (i : Nat) (is : List Nat) (w : Int) (ws : List Int)
+    (trueLit : Int) (nextTbl : List (Int × Int)) (nextSs : List Int)
+    (nxtBase : Nat) (σ : Nat → Bool)
+    (hi_lt : i + 1 < nxtBase)
+    (hTne : trueLit ≠ 0) (hTlt : trueLit.natAbs < nxtBase) (hTval : litTrue σ trueLit = true)
+    (hnext : TableValid (fun j => σ (j + 1)) σ is ws nxtBase nextTbl nextSs) :
+    ∀ (ss : List Int) (nxt : Nat),
+      nxtBase ≤ nxt →
+      (∀ s, s ∈ ss →
+        ((pbMinMax is ws).1 < s → s ≤ (pbMinMax is ws).2 → s ∈ nextSs) ∧
+        ((pbMinMax is ws).1 < s - w → s - w ≤ (pbMinMax is ws).2 → s - w ∈ nextSs)) →
+      let res := pbLayerEncode i (pbMinMax is ws).1 (pbMinMax is ws).2 trueLit nextTbl w ss nxt
+      nxt ≤ res.2.2 ∧
+      CNFBelow res.2.2 res.2.1 ∧
+      ∃ τ, (∀ j, j < nxt → τ j = σ j) ∧
+        cnfSat τ res.2.1 = true ∧
+        TableValid (fun j => σ (j + 1)) τ (i :: is) (w :: ws) res.2.2 res.1 ss
+  | [], nxt, _, _ => by
+      simp only [pbLayerEncode]
+      exact ⟨Nat.le_refl nxt, fun _ hc => by simp at hc,
+        σ, fun _ _ => rfl, rfl, fun _ _ hm => by simp at hm, fun _ hs _ _ => by simp at hs⟩
+  | s :: ss, nxt, hbase, hcov => by
+      have hcov_s := hcov s (List.mem_cons_self s ss)
+      have hcov_ss : ∀ t, t ∈ ss →
+          ((pbMinMax is ws).1 < t → t ≤ (pbMinMax is ws).2 → t ∈ nextSs) ∧
+          ((pbMinMax is ws).1 < t - w → t - w ≤ (pbMinMax is ws).2 → t - w ∈ nextSs) :=
+        fun t ht => hcov t (List.mem_cons_of_mem s ht)
+      obtain ⟨hnxt_le, hbelow', τ', hagree', hsat', htv'⟩ :=
+        pbLayerEncode_complete i is w ws trueLit nextTbl nextSs nxtBase σ
+          hi_lt hTne hTlt hTval hnext ss nxt hbase hcov_ss
+      simp only [pbLayerEncode]
+      let hi := resolveLit (s - w) (pbMinMax is ws).1 (pbMinMax is ws).2 trueLit nextTbl
+      let lo := resolveLit s (pbMinMax is ws).1 (pbMinMax is ws).2 trueLit nextTbl
+      let nxt' := (pbLayerEncode i (pbMinMax is ws).1 (pbMinMax is ws).2 trueLit nextTbl w ss nxt).2.2
+      let tbl' := (pbLayerEncode i (pbMinMax is ws).1 (pbMinMax is ws).2 trueLit nextTbl w ss nxt).1
+      let c' := (pbLayerEncode i (pbMinMax is ws).1 (pbMinMax is ws).2 trueLit nextTbl w ss nxt).2.1
+      have hle_tot : nxtBase ≤ nxt' := Nat.le_trans hbase hnxt_le
+      have hagree_base : ∀ j, j < nxtBase → τ' j = σ j :=
+        fun j hj => hagree' j (Nat.lt_of_lt_of_le hj hbase)
+      have hnext' : TableValid (fun j => σ (j + 1)) τ' is ws nxt' nextTbl nextSs :=
+        TableValid_ext hle_tot hagree_base hnext
+      have hTlt' : trueLit.natAbs < nxt' := Nat.lt_of_lt_of_le hTlt hle_tot
+      have hTval' : litTrue τ' trueLit = true := (litTrue_congr_below hagree_base hTlt).trans hTval
+      have ⟨hhi_ne, hhi_lt, hhi_val⟩ := resolveLit_spec hnext' hTne hTlt' hTval' hcov_s.2
+      have ⟨hlo_ne, hlo_lt, hlo_val⟩ := resolveLit_spec hnext' hTne hTlt' hTval' hcov_s.1
+      have hi_var_lt : i + 1 < nxt' := Nat.lt_of_lt_of_le hi_lt hle_tot
+      have hci_val : τ' (i + 1) = σ (i + 1) := hagree_base (i + 1) hi_lt
+      have htarget :
+          (if σ (i + 1) then decide (s - w ≤ tnodeSum (fun j => σ (j + 1)) is ws)
+           else decide (s ≤ tnodeSum (fun j => σ (j + 1)) is ws)) =
+          decide (s ≤ tnodeSum (fun j => σ (j + 1)) (i :: is) (w :: ws)) := by
+        simp only [tnodeSum]
+        by_cases hσi : σ (i + 1) = true <;> simp [hσi] <;> omega
+      by_cases hheq : hi = lo
+      · have hbe : (hi == lo) = true := by simp [hheq]
+        have hsame : decide (s - w ≤ tnodeSum (fun j => σ (j + 1)) is ws) =
+            decide (s ≤ tnodeSum (fun j => σ (j + 1)) is ws) := by
+          rw [← hhi_val, ← hlo_val]
+          exact congrArg (litTrue τ') hheq
+        have hhi_eq_target : litTrue τ' hi =
+            decide (s ≤ tnodeSum (fun j => σ (j + 1)) (i :: is) (w :: ws)) := by
+          rw [hhi_val, ← htarget]
+          by_cases hσi : σ (i + 1) = true <;> simp [hσi, hsame]
+        change nxt ≤ (if (hi == lo) then ((s, hi) :: tbl', c', nxt') else ((s, (nxt' : Int)) :: tbl', c' ++ gateIte (nxt' : Int) ((i : Int) + 1) hi lo, nxt' + 1)).2.2 ∧ _
+        simp only [hbe, ↓reduceIte]
+        refine ⟨hnxt_le, hbelow', τ', hagree', hsat', ?_, ?_⟩
+        · intro t l hm
+          rcases List.mem_cons.mp hm with heq | hr
+          · cases Prod.mk.inj heq with | intro ht hl =>
+              rw [ht, hl]
+              exact ⟨hhi_ne, hhi_lt, hhi_eq_target⟩
+          · exact htv'.1 t l hr
+        · intro t ht h1 h2
+          rcases List.mem_cons.mp ht with rfl | hr
+          · exact ⟨hi, List.mem_cons_self _ _⟩
+          · obtain ⟨l, hl⟩ := htv'.2 t hr h1 h2
+            exact ⟨l, List.mem_cons_of_mem _ hl⟩
+      · have hbe : (hi == lo) = false := by simp [hheq]
+        change nxt ≤ (if (hi == lo) then ((s, hi) :: tbl', c', nxt') else ((s, (nxt' : Int)) :: tbl', c' ++ gateIte (nxt' : Int) ((i : Int) + 1) hi lo, nxt' + 1)).2.2 ∧ _
+        simp only [hbe, Bool.false_eq_true, ↓reduceIte]
+        let out : Int := (nxt' : Int)
+        let val : Bool := decide (s ≤ tnodeSum (fun j => σ (j + 1)) (i :: is) (w :: ws))
+        let τ := upd τ' nxt' val
+        have hnxt'_pos : 0 < nxt' := by omega
+        have hout_ne : out ≠ 0 := by dsimp [out]; omega
+        have hout_lt : out.natAbs < nxt' + 1 := by simp [out]
+        have hout_lit : litTrue τ out = val := by
+          have hpos : (0 : Int) < (nxt' : Int) := by omega
+          simp [out, litTrue, hpos, τ, upd]
+        refine ⟨Nat.le_step hnxt_le, ?_, τ, ?_, ?_, ?_, ?_⟩
+        · refine cnfBelow_append.mpr ⟨cnfBelow_mono (Nat.le_succ _) hbelow', ?_⟩
+          intro cl hcl l hl
+          simp [gateIte] at hcl
+          rcases hcl with rfl | rfl | rfl | rfl <;> simp at hl <;> rcases hl with rfl | rfl | rfl
+          · rw [Int.natAbs_neg]; exact ⟨by omega, Nat.lt_succ_of_lt hi_var_lt⟩
+          · exact natAbs_neg_nat_self_lt nxt' hnxt'_pos
+          · exact ⟨by omega, Nat.lt_succ_of_lt hhi_lt⟩
+          · rw [Int.natAbs_neg]; exact ⟨by omega, Nat.lt_succ_of_lt hi_var_lt⟩
+          · exact natAbs_nat_self_lt nxt' hnxt'_pos
+          · rw [Int.natAbs_neg]; exact ⟨by omega, Nat.lt_succ_of_lt hhi_lt⟩
+          · exact ⟨by omega, Nat.lt_succ_of_lt hi_var_lt⟩
+          · exact natAbs_neg_nat_self_lt nxt' hnxt'_pos
+          · exact ⟨by omega, Nat.lt_succ_of_lt hlo_lt⟩
+          · exact ⟨by omega, Nat.lt_succ_of_lt hi_var_lt⟩
+          · exact natAbs_nat_self_lt nxt' hnxt'_pos
+          · rw [Int.natAbs_neg]; exact ⟨by omega, Nat.lt_succ_of_lt hlo_lt⟩
+        · intro j hj
+          have hne : j ≠ nxt' := by omega
+          simp [τ, upd, hne, hagree' j hj]
+        · rw [cnfSat_append, Bool.and_eq_true]
+          have hc1 : cnfSat τ c' = true := by
+            rw [cnfSat_congr_below τ' τ nxt' (fun j hj => by simp [τ, upd, Nat.ne_of_lt hj]) c' hbelow']
+            exact hsat'
+          have hci_lit : litTrue τ ((i : Int) + 1) = σ (i + 1) := by
+            rw [litTrue_upd_ne τ' nxt' val _ (by omega), litTrue_pos, hci_val]
+          have hhi_lit : litTrue τ hi = decide (s - w ≤ tnodeSum (fun j => σ (j + 1)) is ws) := by
+            rw [litTrue_upd_ne τ' nxt' val _ (by omega), hhi_val]
+          have hlo_lit : litTrue τ lo = decide (s ≤ tnodeSum (fun j => σ (j + 1)) is ws) := by
+            rw [litTrue_upd_ne τ' nxt' val _ (by omega), hlo_val]
+          have hval_eq : val =
+              if σ (i + 1) then decide (s - w ≤ tnodeSum (fun j => σ (j + 1)) is ws)
+              else decide (s ≤ tnodeSum (fun j => σ (j + 1)) is ws) := htarget.symm
+          refine ⟨hc1, ?_⟩
+          simp [gateIte, cnfSat, clauseSat,
+            litTrue_neg τ out hout_ne,
+            litTrue_neg τ ((i : Int) + 1) (by omega),
+            litTrue_neg τ hi hhi_ne,
+            litTrue_neg τ lo hlo_ne,
+            hci_lit, hhi_lit, hlo_lit, hout_lit, hval_eq]
+          by_cases hσi : σ (i + 1) = true <;>
+            by_cases h1 : s - w ≤ tnodeSum (fun j => σ (j + 1)) is ws <;>
+            by_cases h2 : s ≤ tnodeSum (fun j => σ (j + 1)) is ws <;>
+            simp [hσi, h1, h2]
+        · intro t l hm
+          rcases List.mem_cons.mp hm with heq | hr
+          · cases Prod.mk.inj heq with | intro ht hl =>
+              rw [ht, hl]
+              exact ⟨hout_ne, hout_lt, hout_lit⟩
+          · have htv'' := TableValid_ext (τ := τ) (σ := τ') (Nat.le_succ nxt')
+              (fun j hj => by dsimp only [τ, upd]; exact if_neg (Nat.ne_of_lt hj)) htv'
+            exact htv''.1 t l hr
+        · intro t ht h1 h2
+          rcases List.mem_cons.mp ht with rfl | hr
+          · exact ⟨out, List.mem_cons_self _ _⟩
+          · obtain ⟨l, hl⟩ := htv'.2 t hr h1 h2
+            exact ⟨l, List.mem_cons_of_mem _ hl⟩
+
+/-- Build suffix-DP BDD layers bottom-up over `(is, ws)` for threshold list `ss`. -/
+def pbToCNFLayers (trueLit : Int) :
+    List Nat → List Int → List Int → Nat → (List (Int × Int) × CNF × Nat)
+  | [], _, _, nxt => ([], [], nxt)
+  | _, [], _, nxt => ([], [], nxt)
+  | i :: is, w :: ws, ss, nxt =>
+      let (mnR, mxR) := pbMinMax is ws
+      let ssNext := nextThresholds w mnR mxR ss
+      let (nextTbl, cNext, nxt1) := pbToCNFLayers trueLit is ws ssNext nxt
+      let (curTbl, cCur, nxt2) := pbLayerEncode i mnR mxR trueLit nextTbl w ss nxt1
+      (curTbl, cNext ++ cCur, nxt2)
+
+theorem pbToCNFLayers_complete (trueLit : Int) :
+    ∀ (is : List Nat) (ws : List Int) (ss : List Int) (n nxt : Nat) (σ : Nat → Bool),
+      1 ≤ nxt → n + 1 ≤ nxt → is.all (fun i => decide (i < n)) = true →
+      trueLit ≠ 0 → trueLit.natAbs < nxt → litTrue σ trueLit = true →
+      let res := pbToCNFLayers trueLit is ws ss nxt
+      nxt ≤ res.2.2 ∧
+      CNFBelow res.2.2 res.2.1 ∧
+      ∃ τ, (∀ j, j < nxt → τ j = σ j) ∧
+        cnfSat τ res.2.1 = true ∧
+        TableValid (fun j => σ (j + 1)) τ is ws res.2.2 res.1 ss
+  | [], _, _, _, nxt, σ, _, _, _, _, _, _ => by
+      simp only [pbToCNFLayers]
+      exact ⟨Nat.le_refl nxt, fun _ hc => by simp at hc,
+        σ, fun _ _ => rfl, rfl, fun _ _ hm => by simp at hm,
+        fun _ _ h1 h2 => by simp [pbMinMax] at h1 h2; omega⟩
+  | _ :: _, [], _, _, nxt, σ, _, _, _, _, _, _ => by
+      simp only [pbToCNFLayers]
+      exact ⟨Nat.le_refl nxt, fun _ hc => by simp at hc,
+        σ, fun _ _ => rfl, rfl, fun _ _ hm => by simp at hm,
+        fun _ _ h1 h2 => by simp [pbMinMax] at h1 h2; omega⟩
+  | i :: is, w :: ws, ss, n, nxt, σ, hnxt, hn, his, hTne, hTlt, hTval => by
+      simp only [List.all_cons, Bool.and_eq_true, decide_eq_true_eq] at his
+      simp only [pbToCNFLayers]
+      let mnR := (pbMinMax is ws).1
+      let mxR := (pbMinMax is ws).2
+      let ssNext := nextThresholds w mnR mxR ss
+      obtain ⟨hnxt1, hbelow1, τ₁, hagree₁, hsat₁, htv₁⟩ :=
+        pbToCNFLayers_complete trueLit is ws ssNext n nxt σ hnxt hn his.2 hTne hTlt hTval
+      let nxt1 := (pbToCNFLayers trueLit is ws ssNext nxt).2.2
+      let nextTbl := (pbToCNFLayers trueLit is ws ssNext nxt).1
+      let cNext := (pbToCNFLayers trueLit is ws ssNext nxt).2.1
+      have hTlt1 : trueLit.natAbs < nxt1 := Nat.lt_of_lt_of_le hTlt hnxt1
+      have hTval1 : litTrue τ₁ trueLit = true := (litTrue_congr_below hagree₁ hTlt).trans hTval
+      have hi_lt1 : i + 1 < nxt1 := Nat.lt_of_lt_of_le (by omega) hnxt1
+      have htv₁' : TableValid (fun j => τ₁ (j + 1)) τ₁ is ws nxt1 nextTbl ssNext := by
+        have henv : ∀ j, j ∈ is → τ₁ (j + 1) = σ (j + 1) := by
+          intro j hj
+          have hj_lt : j < n := decide_eq_true_eq.mp (List.all_eq_true.mp his.2 j hj)
+          exact hagree₁ (j + 1) (by omega)
+        have hsum_eq : tnodeSum (fun j => τ₁ (j + 1)) is ws = tnodeSum (fun j => σ (j + 1)) is ws :=
+          tnodeSum_congr n (fun j => τ₁ (j + 1)) (fun j => σ (j + 1))
+            (fun j hj => hagree₁ (j + 1) (by omega)) is ws his.2
+        exact ⟨fun s l hm => let ⟨h1, h2, h3⟩ := htv₁.1 s l hm; ⟨h1, h2, by rw [hsum_eq]; exact h3⟩, htv₁.2⟩
+      obtain ⟨hnxt2, hbelow2, τ₂, hagree₂, hsat₂, htv₂⟩ :=
+        pbLayerEncode_complete i is w ws trueLit nextTbl ssNext nxt1 τ₁
+          hi_lt1 hTne hTlt1 hTval1 htv₁' ss nxt1 (Nat.le_refl nxt1)
+          (fun s hs =>
+            ⟨fun h1 h2 => mem_nextThresholds_lo hs h1 h2,
+             fun h1 h2 => mem_nextThresholds_hi hs h1 h2⟩)
+      let nxt2 := (pbLayerEncode i mnR mxR trueLit nextTbl w ss nxt1).2.2
+      refine ⟨Nat.le_trans hnxt1 hnxt2,
+        cnfBelow_append.mpr ⟨cnfBelow_mono hnxt2 hbelow1, hbelow2⟩, τ₂, ?_, ?_, ?_⟩
+      · intro j hj
+        exact (hagree₂ j (Nat.lt_of_lt_of_le hj hnxt1)).trans (hagree₁ j hj)
+      · rw [cnfSat_append, Bool.and_eq_true]
+        refine ⟨?_, hsat₂⟩
+        rw [cnfSat_congr_below τ₁ τ₂ nxt1 hagree₂ cNext hbelow1]
+        exact hsat₁
+      · have hsum_eq : tnodeSum (fun j => τ₁ (j + 1)) (i :: is) (w :: ws) =
+            tnodeSum (fun j => σ (j + 1)) (i :: is) (w :: ws) :=
+          tnodeSum_congr n (fun j => τ₁ (j + 1)) (fun j => σ (j + 1))
+            (fun j hj => hagree₁ (j + 1) (by omega)) (i :: is) (w :: ws)
+            (by simp [List.all_cons, his.1, his.2])
+        exact ⟨fun s l hm => let ⟨h1, h2, h3⟩ := htv₂.1 s l hm; ⟨h1, h2, by rw [← hsum_eq]; exact h3⟩, htv₂.2⟩
+
+/-- Polynomial-size suffix-DP BDD PB→CNF encoding for a single linear threshold
+    constraint `∑_k w_k * x_{i_k} ≥ t`. Size is `O(d · ∑|w_k|)` instead of `O(2^d)`. -/
+def pbToCNF (is : List Nat) (ws : List Int) (t : Int) (nxt : Nat) : (Int × CNF × Nat) :=
+  let (mn, mx) := pbMinMax is ws
+  let trueLit : Int := (nxt : Int)
+  let cConst : CNF := [[trueLit]]
+  let nxt0 := nxt + 1
+  if t ≤ mn then
+    (trueLit, cConst, nxt0)
+  else if mx < t then
+    (-trueLit, cConst, nxt0)
+  else
+    let (tbl, c, nxt1) := pbToCNFLayers trueLit is ws [t] nxt0
+    (resolveLit t mn mx trueLit tbl, cConst ++ c, nxt1)
+
+theorem pbToCNF_complete (is : List Nat) (ws : List Int) (t : Int) (n nxt : Nat) (σ : Nat → Bool)
+    (hnxt : 1 ≤ nxt) (hn : n + 1 ≤ nxt) (his : is.all (fun i => decide (i < n)) = true) :
+    let res := pbToCNF is ws t nxt
+    nxt ≤ res.2.2 ∧
+    res.1 ≠ 0 ∧
+    res.1.natAbs < res.2.2 ∧
+    CNFBelow res.2.2 res.2.1 ∧
+    ∃ τ, (∀ j, j < nxt → τ j = σ j) ∧
+      cnfSat τ res.2.1 = true ∧
+      litTrue τ res.1 = decide (t ≤ tnodeSum (fun j => σ (j + 1)) is ws) := by
+  have ⟨hlo, hhi⟩ := pbMinMax_bounds (fun j => σ (j + 1)) is ws
+  let trueLit : Int := (nxt : Int)
+  let σ₀ := upd σ nxt true
+  have hTne : trueLit ≠ 0 := by omega
+  have hTlt0 : trueLit.natAbs < nxt + 1 := by simp [trueLit]
+  have hTval0 : litTrue σ₀ trueLit = true := by
+    have hpos : (0 : Int) < (nxt : Int) := by omega
+    simp [trueLit, litTrue, hpos, σ₀, upd]
+  have hsat_const : cnfSat σ₀ [[trueLit]] = true := by
+    simp [cnfSat, clauseSat, hTval0]
+  have hbelow_const : CNFBelow (nxt + 1) [[trueLit]] := by
+    intro cl hcl l hl
+    simp at hcl; subst hcl; simp at hl; subst hl
+    exact natAbs_nat_self_lt nxt (by omega)
+  simp only [pbToCNF]
+  by_cases h1 : t ≤ (pbMinMax is ws).1
+  · simp only [h1, ↓reduceIte]
+    refine ⟨Nat.le_succ nxt, hTne, hTlt0, hbelow_const, σ₀,
+      fun j hj => by simp [σ₀, upd, Nat.ne_of_lt hj], hsat_const, ?_⟩
+    rw [hTval0]; symm; simp; omega
+  · by_cases h2 : (pbMinMax is ws).2 < t
+    · simp only [h1, h2, ↓reduceIte]
+      refine ⟨Nat.le_succ nxt, by omega, by rw [Int.natAbs_neg]; exact hTlt0, hbelow_const, σ₀,
+        fun j hj => by simp [σ₀, upd, Nat.ne_of_lt hj], hsat_const, ?_⟩
+      rw [litTrue_neg σ₀ trueLit hTne, hTval0]; symm; simp; omega
+    · simp only [h1, h2, ↓reduceIte]
+      obtain ⟨hnxt1, hbelow1, τ, hagree1, hsat1, htv1⟩ :=
+        pbToCNFLayers_complete trueLit is ws [t] n (nxt + 1) σ₀
+          (by omega) (by omega) his hTne hTlt0 hTval0
+      let nxt1 := (pbToCNFLayers trueLit is ws [t] (nxt + 1)).2.2
+      let tbl := (pbToCNFLayers trueLit is ws [t] (nxt + 1)).1
+      let c := (pbToCNFLayers trueLit is ws [t] (nxt + 1)).2.1
+      have hTlt1 : trueLit.natAbs < nxt1 := Nat.lt_of_lt_of_le hTlt0 hnxt1
+      have hTval1 : litTrue τ trueLit = true :=
+        (litTrue_congr_below hagree1 hTlt0).trans hTval0
+      have hsum_eq : tnodeSum (fun j => σ₀ (j + 1)) is ws = tnodeSum (fun j => σ (j + 1)) is ws :=
+        tnodeSum_congr n (fun j => σ₀ (j + 1)) (fun j => σ (j + 1))
+          (fun j hj => by simp [σ₀, upd, Nat.ne_of_lt (by omega : j + 1 < nxt)]) is ws his
+      have hres := resolveLit_spec htv1 hTne hTlt1 hTval1 (fun _ _ => List.mem_cons_self t [])
+      refine ⟨Nat.le_trans (Nat.le_succ nxt) hnxt1, hres.1, hres.2.1,
+        cnfBelow_append.mpr ⟨cnfBelow_mono hnxt1 hbelow_const, hbelow1⟩, τ, ?_, ?_, ?_⟩
+      · intro j hj
+        exact (hagree1 j (Nat.lt_succ_of_lt hj)).trans (by simp [σ₀, upd, Nat.ne_of_lt hj])
+      · rw [cnfSat_append, Bool.and_eq_true]
+        refine ⟨?_, hsat1⟩
+        rw [cnfSat_congr_below σ₀ τ (nxt + 1) hagree1 [[trueLit]] hbelow_const]
+        exact hsat_const
+      · rw [hres.2.2, hsum_eq]
+
+/-- Fold over `List TNode` using the polynomial suffix-DP BDD encoder `pbToCNF`. -/
+def tseitinTNetGoDP : Nat → Nat → List TNode → Int → CNF → Nat → (Int × CNF × Nat)
+  | _, _, [], lastLit, acc, nxt => (lastLit, acc, nxt)
+  | n, k, nd :: ns, _, acc, nxt =>
+      let (o, c, nxt') := pbToCNF nd.ins nd.ws nd.t nxt
+      let w := n + k + 1
+      tseitinTNetGoDP n (k + 1) ns (w : Int) (acc ++ c ++ wireEq w o) nxt'
+
+/-- Polynomial-size SAT miter verifying an arbitrary-depth integer-weight `ThresholdNet`
+    against an `Expr` specification, checkable by pure-kernel `by decide` LRAT. -/
+def tseitinTNetMiterDP (n : Nat) (ns : List TNode) (e : Expr) : CNF :=
+  let m := ns.length
+  let nxt0 := n + m + 1
+  let (oNet, cNet, nxt1) := tseitinTNetGoDP n 0 ns 0 [] nxt0
+  let (oSpec, cSpec, nxt2) := tseitinEncode e nxt1
+  cNet ++ cSpec ++ gateXor (nxt2 : Int) oNet oSpec ++ [[(nxt2 : Int)]]
+
+theorem tseitinTNetGoDP_complete :
+    ∀ (ns : List TNode) (n k nxt : Nat) (lastLit : Int) (acc : CNF)
+      (baseEnv : Nat → Bool) (σ : Nat → Bool),
+      1 ≤ nxt → n + k + ns.length < nxt →
+      tnetScoped (n + k) ns = true →
+      CNFBelow nxt acc →
+      (∀ i, i < n + k + ns.length →
+        σ (i + 1) = evalTNetEnv baseEnv (n + k) ns i) →
+      cnfSat σ acc = true →
+      (ns ≠ [] ∨ (lastLit ≠ 0 ∧ lastLit.natAbs < nxt ∧ litTrue σ lastLit = baseEnv (n + k - 1))) →
+      let res := tseitinTNetGoDP n k ns lastLit acc nxt
+      nxt ≤ res.2.2 ∧
+      res.1 ≠ 0 ∧
+      res.1.natAbs < res.2.2 ∧
+      CNFBelow res.2.2 res.2.1 ∧
+      ∃ τ, (∀ i, i < nxt → τ i = σ i) ∧
+        cnfSat τ res.2.1 = true ∧
+        litTrue τ res.1 =
+          (match ns with | [] => litTrue σ lastLit | _ :: _ => evalTNetEnv baseEnv (n + k) ns (n + k + ns.length - 1))
+  | [], n, k, nxt, lastLit, acc, _, σ, _, _, _, hbelow, _, hsat, hnonempty => by
+      rcases hnonempty with hne | ⟨hl0, hllt, _⟩
+      · exact absurd rfl hne
+      · refine ⟨Nat.le_refl nxt, hl0, hllt, hbelow, σ, fun _ _ => rfl, hsat, rfl⟩
+  | nd :: ns, n, k, nxt, lastLit, acc, baseEnv, σ, hnxt, hbound, hsc, hbelow, hσ, hsat, _ => by
+      simp only [tnetScoped, Bool.and_eq_true] at hsc
+      simp only [tseitinTNetGoDP]
+      have hnk_nxt : (n + k) + 1 ≤ nxt := by simp [List.length] at hbound; omega
+      obtain ⟨hnxt', ho_ne, ho_lt, hc_below, τ₁, hagree₁, hsat_e, hval_e⟩ :=
+        pbToCNF_complete nd.ins nd.ws nd.t (n + k) nxt σ hnxt hnk_nxt hsc.1
+      let o := (pbToCNF nd.ins nd.ws nd.t nxt).1
+      let c := (pbToCNF nd.ins nd.ws nd.t nxt).2.1
+      let nxt' := (pbToCNF nd.ins nd.ws nd.t nxt).2.2
+      have hnxt'_ge : 1 ≤ nxt' := Nat.le_trans hnxt hnxt'
+      have hbound' : n + (k + 1) + ns.length < nxt' := by simp [List.length] at hbound; omega
+      have hsc' : tnetScoped (n + (k + 1)) ns = true := by simpa [Nat.add_assoc] using hsc.2
+      have hw_gt0 : 0 < n + k + 1 := by omega
+      have hw_lt : n + k + 1 < nxt' := by simp [List.length] at hbound; omega
+      have hacc_below' : CNFBelow nxt' (acc ++ c ++ wireEq (n + k + 1) o) := by
+        refine cnfBelow_append.mpr ⟨cnfBelow_append.mpr ⟨cnfBelow_mono hnxt' hbelow, hc_below⟩, ?_⟩
+        intro cl hcl l hl
+        simp [wireEq] at hcl
+        rcases hcl with rfl | rfl <;> simp at hl <;> rcases hl with rfl | rfl
+        · rw [Int.natAbs_neg]; exact ⟨by omega, by omega⟩
+        · exact ⟨by omega, ho_lt⟩
+        · exact ⟨by omega, by omega⟩
+        · rw [Int.natAbs_neg]; exact ⟨by omega, ho_lt⟩
+      let nextEnv := upd baseEnv (n + k) (tnodeEval baseEnv nd)
+      have hσ' : ∀ i, i < n + (k + 1) + ns.length →
+          τ₁ (i + 1) = evalTNetEnv nextEnv (n + (k + 1)) ns i := by
+        intro i hi
+        have hi_lt : i < n + k + (nd :: ns).length := by simp [List.length] at hi ⊢; omega
+        have hi_nxt : i + 1 < nxt := by simp [List.length] at hbound; omega
+        rw [hagree₁ (i + 1) hi_nxt, hσ i hi_lt]
+        simp [evalTNetEnv, nextEnv, Nat.add_assoc]
+      have hsat_acc' : cnfSat τ₁ (acc ++ c ++ wireEq (n + k + 1) o) = true := by
+        rw [cnfSat_append, cnfSat_append, Bool.and_eq_true, Bool.and_eq_true]
+        have hacc1 : cnfSat τ₁ acc = true := by
+          rw [cnfSat_congr_below σ τ₁ nxt hagree₁ acc hbelow]; exact hsat
+        have hwire_val : τ₁ (n + k + 1) = litTrue τ₁ o := by
+          have hw_nxt : n + k + 1 < nxt := by simp [List.length] at hbound; omega
+          rw [hagree₁ (n + k + 1) hw_nxt]
+          have hσ_nk := hσ (n + k) (by simp [List.length])
+          rw [evalTNetEnv, evalTNetEnv_below _ (n + k + 1) ns (n + k) (by omega)] at hσ_nk
+          simp only [upd, if_true] at hσ_nk
+          rw [hσ_nk, hval_e]
+          have hsum_eq : tnodeSum (fun i => σ (i + 1)) nd.ins nd.ws = tnodeSum baseEnv nd.ins nd.ws := by
+            apply tnodeSum_congr (n + k) (fun i => σ (i + 1)) baseEnv _ nd.ins nd.ws hsc.1
+            intro i hi
+            dsimp only
+            rw [hσ i (by simp [List.length]; omega)]
+            rw [evalTNetEnv, evalTNetEnv_below _ (n + k + 1) ns i (by omega)]
+            simp [upd, Nat.ne_of_lt hi]
+          rw [hsum_eq]
+          rfl
+        exact ⟨⟨hacc1, hsat_e⟩, wireEq_sat τ₁ (n + k + 1) o hw_gt0 ho_ne hwire_val⟩
+      have hna : ((n + k + 1 : Nat) : Int).natAbs = n + k + 1 := by omega
+      have hlast : ns ≠ [] ∨ (((n + k + 1 : Nat) : Int) ≠ 0 ∧ ((n + k + 1 : Nat) : Int).natAbs < nxt' ∧
+          litTrue τ₁ ((n + k + 1 : Nat) : Int) = nextEnv (n + (k + 1) - 1)) := by
+        cases ns with
+        | nil =>
+            refine Or.inr ⟨by omega, by omega, ?_⟩
+            have hpos_int : (0 : Int) < ((n + k + 1 : Nat) : Int) := by omega
+            simp only [litTrue, hpos_int, if_true, hna]
+            have hw_nxt : n + k + 1 < nxt := by simp [List.length] at hbound; omega
+            rw [hagree₁ (n + k + 1) hw_nxt]
+            have hσ_nk := hσ (n + k) (by simp [List.length])
+            simpa [evalTNetEnv, nextEnv] using hσ_nk
+        | cons _ _ => exact Or.inl (by simp)
+      obtain ⟨hnxt_rec, ho_rec, holt_rec, hbelow_rec, τ₂, hagree₂, hsat_rec, hval_rec⟩ :=
+        tseitinTNetGoDP_complete ns n (k + 1) nxt' ((n + k + 1 : Nat) : Int)
+          (acc ++ c ++ wireEq (n + k + 1) o) nextEnv τ₁ hnxt'_ge hbound' hsc' hacc_below' hσ' hsat_acc' hlast
+      refine ⟨Nat.le_trans hnxt' hnxt_rec, ho_rec, holt_rec, hbelow_rec, τ₂, ?_, hsat_rec, ?_⟩
+      · intro i hi
+        exact (hagree₂ i (Nat.lt_of_lt_of_le hi hnxt')).trans (hagree₁ i hi)
+      · cases hns : ns with
+        | nil =>
+            subst hns
+            have hw_nxt : n + k + 1 < nxt := by simp [List.length] at hbound; omega
+            rw [hval_rec]
+            simp only [litTrue, show (0 : Int) < ((n + k + 1 : Nat) : Int) from by omega, if_true, hna]
+            rw [hagree₁ (n + k + 1) hw_nxt]
+            simpa [List.length] using hσ (n + k) (by simp [List.length])
+        | cons nd' ns' =>
+            subst hns
+            have hval_rec' : litTrue τ₂ (tseitinTNetGoDP n (k + 1) (nd' :: ns') ((n + k + 1 : Nat) : Int)
+                (acc ++ c ++ wireEq (n + k + 1) o) nxt').1 =
+                evalTNetEnv nextEnv (n + (k + 1)) (nd' :: ns') (n + (k + 1) + (nd' :: ns').length - 1) := hval_rec
+            have hlen : (nd :: nd' :: ns').length = (nd' :: ns').length + 1 := rfl
+            have hidx : n + (k + 1) + (nd' :: ns').length - 1 = n + k + (nd :: nd' :: ns').length - 1 := by
+              rw [hlen]; omega
+            rw [hval_rec', hidx]
+            rfl
+
+/-! ## Part F: Fast binary-trie LRAT checker (`O(log N)` lookups in Lean 4 kernel) -/
+
+inductive BTrie (α : Type) where
+  | empty : BTrie α
+  | node : Option α → BTrie α → BTrie α → BTrie α
+
+-- Structural binary trie (depth 20 => >1,000,000 clauses/variables).
+-- Avoids `WellFounded.fix` so Lean 4's kernel WHNF reduces lookups in O(log N)!
+def BTrie.getGo {α : Type} : Nat → BTrie α → Nat → Option α
+  | 0, _, _ => none
+  | _ + 1, .empty, _ => none
+  | fuel + 1, .node v l r, k =>
+      if k == 0 then v
+      else if k % 2 == 1 then BTrie.getGo fuel l ((k - 1) / 2)
+      else BTrie.getGo fuel r ((k - 1) / 2)
+
+def BTrie.setGo {α : Type} : Nat → BTrie α → Nat → α → BTrie α
+  | 0, t, _, _ => t
+  | fuel + 1, .empty, k, x =>
+      if k == 0 then .node (some x) .empty .empty
+      else if k % 2 == 1 then .node none (BTrie.setGo fuel .empty ((k - 1) / 2) x) .empty
+      else .node none .empty (BTrie.setGo fuel .empty ((k - 1) / 2) x)
+  | fuel + 1, .node v l r, k, x =>
+      if k == 0 then .node (some x) l r
+      else if k % 2 == 1 then .node v (BTrie.setGo fuel l ((k - 1) / 2) x) r
+      else .node v l (BTrie.setGo fuel r ((k - 1) / 2) x)
+
+def BTrie.get {α : Type} (t : BTrie α) (k : Nat) : Option α := BTrie.getGo 20 t k
+def BTrie.set {α : Type} (t : BTrie α) (k : Nat) (x : α) : BTrie α := BTrie.setGo 20 t k x
+
+theorem BTrie.getGo_empty {α : Type} : ∀ fuel k, BTrie.getGo (α := α) fuel .empty k = none
+  | 0, _ => rfl
+  | _ + 1, _ => rfl
+
+theorem BTrie.getGo_setGo_cases {α : Type} :
+    ∀ (fuel : Nat) (t : BTrie α) (k k' : Nat) (x : α) (y : α),
+      BTrie.getGo fuel (BTrie.setGo fuel t k x) k' = some y →
+      (k' = k ∧ y = x) ∨ BTrie.getGo fuel t k' = some y
+  | 0, _, _, _, _, _, h => by simp [BTrie.getGo] at h
+  | fuel + 1, .empty, k, k', x, y, hy => by
+      simp only [BTrie.setGo] at hy
+      by_cases h0 : k = 0
+      · have hb0 : (k == 0) = true := by simp [h0]
+        simp only [hb0, ↓reduceIte, BTrie.getGo] at hy
+        by_cases h0' : k' = 0
+        · simp [h0'] at hy; exact Or.inl ⟨by omega, hy.symm⟩
+        · have hb0' : (k' == 0) = false := by simp [h0']
+          simp only [hb0', Bool.false_eq_true, ↓reduceIte] at hy
+          by_cases h1' : k' % 2 = 1
+          · simp [h1', BTrie.getGo_empty] at hy
+          · simp [h1', BTrie.getGo_empty] at hy
+      · have hb0 : (k == 0) = false := by simp [h0]
+        by_cases h1 : k % 2 = 1
+        · have hb1 : (k % 2 == 1) = true := by simp [h1]
+          simp only [hb0, hb1, Bool.false_eq_true, ↓reduceIte, BTrie.getGo] at hy
+          by_cases h0' : k' = 0
+          · simp [h0'] at hy
+          · have hb0' : (k' == 0) = false := by simp [h0']
+            simp only [hb0', Bool.false_eq_true, ↓reduceIte] at hy
+            by_cases h1' : k' % 2 = 1
+            · have hb1' : (k' % 2 == 1) = true := by simp [h1']
+              simp only [hb1', ↓reduceIte] at hy
+              rcases BTrie.getGo_setGo_cases fuel .empty ((k - 1) / 2) ((k' - 1) / 2) x y hy with ⟨heq, hyx⟩ | hemp
+              · exact Or.inl ⟨by omega, hyx⟩
+              · rw [BTrie.getGo_empty] at hemp; simp at hemp
+            · have hb1' : (k' % 2 == 1) = false := by simp [h1']
+              simp only [hb1', Bool.false_eq_true, ↓reduceIte, BTrie.getGo_empty] at hy; simp at hy
+        · have hb1 : (k % 2 == 1) = false := by simp [h1]
+          simp only [hb0, hb1, Bool.false_eq_true, ↓reduceIte, BTrie.getGo] at hy
+          by_cases h0' : k' = 0
+          · simp [h0'] at hy
+          · have hb0' : (k' == 0) = false := by simp [h0']
+            simp only [hb0', Bool.false_eq_true, ↓reduceIte] at hy
+            by_cases h1' : k' % 2 = 1
+            · have hb1' : (k' % 2 == 1) = true := by simp [h1']
+              simp only [hb1', ↓reduceIte, BTrie.getGo_empty] at hy; simp at hy
+            · have hb1' : (k' % 2 == 1) = false := by simp [h1']
+              simp only [hb1', Bool.false_eq_true, ↓reduceIte] at hy
+              rcases BTrie.getGo_setGo_cases fuel .empty ((k - 1) / 2) ((k' - 1) / 2) x y hy with ⟨heq, hyx⟩ | hemp
+              · exact Or.inl ⟨by omega, hyx⟩
+              · rw [BTrie.getGo_empty] at hemp; simp at hemp
+  | fuel + 1, .node v l r, k, k', x, y, hy => by
+      simp only [BTrie.setGo] at hy
+      by_cases h0 : k = 0
+      · have hb0 : (k == 0) = true := by simp [h0]
+        simp only [hb0, ↓reduceIte, BTrie.getGo] at hy
+        by_cases h0' : k' = 0
+        · simp [h0'] at hy; exact Or.inl ⟨by omega, hy.symm⟩
+        · have hb0' : (k' == 0) = false := by simp [h0']
+          simp only [hb0', Bool.false_eq_true, ↓reduceIte] at hy
+          exact Or.inr (by simp only [BTrie.getGo, hb0', Bool.false_eq_true, ↓reduceIte]; exact hy)
+      · have hb0 : (k == 0) = false := by simp [h0]
+        by_cases h1 : k % 2 = 1
+        · have hb1 : (k % 2 == 1) = true := by simp [h1]
+          simp only [hb0, hb1, Bool.false_eq_true, ↓reduceIte, BTrie.getGo] at hy
+          by_cases h0' : k' = 0
+          · have hb0' : (k' == 0) = true := by simp [h0']
+            simp only [hb0', ↓reduceIte] at hy
+            exact Or.inr (by simp only [BTrie.getGo, hb0', ↓reduceIte]; exact hy)
+          · have hb0' : (k' == 0) = false := by simp [h0']
+            simp only [hb0', Bool.false_eq_true, ↓reduceIte] at hy
+            by_cases h1' : k' % 2 = 1
+            · have hb1' : (k' % 2 == 1) = true := by simp [h1']
+              simp only [hb1', ↓reduceIte] at hy
+              rcases BTrie.getGo_setGo_cases fuel l ((k - 1) / 2) ((k' - 1) / 2) x y hy with ⟨heq, hyx⟩ | hl
+              · exact Or.inl ⟨by omega, hyx⟩
+              · exact Or.inr (by simp only [BTrie.getGo, hb0', hb1', Bool.false_eq_true, ↓reduceIte]; exact hl)
+            · have hb1' : (k' % 2 == 1) = false := by simp [h1']
+              simp only [hb1', Bool.false_eq_true, ↓reduceIte] at hy
+              exact Or.inr (by simp only [BTrie.getGo, hb0', hb1', Bool.false_eq_true, ↓reduceIte]; exact hy)
+        · have hb1 : (k % 2 == 1) = false := by simp [h1]
+          simp only [hb0, hb1, Bool.false_eq_true, ↓reduceIte, BTrie.getGo] at hy
+          by_cases h0' : k' = 0
+          · have hb0' : (k' == 0) = true := by simp [h0']
+            simp only [hb0', ↓reduceIte] at hy
+            exact Or.inr (by simp only [BTrie.getGo, hb0', ↓reduceIte]; exact hy)
+          · have hb0' : (k' == 0) = false := by simp [h0']
+            simp only [hb0', Bool.false_eq_true, ↓reduceIte] at hy
+            by_cases h1' : k' % 2 = 1
+            · have hb1' : (k' % 2 == 1) = true := by simp [h1']
+              simp only [hb1', ↓reduceIte] at hy
+              exact Or.inr (by simp only [BTrie.getGo, hb0', hb1', Bool.false_eq_true, ↓reduceIte]; exact hy)
+            · have hb1' : (k' % 2 == 1) = false := by simp [h1']
+              simp only [hb1', Bool.false_eq_true, ↓reduceIte] at hy
+              rcases BTrie.getGo_setGo_cases fuel r ((k - 1) / 2) ((k' - 1) / 2) x y hy with ⟨heq, hyx⟩ | hr
+              · exact Or.inl ⟨by omega, hyx⟩
+              · exact Or.inr (by simp only [BTrie.getGo, hb0', hb1', Bool.false_eq_true, ↓reduceIte]; exact hr)
+
+theorem BTrie.get_set {α : Type} (t : BTrie α) (k k' : Nat) (x : α) (P : α → Prop)
+    (ht : ∀ y, t.get k' = some y → P y) (hx : P x) :
+    ∀ y, (t.set k x).get k' = some y → P y := by
+  intro y hy
+  rcases BTrie.getGo_setGo_cases 20 t k k' x y hy with ⟨_, rfl⟩ | hold
+  · exact hx
+  · exact ht y hold
+
+def BTrie.ofListGo (t : BTrie Clause) (k : Nat) : CNF → BTrie Clause
+  | [] => t
+  | c :: cs => BTrie.ofListGo (t.set k c) (k + 1) cs
+
+def BTrie.ofList (F : CNF) : BTrie Clause :=
+  BTrie.ofListGo .empty 0 F
+
+def TrieValid (db : BTrie Clause) : Prop :=
+  ∀ cid c, db.get cid = some c → ∀ l, l ∈ c → l ≠ 0
+
+def TrieSat (σ : Nat → Bool) (db : BTrie Clause) : Prop :=
+  ∀ cid c, db.get cid = some c → clauseSat σ c = true
+
+theorem trieValid_set (db : BTrie Clause) (k : Nat) (C : Clause)
+    (hv : TrieValid db) (hC : ∀ l, l ∈ C → l ≠ 0) : TrieValid (db.set k C) :=
+  fun cid c hc => BTrie.get_set db k cid C (fun c => ∀ l, l ∈ c → l ≠ 0) (hv cid) hC c hc
+
+theorem trieSat_set (σ : Nat → Bool) (db : BTrie Clause) (k : Nat) (C : Clause)
+    (hs : TrieSat σ db) (hC : clauseSat σ C = true) : TrieSat σ (db.set k C) :=
+  fun cid c hc => BTrie.get_set db k cid C (fun c => clauseSat σ c = true) (hs cid) hC c hc
+
+theorem trieValid_ofListGo : ∀ (F : CNF) (k : Nat) (t : BTrie Clause),
+    TrieValid t → wellFormed F = true → TrieValid (BTrie.ofListGo t k F)
+  | [], _, _, hv, _ => hv
+  | c :: cs, k, t, hv, hw => by
+      simp only [wellFormed, List.all_cons, Bool.and_eq_true] at hw
+      exact trieValid_ofListGo cs (k + 1) (t.set k c)
+        (trieValid_set t k c hv (fun l hl => by simpa using List.all_eq_true.mp hw.1 l hl)) hw.2
+
+theorem trieValid_ofList (F : CNF) (hw : wellFormed F = true) : TrieValid (BTrie.ofList F) :=
+  trieValid_ofListGo F 0 .empty (fun _ _ h => by unfold BTrie.get at h; rw [BTrie.getGo_empty] at h; simp at h) hw
+
+theorem trieSat_ofListGo (σ : Nat → Bool) : ∀ (F : CNF) (k : Nat) (t : BTrie Clause),
+    TrieSat σ t → cnfSat σ F = true → TrieSat σ (BTrie.ofListGo t k F)
+  | [], _, _, hs, _ => hs
+  | c :: cs, k, t, hs, hsat => by
+      simp only [cnfSat, List.all_cons, Bool.and_eq_true] at hsat
+      exact trieSat_ofListGo σ cs (k + 1) (t.set k c)
+        (trieSat_set σ t k c hs hsat.1) hsat.2
+
+theorem trieSat_ofList (σ : Nat → Bool) (F : CNF) (hsat : cnfSat σ F = true) :
+    TrieSat σ (BTrie.ofList F) :=
+  trieSat_ofListGo σ F 0 .empty (fun _ _ h => by unfold BTrie.get at h; rw [BTrie.getGo_empty] at h; simp at h) hsat
+
+def TrailConsistent (σ : Nat → Bool) (tr : BTrie Bool) : Prop :=
+  ∀ v b, tr.get v = some b → σ v = b
+
+theorem trailConsistent_set (σ : Nat → Bool) (tr : BTrie Bool) (l : Int) (_hl : l ≠ 0)
+    (ht : TrailConsistent σ tr) (hval : litTrue σ l = true) :
+    TrailConsistent σ (tr.set l.natAbs (decide (0 < l))) := by
+  intro v b hv
+  rcases BTrie.getGo_setGo_cases 20 tr l.natAbs v (decide (0 < l)) b hv with ⟨rfl, rfl⟩ | hold
+  · unfold litTrue at hval
+    by_cases hp : 0 < l <;> simp [hp] at hval ⊢ <;> exact hval
+  · exact ht v b hold
+
+/-- Single-pass clause scan over a `BTrie Bool` trail:
+    `none` = satisfied or ≥2 unassigned; `some none` = conflict; `some (some u)` = unit `u`. -/
+def scanClause (tr : BTrie Bool) : Clause → Option Int → Option (Option Int)
+  | [], unit => some unit
+  | l :: ls, unit =>
+      match tr.get l.natAbs with
+      | none =>
+          match unit with
+          | none => scanClause tr ls (some l)
+          | some _ => none
+      | some b =>
+          if b == decide (0 < l) then none
+          else scanClause tr ls unit
+
+theorem litTrue_of_get_false (σ : Nat → Bool) (tr : BTrie Bool) (l : Int) (b : Bool)
+    (ht : TrailConsistent σ tr) (hg : tr.get l.natAbs = some b)
+    (hne : (b == decide (0 < l)) = false) : litTrue σ l = false := by
+  have hσ := ht l.natAbs b hg
+  unfold litTrue
+  by_cases hp : 0 < l
+  · simp [hp] at hne ⊢; rw [hσ]; exact hne
+  · simp [hp] at hne ⊢; rw [hσ]; exact hne
+
+theorem scanClause_sound (σ : Nat → Bool) (tr : BTrie Bool)
+    (ht : TrailConsistent σ tr) :
+    ∀ (c : Clause) (unit : Option Int),
+      (∀ l, l ∈ c → l ≠ 0) →
+      (match unit with | some u => clauseSat σ (u :: c) = true | none => clauseSat σ c = true) →
+      match scanClause tr c unit with
+      | none => True
+      | some none => False
+      | some (some u) => litTrue σ u = true
+  | [], none, _, hsat => by simp [scanClause, clauseSat] at hsat
+  | [], some u, _, hsat => by simp [scanClause, clauseSat] at hsat ⊢; exact hsat
+  | l :: ls, unit, hnz, hsat => by
+      simp only [scanClause]
+      cases hg : tr.get l.natAbs with
+      | none =>
+          cases unit with
+          | none =>
+              apply scanClause_sound σ tr ht ls (some l)
+                (fun x hx => hnz x (List.mem_cons_of_mem l hx)) hsat
+          | some _ => trivial
+      | some b =>
+          by_cases hbeq : (b == decide (0 < l)) = true
+          · simp [hbeq]
+          · have hbf : (b == decide (0 < l)) = false := by simpa using hbeq
+            have hlf : litTrue σ l = false := litTrue_of_get_false σ tr l b ht hg hbf
+            simp only [hbf, Bool.false_eq_true, ↓reduceIte]
+            apply scanClause_sound σ tr ht ls unit
+              (fun x hx => hnz x (List.mem_cons_of_mem l hx))
+            cases unit with
+            | none => simpa [clauseSat, hlf] using hsat
+            | some u => simpa [clauseSat, hlf] using hsat
+
+def lratHintsFast (db : BTrie Clause) (tr : BTrie Bool) : List Nat → Bool
+  | [] => false
+  | cid :: rest =>
+      match db.get cid with
+      | none => false
+      | some c =>
+          match scanClause tr c none with
+          | some none => true
+          | some (some u) =>
+              match tr.get u.natAbs with
+              | none => lratHintsFast db (tr.set u.natAbs (decide (0 < u))) rest
+              | some b => if b == decide (0 < u) then lratHintsFast db tr rest else true
+          | _ => false
+
+theorem scanClause_nz (tr : BTrie Bool) :
+    ∀ (d : Clause) (init : Option Int),
+      (∀ x, x ∈ d → x ≠ 0) →
+      (match init with | some w => w ≠ 0 | none => True) →
+      match scanClause tr d init with
+      | some (some w) => w ≠ 0
+      | _ => True
+  | [], init, _, hinit => by cases init <;> simpa [scanClause] using hinit
+  | x :: xs, init, hd, hinit => by
+      simp only [scanClause]
+      cases tr.get x.natAbs with
+      | none =>
+          cases init with
+          | none => exact scanClause_nz tr xs (some x) (fun y hy => hd y (List.mem_cons_of_mem x hy)) (hd x (List.mem_cons_self x xs))
+          | some _ => trivial
+      | some b =>
+          by_cases hb : (b == decide (0 < x)) = true
+          · simp [hb]
+          · simp only [Bool.eq_false_iff.mpr hb, Bool.false_eq_true, ↓reduceIte]
+            exact scanClause_nz tr xs init (fun y hy => hd y (List.mem_cons_of_mem x hy)) hinit
+
+theorem lratHintsFast_sound (σ : Nat → Bool) (db : BTrie Clause)
+    (hv : TrieValid db) (hs : TrieSat σ db) :
+    ∀ hints tr, TrailConsistent σ tr → lratHintsFast db tr hints = true → False := by
+  intro hints
+  induction hints with
+  | nil => intro tr _ h; simp [lratHintsFast] at h
+  | cons cid rest ih =>
+      intro tr ht h
+      unfold lratHintsFast at h
+      cases hdb : db.get cid with
+      | none => simp [hdb] at h
+      | some c =>
+          simp only [hdb] at h
+          have hsc := scanClause_sound σ tr ht c none (hv cid c hdb) (hs cid c hdb)
+          have hnz_res := scanClause_nz tr c none (hv cid c hdb) trivial
+          cases hres : scanClause tr c none with
+          | none => simp [hres] at h
+          | some opt =>
+              cases opt with
+              | none => rw [hres] at hsc; exact hsc
+              | some u =>
+                  rw [hres] at hsc hnz_res h
+                  simp only at hsc hnz_res h
+                  cases hgu : tr.get u.natAbs with
+                  | none =>
+                      simp only [hgu] at h
+                      exact ih (tr.set u.natAbs (decide (0 < u)))
+                        (trailConsistent_set σ tr u hnz_res ht hsc) h
+                  | some b =>
+                      simp only [hgu] at h
+                      by_cases hb : (b == decide (0 < u)) = true
+                      · simp only [hb, ↓reduceIte] at h
+                        exact ih tr ht h
+                      · have hbf : (b == decide (0 < u)) = false := by simpa using hb
+                        have hlf := litTrue_of_get_false σ tr u b ht hgu hbf
+                        rw [hlf] at hsc
+                        exact Bool.false_ne_true hsc
+
+def seedNegClause (tr : BTrie Bool) : Clause → Option (BTrie Bool)
+  | [] => some tr
+  | l :: ls =>
+      let nl := -l
+      let pol := decide (0 < nl)
+      match tr.get nl.natAbs with
+      | some b => if b == pol then seedNegClause tr ls else none
+      | none   => seedNegClause (tr.set nl.natAbs pol) ls
+
+theorem seedNegClause_sound (σ : Nat → Bool) :
+    ∀ (C : Clause) (tr : BTrie Bool),
+      (∀ l, l ∈ C → l ≠ 0) →
+      TrailConsistent σ tr →
+      clauseSat σ C = false →
+      match seedNegClause tr C with
+      | none => False
+      | some tr' => TrailConsistent σ tr'
+  | [], tr, _, ht, _ => ht
+  | l :: ls, tr, hnz, ht, hcs => by
+      have hl0 : l ≠ 0 := hnz l (List.mem_cons_self l ls)
+      have hnl0 : -l ≠ 0 := by omega
+      simp only [clauseSat, List.any_cons, Bool.or_eq_false_iff] at hcs
+      have hnl_true : litTrue σ (-l) = true := by rw [litTrue_neg σ l hl0, hcs.1]; rfl
+      simp only [seedNegClause]
+      cases hg : tr.get (-l).natAbs with
+      | none =>
+          exact seedNegClause_sound σ ls (tr.set (-l).natAbs (decide (0 < -l)))
+            (fun x hx => hnz x (List.mem_cons_of_mem l hx))
+            (trailConsistent_set σ tr (-l) hnl0 ht hnl_true) hcs.2
+      | some b =>
+          by_cases hb : (b == decide (0 < -l)) = true
+          · simp only [hb, ↓reduceIte]
+            exact seedNegClause_sound σ ls tr
+              (fun x hx => hnz x (List.mem_cons_of_mem l hx)) ht hcs.2
+          · have hbf : (b == decide (0 < -l)) = false := by simpa using hb
+            simp only [hbf, Bool.false_eq_true, ↓reduceIte]
+            have hnf := litTrue_of_get_false σ tr (-l) b ht hg hbf
+            rw [hnf] at hnl_true
+            exact Bool.false_ne_true hnl_true
+
+def rupLratFast (db : BTrie Clause) (C : Clause) (hints : List Nat) : Bool :=
+  match seedNegClause .empty C with
+  | none => true
+  | some tr => lratHintsFast db tr hints
+
+theorem rupLratFast_sound (σ : Nat → Bool) (db : BTrie Clause) (C : Clause) (hints : List Nat)
+    (hv : TrieValid db) (hC : ∀ l, l ∈ C → l ≠ 0) (hs : TrieSat σ db)
+    (hr : rupLratFast db C hints = true) : clauseSat σ C = true := by
+  cases hcs : clauseSat σ C
+  · exfalso
+    have hseed := seedNegClause_sound σ C .empty hC
+      (fun _ _ h => by unfold BTrie.get at h; rw [BTrie.getGo_empty] at h; simp at h) hcs
+    unfold rupLratFast at hr
+    cases hsd : seedNegClause .empty C with
+    | none => rw [hsd] at hseed; exact hseed
+    | some tr =>
+        rw [hsd] at hseed hr
+        exact lratHintsFast_sound σ db hv hs hints tr hseed hr
+  · rfl
+
+def checkLratFast (db : BTrie Clause) (nextId : Nat) : List (Clause × List Nat) → Bool
+  | [] => false
+  | (C, hints) :: Ls =>
+      C.all (fun l => l != 0) && rupLratFast db C hints &&
+      (C.isEmpty || checkLratFast (db.set nextId C) (nextId + 1) Ls)
+
+theorem checkLratFast_sound : ∀ (Ls : List (Clause × List Nat)) (db : BTrie Clause) (nextId : Nat),
+    TrieValid db → checkLratFast db nextId Ls = true → ∀ σ, ¬ TrieSat σ db := by
+  intro Ls
+  induction Ls with
+  | nil => intro db _ _ h; simp [checkLratFast] at h
+  | cons p Ls ih =>
+      intro db nextId hv h σ hs
+      rcases p with ⟨C, hints⟩
+      simp only [checkLratFast, Bool.and_eq_true, Bool.or_eq_true] at h
+      obtain ⟨⟨hnz, hr⟩, hrest⟩ := h
+      have hC : ∀ l, l ∈ C → l ≠ 0 := by
+        intro l hl; have := List.all_eq_true.mp hnz l hl; simpa using this
+      have hCsat := rupLratFast_sound σ db C hints hv hC hs hr
+      cases hrest with
+      | inl hempty =>
+          have : C = [] := by simpa using hempty
+          subst this; simp [clauseSat] at hCsat
+      | inr hnext =>
+          exact ih (db.set nextId C) (nextId + 1) (trieValid_set db nextId C hv hC) hnext σ
+            (trieSat_set σ db nextId C hs hCsat)
+
+/-- Polynomial-size DP PB→CNF LRAT verification theorem for arbitrary-depth integer-weight
+    `ThresholdNet`s against `Expr` specs, using `BTrie` fast kernel LRAT checking. -/
+theorem tseitinTNetMiterDP_lrat_unsat_implies_equiv (n : Nat) (ns : List TNode) (e : Expr)
+    (Ls : List (Clause × List Nat))
+    (hne : 1 ≤ ns.length)
+    (ht : tnetScoped n ns = true) (hs : Scoped n e = true)
+    (hw : wellFormed (tseitinTNetMiterDP n ns e) = true)
+    (hchk : checkLratFast (BTrie.ofList (tseitinTNetMiterDP n ns e)) (tseitinTNetMiterDP n ns e).length Ls = true) :
+    ∀ σ, evalTNet n ns σ = eval σ e := by
+  intro σ
+  by_cases heq : evalTNet n ns σ = eval σ e
+  · exact heq
+  · exfalso
+    let m := ns.length
+    let nxt0 := n + m + 1
+    let fullEnv := evalTNetEnv σ n ns
+    let σ₀ : Nat → Bool := fun i => match i with | 0 => false | j + 1 => fullEnv j
+    have hnxt0 : 1 ≤ nxt0 := by omega
+    have hbound0 : n + 0 + m < nxt0 := by omega
+    have hσ0 : ∀ i, i < n + 0 + m → σ₀ (i + 1) = evalTNetEnv σ (n + 0) ns i := by
+      intro i _; simp [σ₀, fullEnv]
+    obtain ⟨hnxt1, ho1_ne, ho1_lt, hc1_below, τ₁, hagree₁, hsat₁, hval₁⟩ :=
+      tseitinTNetGoDP_complete ns n 0 nxt0 0 [] σ σ₀ hnxt0 hbound0 ht (fun _ hc => by simp at hc) hσ0 (by simp [cnfSat]) (Or.inl (by cases ns with | nil => simp at hne | cons _ _ => simp))
+    let nxt1 := (tseitinTNetGoDP n 0 ns 0 [] nxt0).2.2
+    have hn1_ge : 1 ≤ nxt1 := Nat.le_trans hnxt0 hnxt1
+    have hn1_n : n + 1 ≤ nxt1 := by omega
+    obtain ⟨τ₂, hagree₂, hsat₂, hval₂⟩ := tseitinEncode_complete e n nxt1 τ₁ hn1_ge hn1_n hs
+    obtain ⟨ho2_lt, hc2_below⟩ := tseitinEncode_below e n nxt1 hn1_ge hn1_n hs
+    obtain ⟨ho2_pos, hn2⟩ := tseitinEncode_out_pos e nxt1 hn1_ge
+    let oNet := (tseitinTNetGoDP n 0 ns 0 [] nxt0).1
+    let cNet := (tseitinTNetGoDP n 0 ns 0 [] nxt0).2.1
+    let oSpec := (tseitinEncode e nxt1).1
+    let cSpec := (tseitinEncode e nxt1).2.1
+    let nxt2 := (tseitinEncode e nxt1).2.2
+    let τ := upd τ₂ nxt2 true
+    have ho1_val : litTrue τ oNet = evalTNet n ns σ := by
+      rw [litTrue_upd_ne τ₂ nxt2 true oNet (by omega)]
+      have hτ₂₁ : litTrue τ₂ oNet = litTrue τ₁ oNet :=
+        litTrue_congr_below hagree₂ ho1_lt
+      rw [hτ₂₁]
+      cases hns : ns with
+      | nil => simp [hns] at hne
+      | cons nd ns' =>
+          subst hns
+          have hval1' := hval₁
+          dsimp only at hval1'
+          rw [hval1']
+          have hlast := evalTNetFrom_eq_envLast σ n false (nd :: ns') (by simp)
+          change evalTNetEnv σ n (nd :: ns') (n + (nd :: ns').length - 1) = evalTNet n (nd :: ns') σ
+          simpa [evalTNet, Nat.add_assoc] using hlast.symm
+    have ho2_val : litTrue τ oSpec = eval σ e := by
+      rw [litTrue_upd_ne τ₂ nxt2 true oSpec (by omega), hval₂]
+      apply eval_congr n (fun i => τ₁ (i + 1)) σ _ e hs
+      intro i hi
+      dsimp only
+      rw [hagree₁ (i + 1) (by omega)]
+      simp only [σ₀, fullEnv]
+      exact evalTNetEnv_below σ n ns i hi
+    have hn2_lit : litTrue τ (nxt2 : Int) = true := by
+      have hpos : (0 : Int) < (nxt2 : Int) := by omega
+      simp [litTrue, hpos, τ, upd]
+    have hsat_cNet : cnfSat τ cNet = true := by
+      rw [cnfSat_congr_below τ₂ τ nxt1 (fun i hi => by simp [τ, upd, Nat.ne_of_lt (Nat.lt_of_lt_of_le hi hn2)]) cNet hc1_below]
+      rw [cnfSat_congr_below τ₁ τ₂ nxt1 hagree₂ cNet hc1_below]
+      exact hsat₁
+    have hsat_cSpec : cnfSat τ cSpec = true := by
+      rw [cnfSat_congr_below τ₂ τ nxt2 (fun i hi => by simp [τ, upd, Nat.ne_of_lt hi]) cSpec hc2_below]
+      exact hsat₂
+    have ho2_ne : oSpec ≠ 0 := Int.ne_of_gt ho2_pos
+    have hxor : cnfSat τ (gateXor (nxt2 : Int) oNet oSpec) = true := by
+      simp [gateXor, cnfSat, clauseSat, litTrue_neg τ (nxt2 : Int) (by omega),
+        litTrue_neg τ oNet ho1_ne, litTrue_neg τ oSpec ho2_ne,
+        ho1_val, ho2_val, hn2_lit]
+      cases h1v : evalTNet n ns σ <;> cases h2v : eval σ e <;> simp_all
+    have hunit : cnfSat τ [[(nxt2 : Int)]] = true := by
+      simp [cnfSat, clauseSat, hn2_lit]
+    have hsat_miter : cnfSat τ (tseitinTNetMiterDP n ns e) = true := by
+      simp only [tseitinTNetMiterDP, cnfSat_append, Bool.and_eq_true]
+      exact ⟨⟨⟨hsat_cNet, hsat_cSpec⟩, hxor⟩, hunit⟩
+    exact checkLratFast_sound Ls (BTrie.ofList (tseitinTNetMiterDP n ns e))
+      (tseitinTNetMiterDP n ns e).length
+      (trieValid_ofList _ hw) hchk τ (trieSat_ofList τ _ hsat_miter)
+
 end Cerp

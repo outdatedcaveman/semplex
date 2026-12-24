@@ -15,3 +15,6 @@ open Cerp
 #print axioms decideTNetEquivExpr_correct
 #print axioms eval_pbToExpr
 #print axioms tseitinTNetMiter_lrat_unsat_implies_equiv
+#print axioms pbToCNF_complete
+#print axioms checkLratFast_sound
+#print axioms tseitinTNetMiterDP_lrat_unsat_implies_equiv

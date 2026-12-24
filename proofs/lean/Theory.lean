@@ -1577,6 +1577,84 @@ theorem ville_anytime_valid_bound (K M d : Nat) (t : ProbTree) (s : StopPolicy)
   exact Nat.le_trans (normHitMass_mul_le_normExpect K M d (applyStop t s))
     (optional_stopping_supermartingale M d t s hsm)
 
+/-- Discrete likelihood-ratio step specification: `(p_i, q_i, child)` where `p_i` is the
+    null mass numerator (summing to `M`) and `q_i` is the prequential alternative mass
+    numerator (summing to `≤ M`). -/
+def lrBranchSum : List (Nat × Nat × ProbTree) → Nat
+  | [] => 0
+  | (p, _, _) :: xs => p + lrBranchSum xs
+
+def lrAltSum : List (Nat × Nat × ProbTree) → Nat
+  | [] => 0
+  | (_, q, _) :: xs => q + lrAltSum xs
+
+def lrStepToBranches : List (Nat × Nat × ProbTree) → List (Nat × ProbTree)
+  | [] => []
+  | (p, _, c) :: xs => (p, c) :: lrStepToBranches xs
+
+theorem lrStepToBranches_sum (bs : List (Nat × Nat × ProbTree)) :
+    branchSum (lrStepToBranches bs) = lrBranchSum bs := by
+  induction bs with
+  | nil => simp [lrStepToBranches, branchSum, lrBranchSum]
+  | cons x xs ih =>
+      rcases x with ⟨p, q, c⟩
+      simp [lrStepToBranches, branchSum, lrBranchSum, ih]
+
+/-- Exact integer form of `c_i.wealth ≤ w * (q_i / p_i)` (avoids division rounding). -/
+def LrWealthValid (w : Nat) : List (Nat × Nat × ProbTree) → Prop
+  | [] => True
+  | (p, q, c) :: xs => p * c.wealth ≤ q * w ∧ LrWealthValid w xs
+
+def LrChildrenSM (M : Nat) : List (Nat × Nat × ProbTree) → Prop
+  | [] => True
+  | (_, _, c) :: xs => IsSupermartingale M c ∧ LrChildrenSM M xs
+
+theorem lr_weightedWealth_le_altSum (w : Nat) (bs : List (Nat × Nat × ProbTree))
+    (hw : LrWealthValid w bs) :
+    branchWeightedWealth (lrStepToBranches bs) ≤ lrAltSum bs * w := by
+  induction bs with
+  | nil => simp [lrStepToBranches, branchWeightedWealth, lrAltSum]
+  | cons x xs ih =>
+      rcases x with ⟨p, q, c⟩
+      rcases hw with ⟨hc, hxs⟩
+      have hrest := ih hxs
+      simp only [lrStepToBranches, branchWeightedWealth, lrAltSum, Nat.add_mul]
+      omega
+
+theorem lr_children_sm (M : Nat) (bs : List (Nat × Nat × ProbTree))
+    (hsm : LrChildrenSM M bs) : IsSupermartingaleList M (lrStepToBranches bs) := by
+  induction bs with
+  | nil => simp [lrStepToBranches, IsSupermartingaleList]
+  | cons x xs ih =>
+      rcases x with ⟨p, q, c⟩
+      rcases hsm with ⟨hc, hxs⟩
+      exact ⟨hc, ih hxs⟩
+
+/-- One step of a prequential likelihood-ratio e-process is a valid null test
+    supermartingale whenever `∑ p_i = M`, `∑ q_i ≤ M`, and `p_i * w_next ≤ q_i * w`. -/
+theorem lr_step_isSupermartingale (M w : Nat) (bs : List (Nat × Nat × ProbTree))
+    (hnull : lrBranchSum bs = M)
+    (halt : lrAltSum bs ≤ M)
+    (hw : LrWealthValid w bs)
+    (hchildren : LrChildrenSM M bs) :
+    IsSupermartingale M (ProbTree.step w (lrStepToBranches bs)) := by
+  refine ⟨(lrStepToBranches_sum bs).trans hnull, ?_, lr_children_sm M bs hchildren⟩
+  exact Nat.le_trans (lr_weightedWealth_le_altSum w bs hw) (Nat.mul_le_mul_right w halt)
+
+/-- Sequential Likelihood-Ratio Ville Anytime-Valid Bound (`Q-OptStop-Connect`):
+    Instantiates `ville_anytime_valid_bound` directly on a prequential LR e-process step,
+    guaranteeing Type I rejection mass `≤ w / K` at ANY horizon `d` and ANY adaptive
+    stopping/peeking policy `s`. -/
+theorem sequential_lr_ville_bound (K M d w : Nat) (bs : List (Nat × Nat × ProbTree))
+    (s : StopPolicy)
+    (hnull : lrBranchSum bs = M)
+    (halt : lrAltSum bs ≤ M)
+    (hw : LrWealthValid w bs)
+    (hchildren : LrChildrenSM M bs) :
+    K * normHitMass K M d (applyStop (ProbTree.step w (lrStepToBranches bs)) s) ≤ w * M ^ d :=
+  ville_anytime_valid_bound K M d (ProbTree.step w (lrStepToBranches bs)) s
+    (lr_step_isSupermartingale M w bs hnull halt hw hchildren)
+
 end SemiosisAndVille
 
 end PFT

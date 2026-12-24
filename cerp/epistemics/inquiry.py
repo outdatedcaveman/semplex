@@ -30,7 +30,7 @@ from itertools import combinations
 
 from ..ledger import Ledger, Status
 from .bayesnet import distribution, em_fit, regime_key
-from .stats import chi2_sf, entropy, kl, paired_log_score, z_two_sided
+from .stats import chi2_sf, entropy, kl, paired_log_score, prequential_log_evalue, z_two_sided
 
 # ------------------------------------------------------------------ queries
 
@@ -72,14 +72,20 @@ def fmt_do(do):
 
 def inquire(interface, candidates, *, queries=DEFAULT_QUERIES, n_initial=1500, n_batch=1500,
             max_rounds=14, alpha=0.05, eig_min=0.003, seed=0, ledger=None, confirm_untested=True,
-            generate_on_refutation=False, max_generations=2):
+            generate_on_refutation=False, max_generations=2, adequacy_mode="bootstrap",
+            evalue_alpha0=1.0):
+    if adequacy_mode not in ("bootstrap", "evalue"):
+        raise ValueError(f"Unknown adequacy_mode: {adequacy_mode!r}")
     rng = random.Random(seed)
     L = ledger or Ledger(prefix="E")
     k = len(candidates)
     n_tests = max_rounds * (k + k * (k - 1) // 2)
     a_each = alpha / n_tests
+    log_e_thresh = math.log(max(k, 1) / alpha)
+    cum_log_e = {m.name: 0.0 for m in candidates}
     z_crit = z_two_sided(a_each)
-    rep = {"rounds": [], "ledger": L, "alpha_per_test": a_each, "candidate_structures": list(candidates)}
+    rep = {"rounds": [], "ledger": L, "alpha_per_test": a_each, "adequacy_mode": adequacy_mode,
+           "candidate_structures": list(candidates)}
 
     closed_world = L.assumption(
         "Closed world: at least one candidate ontology is adequate to the world",
@@ -138,22 +144,41 @@ def inquire(interface, candidates, *, queries=DEFAULT_QUERIES, n_initial=1500, n
         new_elims = []
 
         # 3a. adequacy of each survivor's PREDICTION on fresh data -- the only
-        # ground for ELIMINATION. Calibrated for parameter-estimation error
-        # (spike-02 finding: a naive G-test rejects the true ontology).
+        # ground for ELIMINATION.
         for m in alive:
-            g, df, p = adequacy_test(m, fits[m.name], train, best, batch, rng)
-            data = {"n": n_batch, "G": round(g, 2), "df_eff": df}
-            proto = (f"G-test of a prediction made before the data, null calibrated by parametric "
-                     f"bootstrap (B={BOOT_B}, Satterthwaite); Bonferroni alpha={a_each:.2e}")
-            if p < a_each:
-                c = L.empirical(f"{m.name} is NOT adequate under {fmt_do(best)}", protocol=proto,
-                                data=data, uncertainty=f"p={p:.2e}", category="adequacy")
-                new_elims.append((m, c.id))
+            if adequacy_mode == "evalue":
+                d_log_e, _ = prequential_log_evalue(batch, preds[m.name], alpha0=evalue_alpha0, rng=rng)
+                cum_log_e[m.name] = cum_log_e.get(m.name, 0.0) + d_log_e
+                cur_log_e = cum_log_e[m.name]
+                data = {"n": n_batch, "delta_log_e": round(d_log_e, 3), "cum_log_e": round(cur_log_e, 3),
+                        "threshold_log_e": round(log_e_thresh, 3)}
+                proto = (f"Prequential Dirichlet-Laplace LR e-process (alpha0={evalue_alpha0}); "
+                         f"anytime-valid Ville bound (Theory.sequential_lr_ville_bound), "
+                         f"reject iff log(E_t) >= log(k/alpha)={log_e_thresh:.2f}")
+                if cur_log_e >= log_e_thresh:
+                    c = L.empirical(f"{m.name} is NOT adequate under {fmt_do(best)}", protocol=proto,
+                                    data=data, uncertainty=f"anytime-valid alpha={alpha} (over {k} hypotheses)",
+                                    category="adequacy")
+                    new_elims.append((m, c.id))
+                else:
+                    L.empirical(f"{m.name} is adequate under {fmt_do(best)} at the tested resolution",
+                                protocol=proto, data=data,
+                                uncertainty=f"log_e={cur_log_e:.2f} < {log_e_thresh:.2f}; no optional-stopping penalty",
+                                category="adequacy")
             else:
-                L.empirical(f"{m.name} is adequate under {fmt_do(best)} at the tested resolution",
-                            protocol=proto, data=data,
-                            uncertainty=f"p={p:.3f}; adequacy is protocol- and n-indexed (charter §5.8)",
-                            category="adequacy")
+                g, df, p = adequacy_test(m, fits[m.name], train, best, batch, rng)
+                data = {"n": n_batch, "G": round(g, 2), "df_eff": df}
+                proto = (f"G-test of a prediction made before the data, null calibrated by parametric "
+                         f"bootstrap (B={BOOT_B}, Satterthwaite); Bonferroni alpha={a_each:.2e}")
+                if p < a_each:
+                    c = L.empirical(f"{m.name} is NOT adequate under {fmt_do(best)}", protocol=proto,
+                                    data=data, uncertainty=f"p={p:.2e}", category="adequacy")
+                    new_elims.append((m, c.id))
+                else:
+                    L.empirical(f"{m.name} is adequate under {fmt_do(best)} at the tested resolution",
+                                protocol=proto, data=data,
+                                uncertainty=f"p={p:.3f}; adequacy is protocol- and n-indexed (charter §5.8)",
+                                category="adequacy")
 
         # 3b. pairwise predictive comparison: recorded as PREFERENCE, never as
         # grounds for rejection (a better-fitted predictor is not a truer ontology).
