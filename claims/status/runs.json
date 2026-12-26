@@ -2308,5 +2308,45 @@
   "learned": "The decomposition variety of 2x2 matrix multiplication has polynomial count q^3(q^2-1)^3/6, a homogeneous space with constant stabiliser S3xS3 and no twisted forms at q = 2, 3.",
   "moved": "S2: PARTIAL → PARTIAL (CF5's starting point (polynomial-count decomposition variety) held (P448))",
   "claims": "P448"
+ },
+ {
+  "spike": "278",
+  "date": "2026-12-26",
+  "commit": "(this commit)",
+  "question": "At three variables, is the leading coefficient of a program count the number of minimal programs times a shape factor (Lang-Weil constant), and do the degree law, positivity and log-concavity replicate?",
+  "overall": "BROKEN (1), HELD (3)",
+  "learned": "The codimension law is exact at m = 3 too (538 pairs over m = 2, 3). The Lang-Weil constant is not #min times a universal factor: top-dimensional components carry structure-dependent weights.",
+  "moved": "S2: PARTIAL → PARTIAL (Degree law replicated at m = 3; Lang-Weil constant form refuted (P449))",
+  "claims": "P449"
+ },
+ {
+  "spike": "279",
+  "date": "2026-12-26",
+  "commit": "(this commit)",
+  "question": "Are program-count polynomials real-rooted with interlacing roots across sizes (RH form of CF3/CF4)?",
+  "overall": "BROKEN (1), NEITHER (1)",
+  "learned": "Program counts are log-concave but not real-rooted, like chromatic polynomials: the Hodge reading of CF9 survives, the RH reading does not.",
+  "moved": "S2: PARTIAL → PARTIAL (RH form refuted (P450))",
+  "claims": "P450"
+ },
+ {
+  "spike": "280",
+  "date": "2026-12-26",
+  "commit": "(this commit)",
+  "question": "Which discrete count equals the minimal-width solution-set components: partial gate types, total gate types, or circuits modulo the task's symmetries?",
+  "overall": "BROKEN (1), NEITHER (2)",
+  "learned": "Components are mostly gate types (AND-like vs OR-like composition); 18 classes split a gate type into several components.",
+  "moved": "S2: PARTIAL → PARTIAL (CF8's discrete partner is mostly gate type (P451))",
+  "claims": "P451"
+ },
+ {
+  "spike": "281",
+  "date": "2026-12-26",
+  "commit": "(this commit)",
+  "question": "Does gradient descent climb the codimension ladder (plateau costs non-decreasing) and is training stagewise?",
+  "overall": "HELD (2)",
+  "learned": "Training from small init climbs threshold -> cost 3 -> cost 4 and almost never steps down; stages are discrete plateau functions with exact costs.",
+  "moved": "S2: PARTIAL → PARTIAL (CF7 ordering consequence held (P452))",
+  "claims": "P452"
  }
 ]

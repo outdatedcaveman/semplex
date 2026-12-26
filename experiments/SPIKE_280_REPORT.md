@@ -1,6 +1,6 @@
 # Spike 280: which discrete count do the components of a network's solution set see? Three candidates (Copy-Frobenius CF8; follows Spike 275)
 
-**Date:** 2026-12-26 · **Status:** pre-registered (this commit, before any run) · **Follows:** Spike 275 (P446): components = minimal first-layer pairs in only 64 of 128 classes.
+**Date:** 2026-12-26 · **Status:** answered (pre-registered in 5f63395; verdicts below) · **Follows:** Spike 275 (P446): components = minimal first-layer pairs in only 64 of 128 classes.
 
 ## Question
 
@@ -31,4 +31,21 @@ Between the bounds is NEITHER. Three candidates are tested, so a single HELD at 
 
 ## Results
 
-(to be filled after the run)
+`python -m experiments.spike280 run` → `experiments/results/spike280.json`. comp(f) reproduces Spike 275's values.
+
+| ID | Verdict | Measured | Bar |
+|---|---|---|---|
+| H280.a | **BROKEN** | comp = t_a in 57 of 128 classes (44.5%) | held ≥ 90%, broken < 50% |
+| H280.b | **NEITHER** | comp = t_b in 106 of 128 classes (82.8%) | held ≥ 90%, broken < 50% |
+| H280.c | **NEITHER** | comp_Aut = c_Aut in 64 of 128 classes (50.0%) | held ≥ 90%, broken < 50% |
+
+Three candidates were tested. None reached the 90% bar, so no multiplicity correction applies.
+
+**Pattern of H280.b (gate types).** t_b counts whether f is realised as an AND-type composition, an OR-type composition, or both, so it is at most 2.
+- Among the 110 classes with 1 or 2 components, comp = t_b in all but 4:
+  - (1, 1) in 51 classes;
+  - (2, 2) in 55 classes;
+  - (2, 1) in 4 classes.
+- The 18 classes with 3, 4 or 17 components cannot match by construction. There one gate type splits into several components: (3, 2) ×9, (4, 2) ×5, (4, 1) ×2, (3, 1) ×1, (17, 2) ×1.
+
+**What it means.** At minimal width, the coarse topology of the solution set is mostly the gate type: a component is "f as an intersection of two half-spaces" or "f as a union of two half-spaces". It is not the first-layer pair, and not the first-layer pair modulo the task's symmetries (H280.c, 50%). The 18 classes where a gate type splits need a finer invariant; that is a lead for the next CF8 test, not a result.

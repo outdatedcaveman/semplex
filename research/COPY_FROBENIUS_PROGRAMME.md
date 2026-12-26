@@ -263,3 +263,14 @@ Mouseion's search timed out during this session, so library checks for these sou
   - CF8 with quotiented circuits;
   - CF7's monodromy;
   - the Lang–Weil constant at m ≥ 3.
+
+### Second round (Spikes 278–281, 26 Dec 2026)
+
+| Spike | Conjecture | Verdicts | What came out |
+|---|---|---|---|
+| 278 (P449) | CF2 at m = 3 | 1 BROKEN, 3 HELD | Degree = s − 1 − L in 470/470 pairs; positivity and log-concavity replicate. The Lang–Weil constant is **not** #min × a shape factor: orbit-dependent weights of 1.05–1.25. |
+| 279 (P450) | CF3/CF4, RH form | 1 BROKEN, 1 NEITHER | 40% of program counts have complex roots, so no naive Riemann hypothesis. Interlacing in 75% of pairs. |
+| 280 (P451) | CF8, discrete partner | 1 BROKEN, 2 NEITHER | Components mostly count gate types, AND-like versus OR-like (83%). |
+| 281 (P452) | CF7, ordering | 2 HELD | Gradient descent climbs the codimension ladder in 98% of 618 runs and is stagewise in 91%. |
+
+The bolder next round is `research/OCCAM_CORRESPONDENCE.md`.

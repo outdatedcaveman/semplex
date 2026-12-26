@@ -1,6 +1,6 @@
 # Spike 279: a Riemann hypothesis for program counts? Real roots and interlacing (Copy-Frobenius CF3/CF4, replacing the κ/β test)
 
-**Date:** 2026-12-26 · **Status:** pre-registered (this commit, before any root of any program-count polynomial has been computed) · **Uses:** Spike 274's frozen counts (m = 2) and Spike 278's counts (m = 3).
+**Date:** 2026-12-26 · **Status:** answered (pre-registered in 5f63395; verdicts below) · **Uses:** Spike 274's frozen counts (m = 2) and Spike 278's counts (m = 3).
 
 ## Why this replaces the κ/β test
 
@@ -29,4 +29,21 @@ Between the bounds is NEITHER.
 
 ## Results
 
-(to be filled after the run)
+`python -m experiments.spike279 run` → `experiments/results/spike279.json`. Real-rootedness is decided by sympy's exact real-root count for every polynomial. Numeric and exact decisions disagree in 0 cases.
+
+**Disclosure.** While Spike 278's s = 7 enumeration was still running, I counted the real roots of the 52 m = 2 polynomials of degree ≥ 2. That was part of this spike's pre-registered data, and 28 of them were not real-rooted. The criteria had been committed before that look and were not changed.
+
+| ID | Verdict | Measured | Bar |
+|---|---|---|---|
+| H279.1 | **BROKEN** | 126 of 316 polynomials of degree ≥ 2 (39.9%) have non-real roots (m = 2: 28/52; m = 3: 98/264) | held 0%, broken ≥ 5% |
+| H279.2 | **NEITHER** | 142 of 190 eligible consecutive pairs interlace (74.7%; m = 2: 16/24, m = 3: 126/166) | held ≥ 95%, broken < 70% |
+
+- Every real root is negative; the largest is −1.32.
+- Example: False at s = 4 is a cubic with one real root and a complex pair. The first failures appear at degree 3.
+
+**What it means.**
+- Program counts are log-concave (P445, P449) but **not** real-rooted. This is the same pattern as chromatic polynomials: log-concave by Huh's Hodge theory, not real-rooted in general.
+- So the Riemann-hypothesis reading of CF3/CF4, "all Frobenius weights on a line", is refuted in its naive form.
+- The Hodge-theoretic (Kähler) reading of CF9 survives.
+- Partial interlacing (75%) hints at some ordering of zeros across sizes, but it is not a filtration.
+- A weaker zero-location law could still hold: zeros in a fixed sector around the negative axis, a Lee–Yang-type region. That is listed as OC4 in `research/OCCAM_CORRESPONDENCE.md` and is untested.

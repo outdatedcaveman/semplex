@@ -1,6 +1,6 @@
 # Spike 278: the Lang–Weil constant of programs, at three variables (Copy-Frobenius CF2; follows Spike 274)
 
-**Date:** 2026-12-26 · **Status:** pre-registered (this commit, before any run) · **Follows:** Spike 274 (P445), whose Lang–Weil-constant test H274.2 was vacuous at m = 2.
+**Date:** 2026-12-26 · **Status:** answered (pre-registered in 5f63395; verdicts below) · **Follows:** Spike 274 (P445), whose Lang–Weil-constant test H274.2 was vacuous at m = 2.
 
 ## Question
 
@@ -36,4 +36,39 @@ There is no NEITHER zone for H278.1–3. For H278.4, between the bounds is NEITH
 
 ## Results
 
-(to be filled after the run)
+Exhaustive enumeration with `experiments/c/spike278_formulas.c`:
+- s = 1–6 single-process;
+- s = 7 in 4 shards, about 31 CPU-min each, 1.89 × 10¹⁰ labelled trees;
+- the shards were merged by the same logic as `spike278.run` into `experiments/results/spike278_raw/`;
+- analysis `python -m experiments.spike278 analyse` → `experiments/results/spike278.json`.
+
+L(f) was found for 238 of the 256 functions. The remaining 18 (parity-like) need more than 7 leaves. The distribution is L = 0: 2, 1: 6, 2: 24, 3: 64, 4: 30, 5: 80, 6: 32.
+
+| ID | Verdict | Measured |
+|---|---|---|
+| H278.1 | **BROKEN** | All 6 scored (L, s) groups have unequal ratios lead/#min across orbits |
+| H278.2 | **HELD** | deg_u = s − 1 − L(f) in all 470 tested (s, f) pairs |
+| H278.3 | **HELD** | No negative monomial coefficient in any polynomial with ≥ 2 terms |
+| H278.4 | **HELD** | 264 of 264 polynomials with ≥ 3 terms are log-concave |
+
+Ratios lead/#min, by NPN orbit (orbit id = smallest truth table):
+
+| group | orbit (example) → ratio |
+|---|---|
+| L3_s5 | AND₃-type (1) → 240; AND-OR-type (7) → 192 |
+| L3_s6 | 2080 vs 1696 |
+| L3_s7 | 21760 vs 17920 |
+| L4_s6 | (27) → 232; (60) → 216 |
+| L4_s7 | 2080 vs 1952 |
+| L5_s7 | (6) → 364; (23) → 344; (25) → 339.2 |
+
+- The ratio is constant within each orbit and differs between orbits by a factor of 1.05–1.25.
+- For L = 3 the factor stays close to 1.2 across s: 1.25, 1.23, 1.21.
+
+**What it means.**
+- CF2's exponent law, complexity = codimension, now holds exactly at m = 2 and m = 3 for every size up to 7: 538 (s, f) pairs in total.
+- Positivity and log-concavity replicate at m = 3.
+- The Lang–Weil constant is **not** the number of minimal programs times a shape factor.
+  - The top-dimensional components carry weights that depend on the minimal formulas' internal structure. For instance, AND₃-type formulas admit more top-degree "inert insertions" than AND-OR-type ones of equal size.
+  - In Lang–Weil terms, the components are not all of "multiplicity one".
+- A weighted count of minimal programs is needed. One candidate is #min weighted by the number of insertion sites of each absorption type. That would be a new pre-registration.

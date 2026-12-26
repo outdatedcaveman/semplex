@@ -9063,6 +9063,156 @@
    "claims": [
     "P448"
    ]
+  },
+  {
+   "spike": "278",
+   "date": "2026-12-26",
+   "commit": "(this commit)",
+   "question": "At three variables, is the leading coefficient of a program count the number of minimal programs times a shape factor (Lang-Weil constant), and do the degree law, positivity and log-concavity replicate?",
+   "overall": "BROKEN (1), HELD (3)",
+   "verdicts": [
+    {
+     "id": "H278.1",
+     "verdict": "BROKEN",
+     "measured": "6/6 scored (L,s) groups unequal across orbits (factors 1.05-1.25)",
+     "bar": "equal in every multi-orbit group held; any unequal broken"
+    },
+    {
+     "id": "H278.2",
+     "verdict": "HELD",
+     "measured": "deg = s-1-L in 470/470",
+     "bar": "all held; any failure broken"
+    },
+    {
+     "id": "H278.3",
+     "verdict": "HELD",
+     "measured": "no negative coefficient",
+     "bar": "all non-negative held"
+    },
+    {
+     "id": "H278.4",
+     "verdict": "HELD",
+     "measured": "264/264 log-concave",
+     "bar": "all held; >= 5% failing broken"
+    }
+   ],
+   "learned": "The codimension law is exact at m = 3 too (538 pairs over m = 2, 3). The Lang-Weil constant is not #min times a universal factor: top-dimensional components carry structure-dependent weights.",
+   "gaps_moved": [
+    {
+     "gap": "S2",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Degree law replicated at m = 3; Lang-Weil constant form refuted (P449)"
+    }
+   ],
+   "claims": [
+    "P449"
+   ]
+  },
+  {
+   "spike": "279",
+   "date": "2026-12-26",
+   "commit": "(this commit)",
+   "question": "Are program-count polynomials real-rooted with interlacing roots across sizes (RH form of CF3/CF4)?",
+   "overall": "BROKEN (1), NEITHER (1)",
+   "verdicts": [
+    {
+     "id": "H279.1",
+     "verdict": "BROKEN",
+     "measured": "126/316 (39.9%) non-real-rooted",
+     "bar": "0% held; >= 5% broken"
+    },
+    {
+     "id": "H279.2",
+     "verdict": "NEITHER",
+     "measured": "142/190 pairs interlace (74.7%)",
+     "bar": ">= 95% held; < 70% broken"
+    }
+   ],
+   "learned": "Program counts are log-concave but not real-rooted, like chromatic polynomials: the Hodge reading of CF9 survives, the RH reading does not.",
+   "gaps_moved": [
+    {
+     "gap": "S2",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "RH form refuted (P450)"
+    }
+   ],
+   "claims": [
+    "P450"
+   ]
+  },
+  {
+   "spike": "280",
+   "date": "2026-12-26",
+   "commit": "(this commit)",
+   "question": "Which discrete count equals the minimal-width solution-set components: partial gate types, total gate types, or circuits modulo the task's symmetries?",
+   "overall": "BROKEN (1), NEITHER (2)",
+   "verdicts": [
+    {
+     "id": "H280.a",
+     "verdict": "BROKEN",
+     "measured": "44.5% match",
+     "bar": ">= 90% held; < 50% broken"
+    },
+    {
+     "id": "H280.b",
+     "verdict": "NEITHER",
+     "measured": "82.8% match (106/110 where comp <= 2)",
+     "bar": ">= 90% held; < 50% broken"
+    },
+    {
+     "id": "H280.c",
+     "verdict": "NEITHER",
+     "measured": "50.0% match",
+     "bar": ">= 90% held; < 50% broken"
+    }
+   ],
+   "learned": "Components are mostly gate types (AND-like vs OR-like composition); 18 classes split a gate type into several components.",
+   "gaps_moved": [
+    {
+     "gap": "S2",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "CF8's discrete partner is mostly gate type (P451)"
+    }
+   ],
+   "claims": [
+    "P451"
+   ]
+  },
+  {
+   "spike": "281",
+   "date": "2026-12-26",
+   "commit": "(this commit)",
+   "question": "Does gradient descent climb the codimension ladder (plateau costs non-decreasing) and is training stagewise?",
+   "overall": "HELD (2)",
+   "verdicts": [
+    {
+     "id": "H281.1",
+     "verdict": "HELD",
+     "measured": "98.2% of 618 converged runs non-decreasing",
+     "bar": ">= 90% held; < 60% broken"
+    },
+    {
+     "id": "H281.2",
+     "verdict": "HELD",
+     "measured": "90.6% have intermediate plateaus",
+     "bar": ">= 50% held; < 20% broken"
+    }
+   ],
+   "learned": "Training from small init climbs threshold -> cost 3 -> cost 4 and almost never steps down; stages are discrete plateau functions with exact costs.",
+   "gaps_moved": [
+    {
+     "gap": "S2",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "CF7 ordering consequence held (P452)"
+    }
+   ],
+   "claims": [
+    "P452"
+   ]
   }
  ]
 }

@@ -5430,5 +5430,93 @@
   "verdict": "HELD",
   "measured": "|Stab| = 36 at q = 2, 3, 5",
   "bar": "equal held; any differs broken"
+ },
+ {
+  "key": "278:H278.1",
+  "spike": "278",
+  "id": "H278.1",
+  "verdict": "BROKEN",
+  "measured": "6/6 scored (L,s) groups unequal across orbits (factors 1.05-1.25)",
+  "bar": "equal in every multi-orbit group held; any unequal broken"
+ },
+ {
+  "key": "278:H278.2",
+  "spike": "278",
+  "id": "H278.2",
+  "verdict": "HELD",
+  "measured": "deg = s-1-L in 470/470",
+  "bar": "all held; any failure broken"
+ },
+ {
+  "key": "278:H278.3",
+  "spike": "278",
+  "id": "H278.3",
+  "verdict": "HELD",
+  "measured": "no negative coefficient",
+  "bar": "all non-negative held"
+ },
+ {
+  "key": "278:H278.4",
+  "spike": "278",
+  "id": "H278.4",
+  "verdict": "HELD",
+  "measured": "264/264 log-concave",
+  "bar": "all held; >= 5% failing broken"
+ },
+ {
+  "key": "279:H279.1",
+  "spike": "279",
+  "id": "H279.1",
+  "verdict": "BROKEN",
+  "measured": "126/316 (39.9%) non-real-rooted",
+  "bar": "0% held; >= 5% broken"
+ },
+ {
+  "key": "279:H279.2",
+  "spike": "279",
+  "id": "H279.2",
+  "verdict": "NEITHER",
+  "measured": "142/190 pairs interlace (74.7%)",
+  "bar": ">= 95% held; < 70% broken"
+ },
+ {
+  "key": "280:H280.a",
+  "spike": "280",
+  "id": "H280.a",
+  "verdict": "BROKEN",
+  "measured": "44.5% match",
+  "bar": ">= 90% held; < 50% broken"
+ },
+ {
+  "key": "280:H280.b",
+  "spike": "280",
+  "id": "H280.b",
+  "verdict": "NEITHER",
+  "measured": "82.8% match (106/110 where comp <= 2)",
+  "bar": ">= 90% held; < 50% broken"
+ },
+ {
+  "key": "280:H280.c",
+  "spike": "280",
+  "id": "H280.c",
+  "verdict": "NEITHER",
+  "measured": "50.0% match",
+  "bar": ">= 90% held; < 50% broken"
+ },
+ {
+  "key": "281:H281.1",
+  "spike": "281",
+  "id": "H281.1",
+  "verdict": "HELD",
+  "measured": "98.2% of 618 converged runs non-decreasing",
+  "bar": ">= 90% held; < 60% broken"
+ },
+ {
+  "key": "281:H281.2",
+  "spike": "281",
+  "id": "H281.2",
+  "verdict": "HELD",
+  "measured": "90.6% have intermediate plateaus",
+  "bar": ">= 50% held; < 20% broken"
  }
 ]
