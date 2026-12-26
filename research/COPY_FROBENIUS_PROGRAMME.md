@@ -239,3 +239,27 @@ Each entry gives: the **statement**; **shadow**, what is already known; **test**
 Cited from standard knowledge, not re-read today: Levin's coding theorem, Watanabe 2009, Katz's theorem (appendix to Hausel–Rodriguez-Villegas 2008), Huh 2012, Adiprasito–Huh–Katz 2018, Denef–Loeser, Razborov–Rudich 1997, Mulmuley–Sohoni, Baez–Stay 2010, Tadaki 2002, Feldman 2000, Aoyagi–Watanabe 2005, de Groote 1978, Björklund–Kaski 2024, Johnston et al. 2022.
 
 Mouseion's search timed out during this session, so library checks for these sources are still to do.
+
+---
+
+## 8. First results (Spikes 274–277, 26 Dec 2026)
+
+| Test | Conjecture | Verdicts | What came out |
+|---|---|---|---|
+| Spike 274, And/Or formulas, m = 2, s ≤ 7 (P445) | CF2, CF1, CF9 | 4 HELD (H274.2 vacuous) | The count over u inert variables has degree exactly s − 1 − L(f) at every finite size: Kozik's codimension L+1, exactly. Coefficients are non-negative (cell-paving) and log-concave. Not positive in the total variable count q. |
+| Spike 275, n = 4 atlas, cost-3 classes (P446) | CF8 | 2 NEITHER | Components = minimal circuits in exactly 64/128 classes; elsewhere up to 1,422 first layers merge into 1–4 components; ρ = 0.62. "Minimal program" must be taken modulo don't-care moves. |
+| Spike 276, reduced-rank regression, 32 cases (P447) | CF6 | 2 HELD | Finite-field codimension = p-adic exponent = 2λ in every case. This independently checks Treisman's theorem (arXiv 2612.21638); the identification is his for RRR. No defect, so the product formula is untested. |
+| Spike 277, ⟨2,2,2⟩ rank 7 over F_q (P448) | CF5, CF1 | 2 HELD | One orbit at q = 2, 3 (36 and 2,304). Stabiliser 36 at q = 2, 3, 5. Polynomial count q³(q²−1)³/6. |
+
+**Reading.**
+- The "complexity is codimension" core now has exact finite instances in three different models:
+  - formulas (degree = s − 1 − L);
+  - linear networks (2λ = codim, all places);
+  - matrix multiplication (a polynomial-count variety).
+- The comparison theorem (CF8) is the first conjecture to meet resistance. Its discrete side needs redefining.
+- None of these results goes beyond what known theorems or symmetry would suggest: Kozik, Treisman, de Groote.
+- The tests that could show the programme predicting something new are still ahead:
+  - CF4's weight ratio;
+  - CF8 with quotiented circuits;
+  - CF7's monodromy;
+  - the Lang–Weil constant at m ≥ 3.

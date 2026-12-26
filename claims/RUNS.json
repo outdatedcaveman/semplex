@@ -8919,6 +8919,150 @@
    "claims": [
     "P444"
    ]
+  },
+  {
+   "spike": "274",
+   "date": "2026-12-26",
+   "commit": "(this commit)",
+   "question": "Do exact And/Or formula counts behave as point counts: degree = codimension (CF2), non-negative cell-paving coefficients (CF1), log-concave coefficients (CF9)?",
+   "overall": "HELD (4), one of them vacuous",
+   "verdicts": [
+    {
+     "id": "H274.1",
+     "verdict": "HELD",
+     "measured": "deg_u = s-1-L(f) in 68/68 (s,f) pairs, s <= 7",
+     "bar": "all pairs held; any failure broken"
+    },
+    {
+     "id": "H274.2",
+     "verdict": "HELD",
+     "measured": "17 (L,s) groups equal ratios; vacuous at m = 2 (equal-L functions form one symmetry orbit)",
+     "bar": "equal ratios in every group held; any unequal broken"
+    },
+    {
+     "id": "H274.3",
+     "verdict": "HELD",
+     "measured": "68/68 polynomials non-negative in u",
+     "bar": "all non-negative held; any negative broken"
+    },
+    {
+     "id": "H274.4",
+     "verdict": "HELD",
+     "measured": "52/52 log-concave, no internal zeros",
+     "bar": "all held; >= 5% failing broken"
+    }
+   ],
+   "learned": "Kozik's codimension L(f)+1 holds exactly at every finite size up to 7: one unit of complexity costs one degree of the inert-variable count. Counts are cell-paving (non-negative in u) and log-concave, but not positive in the total variable count q. The Lang-Weil constant test needs m >= 3.",
+   "gaps_moved": [
+    {
+     "gap": "S2",
+     "from": "new",
+     "to": "PARTIAL",
+     "why": "Copy-Frobenius programme opened; CF1/CF2/CF9 first instance held on formulas (P445)"
+    }
+   ],
+   "claims": [
+    "P445"
+   ]
+  },
+  {
+   "spike": "275",
+   "date": "2026-12-26",
+   "commit": "(this commit)",
+   "question": "Do wall-components of the minimal [2,1] threshold-network solution set equal the number of minimal circuits (CF8)?",
+   "overall": "NEITHER (2)",
+   "verdicts": [
+    {
+     "id": "H275.1",
+     "verdict": "NEITHER",
+     "measured": "comp = c in 64/128 classes (50.0%)",
+     "bar": ">= 90% held; < 50% broken"
+    },
+    {
+     "id": "H275.2",
+     "verdict": "NEITHER",
+     "measured": "Spearman rho = 0.62",
+     "bar": ">= 0.8 held; < 0.4 broken"
+    }
+   ],
+   "learned": "Half the cost-3 functions have topologically isolated minimal circuits; in the other half up to 1,422 first layers merge into 1-4 components along don't-care walls. CF8's notion of minimal program is too fine.",
+   "gaps_moved": [
+    {
+     "gap": "S2",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "CF8 undecided (P446); needs minimal circuits modulo don't-care moves"
+    }
+   ],
+   "claims": [
+    "P446"
+   ]
+  },
+  {
+   "spike": "276",
+   "date": "2026-12-26",
+   "commit": "(this commit)",
+   "question": "For reduced-rank regression, do the finite-field, p-adic and real learning exponents coincide (CF6)?",
+   "overall": "HELD (2)",
+   "verdicts": [
+    {
+     "id": "H276.1",
+     "verdict": "HELD",
+     "measured": "codim_q = 2 lambda in 32/32 cases",
+     "bar": "all equal held; any differs broken"
+    },
+    {
+     "id": "H276.2",
+     "verdict": "HELD",
+     "measured": "max |e_K - 2 lambda| = 0.35 (theta = 2 lag), <= 0.12 for theta = 1",
+     "bar": "<= 0.5 all held; > 1.0 at both primes broken"
+    }
+   ],
+   "learned": "For RRR the three places see one invariant, a codimension. This independently checks Treisman (arXiv 2612.21638) at the finite-field and p-adic places. There is no defect, so CF6's product formula is not tested.",
+   "gaps_moved": [
+    {
+     "gap": "S2",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "CF6 identification held on RRR (P447)"
+    }
+   ],
+   "claims": [
+    "P447"
+   ]
+  },
+  {
+   "spike": "277",
+   "date": "2026-12-26",
+   "commit": "(this commit)",
+   "question": "Are rank-7 decompositions of <2,2,2> over F_q a single orbit with q-independent stabiliser, i.e. a polynomial count (CF5, CF1)?",
+   "overall": "HELD (2)",
+   "verdicts": [
+    {
+     "id": "H277.1",
+     "verdict": "HELD",
+     "measured": "full count = orbit: 36 (q=2), 2304 (q=3)",
+     "bar": "equal at both held; either differs broken"
+    },
+    {
+     "id": "H277.2",
+     "verdict": "HELD",
+     "measured": "|Stab| = 36 at q = 2, 3, 5",
+     "bar": "equal held; any differs broken"
+    }
+   ],
+   "learned": "The decomposition variety of 2x2 matrix multiplication has polynomial count q^3(q^2-1)^3/6, a homogeneous space with constant stabiliser S3xS3 and no twisted forms at q = 2, 3.",
+   "gaps_moved": [
+    {
+     "gap": "S2",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "CF5's starting point (polynomial-count decomposition variety) held (P448)"
+    }
+   ],
+   "claims": [
+    "P448"
+   ]
   }
  ]
 }

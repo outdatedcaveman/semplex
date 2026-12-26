@@ -1,6 +1,6 @@
 # Spike 275: do connected components of a minimal network's solution set match the task's minimal circuits? (Copy-Frobenius CF8)
 
-**Date:** 2026-12-26 · **Status:** pre-registered (this commit, before any run) · **Programme:** `research/COPY_FROBENIUS_PROGRAMME.md`, conjecture CF8, first move 1.
+**Date:** 2026-12-26 · **Status:** answered (pre-registered in 5276f4d; verdicts below) · **Programme:** `research/COPY_FROBENIUS_PROGRAMME.md`, conjecture CF8, first move 1.
 
 ## Question
 
@@ -37,4 +37,20 @@ Anything between the bounds is NEITHER. Also reported: the distribution of c(f)/
 
 ## Results
 
-(to be filled after the run)
+`python -m experiments.spike275 run` → `experiments/results/spike275.json`. About 1 s per class.
+
+| ID | Verdict | Measured | Bar |
+|---|---|---|---|
+| H275.1 | **NEITHER** | comp(f) = c(f) in exactly 64 of 128 classes (50.0%) | held ≥ 90%, broken < 50% |
+| H275.2 | **NEITHER** | Spearman ρ(comp, c) = 0.62 | held ≥ 0.8, broken < 0.4 |
+
+The distribution splits into two regimes:
+
+- **Isolated minimal circuits (64 classes).** comp = c. The most common pairs are (1, 1) in 36 classes, (2, 2) in 21, (3, 3) in 4 and (4, 4) in 2, plus one class with 17 isolated circuits (17, 17).
+- **Merged minimal circuits (64 classes).** Many first layers join along walls into few components. Examples: (2, 1422), (1, 150), (4, 226), (2, 418). The largest ratio is c/comp = 711.
+- Overall, comp is 1–4 in all but one class, while c ranges from 1 to 1,422. The median c/comp is 1.5.
+
+**What it means.** CF8's exact form, components = minimal circuits, holds for half of the cost-3 functions and fails badly for the other half.
+- Where it fails, a function has many first layers that differ only on its don't-care structure, and these merge into one or two components.
+- The topology seems to count something coarser than first-layer pairs: perhaps first layers modulo don't-care moves, which is what wall-crossing identifies. That reading is post hoc and untested.
+- As stated, CF8 is neither confirmed nor refuted. Its "minimal program" needs a coarser definition before it can be tested again, and that would be a new spike.

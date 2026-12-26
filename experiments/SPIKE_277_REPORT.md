@@ -1,6 +1,6 @@
 # Spike 277: rank-7 decompositions of 2×2 matrix multiplication over F_q: one orbit, polynomial count? (Copy-Frobenius CF5 and CF1)
 
-**Date:** 2026-12-26 · **Status:** pre-registered (this commit, before any run) · **Programme:** `research/COPY_FROBENIUS_PROGRAMME.md`, conjecture CF5, first move 4.
+**Date:** 2026-12-26 · **Status:** answered (pre-registered in 5276f4d; verdicts below) · **Programme:** `research/COPY_FROBENIUS_PROGRAMME.md`, conjecture CF5, first move 4.
 
 ## Question
 
@@ -37,4 +37,35 @@ There is no NEITHER zone: both hypotheses are exact.
 
 ## Results
 
-(to be filled after the run)
+Code:
+- `python -m experiments.spike277 run` → `experiments/results/spike277.json`;
+- full counts from `experiments/c/spike277_count.c`: 1.9 × 10⁶ independent triples at q = 2 in under a second; 6.8 × 10⁸ at q = 3 in about 12 min.
+
+Checks:
+- Invariance of T under the sandwich action and under all 6 permutation-transpose symmetries passed at every q.
+- Strassen's integer decomposition reduces correctly modulo 2, 3 and 5.
+
+| q | \|Γ(F_q)\| | \|Stab\| | orbit | full count |
+|---|---|---|---|---|
+| 2 | 1,296 | 36 | 36 | **36** |
+| 3 | 82,944 | 36 | 2,304 | **2,304** |
+| 5 | 10,368,000 | 36 | 288,000 | (not computed) |
+
+| ID | Verdict | Measured |
+|---|---|---|
+| H277.1 | **HELD** | full count = orbit size at q = 2 (36 = 36) and q = 3 (2,304 = 2,304) |
+| H277.2 | **HELD** | \|Stab_q\| = 36 at q = 2, 3, 5 |
+
+**What it means.** Over F₂ and F₃, every rank-7 decomposition of 2×2 matrix multiplication is Γ(F_q)-equivalent to Strassen's, so there are no twisted forms. The stabiliser has order 36, in line with Burichenko's S₃ × S₃. The decomposition variety's point count is the polynomial
+
+N₇(⟨2,2,2⟩; q) = 6 · |PGL₂(q)|³ / 36 = q³(q² − 1)³ / 6,
+
+exact at q = 2 and 3 and, on the orbit, at q = 5. That is CF1's polynomial-count form for the first non-trivial complexity variety.
+
+- The leading exponent, 9 = dim PGL₂³, is the variety's dimension.
+- The count factors over the torus-like pieces (q − 1)³(q + 1)³ times q³.
+
+Not tested:
+- q = 4 (needs F₄ arithmetic);
+- the full count at q = 5, so twisted forms there are not excluded;
+- CF5a's growth law on the tensor square.

@@ -1,0 +1,47 @@
+{
+ "by_q": {
+  "2": {
+   "group_order": 1296,
+   "stabiliser": 36,
+   "orbit": 36,
+   "checks": {
+    "sandwich_invariant": true,
+    "sigma_invariant": true
+   },
+   "full": {
+    "p": 2,
+    "forms": 225,
+    "independent_triples": 1865202,
+    "decompositions": 36
+   }
+  },
+  "3": {
+   "group_order": 82944,
+   "stabiliser": 36,
+   "orbit": 2304,
+   "checks": {
+    "sandwich_invariant": true,
+    "sigma_invariant": true
+   },
+   "full": {
+    "p": 3,
+    "forms": 1600,
+    "independent_triples": 681168192,
+    "decompositions": 2304
+   }
+  },
+  "5": {
+   "group_order": 10368000,
+   "stabiliser": 36,
+   "orbit": 288000,
+   "checks": {
+    "sandwich_invariant": true,
+    "sigma_invariant": true
+   }
+  }
+ },
+ "verdicts": {
+  "H277.1": "HELD",
+  "H277.2": "HELD"
+ }
+}

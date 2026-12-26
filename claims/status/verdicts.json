@@ -5350,5 +5350,85 @@
   "verdict": "BROKEN",
   "measured": "38 of 40 inspected exceptions are not closed (Cls); e.g. lambda x. delta (delta x)",
   "bar": "every exception Cls held; some exception not Cls broken"
+ },
+ {
+  "key": "274:H274.1",
+  "spike": "274",
+  "id": "H274.1",
+  "verdict": "HELD",
+  "measured": "deg_u = s-1-L(f) in 68/68 (s,f) pairs, s <= 7",
+  "bar": "all pairs held; any failure broken"
+ },
+ {
+  "key": "274:H274.2",
+  "spike": "274",
+  "id": "H274.2",
+  "verdict": "HELD",
+  "measured": "17 (L,s) groups equal ratios; vacuous at m = 2 (equal-L functions form one symmetry orbit)",
+  "bar": "equal ratios in every group held; any unequal broken"
+ },
+ {
+  "key": "274:H274.3",
+  "spike": "274",
+  "id": "H274.3",
+  "verdict": "HELD",
+  "measured": "68/68 polynomials non-negative in u",
+  "bar": "all non-negative held; any negative broken"
+ },
+ {
+  "key": "274:H274.4",
+  "spike": "274",
+  "id": "H274.4",
+  "verdict": "HELD",
+  "measured": "52/52 log-concave, no internal zeros",
+  "bar": "all held; >= 5% failing broken"
+ },
+ {
+  "key": "275:H275.1",
+  "spike": "275",
+  "id": "H275.1",
+  "verdict": "NEITHER",
+  "measured": "comp = c in 64/128 classes (50.0%)",
+  "bar": ">= 90% held; < 50% broken"
+ },
+ {
+  "key": "275:H275.2",
+  "spike": "275",
+  "id": "H275.2",
+  "verdict": "NEITHER",
+  "measured": "Spearman rho = 0.62",
+  "bar": ">= 0.8 held; < 0.4 broken"
+ },
+ {
+  "key": "276:H276.1",
+  "spike": "276",
+  "id": "H276.1",
+  "verdict": "HELD",
+  "measured": "codim_q = 2 lambda in 32/32 cases",
+  "bar": "all equal held; any differs broken"
+ },
+ {
+  "key": "276:H276.2",
+  "spike": "276",
+  "id": "H276.2",
+  "verdict": "HELD",
+  "measured": "max |e_K - 2 lambda| = 0.35 (theta = 2 lag), <= 0.12 for theta = 1",
+  "bar": "<= 0.5 all held; > 1.0 at both primes broken"
+ },
+ {
+  "key": "277:H277.1",
+  "spike": "277",
+  "id": "H277.1",
+  "verdict": "HELD",
+  "measured": "full count = orbit: 36 (q=2), 2304 (q=3)",
+  "bar": "equal at both held; either differs broken"
+ },
+ {
+  "key": "277:H277.2",
+  "spike": "277",
+  "id": "H277.2",
+  "verdict": "HELD",
+  "measured": "|Stab| = 36 at q = 2, 3, 5",
+  "bar": "equal held; any differs broken"
  }
 ]

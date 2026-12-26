@@ -1,6 +1,6 @@
 # Spike 276: is the learning coefficient the same invariant at the finite-field, p-adic and real places? Reduced-rank regression (Copy-Frobenius CF6)
 
-**Date:** 2026-12-26 · **Status:** pre-registered (this commit, before any run) · **Programme:** `research/COPY_FROBENIUS_PROGRAMME.md`, conjecture CF6, first move 3.
+**Date:** 2026-12-26 · **Status:** answered (pre-registered in 5276f4d; verdicts below) · **Programme:** `research/COPY_FROBENIUS_PROGRAMME.md`, conjecture CF6, first move 3.
 
 ## Question
 
@@ -35,4 +35,26 @@ Anything between the bounds is NEITHER. Also reported: the full e_k sequences, T
 
 ## Results
 
-(to be filled after the run)
+`python -m experiments.spike276 run` → `experiments/results/spike276.json`.
+
+Validation of the counting code:
+- The Smith-form counter modulo p^k matches a naive brute-force count in all 30 small checks.
+- The F_q closed form matches brute force at q = 2 in every case with d ≤ 8.
+- The recalled Aoyagi–Watanabe formula agrees with Treisman's in all 32 cases.
+
+| ID | Verdict | Measured |
+|---|---|---|
+| H276.1 | **HELD** | codim_q = 2λ_∞ in all 32 cases, exactly |
+| H276.2 | **HELD** | \|e_K − 2λ_∞\| ≤ 0.35 at both p = 2 and p = 3 in all 32 cases |
+
+The p-adic deviations:
+- the 25 cases with multiplicity θ = 1 deviate by at most 0.12, and most are exact;
+- the 7 cases with θ = 2 deviate by 0.23–0.35, every one an underestimate, as the predicted log_p((k+1)/k) lag of a double pole requires.
+
+Examples:
+- (M, N, H, r) = (2, 2, 2, 1): 2λ = 4 (θ = 2), codim_q = 4, e_K = 3.74 (p = 2) and 3.77 (p = 3).
+- (2, 3, 2, 0): 2λ = 4, codim_q = 4, e_K = 3.65 and 3.72.
+
+**What it means.** For reduced-rank regression, the finite-field point-count exponent, the p-adic counting exponent and the real learning coefficient are one invariant: a codimension. This independently checks Treisman's theorem (arXiv 2612.21638) at two places he did not compute, and it is CF6's identification on its first model.
+
+It is not evidence for CF6's product formula. All three places agree, so there is no defect to multiply. The identification is the part that held.

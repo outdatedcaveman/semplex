@@ -2268,5 +2268,45 @@
   "learned": "Non-meeting is strictly stronger than uniform SN: copiers copying copiers often normalise. Post hoc, every inspected open exception copies a neutral term (variable-headed application), so its copies never fire. B3's equivalence is refuted as stated; only the proved sufficient direction survives. Next: test non-meeting modulo neutral copies.",
   "moved": "S1: new → PARTIAL (Spectral programme bridges tracked as a gap; B3 equivalence refuted (P444), B4 tropical end confirmed (P443))",
   "claims": "P444"
+ },
+ {
+  "spike": "274",
+  "date": "2026-12-26",
+  "commit": "(this commit)",
+  "question": "Do exact And/Or formula counts behave as point counts: degree = codimension (CF2), non-negative cell-paving coefficients (CF1), log-concave coefficients (CF9)?",
+  "overall": "HELD (4), one of them vacuous",
+  "learned": "Kozik's codimension L(f)+1 holds exactly at every finite size up to 7: one unit of complexity costs one degree of the inert-variable count. Counts are cell-paving (non-negative in u) and log-concave, but not positive in the total variable count q. The Lang-Weil constant test needs m >= 3.",
+  "moved": "S2: new → PARTIAL (Copy-Frobenius programme opened; CF1/CF2/CF9 first instance held on formulas (P445))",
+  "claims": "P445"
+ },
+ {
+  "spike": "275",
+  "date": "2026-12-26",
+  "commit": "(this commit)",
+  "question": "Do wall-components of the minimal [2,1] threshold-network solution set equal the number of minimal circuits (CF8)?",
+  "overall": "NEITHER (2)",
+  "learned": "Half the cost-3 functions have topologically isolated minimal circuits; in the other half up to 1,422 first layers merge into 1-4 components along don't-care walls. CF8's notion of minimal program is too fine.",
+  "moved": "S2: PARTIAL → PARTIAL (CF8 undecided (P446); needs minimal circuits modulo don't-care moves)",
+  "claims": "P446"
+ },
+ {
+  "spike": "276",
+  "date": "2026-12-26",
+  "commit": "(this commit)",
+  "question": "For reduced-rank regression, do the finite-field, p-adic and real learning exponents coincide (CF6)?",
+  "overall": "HELD (2)",
+  "learned": "For RRR the three places see one invariant, a codimension. This independently checks Treisman (arXiv 2612.21638) at the finite-field and p-adic places. There is no defect, so CF6's product formula is not tested.",
+  "moved": "S2: PARTIAL → PARTIAL (CF6 identification held on RRR (P447))",
+  "claims": "P447"
+ },
+ {
+  "spike": "277",
+  "date": "2026-12-26",
+  "commit": "(this commit)",
+  "question": "Are rank-7 decompositions of <2,2,2> over F_q a single orbit with q-independent stabiliser, i.e. a polynomial count (CF5, CF1)?",
+  "overall": "HELD (2)",
+  "learned": "The decomposition variety of 2x2 matrix multiplication has polynomial count q^3(q^2-1)^3/6, a homogeneous space with constant stabiliser S3xS3 and no twisted forms at q = 2, 3.",
+  "moved": "S2: PARTIAL → PARTIAL (CF5's starting point (polynomial-count decomposition variety) held (P448))",
+  "claims": "P448"
  }
 ]

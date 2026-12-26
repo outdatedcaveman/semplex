@@ -5,7 +5,7 @@
  },
  {
   "class": "Empirical",
-  "claims": 129
+  "claims": 132
  },
  {
   "class": "Refuted",
@@ -32,11 +32,11 @@
   "claims": 5
  },
  {
-  "class": "Method note",
+  "class": "Computed",
   "claims": 5
  },
  {
-  "class": "Computed",
-  "claims": 4
+  "class": "Method note",
+  "claims": 5
  }
 ]
