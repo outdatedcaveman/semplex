@@ -50,8 +50,25 @@ So the routing rate obeys the exact laws in `P0NonCut` (free, monotone, gluing) 
 
 **Question this opens.** Does the Vrana–Christandl inequality force every spectral point, restricted to GHZ-on-subsets, to have an ℓ¹ (cut/star) wire metric? If yes, that is a clean theorem about the shape of tensor spectra on hypergraph states. If no, the counterexample points to where a new spectral point could live.
 
+### B2, test 2: do the known asymptotic constraints force ℓ¹? **NO, the question stays open (26 Dec).**
+A linear programme over all values φ(S) on GHZ-on-subsets for five parties (`experiments/spectral_l1_lp.py`) imposes every constraint known to me that a spectral point must satisfy:
+- normalisation φ(V) = 1;
+- monotonicity;
+- exact gluing;
+- Vrana–Christandl for every target set S, encoded exactly through LP duality;
+- the matrix-multiplication upper bound on every triangle, ω·φ(S) ≥ Σ pairs, with ω ≤ 2.3714.
+
+It still finds a profile that violates the pentagon inequality by 0.79. That profile has same-side pairs ω/3, cross pairs ω/6, the full set 1, and the K₂,₃ path metric shape. In closed form the violation is ω/3 > 0 for every value of ω. So these constraints do not force ℓ¹. Whether an actual spectral point realises such a profile is open. Every known family (flattenings, support functionals, quantum functionals) is ℓ¹ on these states.
+
+Precise question: **is the asymptotic spectrum of k-party tensors, restricted to products of GHZ states on subsets, contained in the cut-and-star (ℓ¹) region?** A "no" needs a new kind of spectral point. A "yes" needs a new constraint beyond those above.
+
+Prior art to read before any claim:
+- Vrana, *A family of multipartite entanglement measures* (CMP 2023), and Bugár–Vrana, on functionals beyond the quantum functionals.
+- Christandl–Lysikov–Steffan–Werner–Witteveen, *The resource theory of tensor networks* (2023).
+- Christandl–Vrana–Zuiddam, *Universal points in the asymptotic spectrum of tensors* (2018, J. AMS 2023).
+
 ## 5. Next tests, in order (each can kill its bridge)
-1. **B2-ℓ¹.** Decide the question above for 4 and 5 parties by linear programming over all hypergraphs (the inequalities are linear in φ).
+1. **B2-ℓ¹.** Prior-art read above. Then search for an asymptotic restriction between hypergraph GHZ products that cuts off the ω/3 profile (candidates: rates for converting GHZ on triples into EPR triangles and back, and W-type constraints).
 2. **B4.** On existing Semplex completion data (Spikes 210–271), fit the counting and tropical ends separately and test whether log-convex interpolation predicts intermediate-β completions better than the fitted Gibbs law. Pre-register the margin.
 3. **B3.** Write the usage semiring of the F-12 duplicator calculus. Compute its spectrum for the pools whose SN verdict is known (up to size 8), and test whether bounded duplication at every spectral point matches the verdicts.
 4. **Prior art** for B3 and B4 before any claim: graded type theory semantics (Atkey, Orchard, Abel), resource theories in categorical probability (Fritz), tropical limits of Gibbs measures.
