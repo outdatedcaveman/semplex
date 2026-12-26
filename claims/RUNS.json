@@ -8886,6 +8886,39 @@
    "claims": [
     "P443"
    ]
+  },
+  {
+   "spike": "273",
+   "date": "2026-12-26",
+   "commit": "(this commit)",
+   "question": "Does uniform normalisation imply uniform non-meeting (bounded duplication) on Synesism F-12's duplicator testers? (spectral bridge B3)",
+   "overall": "BROKEN (2)",
+   "verdicts": [
+    {
+     "id": "H273.1",
+     "verdict": "BROKEN",
+     "measured": "144 exceptions (108 at k = 2, 36 at k = 3); capped 0.08%",
+     "bar": "0 exceptions and capped <= 5% held; >= 1 exception broken"
+    },
+    {
+     "id": "H273.2",
+     "verdict": "BROKEN",
+     "measured": "38 of 40 inspected exceptions are not closed (Cls); e.g. lambda x. delta (delta x)",
+     "bar": "every exception Cls held; some exception not Cls broken"
+    }
+   ],
+   "learned": "Non-meeting is strictly stronger than uniform SN: copiers copying copiers often normalise. Post hoc, every inspected open exception copies a neutral term (variable-headed application), so its copies never fire. B3's equivalence is refuted as stated; only the proved sufficient direction survives. Next: test non-meeting modulo neutral copies.",
+   "gaps_moved": [
+    {
+     "gap": "S1",
+     "from": "new",
+     "to": "PARTIAL",
+     "why": "Spectral programme bridges tracked as a gap; B3 equivalence refuted (P444), B4 tropical end confirmed (P443)"
+    }
+   ],
+   "claims": [
+    "P444"
+   ]
   }
  ]
 }

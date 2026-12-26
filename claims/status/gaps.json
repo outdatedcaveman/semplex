@@ -362,5 +362,19 @@
   "next": "Balance energy-defined families by function kind at n = 16; test alignment on real data; extend the ReLU soft extension past beta 4.",
   "blocked_by": "",
   "claims": "P340 P341 P342 P344 P345 P346 P348 P351 P352 P353 P354 P355 P356 P357 P359 P360 P361 P362 P363 P364 P365 P368 P369 P370 P371 P373 P374 P375 P376 P377 P378 P379 P380 P381 P382 P384 P385 P386 P387 P388 P389 P390 P391 P392 P393 P395 P396 P397 P398 P399 P400 P401 P402 P403 P404 P405 P406 P407 P409 P410"
+ },
+ {
+  "id": "S1",
+  "pillar": "Theory",
+  "serves": "E5",
+  "title": "Spectral programme: does the spectrum of a copy semiring classify the theory? (research/SPECTRAL_PROGRAM.md)",
+  "status": "PARTIAL",
+  "leverage": "MEDIUM",
+  "have": "B1 arithmetic: the places of the copy semiring are Ostrowski's (classical). B2 tensors: the K2,3 routing rate is not a spectral point (violates Vrana–Christandl min-cut, 6 < 8); an LP with all known constraints admits a non-l1 profile on GHZ-on-subsets (open). B4 (Spike 272, P443): the soft extension's beta = 4 end is the tropical path-norm point (rho 0.82/0.94); the interior's log-linear shape is within noise. B3 (Spike 273, P444): on F-12's testers, uniform SN does not imply non-meeting (144 exceptions), so 'normalisation iff bounded duplication' is refuted as stated.",
+  "missing": "A bridge where the spectrum decides something not already known: B2's non-l1 profile, B3's refined (neutral-copy) condition, B5 matching.",
+  "closes_when": "One pre-registered bridge test in which a spectral prediction that differs from the known answer holds.",
+  "next": "Pre-register Spike 274: non-meeting modulo neutral copies as a necessary condition for uniform SN on the same pool; finish the B2 prior-art read (arXiv 2604.18283, 2604.01386).",
+  "blocked_by": "",
+  "claims": "P443 P444"
  }
 ]

@@ -2258,5 +2258,15 @@
   "learned": "The two ends of the counting-tropical family are real spectral points (the beta = 4 end tracks the path-norm LP); the interior's log-linear shape is within sampling noise. With Spike 269, learners pick an end set by their dictionary, not a point inside the path.",
   "moved": "U1: PARTIAL → PARTIAL (The tropical end of the soft extension is confirmed as the path-norm LP (P443); the interior path is unresolved)",
   "claims": "P443"
+ },
+ {
+  "spike": "273",
+  "date": "2026-12-26",
+  "commit": "(this commit)",
+  "question": "Does uniform normalisation imply uniform non-meeting (bounded duplication) on Synesism F-12's duplicator testers? (spectral bridge B3)",
+  "overall": "BROKEN (2)",
+  "learned": "Non-meeting is strictly stronger than uniform SN: copiers copying copiers often normalise. Post hoc, every inspected open exception copies a neutral term (variable-headed application), so its copies never fire. B3's equivalence is refuted as stated; only the proved sufficient direction survives. Next: test non-meeting modulo neutral copies.",
+  "moved": "S1: new → PARTIAL (Spectral programme bridges tracked as a gap; B3 equivalence refuted (P444), B4 tropical end confirmed (P443))",
+  "claims": "P444"
  }
 ]

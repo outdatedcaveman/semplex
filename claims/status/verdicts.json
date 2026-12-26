@@ -5334,5 +5334,21 @@
   "verdict": "HELD",
   "measured": "rho 0.815 (tanh), 0.941 (ReLU)",
   "bar": ">= 0.8 both held; < 0.5 either broken"
+ },
+ {
+  "key": "273:H273.1",
+  "spike": "273",
+  "id": "H273.1",
+  "verdict": "BROKEN",
+  "measured": "144 exceptions (108 at k = 2, 36 at k = 3); capped 0.08%",
+  "bar": "0 exceptions and capped <= 5% held; >= 1 exception broken"
+ },
+ {
+  "key": "273:H273.2",
+  "spike": "273",
+  "id": "H273.2",
+  "verdict": "BROKEN",
+  "measured": "38 of 40 inspected exceptions are not closed (Cls); e.g. lambda x. delta (delta x)",
+  "bar": "every exception Cls held; some exception not Cls broken"
  }
 ]

@@ -675,6 +675,22 @@
    "missing": "Why the code length per unit path norm is about 3.3 nats (three candidate derivations refuted: recruitment P345, init measure P352, margin P353); the law at n ≥ 6 for GD/ReLU; GRU path-norm analogue; real data. A cost that fits transformers as well as path norm fits MLPs (multiscale smoother). A scale-free representation cost for layer-normed transformers.",
    "closes_when": "Pre-registered: one (β, κ) per regime predicts completions prospectively in a second architecture family (GRU states) and at n ≥ 6, with β moving with training time and α as predicted.",
    "next": "Balance energy-defined families by function kind at n = 16; test alignment on real data; extend the ReLU soft extension past beta 4."
+  },
+  {
+   "id": "S1",
+   "pillar": "Theory",
+   "serves": "E5",
+   "title": "Spectral programme: does the spectrum of a copy semiring classify the theory? (research/SPECTRAL_PROGRAM.md)",
+   "status": "PARTIAL",
+   "leverage": "MEDIUM",
+   "have": "B1 arithmetic: the places of the copy semiring are Ostrowski's (classical). B2 tensors: the K2,3 routing rate is not a spectral point (violates Vrana–Christandl min-cut, 6 < 8); an LP with all known constraints admits a non-l1 profile on GHZ-on-subsets (open). B4 (Spike 272, P443): the soft extension's beta = 4 end is the tropical path-norm point (rho 0.82/0.94); the interior's log-linear shape is within noise. B3 (Spike 273, P444): on F-12's testers, uniform SN does not imply non-meeting (144 exceptions), so 'normalisation iff bounded duplication' is refuted as stated.",
+   "claims": [
+    "P443",
+    "P444"
+   ],
+   "missing": "A bridge where the spectrum decides something not already known: B2's non-l1 profile, B3's refined (neutral-copy) condition, B5 matching.",
+   "closes_when": "One pre-registered bridge test in which a spectral prediction that differs from the known answer holds.",
+   "next": "Pre-register Spike 274: non-meeting modulo neutral copies as a necessary condition for uniform SN on the same pool; finish the B2 prior-art read (arXiv 2604.18283, 2604.01386)."
   }
  ]
 }
