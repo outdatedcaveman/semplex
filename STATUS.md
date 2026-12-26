@@ -90,6 +90,19 @@ Progress counts a closed gap as 1 and a partial one as ½. It measures the gap l
 
 ## 4. Run reports, newest first
 
+### Spike 272: Is the soft extension's beta-family a straight (log-linear) path between counting and the tropical point, and is its beta = 4 end the tropical point? (spectral bridge B4)
+
+2026-12-26 · commit `(this commit)` · overall **HELD (1), NEITHER (1)** · report `experiments/SPIKE_272_REPORT.md` · claims P443
+
+| Hypothesis | Verdict | Measured | Criterion |
+|---|---|---|---|
+| H272.1 | **NEITHER** | geodesic gain 0.0042 (tanh), 0.0026 (ReLU); noise 0.0141/0.0107 | >= 0.005 in both arms held; < 0 in both broken |
+| H272.2 | **HELD** | rho 0.815 (tanh), 0.941 (ReLU) | >= 0.8 both held; < 0.5 either broken |
+
+**Learned.** The two ends of the counting-tropical family are real spectral points (the beta = 4 end tracks the path-norm LP); the interior's log-linear shape is within sampling noise. With Spike 269, learners pick an end set by their dictionary, not a point inside the path.
+
+- Gap U1: PARTIAL → PARTIAL. The tropical end of the soft extension is confirmed as the path-norm LP (P443); the interior path is unresolved.
+
 ### Spike 268: At n = 16, does alignment hold when families are defined by computed energies (path-norm residual on total influence)?
 
 2026-12-19 · commit `(this commit)` · overall **HELD (2), NEITHER (1)** · report `experiments/SPIKE_268_REPORT.md` · claims P410
@@ -3293,8 +3306,8 @@ Progress counts a closed gap as 1 and a partial one as ½. It measures the gap l
 
 ## 6. Ledger health
 
-- Claims: 410. Other: 144; Empirical: 128; Refuted: 49; Proved in Lean: 38; Exploratory: 19; Proved on paper: 12; Kernel-checked: 6; Conjecture: 5; Method note: 5; Computed: 4.
-- Problems: 0. Claims stated stronger than their support: 49.
+- Claims: 411. Other: 144; Empirical: 129; Refuted: 49; Proved in Lean: 38; Exploratory: 19; Proved on paper: 12; Kernel-checked: 6; Conjecture: 5; Method note: 5; Computed: 4.
+- Problems: 0. Claims stated stronger than their support: 50.
 - Frozen spike files (rule 2): 801.
 
 Weakest links (fixing one lifts every note that rests on it):

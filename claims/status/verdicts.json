@@ -5318,5 +5318,21 @@
   "verdict": "NEITHER",
   "measured": "rho 0.299",
   "bar": ">= 0.30 held; <= 0 broken"
+ },
+ {
+  "key": "272:H272.1",
+  "spike": "272",
+  "id": "H272.1",
+  "verdict": "NEITHER",
+  "measured": "geodesic gain 0.0042 (tanh), 0.0026 (ReLU); noise 0.0141/0.0107",
+  "bar": ">= 0.005 in both arms held; < 0 in both broken"
+ },
+ {
+  "key": "272:H272.2",
+  "spike": "272",
+  "id": "H272.2",
+  "verdict": "HELD",
+  "measured": "rho 0.815 (tanh), 0.941 (ReLU)",
+  "bar": ">= 0.8 both held; < 0.5 either broken"
  }
 ]

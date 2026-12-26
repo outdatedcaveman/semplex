@@ -35,6 +35,20 @@ Anything between the bounds is NEITHER. Each arm's mixing noise, the half_gap me
 
 **What a verdict means for B4.** If H272.1 holds, the counting–tropical family behaves like a straight spectral path even though learners do not sit inside it. If H272.1 breaks, B4's path picture is wrong in geometry as well as in learner behaviour. H272.2 checks that the end called "tropical" is the tropical point on these tables, which the programme assumes.
 
-## Results
+## Measurement bug fixed before the verdicts (recorded per AGENTS.md rule 2)
+The first analysis used Spike 269's `lp`/`lp1`. Those are fitted on the 15 seen cells only (`lp_start` drops cell 0), so lp − lp1 is identically 0 and ρ was undefined (NaN). That value is kept as `rho_tropical_bug` (null). The fix, `lp_full`, fits the path norm on all 16 cells with the held cell set each way, LP(t&~1) − LP(t|1), using Spike 269's own dictionaries. No hypothesis, bar or other quantity changed.
 
-(to be filled after the run)
+## Results (2026-12-26)
+
+| Arm | MAE geodesic | MAE linear | Gain | Sampling noise (half-gap) | ρ(logit p₄, ΔLP) |
+|---|---|---|---|---|---|
+| tanh | 0.0133 | 0.0175 | 0.0042 | 0.0141 | 0.815 |
+| ReLU | 0.0127 | 0.0153 | 0.0026 | 0.0107 | 0.941 |
+
+- **H272.1 NEITHER.** The geodesic beats the linear baseline in both arms (gains 0.0042 and 0.0026) but misses the 0.005 bar. Its error is at the sampling noise in both arms: 0.0133 vs 0.0141 for tanh (within noise), 0.0127 vs 0.0107 for ReLU (slightly above noise).
+- **H272.2 HELD.** The β = 4 end is ordered by the tropical point, the full-table path-norm gap: ρ = 0.815 (tanh) and 0.941 (ReLU).
+
+**Reading for the spectral programme (bridge B4).**
+- The family's ends behave as the programme says: β = 4 is governed by the path-norm LP, the tropical point.
+- The interior is close to a log-linear path, but these samples cannot resolve the path's shape beyond Monte Carlo noise. A sharper test needs more sweeps, not more tables.
+- Together with Spike 269 (learners do not sit inside the family), B4 now reads: **two spectral points, counting and tropical, are real and measurable; learners select one end, set by their dictionary; nothing yet shows that the path between them matters.**

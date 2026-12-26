@@ -2248,5 +2248,15 @@
   "learned": "Energy-defined families restore alignment at n = 16 (0.25 vs -0.04 with intuitive families); the MLP side is parity-dominated, recovering the transformer's sensitivity bias from the energies.",
   "moved": "U1: PARTIAL → PARTIAL (Alignment holds at n = 16 with energy-defined families (P410))",
   "claims": "P410"
+ },
+ {
+  "spike": "272",
+  "date": "2026-12-26",
+  "commit": "(this commit)",
+  "question": "Is the soft extension's beta-family a straight (log-linear) path between counting and the tropical point, and is its beta = 4 end the tropical point? (spectral bridge B4)",
+  "overall": "HELD (1), NEITHER (1)",
+  "learned": "The two ends of the counting-tropical family are real spectral points (the beta = 4 end tracks the path-norm LP); the interior's log-linear shape is within sampling noise. With Spike 269, learners pick an end set by their dictionary, not a point inside the path.",
+  "moved": "U1: PARTIAL → PARTIAL (The tropical end of the soft extension is confirmed as the path-norm LP (P443); the interior path is unresolved)",
+  "claims": "P443"
  }
 ]
