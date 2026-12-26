@@ -67,8 +67,45 @@ Prior art to read before any claim:
 - Christandl–Lysikov–Steffan–Werner–Witteveen, *The resource theory of tensor networks* (2023).
 - Christandl–Vrana–Zuiddam, *Universal points in the asymptotic spectrum of tensors* (2018, J. AMS 2023).
 
+### B2, prior art (26 Dec): **the k = 3 case is ω = 2; the k ≥ 4 case survives ω = 2.**
+Read: Alman–Li–Pratt (arXiv 2604.01386, §1 and §3.2.2) and Botero–Christandl–Fraser–Leigh–Nieuwboer (arXiv 2604.18283, abstract and introduction; full text searched). Entries are in `charter/LITERATURE_REVIEW.md` §5.
+
+- **Observation (k = 3).**
+  - The EPR triangle on three parties is the matrix multiplication tensor ⟨n,n,n⟩.
+  - By Strassen duality its asymptotic rank n^ω is the maximum over spectral points. Its asymptotic subrank n² is the minimum.
+  - So triangle perimeters φ(12)+φ(13)+φ(23) of spectral points fill [2, ω], with ω attained.
+  - A cut profile with φ(V) = 1 has perimeter exactly 2.
+  - Hence "the 3-party spectrum on graph tensors lies in the cut region" is **equivalent to ω = 2**.
+  - The B2-ℓ¹ question as stated therefore contains ω = 2. A full "yes" is out of reach unless ω = 2 is proved.
+- **The k ≥ 4 part is independent of that.** Rerunning `experiments/spectral_l1_lp.py` with ω set to 2 (every triangle then has perimeter exactly 2φ(S)) still gives a pentagon violation of 2/3, with the same K₂,₃ shape (same-side pairs 2/3, cross pairs 1/3). With ω = 3 it is 1.0. The constraints known to me do not force ℓ¹ at k = 5 even if ω = 2.
+- **The new 2026 spectral points do not settle it.**
+  - Alman–Li–Pratt's Remark 3.23 points come from Wigderson–Zuiddam star-convexity, interpolating flattenings on graph tensors. Their pair profiles are convex combinations of cuts, so they stay in the cut region: "beyond the quantum functionals" does not mean "beyond ℓ¹".
+  - Theorem 3.22's point exists abstractly. Its values on graph tensors are not given.
+  - The laminar points of Botero et al. are not evaluated on GHZ-on-subset products.
+- **Sharpened question.** Assume ω = 2, or restrict to spectral points whose triangles all have perimeter 2φ(S). Is the 5-party spectrum on products of GHZ states on subsets then inside the cut region? A "no" needs a new kind of spectral point at k ≥ 4. A "yes" needs a constraint beyond Vrana–Christandl, star-convexity and the triangle bounds. This is the open core of B2.
+
+### B4 (Spike 272, P443): **tropical end HELD, interior NEITHER (26 Dec).**
+On Spike 269's frozen Gibbs samples (284 tables, n = 4):
+- the β = 4 end of the soft extension is ordered by the full-table path-norm LP gap: ρ = 0.815 (tanh), 0.941 (ReLU);
+- the log-linear (geodesic) interior beats linear interpolation by only 0.004 and 0.003, within sampling noise (0.014 and 0.011).
+
+So both ends of the counting–tropical family behave as spectral points. That the path between them is log-convex is not resolved at this sample size. With Spike 269, learners pick an end set by their dictionary, not an interior point.
+
+### B3 (Spike 273, P444): **BROKEN twice (26 Dec).**
+On Synesism F-12's duplicator testers (k = 2 up to size 10, k = 3 up to size 9, duplicator pool up to size 6; 51,743 explorations, 0.08% capped):
+- 144 configurations normalise for every duplicator choice although some choice makes a copier copy a copier.
+- The smallest is λx. K₀ (K₁ x) with δ = λz.zz in both slots. It reaches λx.(x x)(x x) on every path.
+- 38 of the 40 inspected exceptions are open, not F-12's closed `Cls` shape.
+
+So "normalisation ⇔ bounded duplication" is **refuted as stated**. Only the sufficient direction (non-meeting ⇒ SN, proved in F-12) survives.
+
+Post hoc, every inspected open exception copies a **neutral** term, a variable-headed application whose copies never fire. The candidate repair is to count a meeting only when the copied argument can reduce to an abstraction ("non-meeting modulo neutral copies"). It is untested.
+
 ## 5. Next tests, in order (each can kill its bridge)
-1. **B2-ℓ¹.** Prior-art read above. Then search for an asymptotic restriction between hypergraph GHZ products that cuts off the ω/3 profile (candidates: rates for converting GHZ on triples into EPR triangles and back, and W-type constraints).
-2. **B4.** On existing Semplex completion data (Spikes 210–271), fit the counting and tropical ends separately and test whether log-convex interpolation predicts intermediate-β completions better than the fitted Gibbs law. Pre-register the margin.
-3. **B3.** Write the usage semiring of the F-12 duplicator calculus. Compute its spectrum for the pools whose SN verdict is known (up to size 8), and test whether bounded duplication at every spectral point matches the verdicts.
-4. **Prior art** for B3 and B4 before any claim: graded type theory semantics (Atkey, Orchard, Abel), resource theories in categorical probability (Fritz), tropical limits of Gibbs measures.
+1. **B3, Spike 274.** Pre-register "non-meeting modulo neutral copies" as a necessary condition for uniform SN on the Spike 273 pool. Store every exception. If it holds, try to prove it in F-12's Agda (`P0NonMeetingDuplicators` is the sufficient half). That would give an exact characterisation of uniform safety on this fragment.
+2. **B2, sharpened question.** Under ω = 2, find a constraint that cuts off the 2/3 pentagon profile, or a spectral point that realises a non-cut profile at k = 4 or 5. Candidates:
+   - W-state and laminar functionals evaluated on hypergraph products;
+   - Wigderson–Zuiddam star-convexity applied around two-mode cuts;
+   - rates GHZ₃ ↔ EPR-triangle.
+3. **B4.** More sweeps per β on Spike 269's tables, to resolve whether the interior is log-convex. Low priority: the ends are already established.
+4. **Prior art** for B3 before any claim: graded type theory semantics (Atkey, Orchard, Abel), and uniform normalisation / conservation theorems for λI-like calculi (Klop; de Groote; Sørensen) — the neutral-copy repair may be known.

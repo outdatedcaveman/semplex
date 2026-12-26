@@ -1022,3 +1022,25 @@ What was read: arXiv abstracts; the full blog pages; the Nature/Crossref abstrac
 
 - **Liu et al., "Language models trained to forecast can generate alpha" (Fundamental Research Labs, 14 Dec 2026; full page).** RL-trained forecasting of company catalysts raises alpha from near zero to about 1% per 13 weeks, almost entirely from contrarian positions that depart from frontier-model consensus. Relevant to Egon only as an example of RL on calibrated forecasting; not to the theory.
 - **Bo Dai, "Spectral Representation III: When Spectral Representation Meets Primal-Dual RL" (STACX Lab, Dec 2026).** One spectral factorisation P(s′|s, a) = P(s′)⟨φ, μ⟩ makes values linear in φ and occupancies linear in μ (the DICE family). Low bearing; possible context for a recurrent/agentic version of the law.
+
+### Sources read on 2026-12-26 (spectral programme, bridge B2; `research/SPECTRAL_PROGRAM.md`)
+
+- **Alman, Li & Pratt, "The edge of the asymptotic spectrum of tensors" (arXiv 2604.01386v2).**
+  - Read: abstract, §1 (results incl. Proposition 1.9), §3.2.2 (higher-mode tensors, Lemma 3.20, Theorem 3.22, Remark 3.23). Not read: §§4–8.
+  - Claims:
+    - Strassen's edge support functionals are spectral points over every field, fixed by their values on matrix multiplication.
+    - For d ≥ 4 the spectrum contains points beyond the quantum functionals, even after grouping modes (Theorem 3.22).
+    - Remark 3.23 uses Wigderson–Zuiddam higher-order star-convexity: on graph tensors, φ^{1−λ}ζ_κ^λ is spectral for every spectral φ and every one-mode flattening ζ_κ.
+  - What it changes here:
+    - The Remark 3.23 points are convex combinations of flattenings on graph tensors. Their pair profiles therefore stay in the cut (ℓ¹) region: "beyond Q" does not mean "beyond ℓ¹".
+    - Star-convexity around every one-mode cut is a closure property, not an exclusion. Every constraint in `experiments/spectral_l1_lp.py` is linear and every cut satisfies it, so interpolating the ω/3 profile with a cut stays feasible. Star-convexity alone cannot exclude that profile.
+- **Botero, Christandl, Fraser, Leigh & Nieuwboer, "On quantum functionals for higher-order tensors" (arXiv 2604.18283v2).**
+  - Read: abstract and introduction opening; searched the full text for GHZ, hypergraph and graph-state cases (none treated). Not read: the body.
+  - Claims: upper and lower quantum functionals differ in general but anchor new spectral points on the set where they agree. That set includes embedded 3-tensors, W-like states and all laminar weightings. These points obstruct restrictions beyond the known points.
+  - What it changes here:
+    - New spectral points exist for k ≥ 4, as B2 needs.
+    - Their values on products of GHZ states on subsets are not computed there. Whether any of them leaves the cut region on hypergraph states is still open.
+- **Christandl–Vrana–Zuiddam, "Universal points in the asymptotic spectrum of tensors" (J. AMS 2023), and Strassen duality (J. reine angew. Math. 1988), used for the ω observation.**
+  - The EPR triangle is ⟨n,n,n⟩. Its asymptotic rank n^ω equals the maximum over spectral points and its asymptotic subrank is n².
+  - Hence, on three parties, spectral points take every triangle perimeter only in [2, ω], with ω attained.
+  - What it changes here: the k = 3 case of the B2-ℓ¹ question is equivalent to ω = 2 (see `research/SPECTRAL_PROGRAM.md` §4).
