@@ -1,0 +1,249 @@
+# Reference triage: every user-supplied reference by project (2026-12-12)
+
+Built from all user-supplied links in this session and every user-supplied batch recorded in `charter/LITERATURE_REVIEW.md` (2026-11-14 to 2026-12-12): **203 references** with arXiv IDs or DOIs resolved through the arXiv API and Crossref, plus seven items without identifiers.
+- **Tags** come from keyword rules, plus manual assignment for the 31 the rules missed.
+- **Notes** give the concrete use where a reference matters outside semplex or bears directly on it.
+- **Mouseion:** all 203 are staged for import (`egon/scratch/mouseion_import_20261212/`); the importer skips those already in the library.
+
+## semplex (learning theory) (137)
+
+- Automata in toposes, and general Myhill-Nerode theorems (2307.14855) — Synesism + semplex: Myhill–Nerode in toposes links the GRU state law (Nerode cost) to the topos-internal reading in Synesism.
+- Transformers represent belief state geometry in their residual stream (2405.15943)
+- Applications of Combinatorics on Words with Symbolic Dynamics (2506.12150)
+- The Linear Representation Hypothesis and the Geometry of Large Language Models (2311.03658)
+- Towards Causal Representation Learning (2102.11107)
+- Sequential Circuits as Generalized Symmetry on the Lattice (2507.22394)
+- Is SGD a Bayesian sampler? Well, almost (2006.15191)
+- Self-Consistent Dynamical Field Theory of Kernel Evolution in Wide Neural Networks (2205.09653)
+- Causal Abstraction with Soft Interventions (2211.12270)
+- How Causal Abstraction Underpins Computational Explanation (2508.11214)
+- SGD learning on neural networks: leap complexity and saddle-to-saddle dynamics (2302.11055)
+- Communication Complexity is NP-hard (2507.10426)
+- Feature learning is decoupled from generalization in high capacity neural networks (2507.19680)
+- Model Connectomes: A Generational Approach to Data-Efficient Language Models (2504.21047)
+- Not All Language Model Features Are One-Dimensionally Linear (2405.14860)
+- Neural Networks Generalize on Low Complexity Data (2409.12446)
+- Causal Abstraction: A Theoretical Foundation for Mechanistic Interpretability (2301.04709)
+- AI in a vat: Fundamental limits of efficient world modelling for agent sandboxing and interpretability (2504.04608)
+- Parameter Symmetry Potentially Unifies Deep Learning Theory (2502.05300)
+- Characterising the Inductive Biases of Neural Networks on Boolean Data (2505.24060)
+- Simplicity bias and optimization threshold in two-layer ReLU networks (2410.02348)
+- The Non-Linear Representation Dilemma: Is Causal Abstraction Enough for Mechanistic Interpretability? (2507.08802)
+- Sum-of-Squares Lower Bounds for the Minimum Circuit Size Problem (2311.12994)
+- Interpolation Learning With Minimum Description Length (2302.07263)
+- Quantum Meets the Minimum Circuit Size Problem (2108.03171)
+- Transformers Learn Shortcuts to Automata (2210.10749)
+- Provable Tempered Overfitting of Minimal Nets and Typical Nets (2410.19092)
+- Topological Invariance and Breakdown in Learning (2510.02670)
+- Discovering Interpretable Algorithms by Decompiling Transformers to RASP (2602.08857)
+- Transformers learn factored representations (2602.02385)
+- Algebraic Decomposition Theory for Transformer Length Generalization (2608.13433)
+- Uniform-in-Time Weak Propagation-of-Chaos in Shallow Neural Networks (2605.22010)
+- Geometry-aware similarity metrics for neural representations on Riemannian and statistical manifolds (2603.28764)
+- Do Deep Networks Forget Initialization? A Forgetting-Time View of Practical Inductive Bias (2605.29152)
+- H-JEPA: End-to-End Learning of Hierarchical World Models for Visual Planning (2610.06805)
+- Understanding and Learning Prediction Targets in Diffusion Models (2601.21419)
+- Approximate Homomorphisms and Convergent Representations in Transducers (2608.20428)
+- The Hidden Ratio in Adam: Stable Structure, Compression, and Sign Dynamics (2609.35392)
+- On the Principles Behind Neural Network Optimizers (2608.16760)
+- Neuron Populations Exhibit Divergent Selectivity with Scale (2606.03990)
+- Spectral Ghost in Representation Learning: A Unified View from Component Analysis to Self-Supervised Learning (2601.20154)
+- Training nGPT (2608.01284) — semplex: hypersphere-normalised transformers fix weight norms, so the representation cost must live in angles; also predicts β set by learned logit scales (test target for P365).
+- Synthesis and Verification of Transformer Programs (Technical Report) (2602.16473)
+- Zero-shot World Models Are Developmentally Efficient Learners (2604.10333)
+- An Equivariance Toolbox for Learning Dynamics (2512.21447)
+- Formal Mechanistic Interpretability: Automated Circuit Discovery with Provable Guarantees (2602.16823)
+- Nemotron-Cascade: Scaling Cascaded Reinforcement Learning for General-Purpose Reasoning Models (2512.13607)
+- Bayes-Sufficient Representations in Supervised Learning (2606.04045)
+- Canonical labelling of random regular graphs (2602.17567)
+- From monoliths to modules: Decomposing transducers for efficient world modelling (2512.02193)
+- Breaking the Token Ceiling: Distilling Smaller, Stronger Byte Models (2609.12303)
+- Saddle-to-Saddle Dynamics Explains A Simplicity Bias Across Neural Network Architectures (2512.20607)
+- Optimal Representation Size: High-Dimensional Analysis of Pretraining and Linear Probing (2605.20105)
+- Sparse Reward Subsystem in Large Language Models (2602.00986)
+- Infinite Words with very Low Factor Complexity: an introduction to Combinatorics on Words (2603.07816)
+- Symmetry in language statistics shapes the geometry of model representations (2602.15029)
+- Rectified LpJEPA: Joint-Embedding Predictive Architectures with Sparse and Maximum-Entropy Representations (2602.01456)
+- Generalising maximum mean discrepancy: kernelised functional Bregman divergences (2604.24047)
+- Symplectic Neural Operators for Learning Infinite Dimensional Hamiltonian Systems (2605.15881)
+- Not Too Generative, Not Too Discriminative: The Human Alignment Sweet Spot (2605.23819)
+- Prediction Under Imperfect Compression: A Theory of Approximate MDL (2606.04834)
+- When Do Learned Blocks Preserve Causal Meaning? Block Identifiability and Constructive Causal Abstractions (2610.18155)
+- Repulsive Population Policy Gradients for Behaviorally Diverse Reinforcement Learning (2610.36425)
+- Mean-field theory of neural networks: from spikes to firing rates (2611.17512)
+- Probing Transformer Representations Layer by Layer, Module by Module (2611.11531)
+- Nested Ensemble Learning with Topological Data Analysis for Graph Classification and Regression (2611.14900)
+- Energy-Based Reasoners: Your Recurrent Reasoner Should Be an Energy-Based Model (2611.08977)
+- When Does Less Information Pay? An Exact Finite Atlas of Representation, Payoff, and Cost (2611.17583)
+- Interpretable weight-space programming builds transparent transformers and brain encoding models (2611.18114)
+- Cognitive Mapping of Learning by Thinking Mechanisms in Large Language Models (2611.14382)
+- V-JEPA-LM: Video-Language Models That Read Dynamics Beyond Static, Text-Aligned Representations (2611.17831)
+- Learning Anisotropic Prediction Targets for Flow Models (2611.17767)
+- Distilling neural networks into equations to predict planetary instability (2610.35617)
+- An Energy-Based Perspective on Machine Learning (2611.14383)
+- Language Models Can Benefit from Domain-Specific Inductive Biases (2611.03756)
+- Perturbing Inputs Improves Pretraining Distillation (2611.11598)
+- Pixels over Symbols: Sensory Realism Improves Behavioral Alignment in Models of Cognition (2611.10565)
+- Compiling Known Rules into Compact Neural Agents: Weight-Space Programming on Unseen Games (2611.16981)
+- An Augmented Lagrangian Approach to Lifted Bellman Linear Programming (2611.14183)
+- Identifiable alignment of unpaired representations (2611.11460)
+- Neural Simulation-Based Inference for Computational Cognitive Models: A Tutorial (2611.17608)
+- ROSETTA: Rotation Subspace Estimation for Training-free Transmodal Alignment (2610.12871)
+- Unified Factored Representations Resist Catastrophic Forgetting (2611.11020)
+- Pretraining Data Statistics Shape the Phases of Learning Entity Comparison in Language Models (2611.16882)
+- Two mathematical models of knowledge distillation (2611.17230)
+- A "feature ODE" describing the learning behavior of shallow MLPs on simple functions (2610.25652)
+- Classical Energies Learn to Reason 1,000x Faster than Looped Models (2611.17309)
+- When is early stopping beneficial under label noise? A phase diagram for kernel gradient flow (2610.33846)
+- Breakdown of Autoregressive Multi-Step Reasoning Under Concentrated vs. Diffuse Attention Head Dropout (2611.14209)
+- On numerical issues of divergences between nearly equal distributions (2611.18511)
+- Writing Weights or Training Them? Spatial Reasoning through Weight-Space Programming and Low-Rank Adaptation (2611.27089)
+- Model Carving: Training Transformers That Optimize Their Own Topology (2611.27962)
+- Universal scaling law (2611.35517)
+- VFNO: A Tensorized Volterra-Fourier Framework for Nonlinear Neural Operator Learning (2612.11041)
+- StepJEPA: Step-Level Joint-Embedding Prediction as a Paradigm for Adaptive Latent Reasoning in Language Models (2611.40377)
+- On the Impact of Extra Information in Bandit Learning: More is Not Always Merrier (2611.33479)
+- Reinforcement Learning Can Be Recovered From Its Own Rollouts (2611.33102)
+- Universality in LLM representations (2612.11262)
+- Learning from Natural Images Untangles Number Sense (2611.33615)
+- Thoughtful Prediction for Data-Efficient Pretraining (2612.05253)
+- Not Every Token Deserves Softmax (2612.06276)
+- $3+1$D $SU(2)$ Yang--Mills lattice gauge theory with tree tensor networks --- gauge observables, entanglement, and magic (2612.04479)
+- Tokenization Renormalization Group (2612.07659) — semplex + Synesism: RG view of tokenisation, coarse-graining in learned representations.
+- Scaling Laws for LLM Memory Sparsity (2611.37471) — Egon: memory-sparsity trade-offs for the mind's retrieval layer.
+- Scaling Laws for End-to-End LeVJEPA Pretraining: Compute- and Data-Efficient Representation Learning (2612.06223)
+- Renormalized Entropy from Symmetries: Simplicity Bias and Neural Heat Death (2611.27889) — semplex: simplicity bias from symmetry and renormalised entropy, a competitor derivation of β to test against the margin-flow account.
+- Flexible Neurosymbolic Inference via Multiple Bayesian Network Factorizations (2612.12455)
+- TransLatent: A Unified Coordinate Frame for the Shared Geometry of Residual Layer Activations in Language Models (2612.09098)
+- Beyond Eigenfunctions: Divergence Principal Functions for Representation Learning (2612.05914)
+- Partially canonical axes in large language model representations (2611.26920)
+- Do You CARE to Generalize? Extracting Robust Concept Directions in LLMs (2611.40128)
+- Async Attention (2612.13771)
+- Approximate symmetries in complex networks (2612.16632)
+- Softmax Transformers Adaptively Learn Heterogeneous Functions in In-Context Nonparametric Regression (2612.17155)
+- Affine invariant convergence of Fisher--Rao gradient flows and their discretizations for Gaussian variational inference (2612.16109)
+- Computational Mechanics of Input–Output Processes: Structured Transformations and the $$\epsilon $$-Transducer (10.1007/s10955-015-1327-5)
+- Higher-order thalamic bursts are drivers of attention control (10.1016/j.neuron.2026.05.025)
+- Representational drift in hippocampal CA1 is geometrically preserved (10.1038/s41467-026-80046-1)
+- Grid cells encode distance along goal-directed trajectories during path integration in cue-rich environments (10.1038/s41467-026-80436-5)
+- Constant Depth Formula and Partial Function Versions of MCSP are Hard (10.1109/focs46700.2020.00047)
+- NP-hardness of the Minimum Circuit Size Problem from Well-Studied Assumptions (10.1109/focs63196.2025.00087)
+- Toward Causal Representation Learning (10.1109/jproc.2021.3058954)
+- Neural correlates of combinatorial reasoning in the dorsolateral prefrontal cortex (10.1126/science.aeh5125)
+- Learnability and the Vapnik-Chervonenkis dimension (10.1145/76359.76371)
+- Neural networks generalize on low complexity data (10.1214/25-aos2570)
+- Bayesian efficient coding (10.1371/journal.pcbi.1014894)
+- Abstracting Causal Models (10.1609/aaai.v33i01.33012678)
+- How causal abstraction underpins computational explanation (10.33735/phimisci.2026.12325)
+- Reactive, Proactive, and Inductive Agents: An Evolutionary Path for Biological and Artificial Spiking Networks (10.3389/fncom.2019.00088)
+- Myhill–Nerode Quotient Learning for Continuous Observation–Action Spaces via Kernel Maximum Mean Discrepancy (10.68852/pf-261114.000002)
+- An Introduction to Computational Learning Theory (10.7551/mitpress/3897.001.0001)
+- Dimensionality Selection for Linear Attention via Degrees of Freedom (10.3902/jnns.33.153) — semplex: smoother degrees of freedom as a transformer cost (P374 follow-up).
+- Random Matrices in Deep Learning and the Spectrum of the Attention Matrix (10.3902/jnns.33.124) — semplex: attention spectrum, relevant to the transformer kernel cost.
+- MES-KV: Constant-Memory Explicit Softmax KV Retrieval via Query-Aligned Key-Shift and Eviction Slot Banks (10.5281/zenodo.25060605) — Egon/harness: constant-memory KV retrieval for long contexts on the RAM-starved laptop.
+- Subliminal Learning Through Mechanism Reuse: How Models Can Transmit Hidden Traits in Unrelated Data (https://toddnief.com/wp-content/uploads/2026/12/subliminal-learning-through-mechanism-reuse.pdf) — semplex: mechanism reuse = law on a dictionary that already holds A (P371).
+- Jacobian Lens, J++ Lens and R-Lens pre-fitted lenses (neuronpedia/jacobian-lens) (https://huggingface.co/neuronpedia/jacobian-lens) — semplex: pre-fitted Jacobian lenses map layers to outputs; Jacobians define the tangent kernel used in P374, so the lenses give the after-training kernel of large models for the C1/E4 convergence tests.
+- Karpathy-100K: a 99,914-parameter weight-shared TinyStories model (https://huggingface.co/Dissoluton/Karpathy-100K) — semplex: field instance of weight tying improving shifted generalisation (prediction 3; P366, P367, P372 untestable so far).
+
+## Synesism (47)
+
+- Automata in toposes, and general Myhill-Nerode theorems (2307.14855) — Synesism + semplex: Myhill–Nerode in toposes links the GRU state law (Nerode cost) to the topos-internal reading in Synesism.
+- Decalf: A Directed, Effectful Cost-Aware Logical Framework (2307.05938)
+- Sequential Circuits as Generalized Symmetry on the Lattice (2507.22394)
+- An operational information decomposition via synergistic disclosure (2001.10387) — Synesism: the synergy decomposition behind the emergence measures.
+- An introduction to infinite-dimensional differential geometry (2112.08114)
+- Towards Foundations of Categorical Cybernetics (2105.06332)
+- Software in the natural world: A computational approach to hierarchical emergence (2402.09090) — Synesism + semplex: computational hierarchical emergence (Rosas), a link between causal abstraction (semplex E4) and levels (Synesism).
+- Origin of misleading convergence in self-consistent many-electron theories: Fundamental aspects and practical implications (2502.01420)
+- Parameter Symmetry Potentially Unifies Deep Learning Theory (2502.05300)
+- The Vector Grounding Problem (2304.01481)
+- Algebraic Topology for Data Scientists (2308.10825)
+- Towards a Higher-Order Mathematical Operational Semantics (2210.13387)
+- Interactions that reshape the interfaces of the interacting parties (2602.17917)
+- Towards an Inferentialist Account of Information Through Proof-theoretic Semantics (2605.05368)
+- Symmetries at the origin of hierarchical emergence (2512.00984) — Synesism: same programme (Rosas), preprint version.
+- Symmetry in language statistics shapes the geometry of model representations (2602.15029)
+- Rectified LpJEPA: Joint-Embedding Predictive Architectures with Sparse and Maximum-Entropy Representations (2602.01456)
+- On Algebraic Background-Independence (2610.22042) — Synesism: algebraic background independence, relevant to deriving spacetime from P0 without a background.
+- Rational analytic prismatization (2610.27918) — Synesism (low): prismatic cohomology, the F₁ / absolute-point face.
+- The most probable model has the lowest entropy (2612.06510) — semplex: a maximum-entropy/Occam result relevant to deriving the Gibbs form.
+- Distinguishability Geometry of Phase Transitions: A Structural Theory from First Principles (2612.13704) — Synesism (speculative): phases as components of a distinguishability structure, resonating with the departure-from-one framing.
+- Fixed Points as Programs: Finite Symmetry and One-Shot State-Gate Duality in the Misty-State Calculus (2611.19717)
+- Quasi-F-split heights and derived Morita invariance (2611.20424) — Synesism (low): arithmetic geometry relevant only to the F₁ face of P0.
+- Odd-degree cycles and rationality of Peskine sixfolds of discriminant 24 (2611.18921)
+- Homotopy Type Theory and Elementary $\infty$-Toposes: Proof of the Internal Language Conjecture (2612.00624) — Synesism: proof of the internal-language conjecture for elementary ∞-toposes; bears directly on P0 ⟹ HoTT ⟹ ∞-topos obligations.
+- $3+1$D $SU(2)$ Yang--Mills lattice gauge theory with tree tensor networks --- gauge observables, entanglement, and magic (2612.04479)
+- Phase transitions in depth of deductive reasoning: The Sudoku problem on random graphs (2612.12049)
+- Tokenization Renormalization Group (2612.07659) — semplex + Synesism: RG view of tokenisation, coarse-graining in learned representations.
+- HOD-supercompactness and the optimality of Woodin's HOD dichotomy (2611.37205)
+- Renormalized Entropy from Symmetries: Simplicity Bias and Neural Heat Death (2611.27889) — semplex: simplicity bias from symmetry and renormalised entropy, a competitor derivation of β to test against the margin-flow account.
+- Approximate symmetries in complex networks (2612.16632)
+- Groups with Property (T) and the Zimmer program (2612.17293) — Synesism (low): rigidity results in the Zimmer programme, a possible tool for rigidity of the derived symmetry groups.
+- Geometrical Matter (2612.16429) — Synesism: geometric derivations of matter fields; physics-derivation leg.
+- Formal Concept Analysis (10.1007/978-3-642-59830-2)
+- The Discernibility Matrices and Functions in Information Systems (10.1007/978-94-015-7975-9_21)
+- Rough sets (10.1007/bf01001956)
+- Convergent paths in exploring neuronal dynamics (10.1007/s11571-026-10608-y)
+- Rudiments of rough sets (10.1016/j.ins.2006.06.003)
+- What does it mean to understand language? (10.1016/j.tics.2026.11.005)
+- Coarse-graining dynamics to maximize irreversibility (10.1103/db8c-lzt1) — Synesism + semplex: an information-theoretic criterion for choosing macro-variables; a candidate for E4 and for levels in Synesism.
+- Quantifying the Emergence of Population-Level Activity in Neuronal Systems (10.1103/r2tq-9vms) — Synesism: information-theoretic emergence measures (ΦID), usable to quantify departures from unity at levels.
+- The cognitive role of concept variability (10.1111/mila.12546)
+- Symmetry as a common origin of hierarchical emergence and abstraction (10.1126/sciadv.aeh0773) — Synesism: symmetry as the origin of emergence and abstraction, a candidate bridge from the one-thing axiom to levels.
+- Evolution of Integrated Causal Structures in Animats Exposed to Environments of Increasing Complexity (10.1371/journal.pcbi.1003966)
+- Bayesian efficient coding (10.1371/journal.pcbi.1014894)
+- Abstracting Causal Models (10.1609/aaai.v33i01.33012678)
+- The Vector Grounding Problem (10.33735/phimisci.2026.12307)
+
+## Egon / mind / harness / ai-ensemble (45)
+
+- LaMemo: Language Modeling with Look-Ahead Memory (2204.07341)
+- AI in a vat: Fundamental limits of efficient world modelling for agent sandboxing and interpretability (2504.04608)
+- Characterising the Inductive Biases of Neural Networks on Boolean Data (2505.24060)
+- From Axioms to Algorithms: Mechanized Proofs of the vNM Utility Theorem (2506.07066)
+- On the Theoretical Limitations of Embedding-Based Retrieval (2508.21038)
+- 70% Size, 100% Accuracy: Lossless LLM Compression for Efficient GPU Inference via Dynamic-Length Float (DFloat11) (2504.11651)
+- Discovering Interpretable Algorithms by Decompiling Transformers to RASP (2602.08857)
+- WhiteMatter: All-to-All Cross-Layer Connections via KV Source Mixing (2608.18486)
+- Towards an Inferentialist Account of Information Through Proof-theoretic Semantics (2605.05368)
+- AtlasKV: Augmenting LLMs with Billion-Scale Knowledge Graphs in 20GB VRAM (2510.17934) — Egon/Mouseion: billion-scale knowledge graph in 20 GB VRAM; a design reference for the knowledge.db / Mouseion KG.
+- The Hidden Ratio in Adam: Stable Structure, Compression, and Sign Dynamics (2609.35392)
+- The Molecular Structure of Thought: Mapping the Topology of Long Chain-of-Thought Reasoning (2601.06002)
+- Prediction Under Imperfect Compression: A Theory of Approximate MDL (2606.04834)
+- Precision on Demand: Escalating Weight Bits at Uncertain Decoding Steps in a Small Local Model (2611.14418)
+- Energy-Based Reasoners: Your Recurrent Reasoner Should Be an Energy-Based Model (2611.08977)
+- Together Compiler: Continual Compilation for AI Inference (2611.14681)
+- Is Complex Agentic Memory Always Needed? Naive RAG Is Stronger Than We Thought (2610.30755) — Egon/mind: keep raw transcripts retrievable next to distilled memories; add a raw-history retrieval baseline before more memory transformation (this week's capsule failures were distilled memories not surfacing).
+- Tracing the Scientific Discovery Capacity of LLMs to Their Training Data (2611.03617)
+- Where Autonomy Belongs: A Separation of Powers for Agentic Program Evolution (2611.15309) — Egon/ai-ensemble: separation of powers for agentic program evolution; maps onto MASTERLAW gates and the change ledger.
+- Causals: An Open Knowledge Graph for Research on Causal Reasoning (2611.16267)
+- Re-Search: Dissecting LLM Ideation Through a Two-Player Questioning Game (2611.14487)
+- Compiling Known Rules into Compact Neural Agents: Weight-Space Programming on Unseen Games (2611.16981)
+- Neural Simulation-Based Inference for Computational Cognitive Models: A Tutorial (2611.17608)
+- Two mathematical models of knowledge distillation (2611.17230)
+- A Spectral Framework for Universal Proxy Regularization in Model Merging (2611.17728)
+- Next-Concept Modeling: Fast, Parallel Coarse-to-Fine Text Generation (2610.14162)
+- Bits or permutations? Spending a fixed inference budget on weight precision or on option-order averaging in small local language models (2611.14413)
+- Pixel is All You Need (2611.22820)
+- Minimalist Recursive Self-Improvement: Autonomous Strategy Evolution and Its Stability Limits (2612.07676) — Egon/ai-ensemble: stability limits of autonomous strategy evolution, relevant to the orchestrator and change-ledger loop.
+- RSI-Exam 1.0: Benchmarking Recursive Self-Improvement through Executable Research (2612.12838) — Egon/ai-ensemble: a benchmark design for measuring self-improvement claims (ledger fitness checks).
+- ARCHER: From Rationale Imitation to Executable Reasoning in Small Language Models (2611.18494)
+- The Critic Can Hurt: On the Safety of Critics in LLM-Guided AutoML Search (2611.19037) — ai-ensemble: critic-guided search can degrade outcomes, a caution for Self-Refine loops in the ensemble.
+- Successful Trajectories Are Not Enough: Understanding Model-Dependent RL in Compositional Reasoning (2612.11363)
+- Homotopy Type Theory and Elementary $\infty$-Toposes: Proof of the Internal Language Conjecture (2612.00624) — Synesism: proof of the internal-language conjecture for elementary ∞-toposes; bears directly on P0 ⟹ HoTT ⟹ ∞-topos obligations.
+- Scaling Laws for LLM Memory Sparsity (2611.37471) — Egon: memory-sparsity trade-offs for the mind's retrieval layer.
+- From Sorry to QED: Refining LLM Math Proofs via Angelic Execution (2611.22103) — Synesism: refining LLM-written Lean/Agda proofs via angelic execution, a tool for the formal gap register.
+- Flexible Neurosymbolic Inference via Multiple Bayesian Network Factorizations (2612.12455)
+- Loop2Vec: Depth-Recurrent LLMs as Reasoning Retrievers (2612.07682)
+- Unifying Reasoning and Planning through Energy Minimization (2612.07853)
+- Weighted Copula-Veto for Robust and Efficient Layer Pruning of Large Language Models (2612.17189)
+- Affine invariant convergence of Fisher--Rao gradient flows and their discretizations for Gaussian variational inference (2612.16109)
+- Coarse-graining dynamics to maximize irreversibility (10.1103/db8c-lzt1) — Synesism + semplex: an information-theoretic criterion for choosing macro-variables; a candidate for E4 and for levels in Synesism.
+- Reactive, Proactive, and Inductive Agents: An Evolutionary Path for Biological and Artificial Spiking Networks (10.3389/fncom.2019.00088)
+- MES-KV: Constant-Memory Explicit Softmax KV Retrieval via Query-Aligned Key-Shift and Eviction Slot Banks (10.5281/zenodo.25060605) — Egon/harness: constant-memory KV retrieval for long contexts on the RAM-starved laptop.
+- Eliminating Nondeterminism in LLM Inference via Integer-Only Arithmetic (https://nathan.rs/posts/detllm/) — Egon/harness: bit-reproducible local inference across devices; relevant if Egon runs local models and needs replayable runs.
+
+## Other / no current project (2)
+
+- The Limits of Closed-Form Couplings for Few-Step Generation (2611.21119)
+- Number-space association in macaques (10.1016/j.isci.2026.118343)

@@ -1,0 +1,11 @@
+{
+ "n_cases": 30,
+ "n_case_seeds": 60,
+ "share_occam": 0.7,
+ "share_true": 0.3,
+ "n_true_is_occam": 0,
+ "mean_seen_acc": 1.0,
+ "verdicts": {
+  "H183.1": "HELD"
+ }
+}

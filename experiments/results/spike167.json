@@ -1,0 +1,145 @@
+{
+ "n_automata": 16,
+ "n_centroid": 15,
+ "share_centroid_ge_05": 0.8,
+ "median_rho_centroid": 0.7437279832918169,
+ "n_sem_gt_syn": 16,
+ "n_sem_syn": 16,
+ "median_rho_sem": 0.8132204026909173,
+ "median_rho_syn": 0.19329087581571536,
+ "median_rho_within": 0.4665588277527284,
+ "rows": [
+  {
+   "id": 74,
+   "n_states_visited": 5,
+   "rho_centroid": 0.699205898780101,
+   "rho_sem": 0.8261781979036836,
+   "rho_syn": 0.1492291376725838,
+   "rho_within": 0.4544220430385049
+  },
+  {
+   "id": 95,
+   "n_states_visited": 3,
+   "rho_sem": 0.8214961805639144,
+   "rho_syn": 0.20965585228287958,
+   "rho_within": 0.5221852137254308
+  },
+  {
+   "id": 344,
+   "n_states_visited": 9,
+   "rho_centroid": 0.6353735193712657,
+   "rho_sem": 0.7898964074532001,
+   "rho_syn": 0.20377857617806308,
+   "rho_within": 0.4360983661800059
+  },
+  {
+   "id": 8,
+   "n_states_visited": 7,
+   "rho_centroid": 0.8050903976944482,
+   "rho_sem": 0.7967883150870174,
+   "rho_syn": 0.15761464854305024,
+   "rho_within": 0.48625340044743826
+  },
+  {
+   "id": 331,
+   "n_states_visited": 6,
+   "rho_centroid": 0.2357475833957224,
+   "rho_sem": 0.6872230682093882,
+   "rho_syn": 0.24379669663806228,
+   "rho_within": 0.37542785040167403
+  },
+  {
+   "id": 223,
+   "n_states_visited": 7,
+   "rho_centroid": 0.2934796143833008,
+   "rho_sem": 0.6717294468162259,
+   "rho_syn": 0.21141735391031768,
+   "rho_within": 0.5330368709173614
+  },
+  {
+   "id": 205,
+   "n_states_visited": 5,
+   "rho_centroid": 0.8183795389335375,
+   "rho_sem": 0.8651663698013885,
+   "rho_syn": 0.11958335851132336,
+   "rho_within": 0.4125713297719118
+  },
+  {
+   "id": 254,
+   "n_states_visited": 4,
+   "rho_centroid": 0.9258200997725515,
+   "rho_sem": 0.9044882453080703,
+   "rho_syn": 0.3153103916411093,
+   "rho_within": 0.520572429261762
+  },
+  {
+   "id": 233,
+   "n_states_visited": 5,
+   "rho_centroid": 0.7437279832918169,
+   "rho_sem": 0.8501663976871723,
+   "rho_syn": 0.12610798634018042,
+   "rho_within": 0.43565234526854
+  },
+  {
+   "id": 194,
+   "n_states_visited": 6,
+   "rho_centroid": 0.8412818208191689,
+   "rho_sem": 0.8049446248179204,
+   "rho_syn": 0.13823580395092788,
+   "rho_within": 0.3514559172529913
+  },
+  {
+   "id": 359,
+   "n_states_visited": 7,
+   "rho_centroid": 0.6347260219000973,
+   "rho_sem": 0.7522573645678622,
+   "rho_syn": 0.17623348437908581,
+   "rho_within": 0.5048983799829646
+  },
+  {
+   "id": 256,
+   "n_states_visited": 6,
+   "rho_centroid": 0.7670510719233599,
+   "rho_sem": 0.8565330133884898,
+   "rho_syn": 0.08071429615407895,
+   "rho_within": 0.4125664333813098
+  },
+  {
+   "id": 335,
+   "n_states_visited": 7,
+   "rho_centroid": 0.48940633654033844,
+   "rho_sem": 0.5948403669446883,
+   "rho_syn": 0.2877188048682145,
+   "rho_within": 0.40868482120515065
+  },
+  {
+   "id": 215,
+   "n_states_visited": 7,
+   "rho_centroid": 0.5538732679965345,
+   "rho_sem": 0.669467359033808,
+   "rho_syn": 0.23989440985008822,
+   "rho_within": 0.4786956124669519
+  },
+  {
+   "id": 20,
+   "n_states_visited": 4,
+   "rho_centroid": 0.8280786712108252,
+   "rho_sem": 0.8803068388589295,
+   "rho_syn": 0.18280317545336763,
+   "rho_within": 0.5261123714570409
+  },
+  {
+   "id": 263,
+   "n_states_visited": 5,
+   "rho_centroid": 0.9343933374606805,
+   "rho_sem": 0.9253763694848498,
+   "rho_syn": 0.2657821159397562,
+   "rho_within": 0.5061256553383169
+  }
+ ],
+ "verdicts": {
+  "H167.1": "HELD",
+  "H167.2": "HELD",
+  "H167.3": "HELD"
+ }
+}

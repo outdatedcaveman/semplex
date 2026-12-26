@@ -1,0 +1,13 @@
+{
+ "n_tasks": 300,
+ "agree_backfit": 0.8640300925925927,
+ "agree_greedy": 0.8611134259259259,
+ "agree_occam": 0.902775462962963,
+ "agree_kernel": 0.7986226851851851,
+ "backfit_fits_seen_rate": 0.37333333333333335,
+ "share_of_gap": 0.6279948437569465,
+ "verdicts": {
+  "H131.1": "NEITHER",
+  "H131.2": "NEITHER"
+ }
+}

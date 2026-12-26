@@ -5,19 +5,19 @@
   "test": "On tasks outside the class it was fitted on, including real data, the theory predicts held-out behaviour better than the kernel baseline, in a pre-registered test.",
   "gaps": 6,
   "OPEN": 0,
-  "PARTIAL": 4,
-  "CLOSED": 2,
-  "progress_pct": 67
+  "PARTIAL": 3,
+  "CLOSED": 3,
+  "progress_pct": 75
  },
  {
   "id": "E2",
   "name": "Explains",
   "test": "The pull toward the minimum circuit is derived from the training dynamics (a theorem or a quantitative law verified prospectively), not only observed.",
-  "gaps": 5,
-  "OPEN": 1,
+  "gaps": 6,
+  "OPEN": 0,
   "PARTIAL": 4,
-  "CLOSED": 0,
-  "progress_pct": 40
+  "CLOSED": 2,
+  "progress_pct": 67
  },
  {
   "id": "E3",
@@ -25,18 +25,28 @@
   "test": "The same result holds at n ≥ 8 inputs and beyond width 8, with compiler-computed completions.",
   "gaps": 2,
   "OPEN": 0,
-  "PARTIAL": 2,
-  "CLOSED": 0,
-  "progress_pct": 50
+  "PARTIAL": 1,
+  "CLOSED": 1,
+  "progress_pct": 75
  },
  {
   "id": "E4",
   "name": "Certified",
   "test": "Every claim the theory rests on is machine-checked or pre-registered and replicated; the ledger shows no claim stated stronger than its support.",
   "gaps": 9,
-  "OPEN": 3,
-  "PARTIAL": 2,
-  "CLOSED": 4,
-  "progress_pct": 56
+  "OPEN": 2,
+  "PARTIAL": 1,
+  "CLOSED": 6,
+  "progress_pct": 72
+ },
+ {
+  "id": "E5",
+  "name": "Applies",
+  "test": "A result of the theory does something useful outside the theory: it extracts or certifies what a trained model computes (interpretability), improves training or model selection, or settles a question in semantics, cognitive science or computer science, in a pre-registered test against the standard alternative.",
+  "gaps": 3,
+  "OPEN": 0,
+  "PARTIAL": 3,
+  "CLOSED": 0,
+  "progress_pct": 50
  }
 ]

@@ -580,3 +580,445 @@ The full list, with a read level per item, is in Synesism `hott-ultimate/literat
 - **B2:** Plato's-Key transfer succeeds exactly on inputs determined by the invariant profile.
 
 Each would need its own pre-registered spike (rule 1) before any run.
+
+### Sources read on 2026-12-04 (user-supplied batch of 8)
+
+Read levels: FULL, PARTIAL (sections named), ABSTRACT, NOT RETRIEVED.
+
+- **Teney et al., arXiv 2611.03756, "Language Models Can Benefit from Domain-Specific Inductive Biases"** (PARTIAL: abstract, method, discussion, via alphaXiv).
+  - Learned spline activations, tuned per domain, improve sample efficiency and generalization. The gains are domain-specific.
+  - The authors' candidate mechanisms are wider basins, more lottery tickets, and possibly less simplicity bias.
+  - **What it changes here:** in our reduced mechanism (Spikes 132–135, P255–P258), the activation enters only through σ′, the locality window of the residual correlation. The activation is therefore a direct handle on which circuit the pull selects. This gives a testable prediction: changing σ (tanh vs ReLU vs a smooth step) should change the reduced model's predictions and the trained nets' predictions *together*. That is the next prospective test of the mechanism.
+- **Uzunoglu et al., arXiv 2611.03617, "Tracing the Scientific Discovery Capacity of LLMs to Their Training Data"** (ABSTRACT and method summary).
+  - Good–Turing missing mass (the "monofact" rate) bounds both discovery and hallucination.
+  - **What it changes here:** nothing for the circuit theory. It is relevant to the Egon/meta side (how far an AI-run programme can be trusted to generate novel claims).
+- **Jakob, Kaplan & Poveda, arXiv 2611.37205, "HOD-supercompactness and the optimality of Woodin's HOD dichotomy"** (ABSTRACT and introduction).
+  - The HOD hypothesis is consistent with κ being the first HOD-supercompact cardinal carrying a club of HOD-regular cardinals.
+  - It refutes a conjecture of Woodin on cf(γ^{+HOD}).
+  - **What it changes here:** nothing in semplex. It is relevant to Synesism (ST-1, the V = HOD bet, and the Ultimate-L route). Flagged to the Synesism programme through the shared mind.
+- **Zhang, Terver, Rabbat, LeCun & Balestriero, arXiv 2610.06805, H-JEPA** (PARTIAL: abstract, theory section).
+  - Hierarchical JEPA world models: higher levels discard fast features.
+  - A slow-feature collapse theorem: no regularizer on the marginal law of the representation can exclude collapse; an inverse-dynamics term is needed.
+  - **What it changes here:** it bears on gap A12 (state hierarchy). Our learners keep a refinement finer than the minimal automaton (P237, P240) and carry a decaying history transient (P244). That is the opposite of slow-feature collapse: the next-symbol loss itself acts as the anti-collapse term. A hierarchical (two-time-scale) automaton task could test whether the coarse level forms only when an inverse-dynamics-like signal is present.
+- **Hayou (X post, status 2128591556206547110)**: NOT RETRIEVED. x.com returned HTTP 402, and a web search found no matching new paper. His 2026 work is on μP learning-rate transfer, LoRA rank scaling and "Disentangling Rich Dynamics from Feature Learning" (ICLR 2026). The last of these bears on our kernel-then-feature timing (P247), but it is not read here.
+- **Blass, "Cohomology Detects Failures of the Axiom of Choice", Trans. AMS 279 (1983) 257–** (JSTOR 1999384; ABSTRACT level only, from Crossref metadata and prior knowledge; the JSTOR page did not load).
+  - Failures of choice show up as non-vanishing sheaf/group cohomology in permutation and symmetric models.
+  - **What it changes here:** nothing in semplex. It is relevant to Synesism: in univalent foundations choice fails in general, and Blass's result is the classical counterpart of "AC fails exactly where a torsor has no global section". Flagged for the Synesism gap register.
+- **ContinuumCoder, Lean formalization of Example 4.1 of "Exceptional Hodge Classes on Mumford Fourfolds"** (README FULL; code not audited).
+  - Lean checks the example-level construction of rational codimension-2 cycles Z(μ), Z(μ²) on A×A from the classical results, which enter as **theorem parameters** (stated in `Mumford1969ClassicalTheory`, not proved). The marked split-corestriction representation is also an input.
+  - The README claims only the standard axioms (propext, Classical.choice, Quot.sound). The audit log was not inspected.
+  - **What it changes here:** nothing for semplex. As a method it matches our C1 Lean-bridge debt: prove the example from explicitly parametrised classical inputs, and keep the inputs visible. For Synesism it is a model of how to keep "assumed classical theorem" separate from "kernel-checked".
+- **Sheppard, Albalak, Lehman & Stanley, "Are UFOs Real? Introducing Unified Factored Organizers"** (`fl97inc/are-ufos-real`; README FULL, paper not read).
+  - An auxiliary network is trained to reconstruct the main network's (normalized) representations. The main network is penalized by reconstruction error, and the UFO is updated only on well-reconstructed examples.
+  - On modular division, grokking happens more than 10× sooner with weight decay, and more than 100× sooner without it.
+  - **What it changes here:** this is an explicit *compressibility-of-representation* pressure. It is close to our circuit-cost view (fewer, more regular units). It suggests a prospective test: does a UFO-style penalty move trained nets toward the minimum circuit (agreement with graded consensus up, active units down, cf. A9) faster than weight decay does? It is not pre-registered.
+
+### Source read on 2026-12-05 (user-supplied)
+
+- **Tantivasadakarn, Liu & Chen, arXiv 2507.22394, "Sequential Circuits as Generalized Symmetry on the Lattice"** (PARTIAL: abstract, introduction, Section II, Outlook and the statements of Claims 1–4; the proofs in Sections III–V and the appendices were not read).
+  - A generalized (possibly non-invertible) symmetry, defined by topological defects, is implemented on the lattice by a *sequential quantum circuit* that sweeps the symmetry twist across the system. Creating and annihilating the twist can be non-unitary.
+  - For 1D symmetries the sequential circuit, put in translation-invariant MPO form, determines the full action. All such symmetries are "annihilably non-invertible": D†·D = I + …, with exactly one identity channel. A 2D example (Cheshire-string twist on the toric code) needs an extra 1D sequential circuit and is unannihilable.
+  - **What it changes here:** nothing testable in semplex now. There is one structural analogy. Our automata learners carry the state as a sequential (left-to-right) process. The minimal automaton is a *non-invertible* coarse-graining of the learned refinement (P237, P240), and the shared state is fixed only up to rotation (P233). In the paper's language this resembles a non-invertible map determined by a sequential implementation. It is recorded as an analogy, not a claim.
+  - **For Synesism:** this is directly relevant to the physical face of P0. Generalized and non-invertible symmetries are fusion-categorical (higher-categorical) structure arising from a local sequential process. Flagged for the Synesism programme.
+
+### Sources read on 2026-12-06 (user-supplied)
+
+- **Ai2, "Olmicro" (blog post, allenai.org/blog/olmicro)** (FULL, blog post; technical report not read).
+  - Five fully open base language models, 275M–2.7B parameters.
+  - Hybrid architecture: 80% recurrent Gated DeltaNet layers, 20% full attention, no positional encodings.
+  - Released: data, code and 1,707 intermediate checkpoints.
+  - Performance follows a log-linear trend across sizes. Many capabilities appear already at 275M.
+  - **What it changes here:**
+    - It is a concrete, open testbed for the programme's automata findings on real language models. P260 and P266 show that one recurrent layer gives a transformer the shared belief state. Olmicro is a production-scale recurrent/attention hybrid with dense checkpoints, so belief-state transfer (Plato's Key, P233) and history-trace analyses (P244) could be run across training time on a real LM.
+    - It is also a candidate for testing whether the local residual-correlation mechanism describes early feature formation in a real model.
+    - Not run yet: it needs model downloads.
+
+### Context for the syntax–semantics unification line (2026-12-06)
+
+- **Myhill–Nerode theorem** (classical; Nerode 1958). The states of the minimal automaton of a language are exactly the classes of prefixes indistinguishable by any continuation. This is a theorem in which a *syntactic* object (the state set of the smallest machine) is *defined by* a *semantic* equivalence (sameness of all continuations).
+  - The Boolean analogue: the size of a minimal ordered binary decision diagram equals the number of distinct residual subfunctions.
+  - These are the programme's first handles on its founding position, against Chomskyan independence, that syntax and semantics are logically connected. Spikes 166 and 167 test them.
+
+### Sources read on 2026-12-06, second batch (user-supplied)
+
+- **Beretta & De Domenico, "Information-thermodynamic principles unveil the response of complex networks to perturbations", Phys. Rev. Research 8, 043171 (2026)** (ABSTRACT).
+  - A density-matrix information thermodynamics of perturbation responses along arbitrary trajectories, built on a least-dissipation principle.
+  - Standard diffusion cannot increase response entropy under a maximum-entropy perturbation prior.
+  - It defines a generalised free energy against an instantaneous diffusive reference.
+- **Ghavasieh, Sikdar, De Domenico & Fortunato, "Thermodynamic characterization of mesoscale organization via network density matrices", Phys. Rev. E 114, 054313 (2026)** (ABSTRACT).
+  - A multiscale internal energy E_τ measures how much dynamical correlation *leaks* out of a partition. Minimising it finds communities, and at τ = 0 it reduces to modularity.
+  - **What it changes here:** for the unification line, a partition of an automaton's state graph through which no dynamics leaks with respect to outputs is a *lumpable* partition. The coarsest output-respecting one is the Myhill–Nerode quotient.
+  - E_τ's multiscale leakage is therefore a candidate *graded* version of Nerode equivalence over time scales τ, close to the probabilistic Nerode distance D_H of Spike 168.
+  - A follow-up could ask whether learned state geometry matches low-E_τ partitions of the transition graph at the training horizon.
+- **Zhu & Heydari, "Cognitive grounding improves LLM simulation of collective human behavior", Nature Computational Science (2026)** (TITLE ONLY: paywalled; Crossref metadata has no abstract). Not evaluated.
+- **Liu, Sun, …, Balestriero & Sous, arXiv 2612.06223, "Scaling Laws for End-to-End LeVJEPA Pretraining"** (PARTIAL: abstract, introduction, conclusion and limitations).
+  - Video JEPA encoders from 5.5M to 1.01B parameters; scaling laws for training to convergence and over one nominal pass.
+  - Reducible loss ∝ C^−0.176 on fresh data (Chinchilla: C^−0.154). The compute-optimal data size grows as about N^0.49, so the method is data-efficient.
+  - Test loss correlates with downstream image, video and robotics tasks.
+  - **What it changes here:** JEPA predicts *representations* of the future rather than surface tokens, i.e. a latent-semantic rather than a syntactic target. Spike 169 tests the unification-motivated prediction that latent-prediction learners (NextLat GRUs) carry a smaller syntactic residue within each meaning.
+
+### Sources read on 2026-12-06, third batch (user-supplied, 11 links)
+
+Read levels: ABSTRACT or PAGE (the project or blog page) unless stated.
+
+- **Kim, "Plato's Key Over Training"** (ryankim.me/blog/plato-key; PAGE). On Pythia-160M/410M and Olmicro-275M checkpoints:
+  - a *shared* fact key (a subject-token hidden state, transferable by rotation plus scale) appears early, at 2.6–8.4B tokens; transfer into a model's own final checkpoint rises from 0.57 to 0.97;
+  - each model then *refines its own* key: cross-family transfer plateaus at 0.54–0.63, while self-similarity keeps rising.
+  - **What it changes here:** this is independent corroboration, on real LMs, of the programme's shared-state-plus-learner-specific-refinement pattern (P233, P237, P244, P294). It directly prompts Spike 172 (does the semantic metric form before the syntactic residue?). Code is public (`RyanKim17920/platos-key-over-training`).
+- **Syrota, Lopez I Serrano, Franck & Hauberg, arXiv 2611.11460, "Identifiable alignment of unpaired representations"** (NeurIPS 2026; ABSTRACT).
+  - Under a manifold hypothesis, the pullback of the data metric is a distance shared by any two models of one data-generating process.
+  - Unpaired alignment is identifiable iff the data distribution breaks every symmetry of the manifold. It is then the unique Gromov–Wasserstein optimum (NGMA).
+  - **What it changes here:** the learned state geometry of gated learners *is* a shared semantic metric (P294, P297, P298), so unpaired alignment should succeed, and fail exactly for automata with automorphisms. Tested in Spike 171. This links the unification line to Theorem 15: circuits are determined only up to task symmetry.
+- **Ye, Ghai, Qin, Song & Kong, "Agentic Verified Optimization" / Aqueduct** (aqueduct.verina.io; PAGE).
+  - Agents rewrite programs to run faster and prove the rewrite equal to the original in Lean, using the original implementation as the specification, which avoids autoformalization.
+  - 156 of 189 functions got proved faster rewrites (1.85× geometric mean). Aqueduct ports C, C++, Go and Rust programs to Lean, checked by differential testing.
+- **Tacit Research, "Proved faster machine code"** (blog; PAGE).
+  - Agent-generated Arm64 machine-code rewrites, each proved equivalent in Lean to the original binary's behaviour (results, memory, calls, security protections), plus a separately proved constant-time checker.
+  - About 1.33× whole-program speedups on unzip, ICU and libsignal.
+  - **What both change here:** they are methodological. *Equivalence as specification* is a syntax-changing, semantics-preserving transformation certified by proof: exactly the relation between a function and its many circuits (isomers, P271). It is a template for certifying that two of our circuits, or a compiled net and a circuit, compute the same function. It is also relevant to Egon's agent tooling.
+- **PreTrainBench paper 1123-192759-70e0, "ApexLM-5.4B-A1B…"** (PAGE): an AI agent (Gemini 4 Neon) pretrained a 5.4B MoE in 24 hours on 16 H100s with ablations (Muon, value residuals, ReLU²). Relevant to the Egon/meta programme (autonomous research agents), not to semplex's theory.
+- **Ergodis** (tavisrudd.github.io/ergodis; PAGE). An exact Rust solver (MILP, CP, Datalog, SAT/SMT, algebraic domains):
+  - it compiles symmetries and structure before search;
+  - it separates proposing shortcuts from checking them;
+  - it returns certificates verifiable without the solver.
+  - **What it changes here:** a possible replacement for CP-SAT in the depth and circuit searches (Spikes 157, 162), with certificates instead of unchecked UNSAT. It also embodies "compile structure before flattening", which parallels the programme's view that flattening erases meaning. Not tried yet.
+- **NoteBank** (nanboli.github.io/notebank-page; PAGE).
+  - A training-free sparse episodic memory for linear-attention / Gated DeltaNet models: write selected text, address it with the backbone's own features, replay it.
+  - RULER 1M-token retrieval rises from 1.7% to 70.3% at small cost.
+  - Relevant to A12: a fixed recurrent state need not store everything. That is a design counterpart to our finding that recurrent state carries meaning plus a decaying syntactic trace (P244).
+- **Tsuchida & Nielsen, arXiv 2604.24047, "Generalising maximum mean discrepancy: kernelised functional Bregman divergences"** (ABSTRACT). Functional Bregman divergences on RKHS via kernel mean embeddings, generalising MMD. Possible use: comparing distributions of trained nets' functions (P281 is a distribution-level law). Not used yet.
+- **Hsieh, Band, Ma & Hashimoto, arXiv 2612.05253, "Thoughtful Prediction for Data-Efficient Pretraining" (TRIP)** (ABSTRACT; the user's link was a typo for arxiv.org). Alternating reasoning RL with continued pretraining matches standard CPT with about 1.94× fewer tokens. Not relevant to semplex's mechanism; noted for Egon.
+- **Capucci, Gavranović, Hedges & Rischel, arXiv 2105.06332, "Towards Foundations of Categorical Cybernetics"** (ABSTRACT). A categorical framework (parametrised lenses / optics) for processes in bidirectional exchange with an environment and a controller, covering open learners with gradient descent as controller, and open games.
+- **Spivak, arXiv 2602.17917, "Interactions that reshape the interfaces of the interacting parties"** (ABSTRACT). Polynomial trees (coinductive trees of polynomials): a monoidal closed category PolyTr and a bicategory OrgTr generalising Org, in which interaction changes a system's interface (e.g. a network growing its output resolution).
+  - **What both change here:** they give a categorical language in which a learner's forward pass (syntax: what is computed) and its backward pass (semantics: what the error means for the parameters) are two halves of one lens. That is a formal home for the unification thesis and a natural bridge to Synesism's categorical side. Flagged for Synesism.
+
+### Sources read on 2026-12-06, fourth batch (user-supplied)
+
+- **Lee, arXiv 2610.12871, "ROSETTA: Rotation Subspace Estimation for Training-free Transmodal Alignment"** (read: abstract, introduction, limitations, conclusion; methods and experiment sections skimmed via the section map only).
+  - Claim: after whitening, the map between two independently trained encoders is locally a rotation in SO(K). The rotation varies across inputs with white-noise "angular velocity", so no single global rotation aligns them.
+  - The cross-covariance has low effective rank, so local alignment from a few correspondences is tractable. A training-free local soft-EM Procrustes beats learned alternatives across LiDAR, camera, thermal and event encoders.
+  - They propose the angular velocity ‖Ω‖ as a diagnostic of representational convergence.
+  - **What it changes here:** it corroborates the alignment line (P233, P299) and qualifies it.
+    - Our exact-GW alignment of automaton representations succeeds globally because a minimal automaton has no symmetry (P300, Nerode rigidity) and the shared structure is finite and discrete.
+    - ROSETTA's non-stationarity is what one expects when the shared structure is only low-rank and the rest is modality-specific. A prediction: global alignment succeeds exactly when the shared semantic quotient is rigid and carries most of the variance. Not tested.
+- **Chu et al., arXiv 2611.22820, "Pixel is All You Need"** (read: abstract, introduction including the summary of results, §5 scaling-law heading and fit description, conclusion).
+  - Current image, video and unified generators cannot reason over text written on the canvas; they succeed only when a text module already supplies the answer.
+  - Pixel-only generative models trained from scratch, with no text pathway, learn to read, reason and write on the canvas:
+    - per-step error follows a power law from 7.6M to 458M parameters (0.174 → 0.037; a fit up to 130M predicts 458M within 2%);
+    - frame-by-frame intermediate steps beat direct answers (98.1% vs 29.2% on one task at 130M);
+    - RL post-training helps further.
+  - **What it changes here:** evidence for the unification thesis that symbolic competence is not tied to a symbolic (token) syntax. The same semantics is learned from a radically different surface form, as long as training asks the model to *use* the content rather than render it. This parallels P298: latent prediction, not reconstruction, purifies semantic geometry.
+  - It also bears on the "meaning from form" debate. Here form is pixels, and what was learned is a computation, not a distribution over glyphs.
+- **Dravid, Bahri, Efros & Gandelsman, "Neuron Populations Exhibit Divergent Selectivity with Scale" (NeurIPS 2026; arXiv 2606.03990), via the blog "Scaling Laws for Rosetta Neurons" (avdravid.github.io, 2026-12-05)** (read: the full blog post; not the paper).
+  - **Method.** Rosetta neurons are MLP units matched across independently trained models by mutual nearest neighbours of activation correlation (k = 1).
+  - **Findings:**
+    - Their count grows as a power law in neuron count with exponent 0.5–0.7 (R² ≈ 0.99), across Pythia, GPT-2, OPT, Qwen-2.5 (to ~30B), and DINOv2, OpenCLIP and DiTs (to ~5B).
+    - They become more selective with scale ("polarisation"), while the remaining units stay polysemantic.
+    - Ablating them hurts far more than ablating random units, and they specialise in code and math.
+    - Untrained and shuffled controls show no trend.
+  - **Theory.** A water-filling model: superposition plus power-law feature importance (β > 1) gives R ∝ N^(1/β).
+  - **What it changes here.**
+    - It is the large-model counterpart of our cross-seed canonicity results (P227, P242: partial, not concentrated in task-symmetric units) and of P226 (nets keep more units than the minimum circuit).
+    - Our atlas knows the true features, so the claim "Rosetta = minimal mechanism" can be tested exactly. Spike 189 pre-registers the paper's three claims (sublinear count, polarisation, ablation) on Boolean nets at widths 8–128.
+
+### Sources read on 2026-12-07 (user-supplied)
+
+- **Pari, "Attention and simplicity" (blog, jyopari.github.io/posts/attn-simplicity)** (read: the full post as fetched; the interactive figures were not readable).
+  - Linear attention beats softmax on in-context regression; softmax beats linear on lookup. This holds for 6-block, width-32, ~27K-parameter models, 3 seeds.
+  - A learned degree-8 polynomial attention, *initialised as linear*, matches softmax on lookup and nearly matches linear on regression. Initialising it at a truncated softmax is worse. The author reads the initialisation as a simplicity bias carried by training dynamics.
+  - **What it changes here:** a small-scale instance of our core claim. The simplicity bias lives in the dynamics from a simple starting point, not in the hypothesis class: the flow law (P316) and the failed static norms (P286–P287). It also bears on P317. Softmax transformers are lookup-biased, which fits their failure to run automata as state machines. Untested here.
+- **Scalable Beckmann Maps (github.com/shiyiwang958/Scalable-Beckmann-Maps; README only).**
+  - One-step generators trained with "self-guided Beckmann transport" (an optimal-transport formulation): ImageNet-256 FID 1.61 (815M), GenEval 0.856, world-model FVD 16–18. MIT licence.
+  - **What it changes here:** nothing direct. Beckmann (ℓ₁-type, flux-minimising) transport is a cousin of our ℓ₁ path-norm view of selection, but the work is generative modelling at scale. Noted only.
+- **scime AI Paper Atlas (atlas.scime.ai/problems)** (read: the first ~100k of 184k characters).
+  - A living index of about 1,138 topics and 1,384 open problems extracted from the stated limitations of accepted ML papers.
+  - Relevant entries: NTK analysis vs finite-width training; the theory of depth and width; neural scaling laws; transformer expressivity and learnability; mechanistic circuit interpretability; training dynamics of in-context learning.
+  - **What it changes here:** a map for positioning. Our results speak directly to "NTK analysis may not match finite width" (P269, P316: the flow, not the kernel, predicts feature-learning nets), "mechanistic circuit interpretability" (P307, P322) and "depth" (P289). A candidate venue list for writing up.
+- **Mira Cult, "finite simple Bol loops" research note (github.com/Mira-Cult/math)** (read: the README).
+  - AI-assisted classification results: the least odd order of a finite simple nonassociative left Bol loop is 1053, complete lists at orders qp^(2p+2) and p³, and many-nonisotopic constructions.
+  - Explicitly "not human-refereed or formally verified". Proofs are written, with finite computer checks and AI review.
+  - **What it changes here:** methodology, not content. It is an example of AI-run mathematics that labels its own verification status (reviewed / provisional / withdrawn). This mirrors our ledger of claim states and is a reminder that our Lean results (P291, P296, P300, P303) are the stronger standard. It is relevant to Synesism's algebraic side (loops as non-associative generalisations of groups), not to semplex.
+- **Sylte, Kilias, Bartos & Sauer, "Representational drift in hippocampal CA1 is geometrically preserved", *Nat Commun* 17, 12243 (2026), doi:10.1038/s41467-026-80046-1** (read: the abstract and metadata via PubMed; the full text was not accessible from this environment).
+  - CA1 place cells' tuning drifts across days, but the drift is a coordinated translation and rotation in population state space that preserves the internal geometry of population activity.
+  - Compensating for it recovers spatial tuning on later days.
+  - **What it changes here:** a neural counterpart of our claim that what learners fix is the geometry between meanings (P294, P297, P303), not the units (P242, P319), and that this geometry identifies the code up to a rigid motion (P299, P300; ROSETTA's local rotations). Spike 197 pre-registers the prediction for GRUs: continued learning under weight noise at constant behaviour gives unit drift, preserved Nerode geometry, near-rigid motion and decoder recovery after alignment.
+
+### Sources read on 2026-12-09 (user-supplied batch of 25; arXiv items: abstract only; blogs, gist and essay: full page as fetched)
+
+**Directly relevant to semplex**
+
+- **Chan, Huang, Elazar & Geiger, arXiv 2611.16882, "Pretraining data statistics shape the phases of learning entity comparison".**
+  - 163M LMs learn comparisons in three phases: by entity *frequency*, then by *position*, then by the correct answer.
+  - Small amounts of synthetic data leave them stuck in the early phases; a uniform rather than Zipfian frequency speeds learning. The same phases appear in OLMo-2 32B.
+  - **Here:** a direct analogue of P313, where completion follows fewer meanings rather than frequency, measured only at the end of training. It predicts a *frequency-first* phase in our completion task. Pre-registered as Spike 201.
+- **Li, Mao, Teng & Yang, arXiv 2606.04834, "Prediction under imperfect compression: a theory of approximate MDL".**
+  - Additive slack C in MDL optimisation keeps cumulative prediction error finite, with a factor 16·2^C. Multiplicative approximation does not.
+  - λ = 1 is a sharp regularisation threshold.
+  - **Here:** our learners are approximate minimisers of description length (P262: minimum cost 87%; P316: the flow), so this bounds how much near-minimality is enough.
+- **Dixit & Lynn, arXiv 2612.06510, "The most probable model has the lowest entropy".** Minimax entropy (pick the lowest-entropy max-ent model) follows from maximising the probability of the observed data, i.e. minimising the number of datasets consistent with the constraints. **Here:** another derivation of an Occam principle from data likelihood, kin to the consensus law (P173, P321: the share of minimal explanations predicts behaviour).
+- **Acevedo, Biroli, Laio & Baroni, arXiv 2612.11262, "Universality in LLM representations".** A renormalisation-group decomposition along the token axis shows that translated sentences align through large-scale, scale-invariant activity in intermediate layers, suggesting criticality. **Here:** supports meaning as a shared, form-independent geometry (P302, P305, P299).
+- **Miolane, "The universality of geometric computation in brains and machines" (The Transmitter, 2026-12-07).**
+  - Shared geometries across brains and nets: grid-cell tori, Klein-bottle edge tuning, circular cyclic concepts. A concept's own geometry predicts the shape a model produces.
+  - She argues for topology and geometry as the route to "laws of intelligence".
+  - **Here:** the programme's stance exactly, including predicting geometry from the concept's structure (C29, A11) and from Nerode depth (P303). We also add a *prospective dynamical* law (P316, P324, P328), which the essay calls for.
+- **Yu, Leighton & Lynn, Phys. Rev. Research, doi:10.1103/db8c-lzt1, "Coarse-graining dynamics to maximize irreversibility".** Model-free merging of microstates that keeps the most irreversibility, applied to motors, oscillators, neural recordings and behaviour. **Here:** a sibling of the closed coarse-graining in A12 (lumpability, Rosas et al.) and of Moore minimisation as extraction (P307). Merging criteria from dynamics, not geometry.
+- **Karlekar et al., arXiv 2611.40128, "CARE: robust concept directions in LLMs".** Concept directions split into a shared invariant part plus environment-specific residuals transfer better. **Here:** mirrors "meaning sets the metric, syntax fills in within a meaning" (P294) in linear-probe form.
+- **Njaradi, Dominé, Swanson, Mondelli & Saxe, arXiv 2605.20105, "Optimal representation size".** With PCA pretraining and linear probing, maximal compression is best when unlabelled data are abundant and labels scarce. **Here:** relevant to F2: when label scarcity rewards compressed (fewer-meanings) representations.
+- **Zhang, arXiv 2608.16760, "On the principles behind neural network optimizers" (thesis).** Adam wins on transformers because of a near block-diagonal, heterogeneous Hessian; this leads to Adam-mini. **Here:** a theoretical home for why the *Adam-scaled* flow is needed (P288, P292). Block structure is what our per-unit normalised flow exploits (P291).
+- **Avalos & Can, arXiv 2612.07659, "Tokenization renormalization group".** BPE as an RG flow, with source-independent scaling exponents of unigram and bigram statistics. **Here:** a model of how the *syntactic* surface is compressed. Noted for the syntax–semantics line.
+- **Ray, Dharod, Varıcı, Boffi & Ravikumar, arXiv 2612.05914, "Divergence principal functions".** Contrastive objectives give loss-specific spectral representations; eigenfunctions are the squared-error special case. Noted.
+- **Weight Space Labs, "Theta" (weightspacelabs.ai/theta).** A 3B foundation model over 50,000 networks' weights: 94% same-domain nearest neighbour, and latent optimisation trains a small CNN in 2.8× fewer steps. **Here:** a possible large-scale test bed for "what training selects" in weight space (P271 isomer volume; P319 shared units). Not used.
+
+**Architecture and methods (noted, not used)**
+
+- Bick et al., arXiv 2612.06276, Ark: routing tokens between a softmax KV cache and a linear state, with about 90% less memory.
+- Zhang & Ren, arXiv 2608.18486, WhiteMatter: cross-layer KV mixing.
+- Sturm et al., arXiv 2612.07682, Loop2Vec: depth-recurrent LLMs as retrievers.
+- Rodriguez, Kim, Guo & Du, arXiv 2612.07853, Energy Minimization Search for reasoning and planning.
+- Makara et al., arXiv 2605.15881: symplectic neural operators.
+- Lu et al., arXiv 2612.07676: minimalist recursive self-improvement for math reasoning (about 10× cheaper than scaffolded).
+- Chai, "SWE-PreTrain": a 22.8M model trained only on agent traces solves 3 of 91 SWE-bench tasks (905M: 34).
+- jxmorris12 gist: dataset-specific non-neural retrieval beating BM25/DPR. The author flags query inspection during tuning.
+- Goel & Varol, *Connectoformer*: synaptic partners from neuron morphology on FlyWire.
+- Kamkari, Nabizadeh & Solomon, learning orthonormal bases by Cayley-integrated skew-adjoint flows.
+
+These matter for engineering, not for the theory, so they were applied to the harness instead (2026-12-09, ai-ensemble `ARCHITECTURE-BATCH-2026-12-09.md`, PR outdatedcaveman/ai-ensemble#31). Done so far:
+- the jxmorris gist's lesson (tuned classical retrieval is strong) led to bm25 ranking for the mind's search tool, and exposed an FTS corruption bug (egon PR #38);
+- MinRSI's long-lineage reversal led to a Thresholdout reusable holdout in the autoresearch loop.
+
+Ark, WhiteMatter, Loop2Vec, EMS, SWE-PreTrain, Adam-mini and representation size are mapped to concrete Egon components and posted as proposals to the mind.
+
+**Mathematics and physics (relevant to Synesism, not semplex)**
+
+- **Lurie, arXiv 0905.0465, "On the classification of topological field theories".** A sketch proof of the Baez–Dolan cobordism hypothesis: fully extended TQFTs are classified by fully dualisable objects. Relevant to Synesism's higher-categorical / HoTT side (extended locality as a universal property). Flagged for synesism-workshop.
+- **Grassi & Mariño, arXiv 1806.01407, "A solvable deformation of quantum mechanics".** H = 2cosh p + V_N(x) is exactly solvable via the Seiberg–Witten / topological-string correspondence. Noted.
+- **Jha, Taher, Bakalov & Kemper, arXiv 2612.04479.** 3+1D SU(2) Yang–Mills with tree tensor networks: entanglement and magic. Noted.
+
+### Source read in full on 2026-12-09: OpenAI, "Euclidean geometry in the asymptotic spectrum of tensors" (openai/math, 24 Nov 2026, 86 pp)
+
+- **What was read.** All of Parts I–III and the references.
+- **Claim.** Over any field, monotone, multiplicative and additive tensor invariants (Strassen spectral points) on placed tensors force Euclidean geometry:
+  - a binary wire costs its length;
+  - spectral spaces are CAT(0), and spectral normed planes are Euclidean;
+  - a label shared among sites S costs the mean width of S times log q, so a triangle costs half its perimeter and a singleton costs 0.
+- **Status.** AI-generated and unrefereed. The existence of flats of every dimension rests on a long proof by contradiction (§§7–16). Companion papers claim that ETH is false, that ω = 9/4, and circuit lower bounds for the permanent. **Nothing here rests on it.**
+- **Here.** The Crofton identity behind §1.1 is standard and independent of the paper. It says that hyperplane cuts (threshold units) measure mean width, which gives a set-level, label-free price of a meaning in a representation. That extends P303 from pairs to classes. A cheap mean-width extraction certificate is proposed (F1).
+- **Negative check.** Rank and spectral prices cannot lower-bound threshold-circuit size, because one greater-than gate has full communication rank. So B3 gets nothing directly.
+- **Full mapping:** `research/EUCLIDEAN_SPECTRUM_NOTE.md`.
+
+### Sources read on 2026-12-11 (user-supplied batch of 22)
+
+**Depth of reading.** Each source is read at a stated depth; nothing below rests on an unread part.
+- **arXiv items:** the abstract; for 2603.28764 and 2611.35517, also the alphaXiv full report or the key sections.
+- **Buehler, "By their own making":** the abstract, all three propositions, §2.4.1 and the conclusions, about 10% of a 290k-character text.
+- **Q0 preprint:** the abstract, introduction and conclusion.
+- **Repositories and blogs:** the README or page as fetched.
+- **Current Biology and Science papers:** abstract only (PubMed and Crossref; the publisher pages returned 403).
+- **Nature s41467-026-80046-1:** already integrated (Sylte et al., 2026-12-06 batch).
+
+**Directly useful for semplex**
+
+- **Cayco-Gajic & Pellegrino, arXiv 2603.28764, "Metric similarity analysis" (MSA).** It compares networks by the *intrinsic* geometry of their hidden layers:
+  - the pullback metric G = JᵀJ, compared by a bounded spectral-ratio pseudo-distance;
+  - it is invariant to rotations of state space and to the input coordinates;
+  - it separates rich from lazy networks where Procrustes, CKA, RSA and CCA call them near-identical.
+
+  **Here:** this is the geometric counterpart of the unified law's dictionary claim (P344: one law, with laziness moving weight from path norm to kernel). It also suggests a sharp test: MSA distance between rich and lazy nets should track the law's kernel share across α. Their pullback metric JᵀJ is the per-input tangent-kernel block, so the comparison lives in the same object as our kernel term. *Proposed spike (U1):* MSA vs the fitted (β, κ) across the Spike 214 α ladder.
+- **Bu, Han, Allen-Zhu & Cutkosky, arXiv 2611.35517, "Universal scaling law."**
+  - Full loss trajectories, evaluation metrics and parameter norms collapse onto one universal curve.
+  - The curve has a closed form derived from convex-optimisation bounds (Defazio et al.): "deep learning is convex-like".
+
+  **Here:** a route to the open step of `research/DERIVATION_SELECTION_LAW.md`. If trajectories are convex-like, then the sharpening of the law with training time (β(t), P341) and the norm growth that sets the path-norm energy (P346) should have closed forms in the learning-rate schedule. It also notes that parameter norms scale universally, consistent with the path-norm energy being width-invariant (P345, β flat in width).
+- **Pengzhang91 / Wang & Zhang, `lean-ir-tool` (Apache-2.0).**
+  - It writes a Lean theorem's type as controlled English using Grammatical Framework.
+  - It re-parses that English uniquely back into a proposition, which the Lean kernel checks is definitionally equal to the original.
+  - The trusted base is about 150 lines plus GF and the kernel.
+
+  **Here (E4, "no claim stated stronger than its support"):** our Lean-backed claims (P291, P296, P299/P300, P303) are stated in English in `claims/REGISTER.md`, and nothing yet checks that wording against the theorem. Running the IR tool on those declarations would give a kernel-checked English reading to compare with each claim row. *Action:* pilot it on `proofs/lean` for P296 and P303.
+- **Loggia, Feibes, Duffield, Kasi & Conway, *Curr Biol* 36:6141 (2026), "Object-concept primitives across the macaque brain."** Monkeys learned colour–shape pairs over years. In anterior IT and the temporal pole, **the geometry of the shape representations came to match the colour-circle geometry of the associated colours**. Cross-feature decoding was absent in retinotopic cortex.
+
+  **Here (A11, concept geometry from symmetry, C29):** independent primate evidence that a learned association *inherits* the circular geometry of its partner. This is what C29 predicts for cyclic families, and it suggests a direct model test: pair arbitrary shapes with hues in a small network and test whether the shape code becomes a circle.
+- **Weller, Boratko, Naim & Lee, arXiv 2508.21038, "Theoretical limitations of embedding-based retrieval" (LIMIT).** The number of distinct top-k sets that a single-vector embedding can return is bounded by its dimension, via sign-rank. Even free, test-set-optimised embeddings fail simple tasks.
+
+  **Here:** the same sign-rank arithmetic as our threshold-circuit atlas: a top-k query is a linear threshold over documents. It also backs, from theory, the harness decision to put bm25 (sparse) search in front of the mind's memory (egon#38).
+
+**Useful as context (semplex F3 and U1)**
+
+- **Hong & Stauffer, *Science* (2026), doi:10.1126/science.aeh5125, "Neural correlates of combinatorial reasoning in the dorsolateral prefrontal cortex."** Macaques solve combinatorial optimisation by estimating an **upper bound**: the best achievable outcome given the options seen so far, a branch-and-bound signature. dlPFC neurons encode it even on first exposure. **Here:** primate evidence of algorithmic, bound-based search. Relevant to F3's human and animal Occam protocol as a design precedent: the task can be built so that a bound-based strategy and a frequency strategy predict different choices.
+- **Fajas Descamps, Koller, Sergo & Duranthon, arXiv 2612.12049, "Phase transitions in depth of deductive reasoning."** In Sudoku on random graphs, lowering the hint density moves reasoning depth sharply from T ~ log N to much deeper, with a cavity-method location of the transition. **Here:** a statistical-physics model of *depth as a resource*. It parallels Nerode depth (P303, P342: deep distinctions are geometrically cheap and merge first) and could supply controlled depth tasks for F1.
+- **Buehler, "By their own making: shared representations, emergent capabilities, and the discovery regime in science" (alphaXiv 2611, unrefereed).** The two-regime compression claim: across Qwen3 sizes, syntactic NLL falls first, and above 4B content NLL falls 4.4× faster. **Here:** a scale-axis analogue of our time-axis finding (frequency/surface first, meanings later; P334, P341).
+  - **Caution:** the paper cites a "∼17-million-line Lean formalization of the Riemann Hypothesis" (Alpöge and Claude, November 2026) as established. That is extraordinary and unverified here, so nothing rests on this paper.
+- **Collinson, Eckhardt & Pym, arXiv 2605.05368, an inferentialist account of information through proof-theoretic semantics.** It defines an "inferon", replacing truth with inferability in Dretske's account. **Here:** close in spirit to THEORY §3.2 (representation = inquiry = testing). Noted for the protocol-frame line; also relevant to Synesism D-12.
+- **Song et al., arXiv 2612.11363.** RL gains depend on "coordination quality" (explicit structural dependencies between subproblems) rather than on success coverage. Noted; F2-adjacent.
+- **Universal Brain (facebookresearch/universal-brain; code MIT, weights CC BY-NC).** One encoder across EEG, MEG, iEEG, fMRI and fNIRS (113k hours), first on NeuralBench (self-reported). **Here:** a possible source of brain embeddings for A11's brain–model geometry comparisons (non-commercial research use only).
+- **Weight Space Labs, Theta embeddings (HF dataset, MIT).** 128-d embeddings of 50,000 public models from three Theta backbones. **Here:** a ready population for testing whether weight-space neighbours share function. A10-adjacent, low priority.
+
+**Engineering and harness (not theory; mapped to Egon in ai-ensemble `ARCHITECTURE-BATCH-2026-12-11.md`)**
+
+- RSI-Exam (2612.12838): hidden-input verification of self-improvement; every system drops on hidden inputs.
+- Async attention (2612.13771).
+- StepJEPA (2611.40377).
+- Nemotron-Cascade (2512.13607).
+- `lxe/inference-optimization` (CC0 technique corpus).
+- KTransformers (Apache-2.0, CPU/GPU MoE offload).
+- Dexter-1 0.8B (a computer-use pointer model; vendor-only evaluation, numbers not attributable to the small model alone).
+- hyperspaceai/agi: **not adopted**. Self-reported, unreviewed agent output with inconsistent numbers, and a token/points incentive layer.
+- Q0 completeness in Isabelle/HOL (Boserup, Huerta y Munive & Schlichtkrull, CPP 2027 preprint, 14 pp): the first formalised completeness proof for a higher-order logic, via abstract consistency properties. Relevant to Synesism's foundations, not to semplex.
+
+### Sources read on 2026-12-11, second batch (24 user-supplied links)
+
+**Depth of reading:**
+- arXiv items: the abstract page. The arXiv API was rate-limited, so pages were fetched one at a time.
+- Blogs and repositories: the full page as fetched. For Aguilar, the first 100k of 110k characters.
+- MOSEK TR-1-2026: abstract, introduction and conclusion (7 pp.).
+- JNNS 33:124: abstract. JNNS 33:143 (reached through the t.co link): the first two pages of the PDF.
+- *TiCS* (Casto et al., doi:10.1016/j.tics.2026.11.005): abstract, via PubMed.
+- Zenodo 25060605: record metadata.
+- The x.com post could not be read (HTTP 402).
+
+**Mapping onto the theory:** each source is placed against the law's four open problems in `research/PATH_FORWARD_2026-12-11.md`. In summary:
+- *Deriving β:* annealed Langevin (Nitanda) and Adam as sign momentum (2609.35392).
+- *The transformer's dictionary:* softmax attention as a multiscale kernel estimator (2612.17155); attention spectra (Hayase); the causal inner product (2311.03658).
+- *Convergence as a consequence of the law:* Aguilar, TransLatent (2612.09098), Plato's Key without attention (dnhkng).
+- *F2 through an inherited dictionary:* model connectomes (2504.21047), zero-shot world models (2604.10333).
+- *Tools:* the strongly polynomial LP read as facial reduction (MOSEK, on the unrefereed OpenAI claim); Lean proofs of JAX code (`pmocz/noether`); words of low factor complexity (2603.07816, 2506.12150); approximate graph symmetries (2612.16632).
+
+**Not used:** CLA-1 (a self-report with no evidence), Tsuki, MoE routing predictability, MES-KV and copula-veto pruning (engineering). 2612.16429 and 2612.17293 are noted for Synesism.
+
+### Sources read on 2026-12-12 (two user-supplied links)
+
+- **Singer, W., "Convergent paths in exploring neuronal dynamics", *Cognitive Neurodynamics* (2026), doi 10.1007/s11571-026-10608-y.** Read: the Crossref metadata and abstract only; the Springer page asked for a login. A review in Walter Freeman's legacy of how cortical dynamics (oscillation, synchrony, high-dimensional transient states) carry computation. **What it changes here:** nothing directly. It supports the programme's framing that what a substrate selects is set by its own dynamics and dictionary. That claim is now measured directly in Spike 228 (P357): transformers and MLPs select by different energies on the same tasks. The review offers no quantity that semplex can test.
+- **Bao, Zhang, Zhang, Lou, Wen & Luo, "Is complex agentic memory always needed? Naive RAG is stronger than we thought", arXiv 2610.30755 (Oct 2026); code at github.com/Litmeb/RAW-RAG (reached through a Substack redirect).** Read: the abstract, Figures 1–2, the introduction, and §6 (limitations and conclusion). The method sections, appendices and prompts were not read.
+  - **Findings:** dense retrieval plus reranking over raw conversation history ranks first in 6 of 7 benchmark–model settings (LoCoMo, LongMemEval, MEME, MemoryAgentBench), +0.13 to +5.53 points over the best agentic memory system. Ingestion is 10–83× cheaper (BEAM-1M: 0.3 h). Mem0 proposes UPDATE/DELETE on only 2–4% of writes, and fewer take effect. Even complete access to transformed memory stores leaves an accuracy gap to raw evidence: the needed evidence includes the relations and dependency paths, not only the answer values.
+  - **What it changes here:**
+    - (a) Not the learning theory.
+    - (b) The shared-mind design (Egon). This is direct evidence for keeping raw session evidence (transcripts, tool outputs) retrievable alongside the distilled memories, and for adding a raw-history retrieval baseline before more memory transformation. Every capsule failure this week was distilled memory that did not surface at need.
+    - (c) A methodological parallel with P343/P357: the transformed representation (a summary, or a chosen seed) cannot add information that the raw sample already contains.
+- **Dissoluton, "Karpathy-100K" (Hugging Face model card, Dec 2026; MIT; huggingface.co/Dissoluton/Karpathy-100K).** Read: the model card and the API metadata. The weights and `model_100k.py` were not run.
+  - **Claims:** a 99,914-parameter TinyStories model with Karpathy's 512-token tokenizer. It is a 10-step weight-shared transformer (residual width 72, grouped-query attention, a small recurrent sequence mixer, a cubic polynomial output MLP). Held-out bits per byte: 0.911 / 0.989 on two dev sets, against stories260K's (260K parameters) 0.908 / 1.186. The locked confirmation sets give 0.913 / 0.999 against 0.898 / 1.089. So it matches the larger model in-distribution and generalises clearly better on the second set.
+  - **What it changes here:** it is a field instance of the margin-flow theory's prediction 3 (`research/MARGIN_FLOW_THEORY.md`). Weight tying lowers the representation cost of iterated, algorithm-like computations, so the learner's selection law favours short descriptions over local statistics. That gives better transfer exactly where in-distribution loss is equal. Spike 236 tests the mechanism in a controlled setting. These are a single author's self-reported numbers, unrefereed.
+
+### Sources read on 2026-12-12, second batch (14 user-supplied links)
+
+What was read: arXiv abstract pages; Crossref, PubMed and publisher metadata (Cell Press blocks abstracts, so PubMed was used); the full PDF for Nief et al.; the README for BigMoeOnEdge; the full blog post for DetLLM. None of these was in the Mouseion library. The Cell Press articles were identified by PII lookup; an earlier guessed DOI pointed at unrelated papers and was discarded.
+
+**Bearing on the theory (high)**
+
+- **Nief, Fu, Muchane, Zhang & Holtzman, "Subliminal learning through mechanism reuse" (U. Chicago, Dec 2026; full PDF, 37 pp, read through §8).**
+  - **Findings:** a teacher's trait (a "cat obsession") is transmitted through number sequences because attention writes the trait into a low-dimensional "scratchpad" subspace that FFN gates read when producing digits. In the student, LoRA kept only at tokens shared between fine-tuning and evaluation (e.g. the system prompt, early FFNs) recovers most of the effect. A toy single-layer transformer shows that "reusing mechanisms across unrelated tasks is sufficient": no data correlations, capacity limits, regularisation or unembedding entanglement are needed. The authors: "the natural way to generalize is to reuse the same mechanism that altered the teacher model."
+  - **What it changes here:** this is our law acting on a dictionary that already holds a mechanism. The cheapest description of the new task, in the learner's own dictionary, reuses the existing circuit, so its side-effects come along. It gives a testable F2/U1 prediction: a net pre-trained on f_A and then fitted to the seen cells of f_B should complete B's unseen inputs by the cost in a dictionary where A's units are cheap atoms, biasing completions towards A-consistent labels. P358 (an inherited synthetic population prior did not help) is not a contradiction: there the prior was generic, here it is a specific reusable mechanism. **Proposed next spike (subliminal completion).**
+- **Nishikawa, "Dimension selection for linear attention using statistical degrees of freedom" (JNNS journal 33(3):153, 2026; title and Japanese abstract only; reached via the t.co link).** It chooses the feature dimension of linear attention, when distilling softmax attention, by the statistical degrees of freedom of the smoother.
+  - **What it changes here:** the classical complexity of a kernel smoother is its degrees of freedom (the trace of the hat matrix), which layer norm cannot rescale. P360 and P365 left the transformer's energy as "a multiscale smoother whose norm is uninformative". The smoother's degrees of freedom are a principled candidate for its representation cost.
+- **Lai & Chen, "Affine invariant convergence of Fisher–Rao gradient flows …" (arXiv 2612.16109; abstract).** The natural-gradient flow is affine invariant, unlike Euclidean or Wasserstein flows, with convergence logarithmic in the condition number.
+  - **What it changes here:** it suggests a scale-free path cost for layer-normed transformers (P365): the Fisher–Rao length of the training path, which is invariant to the reparameterisations that layer norm introduces. Spike 241 tests two simpler path costs (Euclidean distance from init, time to fit) first.
+
+**Context, low bearing**
+
+- **Rajpal, Mediano, Sas, Jensen et al., "Quantifying the emergence of population-level activity in neuronal systems" (PRX Life, doi 10.1103/r2tq-9vms; abstract).** Information-theoretic emergence (integrated information decomposition) finds that oscillations are emergent at short prediction delays and avalanches at longer ones. It bears on E4 (macro-level descriptions as causally relevant) only.
+- **Kuang, Dagade, Rudner & Balestriero, "Rectified LpJEPA" (arXiv 2602.01456; abstract).** A distribution-matching regulariser towards a rectified generalised Gaussian controls expected ℓ₀ (sparsity). It is relevant to "support size alongside PN" (`research/PATH_FORWARD_2026-12-11.md` §5) as a way to impose a sparsity cost directly.
+- **Visser, "The cognitive role of concept variability" (Mind & Language, doi 10.1111/mila.12546; abstract).** Concepts keep their identity across indefinitely many content variations. This is F3 context (meaning as a stable cheap description under variation).
+- **Neuroscience, read for context:**
+  - Boshra, …, Usrey & Kastner, "Higher-order thalamic bursts are drivers of attention control" (Neuron 114:4220, 2026; PubMed abstract): pulvinar bursts predict target detection and reconfigure parietal codes.
+  - Kuroki & Royer, "Grid cells encode distance along goal-directed trajectories …" (Nat. Commun.; abstract): grid codes realign to trajectories under path integration; attractor and interference mechanisms decouple.
+  - Annicchiarico, Belluardo, Vallortigara & Ferrari, "Number-space association in macaques" (iScience 29:118343; PubMed abstract): leftward choices after quantity decreases, rightward after increases.
+  - None of these bears on the selection law.
+- **Unrelated to the theory:**
+  - Zhang et al., "VFNO: tensorized Volterra–Fourier neural operators" (arXiv 2612.11041; abstract): polynomial spectral nonlinearities for PDE operators.
+  - Zombori, Seibt, De Smet & De Raedt, "DistFormer" (arXiv 2612.12455; abstract): neurosymbolic inference with several Bayesian-network factorisations.
+  - Tishin, "Distinguishability geometry of phase transitions" (arXiv 2612.13704; abstract): order parameters from an accessibility category, with a small paraffin test.
+- **Engineering:**
+  - Helldez, BigMoeOnEdge (GitHub README): llama.cpp-based MoE inference that streams experts from flash; relevant to the harness, not the theory.
+  - Barry, "Eliminating nondeterminism in LLM inference via integer-only arithmetic" (nathan.rs, Nov 2026; full post): integer-only matmul, softmax, norm and RoPE give bit-identical outputs across batch sizes and devices. It matters for our reproducibility only if spikes move to GPU; the current numpy/torch-CPU runs are fixed-order and seeded.
+
+### Sources read on 2026-12-12, third batch (2 user-supplied links)
+
+- **Loshchilov & Ginsburg, "Training nGPT" (arXiv 2608.01284v4; abstract).** A normalised transformer: parameter and activation vectors live on the unit hypersphere. Its recipe (logit gradient preconditioning, logarithmic LR decay, GatedAdamW, angular update control) reaches the loss of an unnormalised 30B-total-parameter hybrid Mamba-2–Transformer MoE with about half the tokens.
+  - **What it changes here:**
+    - In nGPT weight norms are fixed, so a representation cost measured by norms (P365, P373) is meaningless by construction. Its energy must live in angles.
+    - The margin-flow mechanism (P364, P368, P370) predicts that sharpness is set by the learned logit scales that replace norm growth, not by training time.
+    - A concrete test: in a normalised MLP/transformer, β should track the logit-scale parameter.
+- **Neuronpedia, "jacobian-lens" (Hugging Face; model card read).** Pre-fitted Jacobian lenses, J++ lenses and R-lenses for about 30 open models (Gemma 2/3/4, Llama 3.x, OLMo 3, GPT-2, Pythia, gpt-oss), fitted with Anthropic's Jacobian Lens library on wikitext.
+  - **What it changes here:** Jacobians are the ingredients of the tangent kernel used in P374. The lenses give layer-to-output linear maps of large trained models, which serve two uses:
+    - a ready way to compute after-training kernels for the convergence (C1) and abstraction (E4) tests;
+    - a check of whether trained transformers' lens maps are smoother-like (P360, P374).
+  - The licences are mixed, per lens.
+
+### Sources read on 2026-12-12, fourth batch (transformer theory search, plus one user-supplied link)
+
+Mouseion was searched first. It holds Abbe et al. 2022 ("Learning to reason with neural networks", 2205.13647), but none of the three papers below.
+
+- **Abbe, Bengio, Lotfi & Rizk, "Generalization on the Unseen, Logic Reasoning and Degree Curriculum" (ICML 2023; arXiv 2301.13105; abstract).** For sparse Boolean functions, Transformers, random features and linear nets trained by (S)GD learn a min-degree interpolator on unseen inputs: minimal Fourier mass on high-degree characters.
+  - **What it changes here:** it is the theory behind our transformer law. Our held-out completions are exactly their GOTU setting, and the multiscale-TV law spans the Fourier level energies. Spike 255 measures the minimum-degree-interpolator rate directly: transformers 27%, MLPs 21%, chance 7%.
+- **Hahn & Rofin, "Why are Sensitive Functions Hard for Transformers?" (ACL 2024; arXiv 2402.09963; abstract).** Under the transformer architecture the loss landscape is constrained by input-space sensitivity: sensitive functions inhabit isolated (sharp) points, giving a low-sensitivity and low-degree bias.
+  - **What it changes here:** it supplies the mechanism for the transformer energy. Total variation on the cube = 2ⁿ⁻¹ × average sensitivity. It also explains why norm-based costs fail (P365, P373): the relevant geometry is sharpness, not norm. This is tested in Spikes 256–257.
+- **Bhattamishra, Patel, Kanade & Blunsom, "Simplicity Bias in Transformers and their Ability to Learn Sparse Boolean Functions" (ACL 2023; arXiv 2211.12316; abstract).** Random and trained transformers are biased towards low-sensitivity functions, more than LSTMs. This is consistent with P357 and P363: the recurrent law favours description length, the transformer law sensitivity.
+- **Kanishk Paul, "arc-agi3-world-models" (GitHub; README read; user-supplied).** Eight months of small ARC agents.
+  - **Results reported:**
+    - Zerostar: 49.5% and 7 wins on the 25 public ARC-AGI-3 games; Kaggle 28.40 public / 31.70 private.
+    - 0SR, a pretrain-free program-search solver: 76/400 on ARC-AGI-1 and 7/120 on ARC-AGI-2, in 93 KB of C.
+    - Category-theory world models (TCCA, Categorical Cat) scored low.
+  - **What it changes here:**
+    - **semplex (F3/E2):** the tiny program-search solver is an explicit description-length learner, the selection law with an exact minimum-description prior, and its competitiveness at near-zero compute is evidence for the Occam end of the law. Its failures, such as rules mistaken from HUD animations (the "IWM" run), are the screen-to-state problem: the dictionary matters before the prior can act.
+    - **Egon/harness:** an example of small-agent exploration and replay loops on a budget.
+  - Self-reported results with offline verification scripts in the repository; not re-run here.
+- **Brill, Rahman & Greenspan, "Interpretability needs a model of natural data structure" (LessWrong, 10 Dec 2026; user-supplied).** Read: the full post through the data-models section (sparse atomic models, data manifolds); the remaining model classes were skimmed.
+  - **Claim:** validating interpretability needs a data model that captures all essential structure of natural data. They catalogue:
+    - **input structure:** local, compositional, symmetric, formatted;
+    - **data-distribution structure:** contingent, continuous, sparse, taxonomic, inexhaustible, correlated;
+    - **target-function structure:** computable (compositionally sparse), learnable, abstractable.
+  - Each standard data model (toy superposition, quanta, Santa Fe process, manifolds, …) captures only a few, and pathologies such as SAE feature absorption arise when the structures interact.
+  - **What it changes here:** it is the data-side complement of the selection law. Our law says what each learner prefers, E_A; their catalogue says what natural targets are like. Spike 264 (P392) tests the join, the **alignment principle**: on the same tasks, transformers beat MLPs where the truth is cheaper under sensitivity than under path norm (ρ 0.51), and each law predicts its architecture's per-task accuracy (ρ 0.75 and 0.89).
+  - **Mapping:**
+    - local / continuous ↔ the transformer's sensitivity bias;
+    - compositionally sparse / computable ↔ path norm and description length;
+    - abstractable / taxonomic ↔ causal abstraction (E4).
+  - **Next:** synthetic data models with controlled structure, to predict architecture rankings prospectively.
+
+## December 12 · arithmetic tensor geometry and local observations
+
+Partial readings of all twelve [OpenAI manuscripts](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/history.md) in families 382–384. The individual reading notes and PDF hashes are in the Synesism companion, hott-ultimate/OPENAI-MATH-2026-12-12.md. The tensor geometry manuscripts make the cost of a representation depend on placement, allowed transformations and controlled errors. The periods paper poses a propagation question for relations along an orbit. The finite analog explored in research/INTERVENTION-1212.md is which predictors stay invariant on the fibers of a coarse observation. The experiment uses elementary symmetry of a covariance matrix and does not depend on the number-theoretic results. The remaining papers concern complex and p-adic transcendence, height bounds, exceptional sets and zeta functions. None supplies a learning-theory mechanism for the frequencies in 121201–121204.
+
+## December 13 · selecting a rule and bounding its error
+
+Partial readings. [HarnessWeaver](https://arxiv.org/abs/2612.16328) separates selection on repeated tasks from transfer to first encounters. Keep retuning on a fixed panel separate from a new preregistered panel. [Mezić](https://arxiv.org/pdf/2612.16325) §3.1 controls finite-time coherence by effective spectral width. Test trajectory-based predictors on saved time series only. The current endpoint records cannot identify those transients. [Nielsen](https://arxiv.org/abs/2607.24197) v6 Definition 6 distinguishes additive site weights from changes in divergence. For two candidates, a common offset cancels and only a difference can affect the decision. [Tindall et al.](https://arxiv.org/abs/2612.13693) derive tensor network message updates from stationary regional free energies. The [121304 sensitivity calculation](../research/MEASURE-1213.md#how-accurately-must-we-count) now measures how much error in local log partition sums could be tolerated. It assumes no accuracy theorem for loopy graphs.
+
+### Sources read on 2026-12-16 (17 user-supplied links)
+
+What was read: arXiv abstracts; the full blog pages; the Nature/Crossref abstracts; the first 3 pages of Heilman's 76-page PDF; the Net2Net abstract. Unreadable: PhilPapers HUAUDS.pdf (Cloudflare bot check; record page also blocked), so it is not evaluated.
+
+**Direct bearing on semplex**
+
+- **Chen, "Latent SSL doesn't touch grass: a toy example" (jchencxh blog, 13 Dec 2026).** Once simple features let a latent SSL model (LeJEPA with SIGReg) match its own targets exactly, learning another rule cannot lower the loss, so useful regularities (the indicator light) are never learned.
+  - **What it changes here:** this is the post-interpolation freezing we measured. Squared-loss MLPs freeze β at interpolation (P364), and transformers set their law during the fitting transient and then stop (P390). The general principle: when the loss gives zero gradient after fitting, the completion law is whatever the fitting dynamics delivered. Only losses with a persistent post-fit gradient (logistic, via the margin flow) keep selecting.
+- **Chen, Goodfellow, Shlens, "Net2Net: Accelerating Learning via Knowledge Transfer" (ICLR 2016; Google Research; abstract).** Function-preserving transformations widen or deepen a trained network without changing its function.
+  - **What it changes here:** these are the morphisms under which the Kan-extension energy is invariant. Adding units that cost nothing leaves the infimum unchanged (`research/CATEGORICAL_FRAMEWORK.md` §1; explains P351). Net2Net initialisation is mechanism reuse; P377's edit cost predicts what such a widened net will complete.
+- **Wang, Mallinar, Belkin & Warstadt, "Geometrically Disentangling Concept Learning from the Language Modeling Loss" (arXiv 2611.18933; abstract; code at github.com/YpLarryWang/concept-energy, which is where the Substack link resolves).** "Concept Energy" is the alignment between a concept subspace and the AGOP (average gradient outer product) of the loss. It peaks at or before probe decodability rises, and recurs across pretraining.
+  - **What it changes here:** a measurable, loss-side counterpart of our energy. The AGOP is the feature-learning operator of Radhakrishnan et al. A test for semplex: does the AGOP of n = 4 nets align with the path-norm atoms (MLP) and with low-degree characters (transformer) before the completion law forms?
+- **"Plato's Decomposition: using holonomy on Plato's Key" (pub.verisleta.cloud; full page).** Orthogonal Procrustes maps between LLMs (Plato's key) form a discrete connection on model space. Its holonomy around cycles separates the shared, "Platonic", flat directions from model-specific, curved ones.
+  - **What it changes here:**
+    - **For C1 (P355):** convergence across learners should be measured as flatness of the connection, not pairwise transfer.
+    - **For the categorical framework:** a connection and its holonomy are the right structure for "the same meaning across learners". Flat directions are the shared semantics; curvature is the learner-specific dictionary.
+    - **A concrete test:** the holonomy of Procrustes maps between our MLPs and transformers on the n = 4 tasks.
+- **Haffoudhi, "How Does Context Reach the Decision? A Mechanistic Analysis of LLM-based Entity Disambiguation" (arXiv 2612.18440; abstract).** The mention carries a prior over entities and the context is read separately; both merge onto one score direction. Errors arise when the internal prior (weaker than Wikipedia link statistics, yet over-weighted relative to context) overrides the context.
+  - **What it changes here:** an inference-time instance of prior × evidence. Replacing the prior with link counts fixes errors without retraining, the counting measure of `research/CATEGORICAL_FRAMEWORK.md` §8 used as the prior.
+- **Chai et al., "DeltaLoop: Controlling Residual Writes in Looped Transformers" (arXiv 2612.22671; abstract).** Under weight sharing, repeated attention passes produce aligned updates, with norm spikes and directional collapse. Write control fixes it and matches 1.5× compute.
+  - **What it changes here:** context for P376 (tying changed nothing at n = 4) and for the failed sequence tying tests (P366, P367, P372). Looped transformers need write control before their tying bias can show.
+- **Zhao et al., "Position-Aware RoPE Preconditioning" (arXiv 2612.20186; abstract).** RoPE frequency pairs need different step sizes, and recalibrating only the turning part of the update saves 13–27% of steps.
+  - **What it changes here:** optimiser geometry decides which directions move. That is consistent with the optimiser-specific intercept of the β(margin) law (P379) and with the directional reading of P378.
+- **Meng, "From Mechanistic Interpretability to LoomFormer" (blog, Dec 2026).** On the unit hypersphere, residual writes shift the hidden state and RMSNorm pulls it back. Head-level cross-layer mixing (a matrix residual stream) improves Pythia-scale models.
+  - **What it changes here:** architectural context for scale-invariant (normalised) transformers. It does not support our refuted layer-norm-sharpness mechanism (P385, P386).
+- **Arnez & Gomez-Villa, "The SIGReg Objective as Variational Free Energy" (arXiv 2607.13612; abstract).** Which anti-collapse regulariser a JEPA uses decides whether its objective is a valid active-inference free energy. SIGReg closes the prior-miscalibration gap, making it an exact information bottleneck.
+  - **What it changes here:** a free-energy reading of SSL objectives. With Chen's toy example above, the free energy is satisfied while useful structure stays unlearned. Selection needs a post-fit gradient.
+- **Courellis et al., "Abstract representations emerge in human hippocampal neurons during inference" (Nature 2024; abstract).** Only hippocampal populations encode several task variables in a disentangled, abstract geometry, and only after patients learn to infer (by trial and error or by instruction).
+  - **What it changes here:** biological evidence for the E4 abstraction target. Abstraction is a learned geometric format tied to inference, not a property of every area.
+- **Prat-Carrabin, de Hollander, Bedi, Gershman & Ruff, "Distributed range adaptation in human parietal encoding of numbers" (Nat. Commun. 2026; abstract).** Parietal number tuning shifts and rescales with the stimulus range, so neural precision tracks the range (efficient coding in real time). This is context for β as an adaptive precision (P388); low bearing.
+
+**Synesism and mathematics**
+
+- **"The 1/3–2/3 conjecture by early prefixes and conditional insertion" (Heilman, stevenheilman.org, draft dated 14 Dec 2026; first 3 of 76 pages read).** A proposed computer-assisted proof of the Kislitsyn / Fredman–Linial 1/3–2/3 conjecture: every finite poset that is not a chain has a pair x, y with 1/3 ≤ P(x before y) ≤ 2/3 over linear extensions. The proof uses finite certificate checks; the author asks for independent review. For Synesism and the formal gap register: a model of certificate-based proof with explicit review status. For semplex: a balance theorem over counting measures on orders, related to the counting (β = 0) end of §8. Low direct bearing.
+- **Nielsen, "Bregman Power Divergences" (arXiv 2607.24197; abstract).** Extends power distances to Bregman divergences, reducing Bregman proximity problems to Euclidean power-distance problems in one more dimension. Information-geometry tooling for Synesism's geometry leg; low bearing on semplex.
+
+**Egon / harness / other**
+
+- **Liu et al., "Language models trained to forecast can generate alpha" (Fundamental Research Labs, 14 Dec 2026; full page).** RL-trained forecasting of company catalysts raises alpha from near zero to about 1% per 13 weeks, almost entirely from contrarian positions that depart from frontier-model consensus. Relevant to Egon only as an example of RL on calibrated forecasting; not to the theory.
+- **Bo Dai, "Spectral Representation III: When Spectral Representation Meets Primal-Dual RL" (STACX Lab, Dec 2026).** One spectral factorisation P(s′|s, a) = P(s′)⟨φ, μ⟩ makes values linear in φ and occupancies linear in μ (the DICE family). Low bearing; possible context for a recurrent/agentic version of the law.

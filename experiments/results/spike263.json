@@ -1,0 +1,24 @@
+{
+ "0.003": {
+  "fit": 1.0,
+  "beta_TV": 1.0600124170315428,
+  "held_seen_ratio": null,
+  "agree": 0.40199999999999997
+ },
+ "0.0003": {
+  "fit": 1.0,
+  "beta_TV": 1.1296488784499286,
+  "held_seen_ratio": 0.8734065890312195,
+  "agree": 0.398
+ },
+ "0.03": {
+  "fit": 0.458,
+  "beta_TV": null,
+  "held_seen_ratio": 1.0318597555160522,
+  "agree": 0.27095238095238094
+ },
+ "spread": null,
+ "verdicts": {
+  "H263.1": "NO VERDICT"
+ }
+}

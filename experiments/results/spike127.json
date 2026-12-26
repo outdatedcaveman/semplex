@@ -1,0 +1,17 @@
+{
+ "n": 1000,
+ "median_lock_init": 0.5119086143186447,
+ "median_lock_flow": 0.5863353998322594,
+ "median_lock_flow_mismatched": 0.42963465343475127,
+ "fit_rate_flow": 0.001,
+ "occam_flow_fitted": 1.0,
+ "occam_full_same_nets": 1.0,
+ "pull_flow_fitted": 0.3125,
+ "pull_full_same_nets": 0.3125,
+ "median_specificity": 0.10952712600822617,
+ "verdicts": {
+  "H127.1": "BROKEN",
+  "H127.2": "NEITHER",
+  "H127.3": "NO VERDICT"
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "agree": {
+  "fresh": 0.5095,
+  "reuse": 0.8815,
+  "control": 0.50625
+ },
+ "fit": {
+  "fresh": 1.0,
+  "reuse": 1.0,
+  "control": 1.0
+ },
+ "ll_PN": -2.593082826586575,
+ "ll_PN_HAM": -1.066678948563026,
+ "d_reuse_fresh": 0.372,
+ "d_control_fresh": -0.003249999999999975,
+ "d_reuse_control": 0.37525,
+ "d_ll_HAM": 1.5264038780235492,
+ "verdicts": {
+  "H243.1": "HELD",
+  "H243.2": "HELD",
+  "H243.3": "HELD"
+ }
+}

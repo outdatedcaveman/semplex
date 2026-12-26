@@ -1,0 +1,17 @@
+{
+ "S_relu": 0.705,
+ "A_tanh_l1": 0.745,
+ "G_gd": 0.73,
+ "M_025": 0.765,
+ "M_4": 0.765,
+ "reference_tanh_adam": 0.765,
+ "fit_relu": 0.991,
+ "fit_gd": 1.0,
+ "relu_lp_vs_tanh_nets": 0.42,
+ "tanh_lp_vs_relu_nets": 0.5,
+ "verdicts": {
+  "H160.1": "BROKEN",
+  "H160.2": "BROKEN",
+  "H160.3": "BROKEN"
+ }
+}

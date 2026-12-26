@@ -1,0 +1,63 @@
+{
+ "datasets": {
+  "breast_cancer": {
+   "random": 0.8142857142857143,
+   "centrality": 0.8107142857142857,
+   "flow": 0.8178571428571428,
+   "flow_consensus": 0.8285714285714285,
+   "seed_majority": 0.8142857142857143,
+   "n_splits": 40
+  },
+  "wine": {
+   "random": 0.8806818181818181,
+   "centrality": 0.8886363636363634,
+   "flow": 0.8886363636363634,
+   "flow_consensus": 0.8909090909090909,
+   "seed_majority": 0.8886363636363634,
+   "n_splits": 40
+  },
+  "digits": {
+   "random": 0.6925000000000001,
+   "centrality": 0.7211538461538461,
+   "flow": 0.6942307692307692,
+   "flow_consensus": 0.6923076923076923,
+   "seed_majority": 0.7096153846153846,
+   "n_splits": 40
+  },
+  "diabetes": {
+   "random": 0.6832051282051281,
+   "centrality": 0.7173076923076923,
+   "flow": 0.7307692307692308,
+   "flow_consensus": 0.7307692307692308,
+   "seed_majority": 0.7192307692307691,
+   "n_splits": 40
+  },
+  "credit_g": {
+   "random": 0.92109375,
+   "centrality": 0.921875,
+   "flow": 0.921875,
+   "flow_consensus": 0.925,
+   "seed_majority": 0.921875,
+   "n_splits": 40
+  },
+  "pima": {
+   "random": 0.7479811507936509,
+   "centrality": 0.7678571428571429,
+   "flow": 0.7625,
+   "flow_consensus": 0.7696428571428571,
+   "seed_majority": 0.7732142857142857,
+   "n_splits": 40
+  }
+ },
+ "n_flow_beats_random": 2,
+ "n_flow_not_above_random": 0,
+ "pooled_flow_minus_centrality": -0.0019459706959706988,
+ "ci": [
+  -0.00837256493506494,
+  0.004502216533466531
+ ],
+ "verdicts": {
+  "H213.1": "NEITHER",
+  "H213.2": "BROKEN"
+ }
+}

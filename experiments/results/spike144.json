@@ -1,0 +1,15 @@
+{
+ "identical_to_spike139": 1.0,
+ "fit300": 1.0,
+ "self_0": 0.249,
+ "self_30": 0.398,
+ "self_100": 0.676,
+ "self_300": 0.697,
+ "self_300_nonminimal_runs": 0.59375,
+ "n_nonminimal_runs": 128,
+ "verdicts": {
+  "H144.1": "BROKEN",
+  "H144.2": "NEITHER",
+  "H144.3": "HELD"
+ }
+}

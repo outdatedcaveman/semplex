@@ -1,0 +1,50 @@
+{
+ "n_nets": 1000,
+ "arms": {
+  "full": {
+   "fit_rate": 1.0,
+   "pull_all_nets": 0.0955,
+   "occam": 0.8940625
+  },
+  "giant_0.5": {
+   "fit_rate": 0.191,
+   "pull_all_nets": -0.013375,
+   "occam": 0.7935625
+  },
+  "giant_1.0": {
+   "fit_rate": 0.232,
+   "pull_all_nets": -0.00975,
+   "occam": 0.8035
+  },
+  "giant_2.0": {
+   "fit_rate": 0.207,
+   "pull_all_nets": -0.00925,
+   "occam": 0.7963125
+  },
+  "giant_4.0": {
+   "fit_rate": 0.134,
+   "pull_all_nets": -0.016125,
+   "occam": 0.7836875
+  },
+  "two_giant_1.0": {
+   "fit_rate": 0.256,
+   "pull_all_nets": 0.002375,
+   "occam": 0.804125
+  },
+  "global_chow": {
+   "fit_rate": 0.0,
+   "pull_all_nets": -0.024375,
+   "occam": 0.808625
+  }
+ },
+ "chosen_rho": "giant_1.0",
+ "recovery_one_giant": -0.10209424083769633,
+ "recovery_two_giant": 0.024869109947643978,
+ "recovery_global_chow": -0.25523560209424084,
+ "median_cos_dW30_localchow": 0.7995197650618941,
+ "verdicts": {
+  "H124.1": "BROKEN",
+  "H124.2": "HELD",
+  "H124.3": "HELD"
+ }
+}

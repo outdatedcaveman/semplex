@@ -648,5 +648,1605 @@
   "learned": "The shared geometry carries a net's held-out answers whether or not the task's symmetry fixes them: rotated keys transfer equally on inputs whose symmetry partner was or was not labelled.",
   "moved": "A11: PARTIAL → PARTIAL (Plato's-Key transfer does not track symmetry partnership (P243).)",
   "claims": "P243"
+ },
+ {
+  "spike": "118",
+  "date": "2026-12-04",
+  "commit": "(this commit)",
+  "question": "Is the stable history refinement a transient, and shared across GRU, LSTM, tanh-RNN?",
+  "overall": "MIXED",
+  "learned": "The refinement is a decaying history transient (last 1/2/3 letters explain ~55/73/82%) in every recurrent architecture; GRU and LSTM share it (R2 0.59), the ungated tanh-RNN keeps a larger, unshared one (0.08): gating makes it learner-invariant.",
+  "moved": "A12: PARTIAL → PARTIAL (The shared refinement is a gating-shaped history transient (P244).)",
+  "claims": "P244"
+ },
+ {
+  "spike": "119",
+  "date": "2026-12-04",
+  "commit": "(this commit)",
+  "question": "Is the transformer's state loss about composition depth or training length?",
+  "overall": "MIXED",
+  "learned": "Transformer state loss is a composition-depth limit; error saturates near 10% after ~25 letters (resynchronising resets); NextLat does not change the curve.",
+  "moved": "A12: PARTIAL → PARTIAL (Transformer failure is depth-bounded and saturating (P245).)",
+  "claims": "P245"
+ },
+ {
+  "spike": "122",
+  "date": "2026-12-04",
+  "commit": "(this commit)",
+  "question": "Do hidden units lock onto the minimum circuit's hyperplanes before the Occam pull, in a staged, greedy order?",
+  "overall": "BROKEN (1), NEITHER (2)",
+  "learned": "The function moves to the minimum circuit (steps 30-100) before the hidden units align with its hyperplanes; unit discovery is staged (88%) but only modestly ordered by label utility (62%). The Occam pull is a function-level selection, not unit discovery.",
+  "moved": "A3: OPEN → OPEN (Unit-discovery account of the pull refuted; the pull is function-first (P246).)",
+  "claims": "P246"
+ },
+ {
+  "spike": "123",
+  "date": "2026-12-04",
+  "commit": "(this commit)",
+  "question": "Is the Occam pull kernel adaptation at the exit from the lazy phase (eNTK prediction; causal first-layer freeze)?",
+  "overall": "HELD (2), NEITHER (2)",
+  "learned": "The Occam pull is early first-layer feature learning that adapts the kernel: the eNTK at step 100 predicts the circuit majority 0.667 -> 0.811 (80% of total adaptation); freezing the first layer at step 100 keeps 71% of the pull, at 300 keeps 89%.",
+  "moved": "A3: OPEN → PARTIAL (Mechanism located: early kernel adaptation by the first layer carries most of the pull (P247).)",
+  "claims": "P247"
+ },
+ {
+  "spike": "124",
+  "date": "2026-12-04",
+  "commit": "(this commit)",
+  "question": "Is the early kernel adaptation one giant gradient step in the local Chow direction?",
+  "overall": "MIXED",
+  "learned": "The early first-layer update follows the local (sigma'-weighted) Chow direction (cos 0.80), but one or two giant steps carry none of the pull: the adaptation is an iterated, residual-driven local-Chow flow.",
+  "moved": "A3: PARTIAL → PARTIAL (Direction of the adaptation identified; one-step account refuted (P248).)",
+  "claims": "P248"
+ },
+ {
+  "spike": "125",
+  "date": "2026-12-04",
+  "commit": "(this commit)",
+  "question": "Which ingredients produce the early kernel adaptation: residual feedback, Adam, the readout?",
+  "overall": "MIXED",
+  "learned": "The circuit bias is carried by the iterated local label-correlation (local Chow) flow of the first layer itself; residual feedback is needed to fit, not to bias; optimiser-independent; first-layer driven.",
+  "moved": "A3: PARTIAL → PARTIAL (Mechanism reduced to the iterated local-Chow flow of the first layer (P249).)",
+  "claims": "P249"
+ },
+ {
+  "spike": "126",
+  "date": "2026-12-04",
+  "commit": "(this commit)",
+  "question": "Is the history refinement the automaton's edge, and does the GRU's linearised update derive it?",
+  "overall": "MIXED",
+  "learned": "The GRU's own linearised update derives 91% of the within-state refinement; the edge account does not explain why gated learners share it (the tanh-RNN is more edge-determined).",
+  "moved": "A12: PARTIAL → PARTIAL (Refinement derived from the update equations (P250).)",
+  "claims": "P250"
+ },
+ {
+  "spike": "127",
+  "date": "2026-12-04",
+  "commit": "(this commit)",
+  "question": "Are the fixed points of the pure local-Chow flow the minimum circuit's hyperplanes?",
+  "overall": "BROKEN",
+  "learned": "The pure fixed-weight local-Chow flow does not converge to the circuit and destroys fitting capacity; residual feedback is what spreads units over different hyperplanes. The mechanism is the residual-driven (boosting-like) local-Chow flow.",
+  "moved": "A3: PARTIAL → PARTIAL (Mechanism refined: residual feedback is essential over long runs (P251).)",
+  "claims": "P251"
+ },
+ {
+  "spike": "130",
+  "date": "2026-12-04",
+  "commit": "(this commit)",
+  "question": "Does greedy residual boosting over threshold units predict trained nets as well as the circuit majority?",
+  "overall": "HELD (1), NEITHER (1)",
+  "learned": "Greedy residual boosting over threshold units, with no circuit search or training, recovers 60% of the kernel-to-circuit gap in predicting trained nets: the residual-driven mechanism generates most of the Occam pull.",
+  "moved": "A3: PARTIAL → PARTIAL (A mechanistic predictor generates most of the pull (P252).); A4: PARTIAL → PARTIAL (A training-free mechanistic predictor of nets (P252).)",
+  "claims": "P252"
+ },
+ {
+  "spike": "131",
+  "date": "2026-12-04",
+  "commit": "(this commit)",
+  "question": "Does back-fitting the greedy boosting model close the gap to the circuit majority?",
+  "overall": "NEITHER",
+  "learned": "Coordinate-wise back-fitting over the global threshold-unit bank does not close the gap (+0.003): the remainder of the pull lies in locality (sigma'-weighted correlation around each unit's position) and cooperation among units, not in more global greedy selection.",
+  "moved": "A3: PARTIAL → PARTIAL (Global greedy selection saturates at ~63% of the gap (P253).)",
+  "claims": "P253"
+ },
+ {
+  "spike": "129",
+  "date": "2026-12-04",
+  "commit": "(this commit)",
+  "question": "Is Breast Cancer's (and Diabetes') kernel-likeness a class-imbalance effect?",
+  "overall": "BROKEN",
+  "learned": "Class-balanced training leaves all datasets where they were; imbalance does not explain the kernel-like datasets.",
+  "moved": "A2: CLOSED → CLOSED (Imbalance ruled out for Breast Cancer and Diabetes (P254).)",
+  "claims": "P254"
+ },
+ {
+  "spike": "132",
+  "date": "2026-12-04",
+  "commit": "(this commit)",
+  "question": "Does a reduced model (local residual-correlation flow, exact readout) predict trained nets as well as the circuit majority?",
+  "overall": "HELD",
+  "learned": "A reduced mechanistic model (units move by their local residual correlation; readout refit exactly; no optimiser, no co-training) predicts trained nets at 0.943, better than the circuit majority (0.903): the mechanism reproduces the nets' behaviour.",
+  "moved": "A3: PARTIAL → PARTIAL (A reduced mechanistic model reproduces nets better than the circuit theory (P255); ceiling and ablations pending (Spike 133).); A4: PARTIAL → PARTIAL (Mechanistic predictor of a single net at 0.943 (P255).)",
+  "claims": "P255"
+ },
+ {
+  "spike": "133",
+  "date": "2026-12-04",
+  "commit": "(this commit)",
+  "question": "Ceiling and ablations for the reduced mechanism",
+  "overall": "HELD (2), NEITHER (1)",
+  "learned": "The reduced mechanism predicts a trained net exactly as well as five other trained nets do (ratio 1.000); locality is necessary (-0.058); residual feedback matters (-0.046). The mechanism of the Occam pull is the local residual-correlation flow of the first-layer units.",
+  "moved": "A3: PARTIAL → PARTIAL (Mechanism reproduces nets to the seed ceiling (P256); a derivation (theorem) remains for CLOSED.); A4: PARTIAL → PARTIAL (Mechanistic predictor at the seed ceiling (P256).)",
+  "claims": "P256"
+ },
+ {
+  "spike": "134",
+  "date": "2026-12-04",
+  "commit": "(this commit)",
+  "question": "Does the reduced mechanism match the seed ceiling at n = 8 (prospective)?",
+  "overall": "HELD",
+  "learned": "The reduced mechanism generalises prospectively to n = 8: 99.6% of the seed ceiling, above the graded circuit consensus.",
+  "moved": "A3: PARTIAL → PARTIAL (Mechanism holds prospectively at n = 8 (P257).); A6: PARTIAL → PARTIAL (Mechanism at n = 8 (P257).)",
+  "claims": "P257"
+ },
+ {
+  "spike": "135",
+  "date": "2026-12-04",
+  "commit": "(this commit)",
+  "question": "Does the reduced mechanism predict real-data nets at the seed ceiling, including the kernel-like datasets?",
+  "overall": "HELD",
+  "learned": "On six real datasets the reduced mechanism predicts trained nets at the seed ceiling (5/6) and explains the kernel-like datasets, beating both circuit majority and kernel there: the circuit majority is an approximation, the mechanism is the account.",
+  "moved": "A2: CLOSED → CLOSED (Mechanism explains the kernel-like datasets (P258).); A3: PARTIAL → PARTIAL (Mechanism holds on real data (P258).)",
+  "claims": "P258"
+ },
+ {
+  "spike": "136",
+  "date": "2026-12-04",
+  "commit": "(this commit)",
+  "question": "Is the reduced mechanism activation-specific: does the model run with sigma predict sigma-nets better than with another activation?",
+  "overall": "HELD",
+  "learned": "The flow tracks the activation: each activation's model sits at its own nets' seed ceiling and cross-predictions lose 2-3 points; on cells where tanh and ReLU nets disagree, models side with their own activation 59% vs 5% swapped. sigma' carries the activation's inductive bias.",
+  "moved": "A3: PARTIAL → PARTIAL (Mechanism is activation-specific and extends to ReLU (P259).)",
+  "claims": "P259"
+ },
+ {
+  "spike": "128",
+  "date": "2026-12-05",
+  "commit": "(this commit)",
+  "question": "Does one recurrent layer remove the transformer's depth limit while keeping the shared state?",
+  "overall": "HELD",
+  "learned": "One GRU layer on a depth-4 transformer removes both the learning failure and the composition-depth limit, and its state is the shared GRU belief state (transfer 0.998). The transformer failure is architectural (depth), not a failure to find the state.",
+  "moved": "A12: PARTIAL → PARTIAL (Recurrence removes the transformer depth limit and reaches the shared state (P260).)",
+  "claims": "P260"
+ },
+ {
+  "spike": "137",
+  "date": "2026-12-05",
+  "commit": "(this commit)",
+  "question": "Does the reduced mechanism hold for wide nets (width 32, 128)?",
+  "overall": "HELD",
+  "learned": "The mechanism is not tied to near-minimal width: at 4x and 16x the width it predicts trained nets at the seed ceiling; wider nets agree more with each other and the model rises with them, while the kernel barely moves.",
+  "moved": "A3: PARTIAL → PARTIAL (Mechanism holds at width 32 and 128 (P261); remaining: depth and a derivation.)",
+  "claims": "P261"
+ },
+ {
+  "spike": "139",
+  "date": "2026-12-05",
+  "commit": "(this commit)",
+  "question": "Does the reduced flow select minimum-cost completions, exhaustively at n = 4, at the nets' rate, and stably?",
+  "overall": "HELD",
+  "learned": "With exact costs at n = 4, the flow's end states are minimum-cost completions at the nets' rate (0.87 vs 0.88, chance 0.54), and they are near-fixed points of the function-level flow: the mechanism-to-law link, verified exhaustively rather than derived.",
+  "moved": "A3: PARTIAL → PARTIAL (Flow selects minimum-cost completions at the nets' rate, exhaustively at n = 4 (P262).)",
+  "claims": "P262"
+ },
+ {
+  "spike": "138",
+  "date": "2026-12-05",
+  "commit": "(this commit)",
+  "question": "Does the reduced mechanism stop where training turns lazy, and does the tangent kernel take over?",
+  "overall": "MIXED",
+  "learned": "The flow has a located boundary: in a lazy arm it falls to 93% of the ceiling, so its success is evidence about feature learning. But the nets' own initial tangent kernel is not the account in the lazy arm either (Adam, residual feature movement).",
+  "moved": "A3: PARTIAL → PARTIAL (Boundary located; kernel-takeover refuted for Adam (P263).)",
+  "claims": "P263"
+ },
+ {
+  "spike": "140",
+  "date": "2026-12-05",
+  "commit": "(this commit)",
+  "question": "Does the mechanism extend to depth 3 as a layer-wise flow?",
+  "overall": "HELD",
+  "learned": "The mechanism composes layer-wise: each layer follows the local correlation with the residual it receives; the inner layer's flow matters (+0.087).",
+  "moved": "A3: PARTIAL → PARTIAL (Mechanism extends to depth 3 (P264).)",
+  "claims": "P264"
+ },
+ {
+  "spike": "142",
+  "date": "2026-12-05",
+  "commit": "(this commit)",
+  "question": "Does Gemini's width-compression result (P132) replicate under pre-registration, above chance?",
+  "overall": "HELD",
+  "learned": "P132 replicates on old and new elements, far above a random-LTF null: under compression the hidden layer is built from minimal determining sets' units; with spare width a third fold.",
+  "moved": "D1: OPEN → PARTIAL (Width compression replicated (P265); real-data circuits item remains.); A9: PARTIAL → PARTIAL (Width-dependent positive account (P265).)",
+  "claims": "P265"
+ },
+ {
+  "spike": "141",
+  "date": "2026-12-05",
+  "commit": "(this commit)",
+  "question": "Is gating what carries the shared state? An ungated tanh-RNN layer on the transformer.",
+  "overall": "MIXED",
+  "learned": "Any recurrence removes the transformer's depth limit; the ungated end state is mostly the shared one (0.96 vs gated 0.998, tf4 0.79): gating sharpens, but is not needed for, landing in the shared belief state.",
+  "moved": "A12: PARTIAL → PARTIAL (Depth limit is about recurrence, not gating (P266).)",
+  "claims": "P266"
+ },
+ {
+  "spike": "143",
+  "date": "2026-12-05",
+  "commit": "(this commit)",
+  "question": "What are the non-minimal completions at n = 4: kernel residue?",
+  "overall": "MIXED",
+  "learned": "The kernel predicts where the flow misses (5x), not what it picks: misses are one cost level above the minimum, about one bit from it, and shared with nets. A theorem must let the kernel bias the endpoint.",
+  "moved": "A3: PARTIAL → PARTIAL (Misses characterised (P267): kernel-flagged, one level up, shared with nets.)",
+  "claims": "P267"
+ },
+ {
+  "spike": "144",
+  "date": "2026-12-05",
+  "commit": "(this commit)",
+  "question": "Is the flow's completion a fixed point of its own feature kernel?",
+  "overall": "BROKEN",
+  "learned": "A kernel-level fixed-point theorem is the wrong form: only 70% of completions equal their own final tangent-kernel ridge prediction. The condition must be stated for features plus logistic readout.",
+  "moved": "A3: PARTIAL → PARTIAL (Kernel-level fixed-point form refuted (P268); derivation must use features + logistic readout.)",
+  "claims": "P268"
+ },
+ {
+  "spike": "145",
+  "date": "2026-12-05",
+  "commit": "(this commit)",
+  "question": "With plain GD in the lazy limit, does the tangent kernel take over?",
+  "overall": "HELD",
+  "learned": "The boundary is a genuine regime change: lazy GD nets are their linearisation (99.7%), feature-learning nets are the flow. Spike 138's kernel failure was an Adam effect.",
+  "moved": "A3: PARTIAL → PARTIAL (Both sides of the boundary accounted for (P269).)",
+  "claims": "P269"
+ },
+ {
+  "spike": "146",
+  "date": "2026-12-05",
+  "commit": "(this commit)",
+  "question": "On parity targets, does the layer-wise flow account for depth-3 nets, and does depth matter?",
+  "overall": "MIXED",
+  "learned": "On these parity tasks depth does not change completions (0.977), extending P153; the layer-wise flow still accounts for depth-3 nets at the ceiling.",
+  "moved": "A7: PARTIAL → PARTIAL (No depth effect on parity with 75% seen (P270); needs targets whose depth-2/3 minimum circuits differ.)",
+  "claims": "P270"
+ },
+ {
+  "spike": "147",
+  "date": "2026-12-05",
+  "commit": "(this commit)",
+  "question": "Does Gemini's volume law for isomers (P131) replicate under pre-registration, above a permutation null?",
+  "overall": "HELD",
+  "learned": "P131 replicates with 5x seeds: isomer choice follows weight-grid volume at n = 3 (p = 0.0045), on a small base.",
+  "moved": "D1: PARTIAL → PARTIAL (P131 replicated (P271); P150 remains.)",
+  "claims": "P271"
+ },
+ {
+  "spike": "148",
+  "date": "2026-12-05",
+  "commit": "(this commit)",
+  "question": "Are flow endpoints local minima of circuit cost, downhill from the kernel's completion?",
+  "overall": "BROKEN",
+  "learned": "The flow does not descend circuit cost: misses sit one bit from a cheaper completion, on the side that contradicts the seen neighbours (exploratory 96%). Cost-landscape theorem forms are refuted at n = 4; the mechanism's selection correlates with cost but is not cost descent.",
+  "moved": "A3: PARTIAL → PARTIAL (Third theorem form refuted (P272); misses look like over-linear extrapolation.)",
+  "claims": "P272"
+ },
+ {
+  "spike": "151",
+  "date": "2026-12-05",
+  "commit": "(this commit)",
+  "question": "Are the misses over-linear: do they follow a linear fit of the seen cells?",
+  "overall": "MIXED",
+  "learned": "A conflict between the seen cells' linear trend and every minimum-cost completion predicts where the flow misses (10x), but the miss is not the linear answer; the flow is more linear than the minimum circuit overall.",
+  "moved": "A3: PARTIAL → PARTIAL (Linear-circuit conflict predicts the misses (P273).)",
+  "claims": "P273"
+ },
+ {
+  "spike": "150",
+  "date": "2026-12-05",
+  "commit": "(this commit)",
+  "question": "Does P150 (wide nets carry the code bit in a subspace, not a unit) replicate?",
+  "overall": "MIXED",
+  "learned": "The subspace code replicates (R2 0.98 at width 32); the single-unit decline does not: single units stay weak (~0.31-0.34) at every width. D1's last used Gemini result is dealt with.",
+  "moved": "D1: PARTIAL → CLOSED (P131, P132 replicated; P150 replicated in its subspace part, single-unit decline dropped (P274).)",
+  "claims": "P274"
+ },
+ {
+  "spike": "149",
+  "date": "2026-12-05",
+  "commit": "(this commit)",
+  "question": "Where does the flow-to-kernel crossover sit under GD, and is there an uncovered middle?",
+  "overall": "HELD",
+  "learned": "Under GD the map is monotone with no gap, but the kernel wins early (alpha ~1.4, 77% movement): the flow is the account for strongly feature-learning nets. The per-net linearisation vs task-level flow comparison favours the kernel; a seed-matched flow is needed.",
+  "moved": "A3: PARTIAL → PARTIAL (Regime map monotone, no gap, early crossover under GD (P276).)",
+  "claims": "P276"
+ },
+ {
+  "spike": "154",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Does the unchanged flow predict nets on raw real-valued inputs (digits)?",
+  "overall": "MIXED",
+  "learned": "The mechanism carries to raw real-valued 64-d inputs at the seed ceiling (first strong E3 result outside the atlas), but on near-linearly-separable digits the kernel is almost as good, so the data do not separate the accounts.",
+  "moved": "A3: PARTIAL → PARTIAL (Flow holds on continuous inputs (P279).)",
+  "claims": "P279"
+ },
+ {
+  "spike": "152",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Which objective predicts the flow's completion: speed prior, circuit cost, weight norm or kernel norm?",
+  "overall": "MIXED",
+  "learned": "Not a speed prior. Minimum weight norm of a fitted net picks the nets' completion 2 times in 3 (4x circuit cost with tie credit): cost picks the class, norm picks the member.",
+  "moved": "A3: PARTIAL → PARTIAL (Weight norm is the best objective found (P280).)",
+  "claims": "P280"
+ },
+ {
+  "spike": "153",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Does the flow started from each net's own initialisation predict that individual net?",
+  "overall": "MIXED",
+  "learned": "The flow predicts the distribution of feature-learning nets, not individual seeds; lazy nets are individually predictable from their linearisation. The regimes differ in kind.",
+  "moved": "A3: PARTIAL → PARTIAL (Distribution-level law, not per-seed (P281).)",
+  "claims": "P281"
+ },
+ {
+  "spike": "155",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Is the flow's objective the l1 path norm? Exact LP completions at n = 4.",
+  "overall": "MIXED",
+  "learned": "A training-free LP for minimum l1 path norm predicts nets' completions 3 in 4 and their bits nearly as well as the mechanism; it reproduces the Occam correlate (89%). Objective approx l1 path norm; derivation via steepest descent in block-linf geometry.",
+  "moved": "A3: PARTIAL → PARTIAL (l1 path norm is the best objective (P282).)",
+  "claims": "P282"
+ },
+ {
+  "spike": "156",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Does the flow beat the kernel on sparse XOR in noise?",
+  "overall": "MIXED",
+  "learned": "The flow tracks nets at the ceiling even when nets fail to learn; the separation test needs more samples.",
+  "moved": "A3: PARTIAL → PARTIAL (Flow at ceiling on a hard real-valued task (P283).)",
+  "claims": "P283"
+ },
+ {
+  "spike": "157",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Does depth lower threshold-circuit cost for symmetric functions at n = 5?",
+  "overall": "NEITHER",
+  "learned": "No depth advantage for symmetric functions at n = 5 under |w| <= 4; with P278, depth-requiring targets lie beyond the atlas sizes.",
+  "moved": "A7: PARTIAL → PARTIAL (No depth advantage at n = 5 symmetric (P284).)",
+  "claims": "P284"
+ },
+ {
+  "spike": "158",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Sparse XOR where nets learn and the kernel does not: flow vs kernel",
+  "overall": "NEITHER",
+  "learned": "In the hardest regime (partial feature learning, heavy seed disagreement) the flow falls to 94.5% of the ceiling but matches the nets' generalisation gain exactly; first clear weakening of the account with features being learned.",
+  "moved": "A3: PARTIAL → PARTIAL (Account weakens in noisy feature learning (P285).)",
+  "claims": "P285"
+ },
+ {
+  "spike": "159",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Does the path-norm LP converge to nets with a finer dictionary and wider nets?",
+  "overall": "BROKEN",
+  "learned": "The path norm explains ~3/4 of completion choices and this does not improve with refinement or width: a real ceiling; another term is needed.",
+  "moved": "A3: PARTIAL → PARTIAL (Path-norm ceiling ~76% (P286).)",
+  "claims": "P286"
+ },
+ {
+  "spike": "160",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Is the path-norm gap saturation, Adam geometry or margin?",
+  "overall": "BROKEN",
+  "learned": "The remaining quarter is not a static objective; finite-time partial-data dynamics decide it. The l1 path norm is the best static description; the flow is the complete one.",
+  "moved": "A3: PARTIAL → PARTIAL (No static refinement closes the gap (P287).)",
+  "claims": "P287"
+ },
+ {
+  "spike": "161",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Which ingredient repairs the flow on sparse XOR?",
+  "overall": "HELD",
+  "learned": "Adam scaling or a co-trained readout on the same local residual-correlation direction restores the ceiling in the hardest regime; the mechanism's core stands.",
+  "moved": "A3: PARTIAL → PARTIAL (Flow repaired in noisy feature learning (P288).)",
+  "claims": "P288"
+ },
+ {
+  "spike": "162",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Is any XOR of two halfspaces at n = 5 cheaper at depth 3?",
+  "overall": "BROKEN",
+  "learned": "No depth advantage in neuron count at n <= 5 for the families tested; A7 needs larger n or another cost.",
+  "moved": "A7: PARTIAL → PARTIAL (No depth advantage for XOR-of-halfspaces at n = 5 (P289).)",
+  "claims": "P289"
+ },
+ {
+  "spike": "164",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Is the path-dependent quarter decided early in the flow?",
+  "overall": "MIXED",
+  "learned": "The quarter the static norm misses is decided in steps 30-100, not at init; the reduced flow captures about half of it.",
+  "moved": "A3: PARTIAL → PARTIAL (Path-dependent choices decided in the early window (P290); step 1 of the derivation proved (P291).)",
+  "claims": "P290 P291"
+ },
+ {
+  "spike": "165",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Is the Adam-scaled flow at the ceiling on the earlier Boolean settings?",
+  "overall": "HELD",
+  "learned": "One simulator (Adam-scaled local residual-correlation flow) is at the seed ceiling in every regime tested.",
+  "moved": "A3: PARTIAL → PARTIAL (Uniform simulator (P292).)",
+  "claims": "P292"
+ },
+ {
+  "spike": "166",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Do semantic complexity measures predict nets' completions, and do they agree with syntactic ones?",
+  "overall": "MIXED",
+  "learned": "Path norm and total influence are connected (rho 0.58), but nets choose by the syntactic face; semantics alone is weak.",
+  "moved": "A3: PARTIAL → PARTIAL (Syntax-semantics connection measured (P293).)",
+  "claims": "P293"
+ },
+ {
+  "spike": "167",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Is learned state geometry semantic (Nerode distance) or syntactic (recency)?",
+  "overall": "HELD",
+  "learned": "Learned representations are graded Myhill-Nerode structures: semantic distance sets the metric between meanings, syntactic recency the fine structure within a meaning.",
+  "moved": "A12: PARTIAL → PARTIAL (Graded Myhill-Nerode geometry (P294).)",
+  "claims": "P294"
+ },
+ {
+  "spike": "170",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Does an order-free Nerode count predict Boolean completions and track the path norm?",
+  "overall": "MIXED",
+  "learned": "The order-free Nerode count is the best semantic predictor and the closest to the syntactic norm (rho 0.61), but selection still follows syntax.",
+  "moved": "A3: PARTIAL → PARTIAL (Semantic Nerode count tied to path norm (P295); rescaling identity proved (P296).)",
+  "claims": "P295 P296"
+ },
+ {
+  "spike": "168",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Does learned geometry follow shortest-separation or probabilistic Nerode distance?",
+  "overall": "BROKEN",
+  "learned": "The learned metric is the worst-case (shortest-separation) Nerode depth, not average separation statistics.",
+  "moved": "A12: PARTIAL → PARTIAL (Metric is shortest-separation depth (P297).)",
+  "claims": "P297"
+ },
+ {
+  "spike": "169",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Is graded Myhill-Nerode geometry universal across learners; does gating carry it; does latent prediction purify it?",
+  "overall": "HELD",
+  "learned": "Gated learners embed the Nerode metric universally; gating carries it; latent prediction purifies semantics (less syntactic residue).",
+  "moved": "A12: PARTIAL → PARTIAL (Universality across gated learners; gating and latent prediction as handles (P298).)",
+  "claims": "P298"
+ },
+ {
+  "spike": "171",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Can two learners be aligned without pairs from their semantic geometry; does symmetry block it?",
+  "overall": "HELD",
+  "learned": "Unpaired alignment by semantic geometry is perfect (16/16); semantic minimality guarantees the symmetry-breaking identifiability needs (Nerode rigidity, proved).",
+  "moved": "A12: PARTIAL → PARTIAL (Unpaired alignment perfect (P299); Nerode rigidity proved (P300).)",
+  "claims": "P299 P300"
+ },
+ {
+  "spike": "172",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Does the semantic metric form before the syntactic residue during training?",
+  "overall": "MIXED",
+  "learned": "The semantic frame forms in the first few hundred steps and is shared across learners from step 100; the syntactic residue is present from the start, not a later refinement.",
+  "moved": "A12: PARTIAL → PARTIAL (Developmental order: meaning first (P301).)",
+  "claims": "P301"
+ },
+ {
+  "spike": "173",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Does a pretrained LM (Olmicro) build Nerode geometry in context for unseen automata, over pretraining?",
+  "overall": "MIXED",
+  "learned": "In context, a pretrained LM's default code is surface recency; semantic geometry appears to the extent it grasps the process (rho 0.72), and fully where in-context inference is perfect (last layer).",
+  "moved": "A12: PARTIAL → PARTIAL (Real LM: semantic geometry tracks competence (P302).)",
+  "claims": "P302"
+ },
+ {
+  "spike": "174",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Do trained GRUs satisfy and saturate the graded Nerode lower bound?",
+  "overall": "HELD",
+  "learned": "Learners place states within ~2x of the proved minimum distance 2m/(L Lambda^k): the graded Myhill-Nerode geometry is a nearly saturated Lipschitz-margin bound.",
+  "moved": "A12: PARTIAL → PARTIAL (Why Nerode depth: proved bound nearly saturated (P303, P304).)",
+  "claims": "P303 P304"
+ },
+ {
+  "spike": "175",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Olmicro 275M/810M, all layers, on low-recency automata: semantic geometry and competence",
+  "overall": "MIXED",
+  "learned": "In a general LM, semantic geometry is the signature of having grasped the process in context (rho 0.91); scale makes geometry more semantic everywhere but crosses over only where inference is exact.",
+  "moved": "A12: PARTIAL → PARTIAL (Real-LM semantic geometry tracks competence across sizes and layers (P305).)",
+  "claims": "P305"
+ },
+ {
+  "spike": "176",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Do learners complete a hidden automaton state toward fewer meanings?",
+  "overall": "MIXED",
+  "learned": "Learners complete toward fewer meanings in aggregate (76%), but this is not yet separated from a stationary-majority default.",
+  "moved": "A12: PARTIAL → PARTIAL (Selection in automata completion: Occam in aggregate, confounded with majority (P306).)",
+  "claims": "P306"
+ },
+ {
+  "spike": "177",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Does the flow law predict the Occam-sides fraction in never-trained cells, and do two phases replicate?",
+  "overall": "MIXED",
+  "learned": "The flow predicts which tasks pull toward Occam (r 0.93) but over-predicts the level by about 0.045 at width 16; the kernel-first phase does not replicate.",
+  "moved": "A3: PARTIAL → PARTIAL (Prospective prediction nearly met; systematic bias (P310)); A5: PARTIAL → PARTIAL (Two phases not replicated at width 16 (P309))",
+  "claims": "P309 P310"
+ },
+ {
+  "spike": "180",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Can the automaton a GRU computes be extracted by Nerode refinement, where geometric clustering fails?",
+  "overall": "SUPPORTED",
+  "learned": "A theorem about representation geometry gives an extraction rule that beats the standard one 27 to 9; even oracle-k clustering gets 0, because hidden-state clusters are not meanings.",
+  "moved": "F1: OPEN → PARTIAL (Certified-quality extraction on GRUs (P307))",
+  "claims": "P307"
+ },
+ {
+  "spike": "181",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Does extraction repair length generalisation, and is K-stability a label-free certificate?",
+  "overall": "SUPPORTED",
+  "learned": "Stability across quantisation resolution certifies extraction without labels; fully trained GRUs need no length repair.",
+  "moved": "F1: PARTIAL → PARTIAL (Label-free certificate (P308))",
+  "claims": "P308"
+ },
+ {
+  "spike": "179",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Does the consensus law hold at width 32 and on cost-4 targets at n = 8?",
+  "overall": "SUPPORTED",
+  "learned": "Graded minimum-circuit consensus beats the kernel at width 32 and on three-unit targets; its margin over the kernel halves at cost 4 but the seed-share correlation does not weaken.",
+  "moved": "A6: PARTIAL → CLOSED (Closing criterion met (P311))",
+  "claims": "P311"
+ },
+ {
+  "spike": "178",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Does a width/weight-decay law predict how many hyperplanes the hidden layer uses?",
+  "overall": "REFUTED",
+  "learned": "Weight decay does not pull small nets toward the minimum circuit; wide nets shed about a third of their patterns and plateau.",
+  "moved": "A9: PARTIAL → PARTIAL (Sign-pattern count law refuted (P314))",
+  "claims": "P314"
+ },
+ {
+  "spike": "182",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Does Nerode-minimising a low-data network's behaviour improve held-out accuracy?",
+  "overall": "REFUTED",
+  "learned": "A low-data net is not a noisy copy of a small automaton; exact minimisation of its behaviour discards useful information.",
+  "moved": "F2: OPEN → OPEN (First training-application test refuted (P312))",
+  "claims": "P312"
+ },
+ {
+  "spike": "183",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Does completion minimise meanings when that goes against the majority output?",
+  "overall": "SUPPORTED",
+  "learned": "Meaning-minimisation is a selection principle for these learners, not a frequency default: it beats a 60-85% majority and the unobserved truth.",
+  "moved": "F3: PARTIAL → PARTIAL (Occam over meanings separated from frequency (P313)); A12: PARTIAL → PARTIAL (Selection is semantic when syntax = semantics (P313))",
+  "claims": "P313"
+ },
+ {
+  "spike": "184",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "Does certified Nerode extraction work on transformers?",
+  "overall": "NO VERDICT",
+  "learned": "The GRU recipe underfits small transformers; where they fit, their behaviour is not a small machine, and the certificate correctly abstains.",
+  "moved": "F1: PARTIAL → PARTIAL (Transformer test inconclusive (P315))",
+  "claims": "P315"
+ },
+ {
+  "spike": "185",
+  "date": "2026-12-06",
+  "commit": "(this commit)",
+  "question": "With a matched estimand, does the flow law predict the Occam pull prospectively?",
+  "overall": "SUPPORTED",
+  "learned": "The flow law is prospectively accurate once flow runs are scored like nets; the earlier bias was a majority-vote estimand, itself an instance of the consensus law.",
+  "moved": "A3: PARTIAL → CLOSED (Prospective quantitative law verified (P316))",
+  "claims": "P316"
+ },
+ {
+  "spike": "186",
+  "date": "2026-12-07",
+  "commit": "(this commit)",
+  "question": "Does certified extraction work on transformers trained to fit?",
+  "overall": "REFUTED",
+  "learned": "Fitted transformers do not implement the automaton as a small machine over their states; one false certification.",
+  "moved": "F1: PARTIAL → PARTIAL (Extraction limited to recurrent nets so far (P317))",
+  "claims": "P317"
+ },
+ {
+  "spike": "187",
+  "date": "2026-12-07",
+  "commit": "(this commit)",
+  "question": "Does a soft Nerode-consistency regulariser improve low-data training?",
+  "overall": "MIXED",
+  "learned": "Which states are merged matters a lot, but the net's own early equivalences are too noisy to train toward.",
+  "moved": "F2: OPEN → OPEN (Second training test: selective but net-negative (P318))",
+  "claims": "P318"
+ },
+ {
+  "spike": "189",
+  "date": "2026-12-07",
+  "commit": "(this commit)",
+  "question": "Do Rosetta-unit scaling, polarisation and ablation hold in Boolean nets?",
+  "overall": "MIXED",
+  "learned": "Shared units are the functional ones, but in small nets with few features nearly half the units are shared and polarisation is weak.",
+  "moved": "A9: PARTIAL → PARTIAL (Shared units carry the computation (P319))",
+  "claims": "P319"
+ },
+ {
+  "spike": "190",
+  "date": "2026-12-07",
+  "commit": "(this commit)",
+  "question": "Do two phases appear at width 8?",
+  "overall": "REFUTED",
+  "learned": "The Occam pull grows from the first steps at width 8 as at 16; Spike 43's kernel-first phase does not generalise.",
+  "moved": "A5: PARTIAL → CLOSED (Answered negatively (P320))",
+  "claims": "P320"
+ },
+ {
+  "spike": "194",
+  "date": "2026-12-07",
+  "commit": "(this commit)",
+  "question": "Does the circuit share predict the seed share within MAE 0.10 at n = 8 and 10, beating the kernel?",
+  "overall": "SUPPORTED",
+  "learned": "What independently trained nets do at each held-out input is the share of minimum circuits that do it, to within 0.1, better than any kernel predictor.",
+  "moved": "A4: PARTIAL → CLOSED (Closing criterion met (P321))",
+  "claims": "P321"
+ },
+ {
+  "spike": "191",
+  "date": "2026-12-07",
+  "commit": "(this commit)",
+  "question": "Do shortcut-free transformers extract, and is stability plus fidelity a sound certificate?",
+  "overall": "SUPPORTED",
+  "learned": "Adding fidelity removes the certificate's false positive; transformers still resist extraction.",
+  "moved": "F1: PARTIAL → PARTIAL (Sound certificate (P322))",
+  "claims": "P322"
+ },
+ {
+  "spike": "193",
+  "date": "2026-12-07",
+  "commit": "(this commit)",
+  "question": "Does a teacher's Nerode structure help beyond output distillation?",
+  "overall": "MIXED",
+  "learned": "Output distillation is already perfect; hidden-state contraction hurts. Nerode structure is not a useful training loss in this form.",
+  "moved": "F2: OPEN → OPEN (Third negative (P323))",
+  "claims": "P323"
+ },
+ {
+  "spike": "192",
+  "date": "2026-12-07",
+  "commit": "(this commit)",
+  "question": "Does the flow law predict the Occam pull prospectively at n = 8?",
+  "overall": "SUPPORTED",
+  "learned": "The dynamical law scales to n = 8 unchanged; a small systematic over-prediction remains.",
+  "moved": "A3: CLOSED → CLOSED (Extended to n = 8 (P324))",
+  "claims": "P324"
+ },
+ {
+  "spike": "195",
+  "date": "2026-12-07",
+  "commit": "(this commit)",
+  "question": "Does picking the smallest extracted machine select better generalisers?",
+  "overall": "NEITHER",
+  "learned": "In the right direction but too small to matter when candidates differ little.",
+  "moved": "F2: OPEN → OPEN (Selector gives a negligible gain (P325))",
+  "claims": "P325"
+ },
+ {
+  "spike": "196",
+  "date": "2026-12-07",
+  "commit": "(this commit)",
+  "question": "Does flow-driven label acquisition beat random and kernel-uncertainty sampling?",
+  "overall": "MIXED",
+  "learned": "The theory gives a sound acquisition rule, but kernel uncertainty is already as good at n = 6.",
+  "moved": "F2: OPEN → OPEN (Beats random, ties the standard baseline (P326))",
+  "claims": "P326"
+ },
+ {
+  "spike": "199",
+  "date": "2026-12-08",
+  "commit": "(this commit)",
+  "question": "At n = 8, does flow-driven label acquisition beat random and kernel-uncertainty sampling?",
+  "overall": "SUPPORTED",
+  "learned": "The theory's foresight beats the standard acquisition rule exactly where the kernel mis-models the nets.",
+  "moved": "F2: OPEN → PARTIAL (First positive against the standard baseline (P327))",
+  "claims": "P327"
+ },
+ {
+  "spike": "198",
+  "date": "2026-12-09",
+  "commit": "(this commit)",
+  "question": "Does the flow law predict the Occam pull prospectively at n = 10?",
+  "overall": "SUPPORTED",
+  "learned": "The dynamical law holds unchanged from n = 5 to n = 10; a small positive bias persists.",
+  "moved": "A6: CLOSED → CLOSED (Flow law at n = 10 (P328))",
+  "claims": "P328"
+ },
+ {
+  "spike": "200",
+  "date": "2026-12-09",
+  "commit": "(this commit)",
+  "question": "On real data, does flow-driven label acquisition beat kernel-uncertainty sampling?",
+  "overall": "MIXED",
+  "learned": "The theory's acquisition advantage appears only where the kernel mis-models nets (n = 8); at n = 6 on real data both rules are equal.",
+  "moved": "F2: PARTIAL → PARTIAL (Real-data test ties the standard rule (P329))",
+  "claims": "P329"
+ },
+ {
+  "spike": "197",
+  "date": "2026-12-09",
+  "commit": "(this commit)",
+  "question": "Is representational drift in GRUs a rigid motion that preserves Nerode geometry?",
+  "overall": "NO VERDICT",
+  "learned": "Weight noise during continued training does not produce drift; the task pulls units back. A stronger turnover manipulation is needed.",
+  "moved": "F3: PARTIAL → PARTIAL (Drift test inconclusive (P330))",
+  "claims": "P330"
+ },
+ {
+  "spike": "201",
+  "date": "2026-12-09",
+  "commit": "(this commit)",
+  "question": "Does completion pass through a frequency phase before a meaning phase?",
+  "overall": "REFUTED",
+  "learned": "The frequency phase exists but is over by step 100 (70% majority at step 30); meaning-minimisation sets in as the learner fits.",
+  "moved": "F3: PARTIAL → PARTIAL (Early frequency phase, exploratory (P331))",
+  "claims": "P331"
+ },
+ {
+  "spike": "202",
+  "date": "2026-12-09",
+  "commit": "(this commit)",
+  "question": "On real data at 8 bits, does flow-driven acquisition beat kernel uncertainty?",
+  "overall": "MIXED",
+  "learned": "The synthetic n = 8 advantage does not transfer to binarised real data.",
+  "moved": "F2: PARTIAL → PARTIAL (Real-data tie persists (P332))",
+  "claims": "P332"
+ },
+ {
+  "spike": "204",
+  "date": "2026-12-09",
+  "commit": "(this commit)",
+  "question": "Does drift under turnover bursts preserve Nerode geometry?",
+  "overall": "NO VERDICT",
+  "learned": "Units return to their roles after turnover: the learned code is a unit-level attractor.",
+  "moved": "F3: PARTIAL → PARTIAL (No drift to test (P333))",
+  "claims": "P333"
+ },
+ {
+  "spike": "205",
+  "date": "2026-12-09",
+  "commit": "(this commit)",
+  "question": "Is there an early frequency phase before meaning-minimisation?",
+  "overall": "SUPPORTED",
+  "learned": "Selection passes from frequency to meanings as the learner comes to fit: Occam over meanings is a property of the fitted learner.",
+  "moved": "F3: PARTIAL → PARTIAL (Phase confirmed prospectively (P334)); A12: PARTIAL → PARTIAL (Time course of semantic selection (P334))",
+  "claims": "P334"
+ },
+ {
+  "spike": "203",
+  "date": "2026-12-09",
+  "commit": "(this commit)",
+  "question": "Is the flow law's positive bias in its horizon, step size or readout?",
+  "overall": "REFUTED",
+  "learned": "None of the three named causes; the bias is ReLU-specific, pointing at something the flow omits for ReLU nets.",
+  "moved": "A3: CLOSED → CLOSED (Residual localised to ReLU (P335))",
+  "claims": "P335"
+ },
+ {
+  "spike": "206",
+  "date": "2026-12-09",
+  "commit": "(this commit)",
+  "question": "Do dead ReLU units explain the flow law's ReLU bias?",
+  "overall": "REFUTED",
+  "learned": "Dead units are rare in both and unrelated to the bias; momentum and weight decay remain.",
+  "moved": "A3: CLOSED → CLOSED (Second candidate excluded (P336))",
+  "claims": "P336"
+ },
+ {
+  "spike": "207",
+  "date": "2026-12-09",
+  "commit": "(this commit)",
+  "question": "Does momentum or weight decay in the flow remove its ReLU bias?",
+  "overall": "REFUTED",
+  "learned": "All optimiser-level causes tested are excluded; the residual is in what a deterministic flow omits.",
+  "moved": "A3: CLOSED → CLOSED (Third diagnosis negative (P337))",
+  "claims": "P337"
+ },
+ {
+  "spike": "208",
+  "date": "2026-12-09",
+  "commit": "(this commit)",
+  "question": "Does a changing input distribution make GRU units drift (and preserve geometry)?",
+  "overall": "NO VERDICT",
+  "learned": "Third manipulation without drift: trained GRU codes are stable at the unit level.",
+  "moved": "F3: PARTIAL → PARTIAL (Drift not inducible in GRUs (P338))",
+  "claims": "P338"
+ },
+ {
+  "spike": "209",
+  "date": "2026-12-09",
+  "commit": "(this commit)",
+  "question": "Does the readout ridge lambda account for the flow law's ReLU over-prediction?",
+  "overall": "BROKEN",
+  "learned": "The ReLU bias grows with readout regularisation, so it is not over-regularisation of the readout; the remaining candidate is stochasticity the deterministic flow omits.",
+  "moved": "A3: CLOSED → CLOSED (Residual ReLU bias: readout ridge excluded (P339))",
+  "claims": "P339"
+ },
+ {
+  "spike": "210",
+  "date": "2026-12-10",
+  "commit": "(this commit)",
+  "question": "Do nets sample a Gibbs law over their own description cost, with kernel and Occam as one energy?",
+  "overall": "HELD (3 of 4; 1 neither)",
+  "learned": "One two-term Gibbs law (circuit cost + distance from kernel completion) describes both nets and the reduced flow, with task-independent parameters; the kernel and Occam accounts are two terms of one energy.",
+  "moved": "U1: NEW → PARTIAL (First test of the unified law: 3 held, 1 neither (P340))",
+  "claims": "P340"
+ },
+ {
+  "spike": "211",
+  "date": "2026-12-10",
+  "commit": "(this commit)",
+  "question": "Does the unified law hold in the GRU state dictionary and sharpen with training time?",
+  "overall": "HELD (2 of 3; 1 neither)",
+  "learned": "The same Gibbs form (description cost + smooth start term) describes GRU completions; sharpness grows with training exactly as the law predicts (frequency term falls 9.5 -> 2.5, cost share 0.18 -> 0.52).",
+  "moved": "U1: PARTIAL → PARTIAL (Second dictionary (GRU states) and sharpening with time (P341))",
+  "claims": "P341"
+ },
+ {
+  "spike": "212",
+  "date": "2026-12-10",
+  "commit": "(this commit)",
+  "question": "Does a mean-width index certify extraction, and does geometry price distinctions by Nerode depth?",
+  "overall": "HELD",
+  "learned": "Mean width turns the Crofton identity into a working label-free extraction certificate that complements stability; and deeper Nerode distinctions are geometrically cheaper (less separated relative to width), the representation-side face of the unified law.",
+  "moved": "F1: PARTIAL → PARTIAL (Second, complementary label-free certificate (P342)); U1: PARTIAL → PARTIAL (Geometric face of the law (P342))",
+  "claims": "P342"
+ },
+ {
+  "spike": "213",
+  "date": "2026-12-10",
+  "commit": "(this commit)",
+  "question": "Does a law-derived label-free selector beat the standard alternative on real data?",
+  "overall": "BROKEN",
+  "learned": "Selecting among seeds cannot beat the seeds' own consensus, because seeds already sample the law; a useful F2 step must change the distribution training samples from.",
+  "moved": "F2: PARTIAL → PARTIAL (Selector route closed (P343))",
+  "claims": "P343"
+ },
+ {
+  "spike": "214",
+  "date": "2026-12-10",
+  "commit": "(this commit)",
+  "question": "Does laziness shift the selection law's weight from circuit cost to the kernel?",
+  "overall": "HELD (2 of 3; 1 neither at the bar)",
+  "learned": "Rich and lazy regimes are one law with different weights: laziness lowers beta and raises kappa, saturating by alpha = 10.",
+  "moved": "U1: PARTIAL → PARTIAL (Regime knob moves the law's weights as predicted (P344))",
+  "claims": "P344"
+ },
+ {
+  "spike": "215",
+  "date": "2026-12-10",
+  "commit": "(this commit)",
+  "question": "Does beta fall with width, as the basin-volume derivation predicts?",
+  "overall": "BROKEN",
+  "learned": "Beta is a width-independent property of the rich regime, not a per-unit recruitment probability; width sharpens the kernel term (kappa 0.72 -> 1.41) through concentration. The independent-flip reading of the kernel term is an identity.",
+  "moved": "U1: PARTIAL → PARTIAL (Width form of the derivation refuted (P345))",
+  "claims": "P345"
+ },
+ {
+  "spike": "217",
+  "date": "2026-12-10",
+  "commit": "(this commit)",
+  "question": "Is the selection law's cost the exact path norm rather than circuit size?",
+  "overall": "HELD",
+  "learned": "The learner's own cost (exact l1 path norm in its tanh dictionary) is the law's energy; circuit size and kernel distance were proxies and carry no extra weight once it is included.",
+  "moved": "U1: PARTIAL → PARTIAL (Energy identified as the path norm (P346))",
+  "claims": "P346"
+ },
+ {
+  "spike": "216",
+  "date": "2026-12-10",
+  "commit": "(this commit)",
+  "question": "Do transformers become extractable without positional embeddings?",
+  "overall": "BROKEN",
+  "learned": "The positional-embedding shortcut is not why transformers resist extraction; causal attention alone still yields a non-automaton description. The mean-width certificate abstains correctly on all of them.",
+  "moved": "F1: PARTIAL → PARTIAL (Positional-shortcut explanation refuted (P347))",
+  "claims": "P347"
+ },
+ {
+  "spike": "218",
+  "date": "2026-12-10",
+  "commit": "(this commit)",
+  "question": "Does the path-norm law predict n = 6 completions prospectively with beta frozen from n = 4?",
+  "overall": "HELD",
+  "learned": "The path-norm selection law is prospective across input size: one beta (about 3.3) fitted at n = 4 predicts n = 6 completions almost as well as a refit.",
+  "moved": "U1: PARTIAL → PARTIAL (Prospective across n with universal beta (P348))",
+  "claims": "P348"
+ },
+ {
+  "spike": "219",
+  "date": "2026-12-11",
+  "commit": "(this commit)",
+  "question": "Does a learned association inherit its partner's circular geometry?",
+  "overall": "BROKEN",
+  "learned": "With unordered label outputs, a two-way association is learned as two independent lookups; nothing in the cheapest description couples a shape's code to its partner colour, so no geometry is inherited.",
+  "moved": "A11: PARTIAL → PARTIAL (Label-output association does not inherit geometry (P349))",
+  "claims": "P349"
+ },
+ {
+  "spike": "220",
+  "date": "2026-12-11",
+  "commit": "(this commit)",
+  "question": "Does recalling the partner's representation make an association inherit its geometry?",
+  "overall": "HELD",
+  "learned": "The objective decides whether an association inherits its partner's geometry: recall (latent prediction) yields a shared concept code with the partner's circle; label association does not.",
+  "moved": "A11: PARTIAL → PARTIAL (Mechanism for concept-geometry inheritance (P350))",
+  "claims": "P350"
+ },
+ {
+  "spike": "221",
+  "date": "2026-12-11",
+  "commit": "(this commit)",
+  "question": "Is beta one constant across optimiser, width and activation, with the kernel term returning only when lazy?",
+  "overall": "HELD (3 of 4; 1 neither)",
+  "learned": "In the rich regime the law is one equation with one constant (beta about 3.3) across Adam/GD, widths 4–64, tanh/ReLU (path norm in the matching dictionary); laziness and width bring the kernel term back and lower beta.",
+  "moved": "U1: PARTIAL → PARTIAL (Universal beta across training methods (P351))",
+  "claims": "P351"
+ },
+ {
+  "spike": "222",
+  "date": "2026-12-11",
+  "commit": "(this commit)",
+  "question": "Is beta set by the initial weight scale (beta ~ a^-2)?",
+  "overall": "BROKEN",
+  "learned": "Beta is not the inverse init variance; it moves weakly with init scale, and only together with laziness (kernel gain 0.02 -> 0.19).",
+  "moved": "U1: PARTIAL → PARTIAL (Init-measure derivation of beta refuted (P352))",
+  "claims": "P352"
+ },
+ {
+  "spike": "223",
+  "date": "2026-12-11",
+  "commit": "(this commit)",
+  "question": "Which functional form of the cost does selection follow: path norm, margin, or log path norm?",
+  "overall": "HELD (1 of 2; 1 broken)",
+  "learned": "Selection is log-linear in the path norm itself (a description length), not in the margin 1/PN; the max-margin-plus-noise derivation of beta is refuted.",
+  "moved": "U1: PARTIAL → PARTIAL (Functional form fixed: linear in PN (P353))",
+  "claims": "P353"
+ },
+ {
+  "spike": "224",
+  "date": "2026-12-11",
+  "commit": "(this commit)",
+  "question": "Is beta the inverse temperature of an annealed sampler, one curve in training progress for GD and Adam?",
+  "overall": "HELD (2 of 3; 1 neither)",
+  "learned": "Beta anneals: it rises monotonically through training for both optimisers; exploratory: roughly +0.19/0.16 per doubling of steps (logarithmic annealing), so the 'constant' 3.3 may be a value at ~4000 steps.",
+  "moved": "U1: PARTIAL → PARTIAL (Beta anneals with training (P354))",
+  "claims": "P354"
+ },
+ {
+  "spike": "226",
+  "date": "2026-12-11",
+  "commit": "(this commit)",
+  "question": "Does law overlap predict cross-architecture Plato's Key transfer?",
+  "overall": "BROKEN",
+  "learned": "Cross-architecture key transfer is high (0.84) but is not higher where the two learners' laws agree; it is higher where they disagree, so 'convergence where dictionaries agree' is wrong as stated.",
+  "moved": "U1: PARTIAL → PARTIAL (C1 convergence prediction refuted (P355))",
+  "claims": "P355"
+ },
+ {
+  "spike": "225",
+  "date": "2026-12-11",
+  "commit": "(this commit)",
+  "question": "Does beta keep growing as log t (prospective at 16k, 64k steps)?",
+  "overall": "NEITHER (1 held, 1 neither)",
+  "learned": "Beta rises sub-logarithmically and saturates (GD 3.46 -> 3.79 over 4k-64k; Adam plateaus at 3.95): neither a constant nor an unbounded annealing schedule.",
+  "moved": "U1: PARTIAL → PARTIAL (Beta(t) saturates (P356))",
+  "claims": "P356"
+ },
+ {
+  "spike": "228",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "Is a transformer's selection energy total variation (a local smoother) rather than the MLP path norm?",
+  "overall": "HELD (2 of 2)",
+  "learned": "The selection law's form is shared but its energy is architecture-specific: transformers follow cube total variation (local smoother), MLPs the path norm. The transformer law is weaker (1.05 vs 1.77 nats above uniform).",
+  "moved": "U1: PARTIAL → PARTIAL (Transformer dictionary identified as a local smoother (P357))",
+  "claims": "P357"
+ },
+ {
+  "spike": "229",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "Does a first-layer dictionary inherited from nets trained on synthetic threshold circuits improve held-out accuracy on real data (F2a)?",
+  "overall": "BROKEN (3 of 3)",
+  "learned": "A synthetic-circuit dictionary prior slightly hurts real-data generalisation; inherited directions are no better than norm-matched random ones. F2 via an inherited init from synthetic tasks is refuted.",
+  "moved": "F2: PARTIAL → PARTIAL (F2a (inherited init from synthetic circuits) refuted (P358))",
+  "claims": "P358"
+ },
+ {
+  "spike": "227",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "Does beta depend on training only through flow time lr*t, and does a saturating fit put beta_inf in [3.8, 4.6]?",
+  "overall": "HELD (1 held, 1 neither)",
+  "learned": "Beta follows the gradient-flow clock tau = lr*t to within 0.3%; the saturating ceiling is not pinned (fit 4.73 with small gamma).",
+  "moved": "U1: PARTIAL → PARTIAL (beta = beta(lr*t) (P359); ceiling unpinned)",
+  "claims": "P359"
+ },
+ {
+  "spike": "230",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "Is the transformer's selection energy a multiscale smoother or a permutation-symmetric (set-function) cost?",
+  "overall": "BROKEN (1 held, 1 neither, 2 broken)",
+  "learned": "Multiscale smoothing helps transformers a little (+0.08); a set-function cost does not. The transformer law stays weaker; exploratory: its seeds agree less (52% vs 70%), pointing to a flatter selection (lower beta).",
+  "moved": "U1: PARTIAL → PARTIAL (Transformer energy multiscale-smoother-like, law flatter (P360))",
+  "claims": "P360"
+ },
+ {
+  "spike": "231",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "Do GRUs continue Sturmian prefixes by minimal factor complexity, beyond an order-3 Markov baseline (R1)?",
+  "overall": "HELD (2 held, 1 broken)",
+  "learned": "GRUs extend Sturmian words (69% exact continuation of 8 symbols); a complexity law explains choices far above uniform. The 'adds to Markov' test was ruined by MLE divergence under separation; follow-up with a penalised fit.",
+  "moved": "U1: PARTIAL → PARTIAL (Law extends to free-running sequence generation (P361))",
+  "claims": "P361"
+ },
+ {
+  "spike": "232",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "With a penalised fit, does factor complexity add to an order-3 Markov law for GRU continuations of Sturmian prefixes?",
+  "overall": "HELD (3 of 3)",
+  "learned": "Complexity, not n-gram frequency, governs free-running GRU continuations; P361's broken H231.2 was a fitting artefact (MLE divergence under separation).",
+  "moved": "U1: PARTIAL → PARTIAL (Complexity dominates frequency in sequence generation (P362))",
+  "claims": "P362"
+ },
+ {
+  "spike": "233",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "When minimal-complexity and Markov-modal continuations disagree, which do GRUs follow?",
+  "overall": "HELD (3 of 3)",
+  "learned": "The confound is removed: GRUs choose minimal-description continuations (81%) over frequency-favoured ones (2.6%), even on Markov-generated prefixes (48% vs 6%).",
+  "moved": "U1: PARTIAL → PARTIAL (Description-length law in sequence generation, deconfounded (P363))",
+  "claims": "P363"
+ },
+ {
+  "spike": "234",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "Does squared loss (no margin flow after interpolation) freeze beta?",
+  "overall": "HELD (2 of 2)",
+  "learned": "The law's sharpening is produced by the exponential-tail loss's margin flow after interpolation; with squared loss completions freeze at interpolation and beta stays at less than half the logistic value.",
+  "moved": "U1: PARTIAL → PARTIAL (Mechanism of beta identified: margin flow (P364))",
+  "claims": "P364"
+ },
+ {
+  "spike": "235",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "Does a transformer's measured representation cost (min weight norm under weight decay) explain its completions, with an MLP calibration?",
+  "overall": "BROKEN (1 held, 2 broken)",
+  "learned": "Measured min weight norm recovers the MLP energy (rho 0.97 with PN) but the transformer's final weight norm under layer norm carries no selection information.",
+  "moved": "U1: PARTIAL → PARTIAL (Representation cost confirmed for MLPs, failed as measured for transformers (P365))",
+  "claims": "P365"
+ },
+ {
+  "spike": "236",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "Does weight tying move a causal transformer from frequency to description length on decorrelated prefixes?",
+  "overall": "BROKEN (1 held vacuously, 2 broken; design flaw)",
+  "learned": "Void test: continuations used never-trained position embeddings (seed agreement 12-13%); nothing learned about tying. Rerun position-free.",
+  "moved": "U1: PARTIAL → PARTIAL (No information (design flaw, P366))",
+  "claims": "P366"
+ },
+ {
+  "spike": "237",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "NoPE redo: does weight tying move a causal transformer from frequency to description length?",
+  "overall": "NO VERDICT (fit guard)",
+  "learned": "Position-free causal transformers (d 32) cannot fit length-48 binary prefixes (loss ~0.59); the tying test needs extrapolating relative positions.",
+  "moved": "U1: PARTIAL → PARTIAL (No information (P367))",
+  "claims": "P367"
+ },
+ {
+  "spike": "238",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "Does label smoothing (finite optimal margin) cap beta, monotonically in epsilon?",
+  "overall": "HELD (3 of 3)",
+  "learned": "Beta is capped by the reachable margin; exploratory: beta ~ 1.20 + 0.99 ln(margin cap) across the three caps.",
+  "moved": "U1: PARTIAL → PARTIAL (beta set by attained margin (P368))",
+  "claims": "P368"
+ },
+ {
+  "spike": "239",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "Does the attained margin predict logistic beta via the law frozen from label smoothing (beta = 1.198 + 0.988 ln m)?",
+  "overall": "NEITHER (2 neither)",
+  "learned": "Margin predicts beta to ~6% when extrapolated beyond calibration, with systematic underprediction (slope 1.25 vs 0.99): strong but incomplete.",
+  "moved": "U1: PARTIAL → PARTIAL (beta-margin law approximate (P369))",
+  "claims": "P369"
+ },
+ {
+  "spike": "240",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "Is beta one function of attained margin across smoothing levels, and does the curve predict Adam?",
+  "overall": "NEITHER (1 held, 2 neither)",
+  "learned": "For GD, smoothing and training time move beta along one margin axis (beta = 1.15 + 1.07 ln m); Adam's l2 margin overstates its sharpness by ~12%.",
+  "moved": "U1: PARTIAL → PARTIAL (beta = f(margin) for GD; Adam departs (P370))",
+  "claims": "P370"
+ },
+ {
+  "spike": "243",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "Does a pretrained mechanism bias held-out completions (subliminal completion), and does removing it remove the bias?",
+  "overall": "HELD (3 of 3)",
+  "learned": "Mechanism reuse is the selection law on a dictionary that already contains A: completions drift to A's held labels (88% vs 51%), entirely through the first-layer mechanism.",
+  "moved": "U1: PARTIAL → PARTIAL (Law explains subliminal completion via mechanism reuse (P371))",
+  "claims": "P371"
+ },
+ {
+  "spike": "242",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "ALiBi redo: does weight tying move a causal transformer towards description length?",
+  "overall": "NO VERDICT (fit guard)",
+  "learned": "Small causal transformers cannot fit the length-48 prefixes with ALiBi either; the tying test must move to a setting where they fit.",
+  "moved": "U1: PARTIAL → PARTIAL (No information (P372))",
+  "claims": "P372"
+ },
+ {
+  "spike": "241",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "Do scale-free training-path costs (distance from init, time to fit) explain transformer completions?",
+  "overall": "BROKEN (1 held, 2 broken)",
+  "learned": "No per-candidate fitting cost of the transformer (norm, distance, time) predicts its completions; the same costs track the MLP energy.",
+  "moved": "U1: PARTIAL → PARTIAL (Transformer energy not a per-candidate fitting cost (P373))",
+  "claims": "P373"
+ },
+ {
+  "spike": "244",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "Do tangent-kernel or Hamming-kernel RKHS costs explain transformer completions; how much per-task structure is left?",
+  "overall": "BROKEN (2 broken, 1 neither)",
+  "learned": "The transformer behaves like a smoother of its init tangent kernel (informative, TF kernel > MLP kernel) but nothing beats multiscale TV; no hidden per-task structure is detectable with 5 seeds.",
+  "moved": "U1: PARTIAL → PARTIAL (Transformer = flat smoother selection (P374))",
+  "claims": "P374"
+ },
+ {
+  "spike": "246",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "Does the mechanism-reuse bias fall with conflict size, and persist at heavy conflict?",
+  "overall": "HELD (3 of 3)",
+  "learned": "Mechanism reuse is graded: the bias shrinks smoothly with how much of the donor must be rewritten but persists (78% at half the seen cells).",
+  "moved": "U1: PARTIAL → PARTIAL (Graded mechanism reuse (P375))",
+  "claims": "P375"
+ },
+ {
+  "spike": "247",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "Does weight tying move transformer selection towards circuit cost or sharpen it (n = 4)?",
+  "overall": "BROKEN (2 of 2)",
+  "learned": "Weight tying leaves the transformer's selection unchanged at n = 4; margin-flow prediction 3 fails in this setting.",
+  "moved": "U1: PARTIAL → PARTIAL (Tying does not change the energy at n = 4 (P376))",
+  "claims": "P376"
+ },
+ {
+  "spike": "248",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "Does the edit cost on top of the pretrained function predict mechanism reuse without a fitted term?",
+  "overall": "HELD (2 held, 1 neither)",
+  "learned": "The edit cost (path norm of the correction to the pretrained output) predicts reuse with one parameter, better than the fitted descriptive law.",
+  "moved": "U1: PARTIAL → PARTIAL (Reuse predicted by edit cost (P377))",
+  "claims": "P377"
+ },
+ {
+  "spike": "249",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "In normalised nets with fixed output scale, does beta freeze and rise with the scale, as the margin law predicts?",
+  "overall": "BROKEN (3 of 3)",
+  "learned": "Margin is not the universal state variable: at fixed norms beta still rises with time and falls with output scale (lazy-regime effect).",
+  "moved": "U1: PARTIAL → PARTIAL (Margin law refuted as universal (P378))",
+  "claims": "P378"
+ },
+ {
+  "spike": "250",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "Does Adam lie on GD's beta(margin) curve under label smoothing?",
+  "overall": "HELD (2 of 2)",
+  "learned": "Adam has its own log-margin law with GD's slope (~1) and a lower intercept.",
+  "moved": "U1: PARTIAL → PARTIAL (Optimiser-specific intercept, shared slope (P379))",
+  "claims": "P379"
+ },
+ {
+  "spike": "251",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "With 30 seeds per task, is there transformer task-specific structure beyond the cost laws?",
+  "overall": "BROKEN (1 broken, 1 held)",
+  "learned": "Transformer selection is flat over a smoothness energy; no hidden per-task structure.",
+  "moved": "U1: PARTIAL → PARTIAL (Transformer flatness confirmed (P380))",
+  "claims": "P380"
+ },
+ {
+  "spike": "252",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "Does the directional convergence of the function (angle between outputs at t and t/2) predict beta across regimes?",
+  "overall": "BROKEN (2 of 2)",
+  "learned": "Neither margin nor directional convergence is a regime-free state variable for beta; the training regime (laziness) matters jointly with time.",
+  "moved": "U1: PARTIAL → PARTIAL (beta state variable still open (P381))",
+  "claims": "P381"
+ },
+ {
+  "spike": "253",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "Does the transformer readout scale change selection sharpness?",
+  "overall": "NEITHER (2 neither)",
+  "learned": "Transformer beta is insensitive to readout scale (layer norm decouples it).",
+  "moved": "U1: PARTIAL → PARTIAL (Transformer readout scale not a lever (P382))",
+  "claims": "P382"
+ },
+ {
+  "spike": "254",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "Does edit-cost donor selection improve real-data generalisation (F2)?",
+  "overall": "BROKEN (1 broken, 2 neither)",
+  "learned": "Edit cost predicts completions but not real-data transfer among these six datasets.",
+  "moved": "F2: PARTIAL → PARTIAL (Edit-cost donor selection does not help (P383))",
+  "claims": "P383"
+ },
+ {
+  "spike": "255",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "Does normalisation move MLP energy towards sensitivity; are transformers min-degree interpolators more than MLPs?",
+  "overall": "HELD (2 of 2)",
+  "learned": "Normalisation shifts the energy towards sensitivity (partly via laziness); transformers are min-degree interpolators more than MLPs: our TV law is the known sensitivity/low-degree bias.",
+  "moved": "U1: PARTIAL → PARTIAL (Transformer energy identified with sensitivity/low degree (P384))",
+  "claims": "P384"
+ },
+ {
+  "spike": "256",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "Does removing layer norm move the transformer energy towards the path norm?",
+  "overall": "NEITHER (2 neither)",
+  "learned": "Layer norm is a minor part of the transformer's sensitivity bias.",
+  "moved": "U1: PARTIAL → PARTIAL (LN minor (P385))",
+  "claims": "P385"
+ },
+ {
+  "spike": "257",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "Is per-candidate sharpness the transformer's selection energy?",
+  "overall": "BROKEN (1 broken, 1 neither)",
+  "learned": "Per-candidate sharpness is not the energy.",
+  "moved": "U1: PARTIAL → PARTIAL (Sharpness refuted (P386))",
+  "claims": "P386"
+ },
+ {
+  "spike": "258",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "Does transformer beta anneal with long training?",
+  "overall": "HELD (1 held, 1 neither)",
+  "learned": "Transformer completion law fixed early; no annealing.",
+  "moved": "U1: PARTIAL → PARTIAL (No transformer annealing (P387))",
+  "claims": "P387"
+ },
+ {
+  "spike": "259",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "Is the transformer law Ising-local (correlations decaying with distance) vs MLP?",
+  "overall": "NO VERDICT (guard)",
+  "learned": "MLP completions too deterministic for the pair statistic; transformer point estimates point to locality (exploratory).",
+  "moved": "U1: PARTIAL → PARTIAL (No information (Spike 259))",
+  "claims": ""
+ },
+ {
+  "spike": "260",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "Does training noise act as selection temperature, with an error threshold?",
+  "overall": "HELD (1 held, 1 broken)",
+  "learned": "Noise is a selection temperature; the fit loss is gradual, not an Eigen-like threshold.",
+  "moved": "U1: PARTIAL → PARTIAL (Noise = temperature (P388))",
+  "claims": "P388"
+ },
+ {
+  "spike": "261",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "Is the transformer law its random-init prior conditioned on the data; does training reshape the MLP law?",
+  "overall": "HELD (1 held, 1 broken)",
+  "learned": "The transformer law is written by early training, not inherited from the init prior; MLP training reshapes its prior strongly.",
+  "moved": "U1: PARTIAL → PARTIAL (Transformer law not the init prior (P389))",
+  "claims": "P389"
+ },
+ {
+  "spike": "262",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "When does the transformer's sensitivity law form during early training?",
+  "overall": "NEITHER (2 neither)",
+  "learned": "The transformer law is set during the ~50-step fitting transient and frozen thereafter (like squared-loss MLPs); there is no post-interpolation sharpening.",
+  "moved": "U1: PARTIAL → PARTIAL (Transformer law formed at fitting (P390))",
+  "claims": "P390"
+ },
+ {
+  "spike": "263",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "Does the fitting speed (learning rate) set transformer beta?",
+  "overall": "NO VERDICT (guard)",
+  "learned": "High lr does not fit; a slower lr sharpens transformer selection only ~7% while held-out margins grow nearly as much as seen ones.",
+  "moved": "U1: PARTIAL → PARTIAL (No information (P391))",
+  "claims": "P391"
+ },
+ {
+  "spike": "264",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "Does an architecture generalise where the truth is cheap under its own energy (alignment principle)?",
+  "overall": "HELD (2 of 2)",
+  "learned": "Generalisation is alignment between the learner's energy and the target's structure; each law predicts its architecture's per-task accuracy.",
+  "moved": "U1: PARTIAL → PARTIAL (Alignment principle (P392))",
+  "claims": "P392"
+ },
+ {
+  "spike": "121201",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "Do description counts predict tied-cost completions?",
+  "overall": "HELD, HELD",
+  "learned": "All 1,536 fitted seeds agreed with the count winner, but every first shell was unanimous. Seven symmetry classes motivate a stricter test.",
+  "moved": "U1: PARTIAL → PARTIAL (All 1,536 fitted seeds agreed with the count winner, but every first shell was unanimous. Seven symmetry classes motivate a stricter test.)",
+  "claims": "P393"
+ },
+ {
+  "spike": "121202",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "Does margin normalization improve equal-budget protection?",
+  "overall": "BROKEN, BROKEN",
+  "learned": "On Pythia-14m, protecting 0 and 5 scored 43/64 against 47/64 for plain directional sensitivity and 43/64 for perturbation magnitude. Clean scored 48/64. Normalization lost both comparisons.",
+  "moved": "F2: PARTIAL → PARTIAL (On Pythia-14m, protecting 0 and 5 scored 43/64 against 47/64 for plain directional sensitivity and 43/64 for perturbation magnitude. Clean scored 48/64. Normalization lost both comparisons.)",
+  "claims": "P394"
+ },
+ {
+  "spike": "121203",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "Do counts prevail with tied nearest neighbors?",
+  "overall": "HELD, HELD, HELD",
+  "learned": "Across 48 distinct task orbits and 1,533 fitted seeds, count predictions beat the fixed Gaussian model on 45 tasks. On 36 sign conflicts, average support was 89.39%.",
+  "moved": "U1: PARTIAL → PARTIAL (Across 48 distinct task orbits and 1,533 fitted seeds, count predictions beat the fixed Gaussian model on 45 tasks. On 36 sign conflicts, average support was 89.39%.)",
+  "claims": "P395"
+ },
+ {
+  "spike": "121204",
+  "date": "2026-12-12",
+  "commit": "(this commit)",
+  "question": "Do shell-preserving edits change completion frequencies as predicted?",
+  "overall": "HELD, HELD",
+  "learned": "On 23 eligible disjoint pairs, the observed mean change was 0.45589686435584054 and the count predictor MAE minus zero-change MAE was -0.07908165907504336.",
+  "moved": "U1: PARTIAL → PARTIAL (On 23 eligible disjoint pairs, the observed mean change was 0.45589686435584054 and the count predictor MAE minus zero-change MAE was -0.07908165907504336.)",
+  "claims": "P396"
+ },
+ {
+  "spike": "121301",
+  "date": "2026-12-13",
+  "commit": "(this commit)",
+  "question": "Do parameter counts win the blind comparison under both activations?",
+  "overall": "HELD, HELD, BROKEN, BROKEN",
+  "learned": "On 64 randomly oriented pairs the count signal held, but zero shift beat count MAE in both arms. Weighting beat counts on tanh only. Path norm won on ReLU.",
+  "moved": "U1: PARTIAL → PARTIAL (On 64 randomly oriented pairs the count signal held, but zero shift beat count MAE in both arms. Weighting beat counts on tanh only. Path norm won on ReLU.)",
+  "claims": "P397"
+ },
+ {
+  "spike": "121302",
+  "date": "2026-12-13",
+  "commit": "(this commit)",
+  "question": "Does changing activation change the relative advantage of weighted descriptions?",
+  "overall": "HELD, NEITHER, HELD, NEITHER",
+  "learned": "On 78 disjoint pairs the activation interaction held (0.04996) and ReLU favored path norm by 0.04067. The tanh gain (0.00929) and policy gain (0.00465) missed their cutoffs.",
+  "moved": "U1: PARTIAL → PARTIAL (On 78 disjoint pairs the activation interaction held (0.04996) and ReLU favored path norm by 0.04067. The tanh gain (0.00929) and policy gain (0.00465) missed their cutoffs.)",
+  "claims": "P398"
+ },
+ {
+  "spike": "121303",
+  "date": "2026-12-13",
+  "commit": "(this commit)",
+  "question": "Do matched starts preserve the interaction and does matching the dictionary improve the switch?",
+  "overall": "HELD, HELD, HELD, HELD",
+  "learned": "All 142 pairs qualified. With matched starts the interaction was 0.06821, ReLU gained 0.01458 with its matched dictionary, and the W/R policy gained 0.01481 over the best common rule. This repeats the same tasks.",
+  "moved": "U1: PARTIAL → PARTIAL (All 142 pairs qualified. With matched starts the interaction was 0.06821, ReLU gained 0.01458 with its matched dictionary, and the W/R policy gained 0.01481 over the best common rule. This repeats the same tasks.)",
+  "claims": "P399"
+ },
+ {
+  "spike": "121304",
+  "date": "2026-12-13",
+  "commit": "(this commit)",
+  "question": "Do the matched-dictionary results transfer to five inputs and a second optimizer?",
+  "overall": "NEITHER, HELD, HELD, BROKEN, HELD, HELD, HELD, BROKEN",
+  "learned": "On 48 five-input pairs, matching the ReLU dictionary beat the tanh dictionary under both optimizers. The activation switch lost to shared box weights in both. The original interaction held under RMSProp only.",
+  "moved": "U1: PARTIAL → PARTIAL (On 48 five-input pairs, matching the ReLU dictionary beat the tanh dictionary under both optimizers. The activation switch lost to shared box weights in both. The original interaction held under RMSProp only.)",
+  "claims": "P400"
+ },
+ {
+  "spike": "121401",
+  "date": "2026-12-14",
+  "commit": "(this commit)",
+  "question": "Do identical-row rectangles compress the two-gate slices with an exact lower certificate?",
+  "overall": "HELD, HELD, HELD, HELD",
+  "learned": "On 192 fixed completions all 384 counts and masses matched. The 44,334 ordered entries grouped into 2,979 rectangles, with certified rank sum at least 2,772.",
+  "moved": "U1: PARTIAL → PARTIAL (On 192 fixed completions all 384 counts and masses matched. The 44,334 ordered entries grouped into 2,979 rectangles, with certified rank sum at least 2,772.)",
+  "claims": "P401"
+ },
+ {
+  "spike": "121402",
+  "date": "2026-12-14",
+  "commit": "(this commit)",
+  "question": "How many shared right coordinates recover all responses to arbitrary rational reweightings?",
+  "overall": "NEITHER, HELD, HELD",
+  "learned": "The shared rank is 2,124 versus 2,772 separate. Reweighting preserved rank and all 192 masses. The 23.38% saving missed the 25% criterion.",
+  "moved": "U1: PARTIAL → PARTIAL (The shared rank is 2,124 versus 2,772 separate. Reweighting preserved rank and all 192 masses. The 23.38% saving missed the 25% criterion.)",
+  "claims": "P402"
+ },
+ {
+  "spike": "121403",
+  "date": "2026-12-14",
+  "commit": "(this commit)",
+  "question": "Does a symmetry-restricted common right basis transfer to new five-cube targets?",
+  "overall": "HELD, HELD, HELD, HELD",
+  "learned": "The old panel already spans all 19 invariant right coordinates. On 192 fresh targets from disjoint signed-cube and complement orbits, every mass was exact. Unrestricted rank rose from 2,124 to 3,024.",
+  "moved": "U1: PARTIAL → PARTIAL (The old panel already spans all 19 invariant right coordinates. On 192 fresh targets from disjoint signed-cube and complement orbits, every mass was exact. Unrestricted rank rose from 2,124 to 3,024.)",
+  "claims": "P403"
+ },
+ {
+  "spike": "266",
+  "date": "2026-12-16",
+  "commit": "(this commit)",
+  "question": "Does one temperature between counting and minimising (soft Kan extension) beat both ends?",
+  "overall": "NEITHER (2 neither)",
+  "learned": "With integer-gate costs the soft extension's best temperature is counting; the minimising end of that family is a poor cost (the continuous path norm is the one that works).",
+  "moved": "U1: PARTIAL → PARTIAL (Soft Kan extension with integer gate costs: counting wins (P404))",
+  "claims": "P404"
+ },
+ {
+  "spike": "265",
+  "date": "2026-12-16",
+  "commit": "(this commit)",
+  "question": "Prospectively: does each architecture win on the target family that is cheap under its own energy?",
+  "overall": "HELD (2 of 2)",
+  "learned": "The alignment principle predicts architecture rankings before training; sensitivity-cheap-but-circuit-expensive truths are ~40x rarer at n = 4.",
+  "moved": "U1: PARTIAL → PARTIAL (Prospective alignment (P405))",
+  "claims": "P405"
+ },
+ {
+  "spike": "267",
+  "date": "2026-12-16",
+  "commit": "(this commit)",
+  "question": "On 16-bit strings, do transformers win local-pattern tasks and MLPs win few-position circuit tasks?",
+  "overall": "BROKEN (2 of 2)",
+  "learned": "Surface locality is not the transformer's energy: 3-juntas are cheap for both learners and the transformer wins them; window counts are hard for both. Families must be defined by computed energies (as in Spike 265).",
+  "moved": "U1: PARTIAL → PARTIAL (Alignment needs energy-defined families (P406))",
+  "claims": "P406"
+ },
+ {
+  "spike": "270",
+  "date": "2026-12-19",
+  "commit": "(this commit)",
+  "question": "Is AGOP concept energy, measured early, a leading indicator of which completion a learner chooses and so of alignment?",
+  "overall": "BROKEN (3 of 3)",
+  "learned": "The completion is fixed by 10% of training (early outputs predict final at 0.84-0.97); the input AGOP does not lead it, and the transformer's relaxed-embedding AGOP carries no completion information.",
+  "moved": "U1: PARTIAL → PARTIAL (AGOP concept energy is not the carrier of the selection energy at n = 4 (P407))",
+  "claims": "P407"
+ },
+ {
+  "spike": "271",
+  "date": "2026-12-19",
+  "commit": "(this commit)",
+  "question": "Is the Procrustes (Plato's key) connection flat within an architecture and curved across, and does its curvature track where completions part?",
+  "overall": "NEITHER (2 of 2)",
+  "learned": "Holonomy is already substantial between seeds of one recipe (0.36 of random's 1.0); crossing architectures adds 16%. The curved part is mostly seed-specific at n = 4.",
+  "moved": "C1: (unchanged) → (unchanged) (Convergence measured as holonomy flatness: curved within architectures (P408))",
+  "claims": "P408"
+ },
+ {
+  "spike": "269",
+  "date": "2026-12-19",
+  "commit": "(this commit)",
+  "question": "Over a continuous unit dictionary, does an intermediate temperature of the soft Kan extension (counting to minimising) predict learners' held-cell shifts best?",
+  "overall": "BROKEN (2), NEITHER (1)",
+  "learned": "ReLU learners follow the minimising (tropical) end of their own continuous dictionary: held-out MAE 0.161 at beta 4, the best ReLU predictor so far. The continuous tanh dictionary carries no signal (0.300 = zero shift); tanh's law lives in discrete gate multiplicity.",
+  "moved": "U1: PARTIAL → PARTIAL (Dictionary, not temperature, separates tanh and ReLU laws (P409))",
+  "claims": "P409"
+ },
+ {
+  "spike": "268",
+  "date": "2026-12-19",
+  "commit": "(this commit)",
+  "question": "At n = 16, does alignment hold when families are defined by computed energies (path-norm residual on total influence)?",
+  "overall": "HELD (2), NEITHER (1)",
+  "learned": "Energy-defined families restore alignment at n = 16 (0.25 vs -0.04 with intuitive families); the MLP side is parity-dominated, recovering the transformer's sensitivity bias from the energies.",
+  "moved": "U1: PARTIAL → PARTIAL (Alignment holds at n = 16 with energy-defined families (P410))",
+  "claims": "P410"
  }
 ]

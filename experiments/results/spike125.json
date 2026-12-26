@@ -1,0 +1,55 @@
+{
+ "arms": {
+  "full_adam": {
+   "n": 1000,
+   "fit_rate": 1.0,
+   "pull": 0.099,
+   "occam": 0.894875
+  },
+  "residual100_then_readout": {
+   "n": 984,
+   "fit_rate": 0.984,
+   "pull": 0.07145579268292683,
+   "occam": 0.8803353658536586
+  },
+  "fixed100_then_readout": {
+   "n": 173,
+   "fit_rate": 0.173,
+   "pull": 0.10657514450867052,
+   "occam": 0.8713872832369942
+  },
+  "frozen_readout": {
+   "n": 423,
+   "fit_rate": 0.423,
+   "pull": 0.06752364066193853,
+   "occam": 0.889775413711584
+  },
+  "gd_0.3": {
+   "n": 1000,
+   "fit_rate": 1.0,
+   "pull": 0.084875,
+   "occam": 0.901125
+  },
+  "gd_1.0": {
+   "n": 1000,
+   "fit_rate": 1.0,
+   "pull": 0.09225,
+   "occam": 0.907125
+  },
+  "gd_3.0": {
+   "n": 1000,
+   "fit_rate": 1.0,
+   "pull": 0.091625,
+   "occam": 0.90575
+  }
+ },
+ "chosen_gd": "gd_0.3",
+ "ratio_fixed_vs_residual": 1.4914836223506744,
+ "ratio_gd_vs_adam": 0.8573232323232324,
+ "ratio_frozen_readout_vs_full": 0.6820569763832174,
+ "verdicts": {
+  "H125.1": "BROKEN",
+  "H125.2": "HELD",
+  "H125.3": "NEITHER"
+ }
+}

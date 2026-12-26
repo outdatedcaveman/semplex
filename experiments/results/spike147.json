@@ -1,0 +1,56 @@
+{
+ "n_elements": 5,
+ "pooled_pearson": 0.7193567751158613,
+ "pooled_spearman": 0.4904692082111437,
+ "null_median": 0.12229224579264986,
+ "null_p95": 0.5684693462833126,
+ "p_upper": 0.004497751124437781,
+ "top_match_rate": 0.6,
+ "per_element": [
+  {
+   "f": 6,
+   "n_fit": 995,
+   "n_isomers": 13,
+   "pearson": 0.10025303146083143,
+   "spearman": -0.0989010989010989,
+   "top_match": false
+  },
+  {
+   "f": 24,
+   "n_fit": 991,
+   "n_isomers": 4,
+   "pearson": 0.9975025004574907,
+   "spearman": 1.0,
+   "top_match": true
+  },
+  {
+   "f": 28,
+   "n_fit": 921,
+   "n_isomers": 4,
+   "pearson": 0.910927309416451,
+   "spearman": 0.4,
+   "top_match": true
+  },
+  {
+   "f": 46,
+   "n_fit": 995,
+   "n_isomers": 9,
+   "pearson": 0.9825936060501602,
+   "spearman": 0.6666666666666666,
+   "top_match": true
+  },
+  {
+   "f": 60,
+   "n_fit": 980,
+   "n_isomers": 2,
+   "pearson": -1.0,
+   "spearman": -1.0,
+   "top_match": false
+  }
+ ],
+ "verdicts": {
+  "H147.1": "HELD",
+  "H147.2": "HELD",
+  "H147.3": "HELD"
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "n_cells": 40,
+ "trajectory": {
+  "stage1-step0000000": {
+   "n_sem_gt_syn_mid": 0,
+   "median_rho_sem_mid": 0.09925961484492293,
+   "median_rho_syn_mid": 0.4819480951883447,
+   "median_icl_acc": 0.45677083333333335
+  },
+  "stage1-step0002000": {
+   "n_sem_gt_syn_mid": 0,
+   "median_rho_sem_mid": 0.1192391042450802,
+   "median_rho_syn_mid": 0.5118044450378401,
+   "median_icl_acc": 0.7166666666666667
+  },
+  "stage1-step0010000": {
+   "n_sem_gt_syn_mid": 0,
+   "median_rho_sem_mid": 0.12328579132825614,
+   "median_rho_syn_mid": 0.4902576863304494,
+   "median_icl_acc": 0.7802083333333334
+  },
+  "stage1-step0161186": {
+   "n_sem_gt_syn_mid": 0,
+   "median_rho_sem_mid": 0.13989674884032685,
+   "median_rho_syn_mid": 0.41666165352555457,
+   "median_icl_acc": 0.8244791666666667
+  },
+  "main": {
+   "n_sem_gt_syn_mid": 0,
+   "median_rho_sem_mid": 0.1535374014516735,
+   "median_rho_syn_mid": 0.3977785952887716,
+   "median_icl_acc": 0.8359375
+  }
+ },
+ "rho_margin_icl": 0.7246622132170345,
+ "verdicts": {
+  "H173.1": "BROKEN",
+  "H173.2": "NEITHER",
+  "H173.3": "HELD"
+ }
+}

@@ -1,0 +1,493 @@
+{
+ "n_functions": 31,
+ "advantaged": [],
+ "undecided": [
+  "21"
+ ],
+ "functions": {
+  "1": {
+   "labels": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cost2": 1,
+   "certain": true,
+   "sat3": [],
+   "unknown3": [],
+   "advantaged": false
+  },
+  "2": {
+   "labels": [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cost2": 2,
+   "certain": true,
+   "sat3": [],
+   "unknown3": [],
+   "advantaged": false
+  },
+  "3": {
+   "labels": [
+    1,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cost2": 1,
+   "certain": true,
+   "sat3": [],
+   "unknown3": [],
+   "advantaged": false
+  },
+  "4": {
+   "labels": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   "cost2": 2,
+   "certain": true,
+   "sat3": [],
+   "unknown3": [],
+   "advantaged": false
+  },
+  "5": {
+   "labels": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   "cost2": 3,
+   "certain": true,
+   "sat3": [],
+   "unknown3": [],
+   "advantaged": false
+  },
+  "6": {
+   "labels": [
+    0,
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "cost2": 2,
+   "certain": true,
+   "sat3": [],
+   "unknown3": [],
+   "advantaged": false
+  },
+  "7": {
+   "labels": [
+    1,
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "cost2": 1,
+   "certain": true,
+   "sat3": [],
+   "unknown3": [],
+   "advantaged": false
+  },
+  "8": {
+   "labels": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "cost2": 2,
+   "certain": true,
+   "sat3": [],
+   "unknown3": [],
+   "advantaged": false
+  },
+  "9": {
+   "labels": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "cost2": 3,
+   "certain": true,
+   "sat3": [],
+   "unknown3": [],
+   "advantaged": false
+  },
+  "10": {
+   "labels": [
+    0,
+    1,
+    0,
+    1,
+    0,
+    0
+   ],
+   "cost2": 4,
+   "certain": true,
+   "sat3": [],
+   "unknown3": [],
+   "advantaged": false
+  },
+  "11": {
+   "labels": [
+    1,
+    1,
+    0,
+    1,
+    0,
+    0
+   ],
+   "cost2": 3,
+   "certain": true,
+   "sat3": [],
+   "unknown3": [],
+   "advantaged": false
+  },
+  "12": {
+   "labels": [
+    0,
+    0,
+    1,
+    1,
+    0,
+    0
+   ],
+   "cost2": 2,
+   "certain": true,
+   "sat3": [],
+   "unknown3": [],
+   "advantaged": false
+  },
+  "13": {
+   "labels": [
+    1,
+    0,
+    1,
+    1,
+    0,
+    0
+   ],
+   "cost2": 3,
+   "certain": true,
+   "sat3": [],
+   "unknown3": [],
+   "advantaged": false
+  },
+  "14": {
+   "labels": [
+    0,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "cost2": 2,
+   "certain": true,
+   "sat3": [],
+   "unknown3": [],
+   "advantaged": false
+  },
+  "15": {
+   "labels": [
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "cost2": 1,
+   "certain": true,
+   "sat3": [],
+   "unknown3": [],
+   "advantaged": false
+  },
+  "16": {
+   "labels": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   "cost2": 2,
+   "certain": true,
+   "sat3": [],
+   "unknown3": [],
+   "advantaged": false
+  },
+  "17": {
+   "labels": [
+    1,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   "cost2": 3,
+   "certain": true,
+   "sat3": [],
+   "unknown3": [],
+   "advantaged": false
+  },
+  "18": {
+   "labels": [
+    0,
+    1,
+    0,
+    0,
+    1,
+    0
+   ],
+   "cost2": 4,
+   "certain": true,
+   "sat3": [],
+   "unknown3": [],
+   "advantaged": false
+  },
+  "19": {
+   "labels": [
+    1,
+    1,
+    0,
+    0,
+    1,
+    0
+   ],
+   "cost2": 3,
+   "certain": true,
+   "sat3": [],
+   "unknown3": [],
+   "advantaged": false
+  },
+  "20": {
+   "labels": [
+    0,
+    0,
+    1,
+    0,
+    1,
+    0
+   ],
+   "cost2": 4,
+   "certain": true,
+   "sat3": [],
+   "unknown3": [],
+   "advantaged": false
+  },
+  "21": {
+   "labels": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0
+   ],
+   "cost2": 5,
+   "certain": false,
+   "sat3": [],
+   "unknown3": [],
+   "advantaged": false
+  },
+  "22": {
+   "labels": [
+    0,
+    1,
+    1,
+    0,
+    1,
+    0
+   ],
+   "cost2": 4,
+   "certain": true,
+   "sat3": [],
+   "unknown3": [],
+   "advantaged": false
+  },
+  "23": {
+   "labels": [
+    1,
+    1,
+    1,
+    0,
+    1,
+    0
+   ],
+   "cost2": 3,
+   "certain": true,
+   "sat3": [],
+   "unknown3": [],
+   "advantaged": false
+  },
+  "24": {
+   "labels": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    0
+   ],
+   "cost2": 2,
+   "certain": true,
+   "sat3": [],
+   "unknown3": [],
+   "advantaged": false
+  },
+  "25": {
+   "labels": [
+    1,
+    0,
+    0,
+    1,
+    1,
+    0
+   ],
+   "cost2": 3,
+   "certain": true,
+   "sat3": [],
+   "unknown3": [],
+   "advantaged": false
+  },
+  "26": {
+   "labels": [
+    0,
+    1,
+    0,
+    1,
+    1,
+    0
+   ],
+   "cost2": 4,
+   "certain": true,
+   "sat3": [],
+   "unknown3": [],
+   "advantaged": false
+  },
+  "27": {
+   "labels": [
+    1,
+    1,
+    0,
+    1,
+    1,
+    0
+   ],
+   "cost2": 3,
+   "certain": true,
+   "sat3": [],
+   "unknown3": [],
+   "advantaged": false
+  },
+  "28": {
+   "labels": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    0
+   ],
+   "cost2": 2,
+   "certain": true,
+   "sat3": [],
+   "unknown3": [],
+   "advantaged": false
+  },
+  "29": {
+   "labels": [
+    1,
+    0,
+    1,
+    1,
+    1,
+    0
+   ],
+   "cost2": 3,
+   "certain": true,
+   "sat3": [],
+   "unknown3": [],
+   "advantaged": false
+  },
+  "30": {
+   "labels": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    0
+   ],
+   "cost2": 2,
+   "certain": true,
+   "sat3": [],
+   "unknown3": [],
+   "advantaged": false
+  },
+  "31": {
+   "labels": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    0
+   ],
+   "cost2": 1,
+   "certain": true,
+   "sat3": [],
+   "unknown3": [],
+   "advantaged": false
+  }
+ },
+ "parity5": {
+  "labels": [
+   1,
+   0,
+   1,
+   0,
+   1,
+   0
+  ],
+  "cost2": 5,
+  "certain": false,
+  "sat3": [],
+  "unknown3": [],
+  "advantaged": false
+ },
+ "verdicts": {
+  "H157.1": "NEITHER",
+  "H157.2": "NEITHER"
+ }
+}

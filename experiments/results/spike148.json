@@ -1,0 +1,17 @@
+{
+ "flow_miss_runs": 128,
+ "missed_localmin": 0.1875,
+ "chance_localmin": 0.352039627039627,
+ "missed_in_R": 0.0234375,
+ "chance_in_R": 0.009430803571428573,
+ "nets_missed_localmin": 0.18376068376068377,
+ "n_trapped": 4,
+ "miss_rate_trapped": 0.85,
+ "miss_rate_other": 0.11326530612244898,
+ "ratio": 7.504504504504505,
+ "verdicts": {
+  "H148.1": "BROKEN",
+  "H148.2": "BROKEN",
+  "H148.3": "NO VERDICT"
+ }
+}

@@ -1,27 +1,27 @@
 [
  {
-  "class": "Empirical",
-  "claims": 117
- },
- {
-  "class": "Proved in Lean",
-  "claims": 32
- },
- {
   "class": "Other",
-  "claims": 25
+  "claims": 144
+ },
+ {
+  "class": "Empirical",
+  "claims": 128
  },
  {
   "class": "Refuted",
-  "claims": 22
+  "claims": 49
+ },
+ {
+  "class": "Proved in Lean",
+  "claims": 38
  },
  {
   "class": "Exploratory",
-  "claims": 16
+  "claims": 19
  },
  {
   "class": "Proved on paper",
-  "claims": 11
+  "claims": 12
  },
  {
   "class": "Kernel-checked",

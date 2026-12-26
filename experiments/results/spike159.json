@@ -1,0 +1,12 @@
+{
+ "coarse_w8": 0.765,
+ "fine_w8": 0.75,
+ "coarse_w32": 0.72,
+ "fine_w32": 0.765,
+ "nets32_fit": 1.0,
+ "verdicts": {
+  "H159.1": "BROKEN",
+  "H159.2": "NEITHER",
+  "H159.3": "BROKEN"
+ }
+}

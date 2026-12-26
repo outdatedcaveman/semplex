@@ -1,0 +1,73 @@
+{
+ "n": 60,
+ "meta": {
+  "breast_cancer": {
+   "observed_cells": 38,
+   "budget": 4
+  },
+  "wine": {
+   "observed_cells": 84,
+   "budget": 8
+  },
+  "digits": {
+   "observed_cells": 181,
+   "budget": 18
+  },
+  "diabetes": {
+   "observed_cells": 119,
+   "budget": 12
+  },
+  "credit_g": {
+   "observed_cells": 119,
+   "budget": 12
+  },
+  "pima": {
+   "observed_cells": 169,
+   "budget": 17
+  }
+ },
+ "mean_acc": {
+  "random": 0.7643656289511894,
+  "uncertainty": 0.7974938967482803,
+  "flow": 0.79913483403527
+ },
+ "gain_vs_uncertainty": 0.0016409372869896632,
+ "gain_vs_random": 0.034769205084080546,
+ "by_dataset": {
+  "breast_cancer": {
+   "random": 0.8121739130434783,
+   "uncertainty": 0.8247826086956522,
+   "flow": 0.8247826086956522
+  },
+  "wine": {
+   "random": 0.8172549019607842,
+   "uncertainty": 0.8598039215686276,
+   "flow": 0.8603921568627453
+  },
+  "digits": {
+   "random": 0.746697247706422,
+   "uncertainty": 0.7903669724770642,
+   "flow": 0.7868399592252804
+  },
+  "diabetes": {
+   "random": 0.6775743348982786,
+   "uncertainty": 0.7002816901408451,
+   "flow": 0.7001408450704225
+  },
+  "credit_g": {
+   "random": 0.8423943661971831,
+   "uncertainty": 0.892112676056338,
+   "flow": 0.8998591549295775
+  },
+  "pima": {
+   "random": 0.69009900990099,
+   "uncertainty": 0.7176155115511551,
+   "flow": 0.7227942794279427
+  }
+ },
+ "share_flow_beats_uncertainty": 0.35,
+ "verdicts": {
+  "H202.1": "NEITHER",
+  "H202.2": "HELD"
+ }
+}

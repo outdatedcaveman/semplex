@@ -1,0 +1,14 @@
+{
+ "disputed_bits": 128,
+ "disputed_linear": 0.3671875,
+ "n_conflict": 11,
+ "miss_rate_conflict": 0.8727272727272729,
+ "miss_rate_other": 0.08465608465608465,
+ "flow_majority_vs_linear": 0.7675,
+ "mincost_vs_linear": 0.6177855373792873,
+ "ratio": 10.309090909090912,
+ "verdicts": {
+  "H151.1": "BROKEN",
+  "H151.2": "HELD"
+ }
+}

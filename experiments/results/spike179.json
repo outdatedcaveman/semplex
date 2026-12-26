@@ -1,0 +1,35 @@
+{
+ "W": {
+  "fit": 1.0,
+  "compiled": 1.0,
+  "agree_graded": 0.9385875,
+  "agree_kernel": 0.8595125,
+  "rho": 0.7345441906736697,
+  "n_mixed": 3865,
+  "guard_ok": true
+ },
+ "C8": {
+  "fit": 0.9833333333333333,
+  "compiled": 1.0,
+  "agree_graded": 0.8534957627118644,
+  "agree_kernel": 0.8155014124293786,
+  "rho": 0.7757908766192781,
+  "n_mixed": 1535,
+  "guard_ok": true
+ },
+ "C32": {
+  "fit": 1.0,
+  "compiled": 1.0,
+  "agree_graded": 0.8801388888888889,
+  "agree_kernel": 0.8434722222222222,
+  "rho": 0.7588596234958531,
+  "n_mixed": 1535,
+  "guard_ok": true
+ },
+ "n_c4_tasks": 18,
+ "verdicts": {
+  "H179.1": "HELD",
+  "H179.2": "HELD",
+  "H179.3": "HELD"
+ }
+}

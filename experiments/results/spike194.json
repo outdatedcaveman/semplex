@@ -1,0 +1,37 @@
+{
+ "cells": {
+  "n8_s64": {
+   "n_cal_tasks": 50,
+   "n_eval_tasks": 50,
+   "n_points": 9600,
+   "mae": {
+    "p_circuit": 0.09527604166666667,
+    "kernel_sign": 0.14339583333333333,
+    "kernel_calibrated": 0.13343812757597448
+   }
+  },
+  "n8_s96": {
+   "n_cal_tasks": 50,
+   "n_eval_tasks": 50,
+   "n_points": 8000,
+   "mae": {
+    "p_circuit": 0.06106875,
+    "kernel_sign": 0.1464125,
+    "kernel_calibrated": 0.14258459495885
+   }
+  },
+  "n10_s80": {
+   "n_cal_tasks": 50,
+   "n_eval_tasks": 50,
+   "n_points": 47200,
+   "mae": {
+    "p_circuit": 0.09921292372881357,
+    "kernel_sign": 0.12165254237288135,
+    "kernel_calibrated": 0.10927553803617114
+   }
+  }
+ },
+ "verdicts": {
+  "H194.1": "HELD"
+ }
+}

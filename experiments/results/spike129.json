@@ -1,0 +1,53 @@
+{
+ "balanced": {
+  "breast_cancer": {
+   "fit": 1.0,
+   "agree_graded": 0.79,
+   "agree_kernel": 0.8535714285714285,
+   "d_graded_kernel": -0.06357142857142857
+  },
+  "wine": {
+   "fit": 1.0,
+   "agree_graded": 0.9420454545454545,
+   "agree_kernel": 0.9238636363636363,
+   "d_graded_kernel": 0.01818181818181818
+  },
+  "digits": {
+   "fit": 1.0,
+   "agree_graded": 0.8096153846153846,
+   "agree_kernel": 0.786923076923077,
+   "d_graded_kernel": 0.022692307692307692
+  },
+  "diabetes": {
+   "fit": 0.98,
+   "agree_graded": 0.7570643642072213,
+   "agree_kernel": 0.7990580847723705,
+   "d_graded_kernel": -0.041993720565149134
+  },
+  "credit_g": {
+   "fit": 1.0,
+   "agree_graded": 0.9775,
+   "agree_kernel": 0.8534375,
+   "d_graded_kernel": 0.1240625
+  },
+  "pima": {
+   "fit": 0.9675,
+   "agree_graded": 0.8595422665190107,
+   "agree_kernel": 0.82281284606866,
+   "d_graded_kernel": 0.036729420450350686
+  }
+ },
+ "baseline_d": {
+  "breast_cancer": -0.04214285714285715,
+  "wine": 0.012727272727272698,
+  "digits": 0.02923076923076917,
+  "diabetes": -0.04443139557643383,
+  "credit_g": 0.12374999999999992,
+  "pima": 0.0357142857142857
+ },
+ "verdicts": {
+  "H129.1": "BROKEN",
+  "H129.2": "BROKEN",
+  "H129.3": "NEITHER"
+ }
+}

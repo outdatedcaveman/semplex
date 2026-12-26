@@ -1,0 +1,43 @@
+{
+ "mlp": {
+  "fit": 1.0,
+  "LOCAL": 0.7997166666666666,
+  "CIRCUIT": 0.98965
+ },
+ "tf": {
+  "fit": 1.0,
+  "LOCAL": 0.8488499989112218,
+  "CIRCUIT": 0.7875000014901161
+ },
+ "kinds": {
+  "LOCAL": {
+   "junta": 0,
+   "cjunta": 0,
+   "thr": 0,
+   "thr2": 1,
+   "count": 10,
+   "parity": 0,
+   "window": 2,
+   "tree": 7
+  },
+  "CIRCUIT": {
+   "junta": 1,
+   "cjunta": 3,
+   "thr": 0,
+   "thr2": 0,
+   "count": 0,
+   "parity": 15,
+   "window": 0,
+   "tree": 1
+  }
+ },
+ "d_local": 0.04913333224455518,
+ "d_circuit": -0.2021499985098839,
+ "interaction": 0.2512833307544391,
+ "rho_residual_vs_tf_minus_mlp": 0.29896726794389733,
+ "verdicts": {
+  "H268.1": "HELD",
+  "H268.2": "HELD",
+  "H268.3": "NEITHER"
+ }
+}
