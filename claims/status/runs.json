@@ -2658,5 +2658,15 @@
   "learned": "Theorem 12: N_u(XOR, W) = 16 S_W(u)^2 exactly, with S_W a degree-(W-1) slack-budget polynomial. On a grid the razor against a needed unit is polynomial with degree equal to the weight budget; its continuum limit is the factorial law. This is the precision crossover of leap L2 as an exact formula.",
   "moved": "S2: PARTIAL → PARTIAL (exact grid count and precision crossover (P495))",
   "claims": "P495"
+ },
+ {
+  "spike": "315",
+  "date": "2026-12-27",
+  "commit": "(this commit)",
+  "question": "Does a peaked density (Laplace) inert prior stay factorial, unlike spike-and-slab (atom-vs-density dichotomy)?",
+  "overall": "NEITHER (2)",
+  "learned": "Slopes are underpowered (per-cell errors up to 0.66). Post hoc, the Laplace levels equal the uniform levels shifted by about log(density ratio at 0) per needed unit (0.80 and 1.77 vs 0.84 and 1.68 predicted): a density rescales the factorial law, while an atom changes its form.",
+  "moved": "S2: PARTIAL → PARTIAL (atom-vs-density dichotomy consistent but not decided (P496))",
+  "claims": "P496"
  }
 ]

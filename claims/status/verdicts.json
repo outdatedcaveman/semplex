@@ -6118,5 +6118,21 @@
   "verdict": "HELD",
   "measured": "all five W=4 counts equal the formula",
   "bar": "all equal held; any difference broken"
+ },
+ {
+  "key": "315:H315.1",
+  "spike": "315",
+  "id": "H315.1",
+  "verdict": "NEITHER",
+  "measured": "slopes AND -0.41, XOR -1.40",
+  "bar": "AND <= -0.6 and XOR <= -1.3 held; AND >= -0.3 or XOR >= -0.6 broken"
+ },
+ {
+  "key": "315:H315.2",
+  "spike": "315",
+  "id": "H315.2",
+  "verdict": "NEITHER",
+  "measured": "16/18 cells agree (0.89)",
+  "bar": ">= 0.9 held; <= 0.7 broken"
  }
 ]

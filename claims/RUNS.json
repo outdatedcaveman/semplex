@@ -10333,6 +10333,39 @@
    "claims": [
     "P495"
    ]
+  },
+  {
+   "spike": "315",
+   "date": "2026-12-27",
+   "commit": "(this commit)",
+   "question": "Does a peaked density (Laplace) inert prior stay factorial, unlike spike-and-slab (atom-vs-density dichotomy)?",
+   "overall": "NEITHER (2)",
+   "verdicts": [
+    {
+     "id": "H315.1",
+     "verdict": "NEITHER",
+     "measured": "slopes AND -0.41, XOR -1.40",
+     "bar": "AND <= -0.6 and XOR <= -1.3 held; AND >= -0.3 or XOR >= -0.6 broken"
+    },
+    {
+     "id": "H315.2",
+     "verdict": "NEITHER",
+     "measured": "16/18 cells agree (0.89)",
+     "bar": ">= 0.9 held; <= 0.7 broken"
+    }
+   ],
+   "learned": "Slopes are underpowered (per-cell errors up to 0.66). Post hoc, the Laplace levels equal the uniform levels shifted by about log(density ratio at 0) per needed unit (0.80 and 1.77 vs 0.84 and 1.68 predicted): a density rescales the factorial law, while an atom changes its form.",
+   "gaps_moved": [
+    {
+     "gap": "S2",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "atom-vs-density dichotomy consistent but not decided (P496)"
+    }
+   ],
+   "claims": [
+    "P496"
+   ]
   }
  ]
 }

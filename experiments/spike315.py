@@ -74,7 +74,7 @@ def analyse():
     v1 = "HELD" if (sa <= -0.6 and sx <= -1.3) else "BROKEN" if (sa >= -0.3 or sx >= -0.6) else "NEITHER"
     fr = agree / tot
     v3 = "HELD" if fr >= 0.9 else "BROKEN" if fr <= 0.7 else "NEITHER"
-    out = {"tasks": res, "seed_agreement": fr, "verdicts": {"H309.1": v1, "H309.2": v2, "H309.3": v3}}
+    out = {"tasks": res, "seed_agreement": fr, "verdicts": {"H315.1": v1, "H315.2": v3}}
     (ROOT / "experiments" / "results" / "spike315.json").write_text(json.dumps(out, indent=1, default=str))
     for n in res:
         print(n, "slope", round(res[n]["slope_D_vs_lnu_9_16"], 3), "meanD", round(res[n]["mean_D_9_16"], 3),
