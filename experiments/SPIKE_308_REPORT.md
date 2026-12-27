@@ -1,6 +1,6 @@
 # Spike 308: do irrelevant inputs make gradient descent find simpler circuits? (leap L1: irrelevance-induced Occam)
 
-**Date:** 2026-12-27 · **Status:** pre-registered (no run yet) · **Follows:** Spikes 293, 296 (P473, P476); Theorems 6–7; `research/LEAPS.md` (L1).
+**Date:** 2026-12-27 · **Status:** answered (verdicts below) · **Follows:** Spikes 293, 296 (P473, P476); Theorems 6–7; `research/LEAPS.md` (L1).
 
 ## Question (the leap)
 
@@ -28,4 +28,22 @@ Between the bounds is NEITHER.
 
 ## Results
 
-(none yet)
+New cells u = 0, 2 (`python -m experiments.spike308 run U`); u = 4, 6 from Spike 296's frozen λ = 0 cells; `analyse` → `experiments/results/spike308.json`. All 660 runs converged.
+
+| u | live = w* | overshoot (live > w*) | undershoot |
+|---|---|---|---|
+| 0 | 59.4% | 28.5% | 12.1% |
+| 2 | 58.8% | 32.1% | 9.1% |
+| 4 | 57.6% | 27.9% | 14.5% |
+| 6 | 62.4% | 29.7% | 7.9% |
+
+| ID | Verdict | Measured |
+|---|---|---|
+| H308.1 | **NEITHER** | not monotone; f(6) − f(0) = +0.03 (held needs ≥ 0.08 and monotone; broken needs f(6) ≤ f(0)) |
+| H308.2 | **BROKEN** | overshoot 29.7% at u = 6 ≥ 28.5% at u = 0 |
+
+**What it means.**
+- *Leap L1 is not supported.* Irrelevant inputs do not push gradient descent toward the minimal circuit at u ≤ 6; the minimal-width rate stays near 60%.
+- *The informative part: gradient descent and the volume razor separate along u.* Under the uniform weight measure, a network with one surplus *used* unit loses a factor of about u! in volume relative to a minimal one (Theorem 7). A learner that followed volume would move toward minimal width as u grows. Gradient descent does not move.
+- That is a quantitative point against reading SGD as a Bayesian (volume) sampler in this regime. It is consistent with Spike 296: GD actively strips inert weights from the units it uses, so the irrelevant dimensions never enter its choice of mechanism.
+

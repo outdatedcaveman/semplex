@@ -2598,5 +2598,15 @@
   "learned": "Theorem 10's exact AND/XOR law, fixed in advance, holds at a new size (s = 8); checked now at three levels (conclusion on 1,108 cases, a new size, the key proof lemma).",
   "moved": "S2: PARTIAL → PARTIAL (Theorem 10 confirmed theory-first at s = 8 (P489))",
   "claims": "P489"
+ },
+ {
+  "spike": "308",
+  "date": "2026-12-27",
+  "commit": "(this commit)",
+  "question": "Do irrelevant inputs push gradient descent toward the minimal circuit (leap L1)?",
+  "overall": "NEITHER (1), BROKEN (1)",
+  "learned": "Irrelevance-induced Occam (L1) is not supported: GD's minimal-width rate is flat in u while the volume razor's preference grows like u! per surplus used unit, so GD and volume Occam separate along u (L1').",
+  "moved": "A9: PARTIAL → PARTIAL (GD blind to the irrelevance razor (P490))",
+  "claims": "P490"
  }
 ]

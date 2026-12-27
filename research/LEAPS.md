@@ -17,7 +17,9 @@ The codimension laws (Theorems 1–10, `research/CODIMENSION_THEOREM.md`, `resea
 
 **Prediction.** The minimal-width hit rate rises with u, and the gain comes from fewer surplus units.
 
-**Status.** Being tested (Spike 308, u = 0, 2, 4, 6). Faint prior hint: 57.6% at u = 4 → 62.4% at u = 6 (Spike 296).
+**Status.** **Not supported** (Spike 308, P490). Over u = 0, 2, 4, 6 the minimal-width rate stays flat (59.4%, 58.8%, 57.6%, 62.4%) and overshoot does not fall.
+
+**L1′ (what the failure points to).** Gradient descent is *blind* to the irrelevance razor. The volume measure's preference for the minimal circuit grows like u! per surplus used unit, while GD's does not move. Prediction: an exact or approximate Bayesian sampler (for example, importance-sampled posteriors on the same tasks) shows a minimal-width rate rising toward 1 with u, while GD stays flat. The gap between them is a quantitative, u-indexed measure of how far SGD is from a Bayesian sampler.
 
 ---
 
