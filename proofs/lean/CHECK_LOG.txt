@@ -61,3 +61,6 @@
 'Freeze.class_step' depends on axioms: [propext, Quot.sound]
 'Freeze.freeze_all' depends on axioms: [propext, Quot.sound]
 'Freeze.freezing' depends on axioms: [propext, Quot.sound]
+== Freezing.lean update (2026-12-27): freezing lemma from support sizes (split + pigeonhole) ==
+'Freeze.freezing_from_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Freeze.designated' depends on axioms: [propext, Classical.choice, Quot.sound]

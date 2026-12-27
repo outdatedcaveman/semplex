@@ -381,4 +381,220 @@ theorem freezing (b : Nat → Nat → Int) (lo hi : Nat → Int) (l u : Nat) (Js
   freeze_all b lo hi l u Js hl classes (fun _ => false) hnd hu hpw hs hsz (fun _ _ _ _ => rfl)
     (fun j hj => Or.inl (hdes j hj))
 
+
+/-! ### The sign classes: recursive splitting and pigeonhole -/
+
+/-- split a coordinate list by the signs of neurons js, one neuron at a time -/
+def split (b : Nat → Nat → Int) : List Nat → List Nat → List (List Nat)
+  | [], K => [K]
+  | j :: js, K => split b js (K.filter (fun k => decide (1 ≤ b j k))) ++
+                  split b js (K.filter (fun k => decide (b j k = 0))) ++
+                  split b js (K.filter (fun k => decide (b j k ≤ -1)))
+
+theorem mem_split_sub (b : Nat → Nat → Int) : ∀ (js K : List Nat) (C : List Nat), C ∈ split b js K →
+    ∀ k, k ∈ C → k ∈ K := by
+  intro js
+  induction js with
+  | nil => intro K C hC k hk; simp [split] at hC; subst hC; exact hk
+  | cons j js ih =>
+    intro K C hC k hk
+    simp only [split, List.mem_append] at hC
+    rcases hC with (h | h) | h <;> exact (List.mem_filter.mp (ih _ C h k hk)).1
+
+theorem split_nodup (b : Nat → Nat → Int) : ∀ (js K : List Nat), K.Nodup → ∀ C, C ∈ split b js K → C.Nodup := by
+  intro js
+  induction js with
+  | nil => intro K hK C hC; simp [split] at hC; subst hC; exact hK
+  | cons j js ih =>
+    intro K hK C hC
+    simp only [split, List.mem_append] at hC
+    rcases hC with (h | h) | h <;> exact ih _ (hK.filter _) C h
+
+theorem split_sign (b : Nat → Nat → Int) : ∀ (js K : List Nat) (C : List Nat), C ∈ split b js K →
+    ∀ j, j ∈ js → SignOK (b j) C := by
+  intro js
+  induction js with
+  | nil => intro K C _ j hj; cases hj
+  | cons j js ih =>
+    intro K C hC i hi
+    simp only [split, List.mem_append] at hC
+    rcases List.mem_cons.mp hi with rfl | hi'
+    · rcases hC with (h | h) | h
+      · right; left; intro k hk; have := (List.mem_filter.mp (mem_split_sub b js _ C h k hk)).2; simpa using this
+      · left; intro k hk; have := (List.mem_filter.mp (mem_split_sub b js _ C h k hk)).2; simpa using this
+      · right; right; intro k hk; have := (List.mem_filter.mp (mem_split_sub b js _ C h k hk)).2; simpa using this
+    · rcases hC with (h | h) | h <;> exact ih _ C h i hi'
+
+theorem split_disjoint (b : Nat → Nat → Int) : ∀ (js K : List Nat), K.Nodup →
+    (split b js K).Pairwise (fun C₁ C₂ => ∀ k, k ∈ C₁ → k ∉ C₂) := by
+  intro js
+  induction js with
+  | nil => intro K _; simp [split]
+  | cons j js ih =>
+    intro K hK
+    simp only [split]
+    have sub := mem_split_sub b js
+    rw [List.pairwise_append, List.pairwise_append]
+    refine ⟨⟨ih _ (hK.filter _), ih _ (hK.filter _), ?_⟩, ih _ (hK.filter _), ?_⟩
+    · intro C₁ h₁ C₂ h₂ k hk1 hk2
+      have a := (List.mem_filter.mp (sub _ C₁ h₁ k hk1)).2
+      have c := (List.mem_filter.mp (sub _ C₂ h₂ k hk2)).2
+      simp at a c; omega
+    · intro C₁ h₁ C₂ h₂ k hk1 hk2
+      have c := (List.mem_filter.mp (sub _ C₂ h₂ k hk2)).2
+      rcases List.mem_append.mp h₁ with h | h
+      · have a := (List.mem_filter.mp (sub _ C₁ h k hk1)).2; simp at a c; omega
+      · have a := (List.mem_filter.mp (sub _ C₁ h k hk1)).2; simp at a c; omega
+
+theorem split_length (b : Nat → Nat → Int) : ∀ (js K : List Nat), (split b js K).length ≤ 3 ^ js.length := by
+  intro js
+  induction js with
+  | nil => intro K; simp [split]
+  | cons j js ih =>
+    intro K
+    simp only [split, List.length_append, List.length_cons, Nat.pow_succ]
+    have := ih (K.filter (fun k => decide (1 ≤ b j k)))
+    have := ih (K.filter (fun k => decide (b j k = 0)))
+    have := ih (K.filter (fun k => decide (b j k ≤ -1)))
+    omega
+
+
+theorem len_filter3 (b : Nat → Int) (q : Nat → Bool) : ∀ K : List Nat,
+    (K.filter q).length = ((K.filter (fun k => decide (1 ≤ b k))).filter q).length +
+      ((K.filter (fun k => decide (b k = 0))).filter q).length +
+      ((K.filter (fun k => decide (b k ≤ -1))).filter q).length := by
+  intro K
+  induction K with
+  | nil => rfl
+  | cons k K ih =>
+    by_cases h1 : 1 ≤ b k
+    · have h2 : ¬ b k = 0 := by omega
+      have h3 : ¬ b k ≤ -1 := by omega
+      by_cases hq : q k = true <;> simp [List.filter_cons, h1, h2, h3, hq, ih] <;> omega
+    · by_cases h2 : b k = 0
+      · have h3 : ¬ b k ≤ -1 := by omega
+        by_cases hq : q k = true <;> simp [List.filter_cons, h1, h2, h3, hq, ih] <;> omega
+      · have h3 : b k ≤ -1 := by omega
+        by_cases hq : q k = true <;> simp [List.filter_cons, h1, h2, h3, hq, ih] <;> omega
+
+theorem filter_true (K : List Nat) : K.filter (fun _ => true) = K := by
+  induction K with
+  | nil => rfl
+  | cons k K ih => simp [List.filter_cons, ih]
+
+/-- pigeonhole: some class of the split carries a 3^{-|js|} share of K -/
+theorem pigeon (b : Nat → Nat → Int) : ∀ (js K : List Nat), ∃ C, C ∈ split b js K ∧ K.length ≤ 3 ^ js.length * C.length := by
+  intro js
+  induction js with
+  | nil => intro K; exact ⟨K, by simp [split], by simp⟩
+  | cons j js ih =>
+    intro K
+    have e := len_filter3 (b j) (fun _ => true) K
+    simp only [filter_true] at e
+    obtain ⟨C1, h1, l1⟩ := ih (K.filter (fun k => decide (1 ≤ b j k)))
+    obtain ⟨C2, h2, l2⟩ := ih (K.filter (fun k => decide (b j k = 0)))
+    obtain ⟨C3, h3, l3⟩ := ih (K.filter (fun k => decide (b j k ≤ -1)))
+    simp only [List.length_cons, Nat.pow_succ]
+    by_cases a : C2.length ≤ C1.length ∧ C3.length ≤ C1.length
+    · exact ⟨C1, by simp [split, h1], by
+        have : 3 ^ js.length * C2.length ≤ 3 ^ js.length * C1.length := Nat.mul_le_mul_left _ a.1
+        have : 3 ^ js.length * C3.length ≤ 3 ^ js.length * C1.length := Nat.mul_le_mul_left _ a.2
+        rw [Nat.mul_comm (3 ^ js.length) 3, Nat.mul_assoc]; omega⟩
+    · by_cases a2 : C3.length ≤ C2.length
+      · have a1 : C1.length ≤ C2.length := by omega
+        exact ⟨C2, by simp [split, h2], by
+          have : 3 ^ js.length * C1.length ≤ 3 ^ js.length * C2.length := Nat.mul_le_mul_left _ a1
+          have : 3 ^ js.length * C3.length ≤ 3 ^ js.length * C2.length := Nat.mul_le_mul_left _ a2
+          rw [Nat.mul_comm (3 ^ js.length) 3, Nat.mul_assoc]; omega⟩
+      · have a1 : C1.length ≤ C3.length := by omega
+        have a2' : C2.length ≤ C3.length := by omega
+        exact ⟨C3, by simp [split, h3], by
+          have : 3 ^ js.length * C1.length ≤ 3 ^ js.length * C3.length := Nat.mul_le_mul_left _ a1
+          have : 3 ^ js.length * C2.length ≤ 3 ^ js.length * C3.length := Nat.mul_le_mul_left _ a2'
+          rw [Nat.mul_comm (3 ^ js.length) 3, Nat.mul_assoc]; omega⟩
+
+def supp (b : Nat → Int) (K : List Nat) : Nat := (K.filter (fun k => decide (b k ≠ 0))).length
+
+/-- every neuron of js with non-empty support has a class it moves, carrying a 3^{-|js|} share of its support -/
+theorem designated (b : Nat → Nat → Int) : ∀ (js K : List Nat) (i : Nat), i ∈ js → 0 < supp (b i) K →
+    ∃ C, C ∈ split b js K ∧ moved (b i) C = true ∧ supp (b i) K ≤ 3 ^ js.length * C.length := by
+  intro js
+  induction js with
+  | nil => intro K i hi; cases hi
+  | cons j js ih =>
+    intro K i hi hs
+    have e := len_filter3 (b j) (fun k => decide (b i k ≠ 0)) K
+    simp only [List.length_cons, Nat.pow_succ]
+    by_cases hij : i = j
+    · subst hij
+      -- the support of i is K⁺ ∪ K⁻
+      have s0 : ((K.filter (fun k => decide (b i k = 0))).filter (fun k => decide (b i k ≠ 0))).length = 0 := by
+        rw [List.length_eq_zero, List.filter_eq_nil]; intro k hk; have := (List.mem_filter.mp hk).2; simp at this ⊢; exact this
+      have sp : ((K.filter (fun k => decide (1 ≤ b i k))).filter (fun k => decide (b i k ≠ 0))) = K.filter (fun k => decide (1 ≤ b i k)) := by
+        rw [List.filter_eq_self]; intro k hk; have := (List.mem_filter.mp hk).2; simp at this ⊢; omega
+      have sn : ((K.filter (fun k => decide (b i k ≤ -1))).filter (fun k => decide (b i k ≠ 0))) = K.filter (fun k => decide (b i k ≤ -1)) := by
+        rw [List.filter_eq_self]; intro k hk; have := (List.mem_filter.mp hk).2; simp at this ⊢; omega
+      rw [s0, sp, sn] at e
+      unfold supp at hs ⊢
+      by_cases big : (K.filter (fun k => decide (b i k ≤ -1))).length ≤ (K.filter (fun k => decide (1 ≤ b i k))).length
+      · obtain ⟨C, hC, hl⟩ := pigeon b js (K.filter (fun k => decide (1 ≤ b i k)))
+        have hne : 0 < C.length := Nat.pos_of_ne_zero (fun h0 => by rw [h0, Nat.mul_zero] at hl; omega)
+        obtain ⟨k, hk⟩ : ∃ k, k ∈ C := by
+          cases C with | nil => simp at hne | cons k _ => exact ⟨k, List.mem_cons_self _ _⟩
+        have hb := (List.mem_filter.mp (mem_split_sub b js _ C hC k hk)).2
+        refine ⟨C, by simp [split, hC], List.any_eq_true.mpr ⟨k, hk, by simp at hb ⊢; omega⟩, ?_⟩
+        rw [Nat.mul_comm (3 ^ js.length) 3, Nat.mul_assoc]; omega
+      · obtain ⟨C, hC, hl⟩ := pigeon b js (K.filter (fun k => decide (b i k ≤ -1)))
+        have hne : 0 < C.length := Nat.pos_of_ne_zero (fun h0 => by rw [h0, Nat.mul_zero] at hl; omega)
+        obtain ⟨k, hk⟩ : ∃ k, k ∈ C := by
+          cases C with | nil => simp at hne | cons k _ => exact ⟨k, List.mem_cons_self _ _⟩
+        have hb := (List.mem_filter.mp (mem_split_sub b js _ C hC k hk)).2
+        refine ⟨C, by simp [split, hC], List.any_eq_true.mpr ⟨k, hk, by simp at hb ⊢; omega⟩, ?_⟩
+        rw [Nat.mul_comm (3 ^ js.length) 3, Nat.mul_assoc]; omega
+    · have hi' : i ∈ js := by rcases List.mem_cons.mp hi with h | h; exact absurd h hij; exact h
+      unfold supp at hs ⊢
+      -- one of the three parts carries a third of i's support
+      by_cases a : ((K.filter (fun k => decide (b j k = 0))).filter (fun k => decide (b i k ≠ 0))).length ≤
+            ((K.filter (fun k => decide (1 ≤ b j k))).filter (fun k => decide (b i k ≠ 0))).length ∧
+          ((K.filter (fun k => decide (b j k ≤ -1))).filter (fun k => decide (b i k ≠ 0))).length ≤
+            ((K.filter (fun k => decide (1 ≤ b j k))).filter (fun k => decide (b i k ≠ 0))).length
+      · obtain ⟨C, hC, hm, hl⟩ := ih (K.filter (fun k => decide (1 ≤ b j k))) i hi' (by unfold supp; omega)
+        unfold supp at hl
+        exact ⟨C, by simp [split, hC], hm, by rw [Nat.mul_comm (3 ^ js.length) 3, Nat.mul_assoc]; omega⟩
+      · by_cases a2 : ((K.filter (fun k => decide (b j k ≤ -1))).filter (fun k => decide (b i k ≠ 0))).length ≤
+            ((K.filter (fun k => decide (b j k = 0))).filter (fun k => decide (b i k ≠ 0))).length
+        · obtain ⟨C, hC, hm, hl⟩ := ih (K.filter (fun k => decide (b j k = 0))) i hi' (by unfold supp; omega)
+          unfold supp at hl
+          exact ⟨C, by simp [split, hC], hm, by rw [Nat.mul_comm (3 ^ js.length) 3, Nat.mul_assoc]; omega⟩
+        · obtain ⟨C, hC, hm, hl⟩ := ih (K.filter (fun k => decide (b j k ≤ -1))) i hi' (by unfold supp; omega)
+          unfold supp at hl
+          exact ⟨C, by simp [split, hC], hm, by rw [Nat.mul_comm (3 ^ js.length) 3, Nat.mul_assoc]; omega⟩
+
+
+/-- **Deterministic freezing lemma, from support sizes.** If each of the L neurons in Js has at least
+    3^L·(L·ℓ + 1) non-zero inert weights among the coordinates 0..u−1, and every window has ≤ ℓ integers,
+    then one inert assignment y puts every b_j·y outside its window. -/
+theorem freezing_from_support (b : Nat → Nat → Int) (lo hi : Nat → Int) (l u : Nat) (Js : List Nat)
+    (hl : ∀ j, j ∈ Js → hi j - lo j + 1 ≤ l)
+    (hs : ∀ j, j ∈ Js → 3 ^ Js.length * (Js.length * l + 1) ≤ supp (b j) (List.range u)) :
+    ∃ y, ∀ j, j ∈ Js → ¬ (lo j ≤ dot (b j) y u ∧ dot (b j) y u ≤ hi j) := by
+  let S := split b Js (List.range u)
+  let classes := S.filter (fun C => decide (Js.length * l < C.length))
+  have hsub : ∀ C, C ∈ classes → C ∈ S := fun C h => (List.mem_filter.mp h).1
+  apply freezing b lo hi l u Js classes hl
+  · intro C hC; exact split_nodup b Js _ (List.nodup_range u) C (hsub C hC)
+  · intro C hC k hk; exact List.mem_range.mp (mem_split_sub b Js _ C (hsub C hC) k hk)
+  · exact List.Pairwise.sublist (List.filter_sublist _) (split_disjoint b Js _ (List.nodup_range u))
+  · intro C hC; exact split_sign b Js _ C (hsub C hC)
+  · intro C hC; have := (List.mem_filter.mp hC).2; simp at this; omega
+  · intro j hj
+    have hpos : 0 < 3 ^ Js.length := Nat.pos_pow_of_pos _ (by decide)
+    have h1 := hs j hj
+    have hsp : 0 < supp (b j) (List.range u) := by
+      have : 0 < 3 ^ Js.length * (Js.length * l + 1) := Nat.mul_pos hpos (by omega)
+      omega
+    obtain ⟨C, hC, hm, hle⟩ := designated b Js (List.range u) j hj hsp
+    have : Js.length * l + 1 ≤ C.length := Nat.le_of_mul_le_mul_left (Nat.le_trans h1 hle) hpos
+    exact ⟨C, List.mem_filter.mpr ⟨hC, by simp; omega⟩, hm⟩
+
 end Freeze
