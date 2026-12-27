@@ -8,7 +8,9 @@
 - **Theorem 4** (any W): a non-constant task leaves at most one neuron with large inert support, which closes the single-neuron upper bound;
 - **Theorem 5** (any W): the full [2, 1] law, log_{2W+1} N_u(f)/u → 2 − w*(f).
 
-Their combinatorial cores are machine-checked in Lean (`proofs/lean/NetworkWalk.lean`, `proofs/lean/NetworkTheorem4.lean`). General width is conjectured. Supported exhaustively (Spikes 290 and 291; P465, P466). · **Programme:** the network analogue of `research/CODIMENSION_THEOREM.md` (P458, P461).
+- **Theorem 6** (any width, any W): the full law log_{2W+1} N_u(f)/u → w − w*(f), via Erdős's Littlewood–Offord bound. Paper proof.
+
+The combinatorial cores of Theorems 3–5 are machine-checked in Lean (`proofs/lean/NetworkWalk.lean`, `proofs/lean/NetworkTheorem4.lean`). Supported exhaustively (Spikes 290 and 291; P465, P466). · **Programme:** the network analogue of `research/CODIMENSION_THEOREM.md` (P458, P461).
 
 ## Setting
 
@@ -22,7 +24,7 @@ Their combinatorial cores are machine-checked in Lean (`proofs/lean/NetworkWalk.
 
 ## Statement
 
-**Conjecture (exponential codimension law).** For every f realisable in the model,
+**Exponential codimension law** (stated as a conjecture; proved for one hidden layer as Theorem 6 below). For every f realisable in the model,
 
   **log_{2W+1} N_u(f) / u → w − w*(f)  as u → ∞.**
 
@@ -144,7 +146,50 @@ For w*(f) = 2, both neurons' inert supports are at most 3mW − 2, so N_u(f) is 
 
 *Machine-checked core* (`proofs/lean/NetworkTheorem4.lean`, `theorem5_core`; axioms propext and Quot.sound): if ‖a₁‖₁ ≤ |supp b₁ \ supp b₂|, then g₂ alone computes f.
 
-*Reading.* At width 2 the exponential codimension law is now a theorem for every weight range: each neuron the task does not need contributes a factor 2W + 1 per inert input, and each needed neuron contributes a polynomial factor at most. For W = 1, Theorem 3 sharpens the w* = 2 case to exact constancy. The polynomial growth at W ≥ 2 is real: Spike 291 measured (20 + 8u)² for XOR. The remaining open case is general width w ≥ 3, where Spike 292 supports the law exactly.
+*Reading.* At width 2 the exponential codimension law is now a theorem for every weight range: each neuron the task does not need contributes a factor 2W + 1 per inert input, and each needed neuron contributes a polynomial factor at most. For W = 1, Theorem 3 sharpens the w* = 2 case to exact constancy. The polynomial growth at W ≥ 2 is real: Spike 291 measured (20 + 8u)² for XOR. General width is settled by Theorem 6 below.
+
+## Theorem 6 (proved on paper): the law at every width and weight range
+
+**Theorem 6.** For [w, 1] threshold networks with hidden weights in [−W, W], every realisable f satisfies
+
+  **log_{2W+1} N_u(f) / u → w − w*(f).**
+
+More precisely, put B* = (w + 1)^w((wmW)² + 1). In every network computing f, at least w*(f) hidden neurons have inert support at most B*. Hence N_u(f) ≤ poly_{m,W,w}(u) · (2W + 1)^{(w − w*(f))u}.
+
+*Anti-concentration lemma (Erdős's Littlewood–Offord bound, integer 0/1 form).* Let c₁…c_s be non-zero integers and y uniform on {0,1}^s. Then, for every integer z, P(c·y = z) ≤ C(s, ⌊s/2⌋)/2^s ≤ 1/√s.
+
+*Proof.*
+- Replacing y_k by 1 − y_k wherever c_k < 0 is a bijection of {0,1}^s that shifts c·y by a constant, so assume every c_k ≥ 1.
+- Then y < y′ coordinatewise implies c·y < c·y′. So {y : c·y = z} is an antichain, and Sperner's theorem bounds its size by C(s, ⌊s/2⌋).
+- The bound C(s, ⌊s/2⌋)/2^s ≤ 1/√s holds for every s ≥ 1: C(2n, n)/4ⁿ ≤ 1/√(πn), and the odd case reduces to the even one. ∎
+
+*Freezing lemma.* A hidden neuron g = [a·x + b·y ≥ t] is constant in x at a given y unless b·y lies in the window [t − max_x a·x, t − min_x a·x − 1]. The window contains at most ‖a‖₁ ≤ mW integers.
+
+*Proof of Theorem 6.*
+- **Gap.** Put B₀ = (wmW)² + 1 and B_{j+1} = (w + 1)B_j. Among the w + 1 intervals (B_j, B_{j+1}], j = 0…w, one contains no neuron's inert support size.
+  - Call a neuron *small* if its support is ≤ B_j and *large* if it is > B_{j+1}.
+  - Let S be the union of the small neurons' supports; |S| ≤ wB_j.
+  - Each large neuron then has more than B_{j+1} − wB_j ≥ B_j > (wmW)² non-zero inert weights outside S.
+- **Freeze.** Set y_S = 0 and draw the other inert inputs uniformly.
+  - Each large neuron i has b_i·y = b_i|_{S^c}·y_{S^c}.
+  - By the two lemmas, the probability that this value lands in its window is ≤ mW/√(B_j) < 1/w.
+  - By the union bound, some y* puts every large neuron outside its window, i.e. makes each one constant in x.
+- **Contradiction.** At y*:
+  - the small neurons are neurons in x with shifted thresholds [a_i·x ≥ t_i − b_i·y*], valid in the model because thresholds realise every behaviour;
+  - the large neurons are constants.
+  - The network still computes f, because it does so for every y. So f has a width-w network in which only the small neurons can be non-constant, and w*(f) ≤ w − #large.
+- **Count.** At least w*(f) neurons are not large, so their support is ≤ B_w = B*.
+  - Choosing which neurons are small: 2^w.
+  - Each small neuron's inert weights: Σ_{j≤B*} C(u, j)(2W)^j = O(u^{B*}).
+  - Each other neuron: (2W + 1)^{m+u}.
+  - Thresholds and the output layer: polynomial in u.
+  - So N_u(f) ≤ poly(u)·(2W + 1)^{(w − w*)u}. With the lower bound, the limit is w − w*(f). ∎
+
+*Remarks.*
+- The constants are far from sharp: Theorem 3 gives support 0 at W = 1 for w = 2, and Theorem 4 gives 2mW − 1. The proof gives the rate, not the polynomial factor.
+- *Deeper networks.* Inert inputs enter only the first layer, so the same freezing argument applies to any feed-forward threshold architecture: the rate is w₁ − w₁*(f), where w₁ is the first-layer width and w₁* the least number of non-constant first-layer neurons over networks of that architecture computing f.
+- *Status.* Paper proof; the anti-concentration step is not machine-checked (Sperner's theorem is not in Lean core). Spikes 290–292 (widths 2 and 3, W = 1, 2) are consistent with it.
+- *Reading.* For one-hidden-layer threshold networks, this settles the exponential codimension law stated at the top: **the complexity w*(f) of a task is the exponential rate at which networks computing it lose freedom in irrelevant inputs.** The proof's mechanism is that a neuron spread over many inputs can be frozen by those inputs, and a frozen neuron is a neuron the task does not need.
 
 ## Evidence (Spike 290, P465)
 

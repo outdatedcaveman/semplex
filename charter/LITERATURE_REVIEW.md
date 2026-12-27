@@ -1044,3 +1044,12 @@ What was read: arXiv abstracts; the full blog pages; the Nature/Crossref abstrac
   - The EPR triangle is ⟨n,n,n⟩. Its asymptotic rank n^ω equals the maximum over spectral points and its asymptotic subrank is n².
   - Hence, on three parties, spectral points take every triangle perimeter only in [2, ω], with ω attained.
   - What it changes here: the k = 3 case of the B2-ℓ¹ question is equivalent to ω = 2 (see `research/SPECTRAL_PROGRAM.md` §4).
+
+### Sources read on 2026-12-27 (network codimension law, Theorem 6; `research/NETWORK_CODIMENSION.md`)
+
+- **Erdős, "On a lemma of Littlewood and Offord", Bull. Amer. Math. Soc. 51 (1945), 898–902; as presented in Aigner–Ziegler, *Proofs from THE BOOK*, chapter "On a lemma of Littlewood and Offord".**
+  - Read: bibliographic records (Rényi Institute list of Erdős's papers; Springer chapter pages of *Proofs from THE BOOK*); the chapter summary. Not read: the 1945 paper itself.
+  - Claims: of the 2^n signed sums Σ ε_i a_i with |a_i| ≥ 1, at most C(n, ⌊n/2⌋) lie in any open interval of length 2. This removes the log factor of Littlewood–Offord (1943). The proof is Sperner's theorem: sign patterns whose sums share such an interval form an antichain.
+  - What it changes here:
+    - It is the anti-concentration step of Theorem 6, the exponential codimension law at every width.
+    - The note proves the integer 0/1 version it needs directly from Sperner, so it relies on the citation only for attribution.
