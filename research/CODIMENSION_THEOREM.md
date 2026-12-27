@@ -195,6 +195,14 @@ Built with `lake build CodimensionTheorem` in `proofs/lean/`. The axiom report i
     - A type B event's inert leaves are all 0. Simplifying them leaves a constant-free formula over relevant literals that is identically 1, so it is not read-once (machine-checked: `XorRO.const_not_ro`). Hence it has ≥ 2 relevant leaves.
     - So the removed leaves number s − r ≥ Σ_v occ_v + 2k_B ≥ Σ_v (⌈occ_v/2⌉ + ⌊occ_v/2⌋) + 2k_B ≥ d + k_A + 2k_B ≥ d + k.
     - Hence d ≤ s − r − k ≤ s − L_k − k ≤ s − μ(f). ∎
+    *Toward the +1 (partial).*
+    - The tight case forces a lot. Equality in the chain above means: no type B events, since each costs one more than it pays; no removed relevant leaves; every occ_v ∈ {1, 2}, doubled variables having one occurrence of each polarity; and every true leaf heading its own event. If moreover d > k, some inert variable y occurs once. Its leaf is false under the restriction, and its maximal constant block C_y contains only inert leaves.
+    - *Flip argument.* Change only y. f does not depend on y, so both restrictions compute f. Suppose y's coefficient *inside* C_y (the product of its ∧-siblings within C_y) is 1 under the restriction. Then C_y changes value.
+      - If C_y hangs under a ⊕ with sibling σ, the surviving formula F satisfies F[σ] ≡ F[¬σ]. Writing F = A ⊕ σB (σ occurs once), this gives B ≡ 0.
+      - If C_y hangs under an ∧ (so it was 1), F[σ] ≡ F[0], which gives the same conclusion.
+      - Either way σ, which is non-constant and so contains a relevant leaf, can be deleted. So L_k ≤ r − 1, which yields d ≤ s − 1 − L_k − k: the +1.
+    - *Open subcase:* y's in-block coefficient is already 0 under every admissible restriction. Ties for doubled variables can be chosen freely, and a sibling made only of once-occurring variables can be discarded, because such variables are independent. What remains is to show that some admissible choice makes the in-block coefficient 1.
+
     *What is missing for the sharp law.* The extra 1 when padding is used. It would follow from showing that the tight case (every occ_v ≤ 2, every doubled variable's true leaf heading its own event, no other removed relevant leaves) cannot contain a read-once inert variable. Spike 299 checks both statements against the frozen exhaustive counts (m = 2, 3; s ≤ 7).
   - **Why the ∧/∨ proof does not transfer.** (y ∧ x) ⊕ ((y ∧ x) ⊕ x) = x absorbs an inert variable with no constant subformula, so collapsing constant subtrees, the analogue of the fresh-block step, cannot bound the degree. An upper-bound proof needs a cancellation-aware restriction argument.
   - Original note: Spike 286 found the same degree law empirically for non-constant f, and a different one for constants. A proof needs another argument.
