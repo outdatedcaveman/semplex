@@ -253,6 +253,8 @@ so log P_u(f)/(u log u) → −w*_ℝ(f). Neurons the task does not need cost no
 
 *Prior art.* The lower-bound halves of Theorems 6 and 7 are the construction of Buzaglo et al. (arXiv:2402.06323, Theorem 4.3): zero the extra neurons' output weights, so a narrow teacher has prior mass ≥ Q^{−(teacher parameters)}. They give no matching upper bound and list irrelevant inputs as a limitation (their §7). The new content here is the upper bound. In every network computing f, only w − w* neurons can carry unbounded inert weight. That makes the rate exact. Valle-Pérez et al. (arXiv:1805.08522) state the simplicity bias as an upper bound P ≤ 2^{−aK̃+b} in approximate Kolmogorov complexity, a heuristic; Theorem 7 is an exact two-sided asymptotic for a specific, computable complexity.
 
+*Numerics (Spike 297, P480).* Monte Carlo at m = 2 confirms the mechanism. XOR networks keep both neurons' inert mass bounded; AND networks have one free neuron whose inert mass grows like u/2. The −w* ln u rate itself is not visible at u ≤ 6: the pre-registered slope test was refuted, because the O(u) term and 1/u margin corrections dominate there.
+
 *Status.* Paper proof, not machine-checked (it uses Brunn's theorem). The freezing lemma also gives a Sperner-free proof of Theorem 6 (with B* = w²W(m + 2w)), since an integer vector's support is at most its ℓ₁ mass.
 
 ## Conjecture 8: the law for ReLU networks (stated, not proved)

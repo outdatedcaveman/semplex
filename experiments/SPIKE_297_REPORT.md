@@ -1,6 +1,6 @@
 # Spike 297: does the probability of a task fall like (u!)^(−w*) under a uniform weight prior? (numerical test of Theorem 7)
 
-**Date:** 2026-12-27 · **Status:** pre-registered (no run yet) · **Follows:** Theorem 7 (P475), Spikes 290–292, 295.
+**Date:** 2026-12-27 · **Status:** answered (pre-registered in d62ee8e, amended before any counted run in 40c5c89; verdicts below) · **Follows:** Theorem 7 (P475), Spikes 290–292, 295.
 
 ## Question
 
@@ -43,4 +43,24 @@ Between the bounds is NEITHER. The 0.6 tolerance in H297.1 allows for the O(1/u)
 
 ## Results
 
-(none yet)
+`python -m experiments.spike297 run 2`, then `analyse` → `experiments/results/spike297.json`; raw cells in `experiments/results/spike297_raw/`.
+
+| task (w*) | ln P_u, u = 0, 1, 2, … | D(u) = ln P_u − ln P_{u−1} | slope σ of D on ln u (u = 2…U) | mean max ‖b‖₁ over hits |
+|---|---|---|---|---|
+| constant (0) | −0.72, −0.84, −0.69, −0.75, −0.78, −0.68, −0.82 | −0.12, +0.16, −0.06, −0.03, +0.10, −0.14 | −0.16 (U = 6) | 0.67 … 3.41 (free) |
+| AND (1) | −5.32, −7.09, −9.05, −11.11, −13.25, −15.46, −17.81 | −1.77, −1.96, −2.06, −2.14, −2.21, −2.35 | **−0.33** (U = 6) | 0.53, 0.99, 1.49, 1.97, 2.47, 2.96 |
+| XOR (2) | −8.86, −12.35, −16.24, −20.24 (u = 4: 34 hits, u = 5: 0 hits at the 2·10¹⁰ cap) | −3.50, −3.88, −4.01 | **−0.31** (U = 3) | 0.29, 0.44, 0.54 |
+
+| ID | Verdict | Measured |
+|---|---|---|
+| H297.1 | **BROKEN** | σ + w* = −0.16 (constant), 0.67 (AND), **1.69 (XOR) ≥ 1.2** |
+| H297.2 | **HELD** | XOR mean max ‖b‖₁ ratio, u = 3 over u = 2: 1.23 (≤ 1.8) |
+| H297.3 | **HELD** | AND mean max ‖b‖₁ ratio, u = 6 over u = 2: 2.98 (≥ 2.2; a free uniform vector gives 3) |
+
+**What it means.**
+- *The mechanism is visible; the asymptotic rate is not.*
+  - In networks computing XOR, both neurons keep bounded inert ℓ₁ mass (0.29 → 0.54 while u triples).
+  - In networks computing AND, one neuron's inert mass grows exactly like a free uniform vector's (u/2), while the needed neuron's stays bounded (mean min ‖b‖₁ ≈ 0.6 at u = 6).
+  - That is Theorem 7's structure.
+- *The rate.* The pre-registered slope of D(u) on ln u is far from −w* at u ≤ 6 (XOR only reaches u = 3). This does not contradict Theorem 7, which is asymptotic. But the hypothesis that its rate shows up at u ≤ 6 is refuted. The per-step levels of D still order cleanly by w*: about 0, −2 and −4.
+- *Exploratory, post hoc (not a verdict).* The AND increments are fitted by D(u) = −ln u + c − γ·ln(u/(u − 1)) with c = −0.33 and γ = 1.40; residuals are ≤ 0.064 over u = 2…6. The γ term is what a margin-radius distribution with density vanishing linearly at its maximum produces (E[r^u] ∝ r_max^u · u^{−γ}). A w* = 0 model cannot fit, since it would need γ < 0. But a plain linear trend predicts u = 7, 8 within Monte Carlo noise of this model too, so no follow-up at reachable u can separate them. Direct Monte Carlo cannot reach Theorem 7's asymptotic regime.

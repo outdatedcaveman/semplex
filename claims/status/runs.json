@@ -2518,5 +2518,15 @@
   "learned": "L1 output sparsity removes surplus units (overshoot 27.9% -> 16.4% -> 11.3%) and raises the minimal-width hit rate with a clear dose-response, where L2 did nothing. Undershoot is a baseline artefact of single-unit ablation (14.5% without penalty), which the pre-registered bar did not account for.",
   "moved": "A9: PARTIAL → PARTIAL (Sparsity (L1) pressure, not L2, moves training toward minimal width (P479))",
   "claims": "P479"
+ },
+ {
+  "spike": "297",
+  "date": "2026-12-27",
+  "commit": "(this commit)",
+  "question": "Does the probability of a task under a uniform real-weight prior fall like (u!)^(-w*) (Theorem 7), and are the needed neurons the ones with bounded inert mass?",
+  "overall": "HELD (2), BROKEN (1)",
+  "learned": "Theorem 7's structure is visible at small u: XOR keeps both neurons' inert mass bounded, and AND has one free neuron whose inert mass grows like u/2. But its -w* ln u rate is not reachable at u <= 6 (XOR u <= 3), where the O(u) term and 1/u margin corrections dominate. Increment levels order by w* (about 0, -2, -4).",
+  "moved": "S2: PARTIAL → PARTIAL (Theorem 7 mechanism confirmed numerically; asymptotic rate not reachable by direct Monte Carlo (P480))",
+  "claims": "P480"
  }
 ]

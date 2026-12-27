@@ -5838,5 +5838,29 @@
   "verdict": "NEITHER",
   "measured": "96.4% converged; live < w* in 13.2% at 3e-3 (baseline 14.5%)",
   "bar": ">= 90% conv and <= 10% below held; < 70% conv or >= 25% below broken"
+ },
+ {
+  "key": "297:H297.1",
+  "spike": "297",
+  "id": "H297.1",
+  "verdict": "BROKEN",
+  "measured": "slope of D(u) on ln u: const -0.16, AND -0.33, XOR -0.31 (|sigma + w*| = 1.69 for XOR)",
+  "bar": "all within 0.6 held; any >= 1.2 broken"
+ },
+ {
+  "key": "297:H297.2",
+  "spike": "297",
+  "id": "H297.2",
+  "verdict": "HELD",
+  "measured": "XOR mean max ||b||_1 ratio (u=3 / u=2) = 1.23",
+  "bar": "<= 1.8 held; >= 2.3 broken"
+ },
+ {
+  "key": "297:H297.3",
+  "spike": "297",
+  "id": "H297.3",
+  "verdict": "HELD",
+  "measured": "AND mean max ||b||_1 ratio (u=6 / u=2) = 2.98",
+  "bar": ">= 2.2 held; <= 1.6 broken"
  }
 ]

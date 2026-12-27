@@ -9829,6 +9829,45 @@
    "claims": [
     "P479"
    ]
+  },
+  {
+   "spike": "297",
+   "date": "2026-12-27",
+   "commit": "(this commit)",
+   "question": "Does the probability of a task under a uniform real-weight prior fall like (u!)^(-w*) (Theorem 7), and are the needed neurons the ones with bounded inert mass?",
+   "overall": "HELD (2), BROKEN (1)",
+   "verdicts": [
+    {
+     "id": "H297.1",
+     "verdict": "BROKEN",
+     "measured": "slope of D(u) on ln u: const -0.16, AND -0.33, XOR -0.31 (|sigma + w*| = 1.69 for XOR)",
+     "bar": "all within 0.6 held; any >= 1.2 broken"
+    },
+    {
+     "id": "H297.2",
+     "verdict": "HELD",
+     "measured": "XOR mean max ||b||_1 ratio (u=3 / u=2) = 1.23",
+     "bar": "<= 1.8 held; >= 2.3 broken"
+    },
+    {
+     "id": "H297.3",
+     "verdict": "HELD",
+     "measured": "AND mean max ||b||_1 ratio (u=6 / u=2) = 2.98",
+     "bar": ">= 2.2 held; <= 1.6 broken"
+    }
+   ],
+   "learned": "Theorem 7's structure is visible at small u: XOR keeps both neurons' inert mass bounded, and AND has one free neuron whose inert mass grows like u/2. But its -w* ln u rate is not reachable at u <= 6 (XOR u <= 3), where the O(u) term and 1/u margin corrections dominate. Increment levels order by w* (about 0, -2, -4).",
+   "gaps_moved": [
+    {
+     "gap": "S2",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Theorem 7 mechanism confirmed numerically; asymptotic rate not reachable by direct Monte Carlo (P480)"
+    }
+   ],
+   "claims": [
+    "P480"
+   ]
   }
  ]
 }
