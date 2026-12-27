@@ -178,7 +178,13 @@ Built with `lake build CodimensionTheorem` in `proofs/lean/`. The axiom report i
   - Worse, **the upper bound itself fails below the threshold.** In ∧/⊕, inert variables can buy negations: (y ⊕ ¬y) ⊕ ψ = ¬ψ.
     - Example: NAND has L_⊕ = 3, yet (y ⊕ ¬y) ⊕ (x₁ ∧ x₂) computes it with 4 leaves and 1 inert variable. That gives degree 1 at s = L + 1, where the ∧/∨ bound gives 0. Seen in the frozen Spike 286 counts for all four OR-type functions.
     - At s ≥ L_⊕ + 2 the law holds again in all 56 non-constant m = 2 cases.
-  - Prediction for m ≥ 3: the ∧/⊕ law should fail even at s ≥ L_⊕ + 2 for functions whose negation is expensive, i.e. where free negation saves ≥ 2 relevant leaves. Untested.
+  - Prediction for m ≥ 3: the ∧/⊕ law should fail even at s ≥ L_⊕ + 2 for functions whose negation is expensive, i.e. where free negation saves ≥ 2 relevant leaves. Confirmed exactly by Spike 288 (P463).
+  - **Gadget-law conjecture (2026-12-27).** Leaves are literals. A negation gadget (y ⊕ ¬y) ⊕ · costs 2 leaves and carries 1 inert variable. A padding block · ⊕ (y ∧ ¬y ∧ z₁ ∧ … ∧ z_r) of p = r + 2 leaves carries p − 1 (an identically-0 or identically-1 ∧/⊕ formula of p literals has at most p − 1 distinct variables, because read-once ∧/⊕ formulas are never constant). Using k gadgets on a formula of L_k relevant leaves (L_k = least size with at most k negations) and one padding block gives
+    deg_u N_s(f) = max_k [k + max(0, s − L_k − 2k − 1)], with p = s − L_k − 2k ∈ {0} ∪ [2, ∞);
+    for large s this is s − 1 − min_k (L_k(f) + k).
+    - It reproduces P462 (NAND at s = 4: k = 1, L₁ = 2, degree 1) and P463 (failure iff L_⊕ − L₁ ≥ 2).
+    - Its untested prediction: functions with L_⊕ − L₂ ≥ 3 need two gadgets, first visible at s ≥ L₂ + 4.
+  - **Why the ∧/∨ proof does not transfer.** (y ∧ x) ⊕ ((y ∧ x) ⊕ x) = x absorbs an inert variable with no constant subformula, so collapsing constant subtrees, the analogue of the fresh-block step, cannot bound the degree. An upper-bound proof needs a cancellation-aware restriction argument.
   - Original note: Spike 286 found the same degree law empirically for non-constant f, and a different one for constants. A proof needs another argument.
 - **Circuits (DAGs).** Sharing changes the leaf economy.
 - **The constants c_f.** The corollary describes the leading coefficient; it does not compute it.
