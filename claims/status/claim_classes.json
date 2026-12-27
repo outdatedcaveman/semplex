@@ -28,11 +28,11 @@
   "claims": 6
  },
  {
-  "class": "Conjecture",
-  "claims": 5
+  "class": "Computed",
+  "claims": 6
  },
  {
-  "class": "Computed",
+  "class": "Conjecture",
   "claims": 5
  },
  {

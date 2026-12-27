@@ -172,6 +172,11 @@ Built with `lake build CodimensionTheorem` in `proofs/lean/`. The axiom report i
 
 ## What it does not cover
 
-- **∧/⊕ formulas.** ⊕ has no absorbing value, so the fresh-block step fails. Spike 286 found the same degree law empirically for non-constant f, and a different one for constants. A proof needs another argument.
+- **∧/⊕ formulas.** ⊕ has no absorbing value, so the fresh-block step fails.
+  - Worse, **the upper bound itself fails below the threshold.** In ∧/⊕, inert variables can buy negations: (y ⊕ ¬y) ⊕ ψ = ¬ψ.
+    - Example: NAND has L_⊕ = 3, yet (y ⊕ ¬y) ⊕ (x₁ ∧ x₂) computes it with 4 leaves and 1 inert variable. That gives degree 1 at s = L + 1, where the ∧/∨ bound gives 0. Seen in the frozen Spike 286 counts for all four OR-type functions.
+    - At s ≥ L_⊕ + 2 the law holds again in all 56 non-constant m = 2 cases.
+  - Prediction for m ≥ 3: the ∧/⊕ law should fail even at s ≥ L_⊕ + 2 for functions whose negation is expensive, i.e. where free negation saves ≥ 2 relevant leaves. Untested.
+  - Original note: Spike 286 found the same degree law empirically for non-constant f, and a different one for constants. A proof needs another argument.
 - **Circuits (DAGs).** Sharing changes the leaf economy.
 - **The constants c_f.** The corollary describes the leading coefficient; it does not compute it.
