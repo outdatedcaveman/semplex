@@ -1,0 +1,12 @@
+{
+ "formulas": 279348,
+ "pairs": 333844,
+ "lemma_violations": [],
+ "n_lemma_violations": 0,
+ "thm10_violations": [],
+ "n_thm10_violations": 0,
+ "verdicts": {
+  "H306.1": "HELD",
+  "H306.2": "HELD"
+ }
+}

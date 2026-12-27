@@ -9979,6 +9979,39 @@
    "claims": [
     "P484"
    ]
+  },
+  {
+   "spike": "306",
+   "date": "2026-12-27",
+   "commit": "(this commit)",
+   "question": "Does the restriction lemma behind Theorems 9-10 hold for every AND/XOR formula and admissible restriction (m = 2, s <= 5)?",
+   "overall": "HELD (2)",
+   "verdicts": [
+    {
+     "id": "H306.1",
+     "verdict": "HELD",
+     "measured": "0 violations over 333,844 (formula, restriction) pairs",
+     "bar": "zero held; any broken"
+    },
+    {
+     "id": "H306.2",
+     "verdict": "HELD",
+     "measured": "0 formulas above Theorem 10's value (279,348 formulas)",
+     "bar": "zero held; any broken"
+    }
+   ],
+   "learned": "The proof's key lemma (collapse under an admissible restriction keeps f with k NOTs, r >= L_k, E >= d + k, E >= 2k) holds in every case up to s = 5, checked step by step over a complete enumeration.",
+   "gaps_moved": [
+    {
+     "gap": "S2",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Theorem 10's key lemma verified exhaustively (P486)"
+    }
+   ],
+   "claims": [
+    "P486"
+   ]
   }
  ]
 }

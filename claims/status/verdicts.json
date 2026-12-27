@@ -5926,5 +5926,21 @@
   "verdict": "HELD",
   "measured": "sigma_XOR - sigma_AND = -1.14",
   "bar": "<= -0.5 held; >= 0 broken"
+ },
+ {
+  "key": "306:H306.1",
+  "spike": "306",
+  "id": "H306.1",
+  "verdict": "HELD",
+  "measured": "0 violations over 333,844 (formula, restriction) pairs",
+  "bar": "zero held; any broken"
+ },
+ {
+  "key": "306:H306.2",
+  "spike": "306",
+  "id": "H306.2",
+  "verdict": "HELD",
+  "measured": "0 formulas above Theorem 10's value (279,348 formulas)",
+  "bar": "zero held; any broken"
  }
 ]

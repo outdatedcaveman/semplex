@@ -1,7 +1,7 @@
 [
  {
   "class": "Empirical",
-  "claims": 149
+  "claims": 150
  },
  {
   "class": "Other",
@@ -13,7 +13,7 @@
  },
  {
   "class": "Proved in Lean",
-  "claims": 44
+  "claims": 45
  },
  {
   "class": "Exploratory",
@@ -21,7 +21,7 @@
  },
  {
   "class": "Proved on paper",
-  "claims": 18
+  "claims": 17
  },
  {
   "class": "Kernel-checked",

@@ -2558,5 +2558,15 @@
   "learned": "Theorem 7's (u!)^-w* law is seen numerically for both levels: AND loses ~u per inert input, XOR ~u^2 (slope -2.08 +- 0.35). Roulette on relevant draws removed the heavy tail of Spike 300's XOR estimates.",
   "moved": "S2: PARTIAL → PARTIAL (Theorem 7 rate confirmed for w* = 2 (P484))",
   "claims": "P484"
+ },
+ {
+  "spike": "306",
+  "date": "2026-12-27",
+  "commit": "(this commit)",
+  "question": "Does the restriction lemma behind Theorems 9-10 hold for every AND/XOR formula and admissible restriction (m = 2, s <= 5)?",
+  "overall": "HELD (2)",
+  "learned": "The proof's key lemma (collapse under an admissible restriction keeps f with k NOTs, r >= L_k, E >= d + k, E >= 2k) holds in every case up to s = 5, checked step by step over a complete enumeration.",
+  "moved": "S2: PARTIAL → PARTIAL (Theorem 10's key lemma verified exhaustively (P486))",
+  "claims": "P486"
  }
 ]

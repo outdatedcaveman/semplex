@@ -1,6 +1,6 @@
 # Spike 306: brute-force check of the restriction lemma behind Theorems 9–10 (∧/⊕, m = 2, s ≤ 5)
 
-**Date:** 2026-12-27 · **Status:** pre-registered (no run yet) · **Follows:** Theorems 9–10 (P477, P482), Spikes 299 and 304.
+**Date:** 2026-12-27 · **Status:** answered (pre-registered in 8790438; verdicts below) · **Follows:** Theorems 9–10 (P477, P482), Spikes 299 and 304.
 
 ## Question
 
@@ -34,4 +34,17 @@ This spike checks the lemma itself, formula by formula and restriction by restri
 
 ## Results
 
-(none yet)
+`python -m experiments.spike306 run` → `experiments/results/spike306.json` (under a minute).
+
+*Completeness check.* The enumeration found 279,348 formulas computing non-constant f with s ≤ 5. That equals the sum of Spike 286's frozen counts for non-constant f over s ≤ 5 (4 + 20 + 456 + 8,756 + 270,112), so every formula was checked.
+
+| ID | Verdict | Measured |
+|---|---|---|
+| H306.1 | **HELD** | 0 violations of (i) to (iv) over 333,844 (formula, admissible restriction) pairs |
+| H306.2 | **HELD** | 0 formulas with d above Theorem 10's value |
+
+**What it means.**
+- The central lemma of the ∧/⊕ proofs holds in every case up to s = 5: an admissible restriction collapses a formula to one with k NOT gates that still computes f, removing E ≥ d + k and E ≥ 2k leaves.
+- This was checked step by step, not inferred from the final degrees: every admissible restriction of every formula, with the collapsed formula re-evaluated.
+- Together with the degree checks (s ≤ 7 for m ≤ 3, Spike 299; s = 8 for m = 2, Spike 304), Theorem 10 is verified at the level of its key lemma and of its conclusion. A full machine check remains open.
+
