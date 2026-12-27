@@ -1,0 +1,32 @@
+# Spike 314: is the per-neuron inert headroom a polynomial of degree W − 1 in u? (leap L2, crossover law)
+
+**Date:** 2026-12-27 · **Status:** pre-registered (no counted run yet) · **Follows:** Spike 312 (H312.1 HELD, H312.2 HELD).
+
+## Question
+
+Spike 312's XOR counts are perfect squares, one factor per needed neuron, at every resolution measured:
+- W = 1: √N_u = 4 (degree 0 in u);
+- W = 2: √N_u = 20 + 8u (degree 1);
+- W = 3: √N_u = 56, 104, 168, 248 at u = 0…3, which fits 8(u² + 5u + 7) (degree 2).
+
+**Conjecture (found after seeing u ≤ 3, so tested here on new cells).** For XOR in [2,1] networks with weights in [−W, W], N_u = Q_W(u)² with Q_W an integer polynomial of degree exactly W − 1. The inert headroom of a needed unit is a polynomial whose degree equals the weight budget. In the continuum limit this becomes the factorial (ℓ1-ball-volume) law of Theorem 7, which is how L2's polynomial and factorial classes connect.
+
+## Setup
+
+- **Counter.** The frozen `experiments/c/spike291_thresh.c`, m = 2.
+- **Cells.** W = 3, u = 4 (Spike 312's driver may already have started this cell; its file had not been written or read when this report was committed). W = 4, u = 0…4.
+- **Script.** `python -m experiments.spike314 run` / `analyse` → `experiments/results/spike314.json`.
+
+## Hypotheses and kill criteria
+
+| ID | Hypothesis | Held if | Broken if |
+|---|---|---|---|
+| H314.1 | Out-of-sample point at W = 3 | N₄(W = 3) = 8²·(16 + 20 + 7)² = 118,336 exactly | any other value |
+| H314.2 | Square structure at W = 4 | N_u(W = 4) is a perfect square for all u = 0…4 | not a square for some u |
+| H314.3 | Degree W − 1 = 3 at W = 4 | the 4th finite difference of √N_u over u = 0…4 is 0 and the 3rd is non-zero | the 4th difference is non-zero, or the 3rd is 0 |
+
+If H314.2 is broken, H314.3 is evaluated on √N_u as a real number and reported as NEITHER unless the 4th difference is within 1% of the typical term.
+
+## Results
+
+(none yet)

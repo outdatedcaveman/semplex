@@ -1,6 +1,6 @@
 # Spike 312: does finer weight precision extend the factorial regime? (leap L2, precision crossover)
 
-**Date:** 2026-12-27 · **Status:** pre-registered (no run yet) · **Follows:** Spikes 290–291 (P465, P466), `research/LEAPS.md` (L2).
+**Date:** 2026-12-27 · **Status:** answered (H312.1 HELD, H312.2 HELD) · **Follows:** Spikes 290–291 (P465, P466), `research/LEAPS.md` (L2).
 
 ## Question
 
@@ -28,4 +28,18 @@ L2 predicts more headroom at finer resolution, and a slow decline in u.
 
 ## Results
 
-(none yet)
+Run 2026-12-27 (`experiments/results/spike312.json`).
+
+| u | N(W=1) | N(W=2) | N(W=3) | r₁ | r₂ | r₃ |
+|---|---|---|---|---|---|---|
+| 0 | 16 | 400 | 3,136 | | | |
+| 1 | 16 | 784 | 10,816 | 1 | 1.96 | 3.45 |
+| 2 | 16 | 1,296 | 28,224 | 1 | 1.65 | 2.61 |
+| 3 | 16 | 1,936 | 61,504 | 1 | 1.49 | 2.18 |
+
+| ID | Verdict | Measured |
+|---|---|---|
+| H312.1 | **HELD** | r₁ < r₂ < r₃ at u = 1, 2, 3 |
+| H312.2 | **HELD** | r₃ = 3.45 > 2.61 > 2.18 |
+
+**Post-hoc observation, not a verdict.** Every count is a perfect square, one factor per needed neuron: √N = 4; 20 + 8u; 56, 104, 168, 248 = 8(u² + 5u + 7). The per-neuron headroom looks like a polynomial in u of degree W − 1. This was noticed after the data, so it is tested on new cells in Spike 314.
