@@ -255,6 +255,23 @@ so log P_u(f)/(u log u) → −w*_ℝ(f). Neurons the task does not need cost no
 
 *Status.* Paper proof, not machine-checked (it uses Brunn's theorem). The freezing lemma also gives a Sperner-free proof of Theorem 6 (with B* = w²W(m + 2w)), since an integer vector's support is at most its ℓ₁ mass.
 
+## Conjecture 8: the law for ReLU networks (stated, not proved)
+
+*Setting.* One-hidden-layer ReLU networks g(x, y) = Σ_i v_i σ(a_i·x + b_i·y − t_i) + c with real parameters drawn uniformly from a box (t_i ∈ [−(m + u)W, (m + u)W]). The network computes f if g ≥ 1 where f = 1 and g ≤ −1 where f = 0, for every y.
+
+*What transfers.*
+- Theorem 7's freezing lemma applies unchanged. A unit is *kinked* over the cube {0,1}^m at y only if its pre-activation shift b_i·y lies in a window of length ≤ ‖a_i‖₁ ≤ mW.
+- So one y* takes every unit with inert ℓ₁ mass > R* outside its window: off (constant 0) or fully on (linear in x).
+
+*What does not.*
+- A fully-on unit is not constant. Its inert weights enter the output linearly. So computing f for every y also constrains the *combined* inert vector Σ_{on units} v_i b_i to stay in a bounded ℓ₁-ball, a single 1/u! factor however many on-units share it.
+- Always-off units are free: their thresholds can sit above m + ‖b_i‖₁, which has probability Θ(1) under t_i's u-scaled range.
+
+*Conjecture 8.* log P_u(f) = −(κ(f) + λ(f)) · u log u + O(u). Here κ(f) is the least number of kinked units, and λ(f) ∈ {0, 1} records whether a non-zero linear part is needed, both taken over width-w ReLU networks computing f.
+- The lower bound follows the margin construction of Theorem 7: off units are free, kinked units and the combined linear part each cost one ℓ₁-ball.
+- The missing step is the upper bound for the linear part. It needs to show that a large combined inert vector of the units frozen on at y* is incompatible with computing f near y*.
+- Consequence if true: in ReLU networks, a linearly separable task with enough width (κ = 0, λ = 1) pays one 1/u! factor, like a single needed threshold neuron. Parity pays one per kink it needs.
+
 ## Training (Spike 293, P473)
 
 Does gradient descent find what counting predicts? Width-8 tanh networks were trained on the 221 atlas tasks with w* = 1, 2, 3, with 4 inert inputs.
