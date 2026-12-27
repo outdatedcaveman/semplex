@@ -18,6 +18,12 @@
   "statement": "The minimal automaton is present in trained recurrent nets as an exact closed coarse-graining, not as clusters: a linear"
  },
  {
+  "claim": "P471",
+  "notes": 4,
+  "status": "PROVED (paper proof)",
+  "statement": "Theorem 6: for one-hidden-layer threshold networks [w,1] of any width with hidden weights in [−W, W], log_{2W+1} N_u(f)/"
+ },
+ {
   "claim": "P216",
   "notes": 3,
   "status": "REFUTED (generalised C43; pre-registered H81.1–H81.3 broken)",
@@ -40,11 +46,5 @@
   "notes": 3,
   "status": "MIXED (pre-registered; H87.1, H87.2, H87.4, H87.5 held; H87.3 broken)",
   "statement": "On 16 fresh irreversible automata, the top learned direction of a GRU with a linear readout is the output vector (square"
- },
- {
-  "claim": "P224",
-  "notes": 3,
-  "status": "NO VERDICT (pre-registered; Spike 99 and Spike 100 UNDERPOWERED; Spike 100 deviation D1 recorded before any training)",
-  "statement": "On irreversible DFAs, alignment of a learned Gram with the two-sided Gramian W_c + W_o cannot be told apart from simpler"
  }
 ]

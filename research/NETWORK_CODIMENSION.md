@@ -255,6 +255,8 @@ so log P_u(f)/(u log u) → −w*_ℝ(f). Neurons the task does not need cost no
 
 *Numerics (Spike 297, P480).* Monte Carlo at m = 2 confirms the mechanism. XOR networks keep both neurons' inert mass bounded; AND networks have one free neuron whose inert mass grows like u/2. The −w* ln u rate itself is not visible at u ≤ 6: the pre-registered slope test was refuted, because the O(u) term and 1/u margin corrections dominate there.
 
+*Numerics (Spike 300, P481).* With adaptive importance sampling (ℓ₁-balls scaled to each neuron's margin, with exact Irwin–Hall volumes), the AND increments at u = 9…16 fall like −ln u: slope −0.94 ± 0.23, with P_16 ≈ e^{−47}. The XOR estimates were too heavy-tailed to test the −2 ln u rate.
+
 *Status.* Paper proof, not machine-checked (it uses Brunn's theorem). The freezing lemma also gives a Sperner-free proof of Theorem 6 (with B* = w²W(m + 2w)), since an integer vector's support is at most its ℓ₁ mass.
 
 ## Conjecture 8: the law for ReLU networks (stated, not proved)

@@ -9868,6 +9868,45 @@
    "claims": [
     "P480"
    ]
+  },
+  {
+   "spike": "300",
+   "date": "2026-12-27",
+   "commit": "(this commit)",
+   "question": "Is Theorem 7's -w* ln u rate visible at u = 9..16 with importance-sampled volumes?",
+   "overall": "HELD (1), BROKEN (2)",
+   "verdicts": [
+    {
+     "id": "H300.0",
+     "verdict": "BROKEN",
+     "measured": "max |Delta ln P| vs Spike 297 = 0.75 (XOR u=3, s.e. 0.37)",
+     "bar": "<= 0.15 held; >= 0.4 broken"
+    },
+    {
+     "id": "H300.1",
+     "verdict": "BROKEN",
+     "measured": "|sigma + w*|: const 0.01, AND 0.06, XOR 1.73 (XOR slope -3.7 +- 1.3)",
+     "bar": "all <= 0.4 held; AND or XOR >= 0.9 broken"
+    },
+    {
+     "id": "H300.2",
+     "verdict": "HELD",
+     "measured": "u=16 mean max ||b||_1: XOR 0.72, AND 7.81",
+     "bar": "XOR <= 2.5 and AND >= 6 held; XOR >= 5 or AND <= 3 broken"
+    }
+   ],
+   "learned": "With adaptive importance sampling, AND's ln P increments fall like -ln u at u = 9..16 (slope -0.94 +- 0.23), the first numerical sight of the (u!)^-1 law; the constant task is flat. XOR estimates are heavy-tailed (product weights), so its slope (-3.7 +- 1.3) and the estimator check broke: underpowered, not a clean refutation. The mechanism holds at u = 16.",
+   "gaps_moved": [
+    {
+     "gap": "S2",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Theorem 7 rate seen for AND at u <= 16 (P481); XOR underpowered"
+    }
+   ],
+   "claims": [
+    "P481"
+   ]
   }
  ]
 }

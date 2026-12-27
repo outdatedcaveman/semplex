@@ -2528,5 +2528,15 @@
   "learned": "Theorem 7's structure is visible at small u: XOR keeps both neurons' inert mass bounded, and AND has one free neuron whose inert mass grows like u/2. But its -w* ln u rate is not reachable at u <= 6 (XOR u <= 3), where the O(u) term and 1/u margin corrections dominate. Increment levels order by w* (about 0, -2, -4).",
   "moved": "S2: PARTIAL → PARTIAL (Theorem 7 mechanism confirmed numerically; asymptotic rate not reachable by direct Monte Carlo (P480))",
   "claims": "P480"
+ },
+ {
+  "spike": "300",
+  "date": "2026-12-27",
+  "commit": "(this commit)",
+  "question": "Is Theorem 7's -w* ln u rate visible at u = 9..16 with importance-sampled volumes?",
+  "overall": "HELD (1), BROKEN (2)",
+  "learned": "With adaptive importance sampling, AND's ln P increments fall like -ln u at u = 9..16 (slope -0.94 +- 0.23), the first numerical sight of the (u!)^-1 law; the constant task is flat. XOR estimates are heavy-tailed (product weights), so its slope (-3.7 +- 1.3) and the estimator check broke: underpowered, not a clean refutation. The mechanism holds at u = 16.",
+  "moved": "S2: PARTIAL → PARTIAL (Theorem 7 rate seen for AND at u <= 16 (P481); XOR underpowered)",
+  "claims": "P481"
  }
 ]

@@ -1,6 +1,6 @@
 # Spike 300: Theorem 7's rate at large u, by importance sampling (follows Spike 297)
 
-**Date:** 2026-12-27 · **Status:** pre-registered (no run yet) · **Follows:** Spike 297 (P480), Theorem 7 (P475).
+**Date:** 2026-12-27 · **Status:** answered (pre-registered in 5979244; amendments before counted runs in ad51f94; verdicts below) · **Follows:** Spike 297 (P480), Theorem 7 (P475).
 
 ## Question
 
@@ -54,4 +54,23 @@ Between the bounds is NEITHER. Hit means are importance-weighted.
 
 ## Results
 
-(none yet)
+`python -m experiments.spike300 run 4`, then `analyse` → `experiments/results/spike300.json`. There are 51 cells (u = 0…16 × 3 tasks), each with 100,000 passing relevant draws; raw output is in `experiments/results/spike300_raw/`.
+
+| task (w*) | ln P_u at u = 4, 8, 12, 16 | s.e. of ln P (range over u = 9…16) | slope σ of D on ln u, u = 9…16 (± propagated s.e.) | mean max ‖b‖₁ at u = 16 |
+|---|---|---|---|---|
+| constant (0) | −0.75, −0.76, −0.76, −0.76 | ≤ 0.01 | **−0.01 ± 0.02** | 8.65 (free) |
+| AND (1) | −13.11, −23.83, −34.64, −46.72 | 0.05–0.12 | **−0.94 ± 0.23** | 7.81 (one free neuron; uniform mean 8) |
+| XOR (2) | −24.79, −46.07, −67.51, −92.94 | 0.31–0.75 | **−3.73 ± 1.26** | 0.72 (both bounded) |
+
+| ID | Verdict | Measured |
+|---|---|---|
+| H300.0 | **BROKEN** | largest disagreement with Spike 297: 0.75 in ln P (XOR, u = 3, where this run's s.e. is 0.37); bar 0.4 |
+| H300.1 | **BROKEN** | \|σ + w*\| = 0.01 (constant), **0.06 (AND)**, 1.73 (XOR ≥ 0.9) |
+| H300.2 | **HELD** | at u = 16 mean max ‖b‖₁ = 0.72 (XOR, ≤ 2.5) and 7.81 (AND, ≥ 6) |
+
+**What it means.**
+- *AND, w* = 1.* At u = 9…16 the increments of ln P fall exactly like −ln u: slope −0.94 ± 0.23 against Theorem 7's −1, with small error bars. The importance sampler reaches u = 16, where P ≈ e^{−47}. This is the first numerical observation of the super-exponential (u!)^{−1} law; at u ≤ 6 it was invisible (Spike 297).
+- *XOR, w* = 2.* Its slope −3.7 ± 1.3 breaks the bar. But the XOR estimates are heavy-tailed: their weights are products of two neurons' proposal ratios, and ln P standard errors reach 0.75, so single increments swing between −4.2 and −8.9. The estimator check (H300.0) also broke on an XOR cell. The XOR part is underpowered, not a clean refutation: the deviation is 1.4 of its own standard errors.
+- *Constant.* Flat, as predicted (−0.01 ± 0.02).
+- *Mechanism.* Confirmed at u = 16. XOR networks keep both neurons' inert mass bounded (0.72, while a free vector would have 8); AND networks have one free neuron (7.81).
+- *Exploratory caution (not a verdict).* A level fit ln P = a + bu − w ln u! over u = 4…16 gives w = 0.34 (AND) and 1.01 (XOR), inconsistent with the slope test. Without the u^{−γ} margin-tilt term, the level fit is misspecified. Reading the rate off reachable u is model-dependent except through increments, and only AND's increments are precise enough.
