@@ -6014,5 +6014,77 @@
   "verdict": "BROKEN",
   "measured": "overshoot 28.5% (u=0) vs 29.7% (u=6)",
   "bar": "drop >= 0.05 held; no drop broken"
+ },
+ {
+  "key": "309:H309.1",
+  "spike": "309",
+  "id": "H309.1",
+  "verdict": "HELD",
+  "measured": "slope of D on ln u: AND -0.05, XOR -0.15",
+  "bar": "AND >= -0.4 and XOR >= -0.6 held; AND <= -0.8 or XOR <= -1.5 broken"
+ },
+ {
+  "key": "309:H309.2",
+  "spike": "309",
+  "id": "H309.2",
+  "verdict": "HELD",
+  "measured": "mean D: AND -0.63, XOR -1.23",
+  "bar": "AND in [-1,-0.2], XOR in [-2,-0.4] held"
+ },
+ {
+  "key": "309:H309.3",
+  "spike": "309",
+  "id": "H309.3",
+  "verdict": "HELD",
+  "measured": "18/18 cells agree across seeds",
+  "bar": ">= 90% held; <= 70% broken"
+ },
+ {
+  "key": "310:H310.1",
+  "spike": "310",
+  "id": "H310.1",
+  "verdict": "HELD",
+  "measured": "live-1 share 0.870 -> 0.995 (u=4) -> 0.999 (u=6), monotone",
+  "bar": "monotone and >= 0.98 at u=4 held"
+ },
+ {
+  "key": "310:H310.2",
+  "spike": "310",
+  "id": "H310.2",
+  "verdict": "HELD",
+  "measured": "volume +0.130 vs GD +0.030: separation 0.100",
+  "bar": ">= 0.05 held; <= 0 broken"
+ },
+ {
+  "key": "311:H311.1",
+  "spike": "311",
+  "id": "H311.1",
+  "verdict": "BROKEN",
+  "measured": "64 of 160 absorbers outside the slice-with-gap family",
+  "bar": "0 held; >= 10 broken"
+ },
+ {
+  "key": "311:H311.2",
+  "spike": "311",
+  "id": "H311.2",
+  "verdict": "HELD",
+  "measured": "96/96 slice-with-gap three-neuron tasks absorb",
+  "bar": "0 exceptions held; >= 10 broken"
+ },
+ {
+  "key": "312:H312.1",
+  "spike": "312",
+  "id": "H312.1",
+  "verdict": "HELD",
+  "measured": "r1 < r2 < r3 at u = 1, 2, 3 (e.g. 1 < 1.96 < 3.45)",
+  "bar": "strict increase in W held"
+ },
+ {
+  "key": "312:H312.2",
+  "spike": "312",
+  "id": "H312.2",
+  "verdict": "HELD",
+  "measured": "r3 = 3.45, 2.61, 2.18",
+  "bar": "decreasing in u held"
  }
 ]

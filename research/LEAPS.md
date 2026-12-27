@@ -42,6 +42,11 @@ The codimension laws (Theorems 1–10, `research/CODIMENSION_THEOREM.md`, `resea
 
 **Test.** Count networks on finer grids (W = 1…8, rescaled weights) at m = 2 and locate the crossover u* ∝ W.
 
+**Status (27 Dec).** Two tests held.
+- *Spike 309 (P491), HELD ×3:* the same real-weight networks switch class when only the prior changes. With an atom at zero (spike-and-slab, q = ½), the slope of D on ln u is −0.05 (AND) and −0.15 (XOR), against −0.94 and −2.08 under the uniform prior. D sits near log ½ per needed unit.
+- *Spike 312 (P494), HELD ×2:* inert headroom grows with resolution (XOR ratios 1 < 1.96 < 3.45 at u = 1) and declines in u at W = 3.
+- *Sharper form found (post hoc; Spike 314 tests it out of sample):* XOR counts are perfect squares, √N_u = 4, 20 + 8u, 8(u² + 5u + 7) at W = 1, 2, 3. The per-unit headroom is a polynomial of degree W − 1 in u, so the grid razor for a needed unit is polynomial with degree equal to the weight budget, and the factorial law is its continuum limit.
+
 ---
 
 ## L3. The inert spectrum: a complexity invariant finer than any size measure
@@ -54,6 +59,11 @@ The codimension laws (Theorems 1–10, `research/CODIMENSION_THEOREM.md`, `resea
 
 **Test.** Compare the minimal-width hit rates and convergence speeds of absorbing and non-absorbing tasks with equal w*.
 
+**Status (27 Dec), Spike 311 (P493).**
+- *Partly refuted.* Every slice-with-gap task absorbs (96/96, H311.2 HELD), but these are not all the absorbers: 64 of 160 lie outside (H311.1 BROKEN).
+- *Post hoc:* the 64 are exactly the threshold functions needing a weight of 2, which unit-weight networks emulate with three neurons.
+- So the inert spectrum sees two arithmetic mechanisms that w* cannot distinguish: a parity gap on a slice, and weight emulation. Held-out test at u = 2: Spike 313.
+
 ---
 
 ## L4. Mechanism phase transitions in program space
@@ -63,6 +73,8 @@ The codimension laws (Theorems 1–10, `research/CODIMENSION_THEOREM.md`, `resea
 **Evidence.** In the ReLU tests (Spikes 305, 307), the log-probability increments are flat where the theory predicts curvature. That is the signature of the redundant phase if u < u*. In the threshold tests, where the margin radius is ≲ 2, the minimal phase is reached by u ≈ 9 (Spikes 300–301).
 
 **Prediction.** The fraction of sampled computing networks that are minimal shows an S-shaped jump near u*. Learners trained below u* use redundant mechanisms, and above it minimal ones; this ties L1 to L2.
+
+**Status (27 Dec): HELD for the volume measure (Spike 310, P492).** The minimal-mechanism share of AND networks under the uniform measure is 0.870, 0.927, 0.957, 0.972, 0.995, 0.998, 0.999 at u = 0…6. The non-minimal share falls about 3× per input, steepest between u = 3 and 4. Gradient descent moves +0.03 over the same range (P490), so the second half of the prediction ("learners follow") fails for SGD. That is L1′.
 
 ---
 
@@ -75,6 +87,8 @@ The codimension laws (Theorems 1–10, `research/CODIMENSION_THEOREM.md`, `resea
 - Consequence: Bayesian posteriors over continuous-weight networks concentrate on minimal-width circuits far faster than MDL predicts as irrelevant features grow, and sparse priors (Laplace, spike-and-slab) should restore MDL scaling.
 
 **Test.** Compare posterior mass on minimal and non-minimal mechanisms under uniform and Laplace priors as u grows (importance sampling as in Spike 301).
+
+**Status (27 Dec): HELD for spike-and-slab (Spike 309, P491).** An atom at zero restores MDL-type scaling: about log 2 per needed unit per irrelevant input, against u·log u under the uniform prior. L5 merges into L2: what matters is whether the prior has an atom (a discrete "off" state), not the model. Open: a Laplace prior has a density and no atom, so it should stay factorial. That would be a sharp test of the atom-versus-density dichotomy.
 
 ---
 

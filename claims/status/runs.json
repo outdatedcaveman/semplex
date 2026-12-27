@@ -2608,5 +2608,45 @@
   "learned": "Irrelevance-induced Occam (L1) is not supported: GD's minimal-width rate is flat in u while the volume razor's preference grows like u! per surplus used unit, so GD and volume Occam separate along u (L1').",
   "moved": "A9: PARTIAL → PARTIAL (GD blind to the irrelevance razor (P490))",
   "claims": "P490"
+ },
+ {
+  "spike": "309",
+  "date": "2026-12-27",
+  "commit": "(this commit)",
+  "question": "Does an atom at zero in the inert prior switch the razor from factorial to exponential (leaps L2, L5)?",
+  "overall": "HELD (3)",
+  "learned": "With the uniform prior the razor is factorial (slopes -0.94, -2.08); with a spike-and-slab prior on the same networks it is exponential, about log(1/2) per needed unit per input. The razor's class is a property of the prior's support; the continuous prior is super-MDL.",
+  "moved": "S2: PARTIAL → PARTIAL (razor class switches with the prior's support (P491))",
+  "claims": "P491"
+ },
+ {
+  "spike": "310",
+  "date": "2026-12-27",
+  "commit": "(this commit)",
+  "question": "Does the volume measure show a phase transition to the minimal mechanism as u grows, unlike GD (leaps L4, L1')?",
+  "overall": "HELD (2)",
+  "learned": "The uniform measure moves to the minimal mechanism within a few irrelevant inputs (non-minimal share falls about 3x per input); gradient descent does not move. The separation is a u-indexed measure of SGD's distance from a Bayesian sampler.",
+  "moved": "A9: PARTIAL → PARTIAL (volume razor tightens with u while GD stays flat (P492))",
+  "claims": "P492"
+ },
+ {
+  "spike": "311",
+  "date": "2026-12-27",
+  "commit": "(this commit)",
+  "question": "Are the inert-absorbing three-neuron tasks exactly the slice-with-gap tasks (leaps L3, L6)?",
+  "overall": "BROKEN (1), HELD (1)",
+  "learned": "Slice-with-gap is sufficient but not necessary. Post hoc, the other 64 absorbers are exactly the threshold functions with a weight of 2 that W = 1 networks emulate with three neurons; the two classes partition the 160 absorbers (held-out test: Spike 313).",
+  "moved": "S2: PARTIAL → PARTIAL (two-class absorption law found (P493))",
+  "claims": "P493"
+ },
+ {
+  "spike": "312",
+  "date": "2026-12-27",
+  "commit": "(this commit)",
+  "question": "Does finer weight resolution extend the inert headroom of needed units (leap L2 crossover)?",
+  "overall": "HELD (2)",
+  "learned": "XOR counts are perfect squares whose roots are polynomials in u of degree W - 1 (4; 20 + 8u; 8(u^2 + 5u + 7)): the grid razor for needed units is polynomial with degree set by the weight budget, the discrete precursor of the factorial law (tested out of sample in Spike 314).",
+  "moved": "S2: PARTIAL → PARTIAL (degree-(W-1) headroom pattern (P494))",
+  "claims": "P494"
  }
 ]

@@ -10150,6 +10150,144 @@
    "claims": [
     "P490"
    ]
+  },
+  {
+   "spike": "309",
+   "date": "2026-12-27",
+   "commit": "(this commit)",
+   "question": "Does an atom at zero in the inert prior switch the razor from factorial to exponential (leaps L2, L5)?",
+   "overall": "HELD (3)",
+   "verdicts": [
+    {
+     "id": "H309.1",
+     "verdict": "HELD",
+     "measured": "slope of D on ln u: AND -0.05, XOR -0.15",
+     "bar": "AND >= -0.4 and XOR >= -0.6 held; AND <= -0.8 or XOR <= -1.5 broken"
+    },
+    {
+     "id": "H309.2",
+     "verdict": "HELD",
+     "measured": "mean D: AND -0.63, XOR -1.23",
+     "bar": "AND in [-1,-0.2], XOR in [-2,-0.4] held"
+    },
+    {
+     "id": "H309.3",
+     "verdict": "HELD",
+     "measured": "18/18 cells agree across seeds",
+     "bar": ">= 90% held; <= 70% broken"
+    }
+   ],
+   "learned": "With the uniform prior the razor is factorial (slopes -0.94, -2.08); with a spike-and-slab prior on the same networks it is exponential, about log(1/2) per needed unit per input. The razor's class is a property of the prior's support; the continuous prior is super-MDL.",
+   "gaps_moved": [
+    {
+     "gap": "S2",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "razor class switches with the prior's support (P491)"
+    }
+   ],
+   "claims": [
+    "P491"
+   ]
+  },
+  {
+   "spike": "310",
+   "date": "2026-12-27",
+   "commit": "(this commit)",
+   "question": "Does the volume measure show a phase transition to the minimal mechanism as u grows, unlike GD (leaps L4, L1')?",
+   "overall": "HELD (2)",
+   "verdicts": [
+    {
+     "id": "H310.1",
+     "verdict": "HELD",
+     "measured": "live-1 share 0.870 -> 0.995 (u=4) -> 0.999 (u=6), monotone",
+     "bar": "monotone and >= 0.98 at u=4 held"
+    },
+    {
+     "id": "H310.2",
+     "verdict": "HELD",
+     "measured": "volume +0.130 vs GD +0.030: separation 0.100",
+     "bar": ">= 0.05 held; <= 0 broken"
+    }
+   ],
+   "learned": "The uniform measure moves to the minimal mechanism within a few irrelevant inputs (non-minimal share falls about 3x per input); gradient descent does not move. The separation is a u-indexed measure of SGD's distance from a Bayesian sampler.",
+   "gaps_moved": [
+    {
+     "gap": "A9",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "volume razor tightens with u while GD stays flat (P492)"
+    }
+   ],
+   "claims": [
+    "P492"
+   ]
+  },
+  {
+   "spike": "311",
+   "date": "2026-12-27",
+   "commit": "(this commit)",
+   "question": "Are the inert-absorbing three-neuron tasks exactly the slice-with-gap tasks (leaps L3, L6)?",
+   "overall": "BROKEN (1), HELD (1)",
+   "verdicts": [
+    {
+     "id": "H311.1",
+     "verdict": "BROKEN",
+     "measured": "64 of 160 absorbers outside the slice-with-gap family",
+     "bar": "0 held; >= 10 broken"
+    },
+    {
+     "id": "H311.2",
+     "verdict": "HELD",
+     "measured": "96/96 slice-with-gap three-neuron tasks absorb",
+     "bar": "0 exceptions held; >= 10 broken"
+    }
+   ],
+   "learned": "Slice-with-gap is sufficient but not necessary. Post hoc, the other 64 absorbers are exactly the threshold functions with a weight of 2 that W = 1 networks emulate with three neurons; the two classes partition the 160 absorbers (held-out test: Spike 313).",
+   "gaps_moved": [
+    {
+     "gap": "S2",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "two-class absorption law found (P493)"
+    }
+   ],
+   "claims": [
+    "P493"
+   ]
+  },
+  {
+   "spike": "312",
+   "date": "2026-12-27",
+   "commit": "(this commit)",
+   "question": "Does finer weight resolution extend the inert headroom of needed units (leap L2 crossover)?",
+   "overall": "HELD (2)",
+   "verdicts": [
+    {
+     "id": "H312.1",
+     "verdict": "HELD",
+     "measured": "r1 < r2 < r3 at u = 1, 2, 3 (e.g. 1 < 1.96 < 3.45)",
+     "bar": "strict increase in W held"
+    },
+    {
+     "id": "H312.2",
+     "verdict": "HELD",
+     "measured": "r3 = 3.45, 2.61, 2.18",
+     "bar": "decreasing in u held"
+    }
+   ],
+   "learned": "XOR counts are perfect squares whose roots are polynomials in u of degree W - 1 (4; 20 + 8u; 8(u^2 + 5u + 7)): the grid razor for needed units is polynomial with degree set by the weight budget, the discrete precursor of the factorial law (tested out of sample in Spike 314).",
+   "gaps_moved": [
+    {
+     "gap": "S2",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "degree-(W-1) headroom pattern (P494)"
+    }
+   ],
+   "claims": [
+    "P494"
+   ]
   }
  ]
 }
