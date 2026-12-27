@@ -249,6 +249,8 @@ so log P_u(f)/(u log u) → −w*_ℝ(f). Neurons the task does not need cost no
 - Under a uniform prior on weights, the prior mass of a task falls like (u!)^{−w*(f)}: an Occam prior on minimal width that grows super-exponentially strong as irrelevant inputs are added.
 - The same structure appears in training (Spike 293): live units carry almost no inert weight. Spike 296 tests whether that is active suppression.
 
+*Prior art.* The lower-bound halves of Theorems 6 and 7 are the construction of Buzaglo et al. (arXiv:2402.06323, Theorem 4.3): zero the extra neurons' output weights, so a narrow teacher has prior mass ≥ Q^{−(teacher parameters)}. They give no matching upper bound and list irrelevant inputs as a limitation (their §7). The new content here is the upper bound. In every network computing f, only w − w* neurons can carry unbounded inert weight. That makes the rate exact. Valle-Pérez et al. (arXiv:1805.08522) state the simplicity bias as an upper bound P ≤ 2^{−aK̃+b} in approximate Kolmogorov complexity, a heuristic; Theorem 7 is an exact two-sided asymptotic for a specific, computable complexity.
+
 *Status.* Paper proof, not machine-checked (it uses Brunn's theorem). The freezing lemma also gives a Sperner-free proof of Theorem 6 (with B* = w²W(m + 2w)), since an integer vector's support is at most its ℓ₁ mass.
 
 ## Training (Spike 293, P473)
