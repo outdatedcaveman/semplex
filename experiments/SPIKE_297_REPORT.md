@@ -23,6 +23,10 @@ Here P_u(f) is the probability that the network computes f for every inert input
 - **Statistic.** D(u) = ln P_u − ln P_{u−1}. Theorem 7 gives D(u) = −w* ln u + c(u) with c bounded. The slope σ(f) is the least-squares slope of D(u) on ln u over u = 2…U, where U is the largest u with ≥ 200 hits.
 - **Script.** `python -m experiments.spike297 run` (compiles and runs the C code) → `experiments/results/spike297_raw/`; `python -m experiments.spike297 analyse` → `experiments/results/spike297.json`.
 
+**Amendments before any counted run** (recorded 2026-12-27; only a 10⁷-sample timing test at u ≤ 2 had been run):
+1. *Estimator.* Relevant parameters (a, t, v, t₀) are drawn and checked on the y = 0 rows. Each draw that passes gets K = 64 independent inert-weight draws (b₁, b₂), checked on the remaining rows. P_u is estimated as Σ(hits/K)/N over N relevant draws. This is unbiased, and much more efficient for rare inert events. The sample cap 2·10¹⁰ counts relevant draws N; the hit target 4,000 counts raw (b-level) hits.
+2. *Parallelism.* Each (task, u) cell is one process with its own seed (297000 + 100·task + u), and cells run in parallel. This replaces four processes per cell.
+
 ## Hypotheses and kill criteria
 
 | ID | Hypothesis | Held if | Broken if |

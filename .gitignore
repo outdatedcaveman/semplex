@@ -13,3 +13,4 @@ experiments/results/spike68_raw/*.npz
 experiments/results/spike120_raw/*.npz
 experiments/results/spike268_raw/pool.npz
 proofs/lean/.lake/
+experiments/c/spike297_mc
