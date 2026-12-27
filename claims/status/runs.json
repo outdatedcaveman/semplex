@@ -2348,5 +2348,55 @@
   "learned": "Training from small init climbs threshold -> cost 3 -> cost 4 and almost never steps down; stages are discrete plateau functions with exact costs.",
   "moved": "S2: PARTIAL → PARTIAL (CF7 ordering consequence held (P452))",
   "claims": "P452"
+ },
+ {
+  "spike": "282",
+  "date": "2026-12-27",
+  "commit": "(this commit)",
+  "question": "Are training plateau durations Arrhenius in the codimension gap (OC2)?",
+  "overall": "BROKEN (1), NEITHER (1)",
+  "learned": "Big jumps (threshold -> cost 3/4) follow longer plateaus, but the codimension gap explains only 9% of log plateau time: OC2's reciprocity law fails at its first instance.",
+  "moved": "S2: PARTIAL → PARTIAL (OC2 refuted (P453))",
+  "claims": "P453"
+ },
+ {
+  "spike": "283",
+  "date": "2026-12-27",
+  "commit": "(this commit)",
+  "question": "Is threshold-circuit cost an affine function of formula codimension at n = 3 (OC6)?",
+  "overall": "NEITHER (2)",
+  "learned": "Formula size and threshold cost are ordered alike but price different things (majority: 1 neuron, 5 leaves); no single affine height.",
+  "moved": "S2: PARTIAL → PARTIAL (OC6 strong form unsupported (P454))",
+  "claims": "P454"
+ },
+ {
+  "spike": "284",
+  "date": "2026-12-27",
+  "commit": "(this commit)",
+  "question": "Are program-count polynomials Hurwitz-stable, and do their zeros drift toward the positive axis (OC4)?",
+  "overall": "HELD (1), NEITHER (1)",
+  "learned": "All program counts computed are Hurwitz-stable with margin (Re <= -1.19): a stability structure, not real-rootedness. Zeros drift slowly toward the positive axis with size.",
+  "moved": "S2: PARTIAL → PARTIAL (OC4 Hurwitz form held (P455))",
+  "claims": "P455"
+ },
+ {
+  "spike": "285",
+  "date": "2026-12-27",
+  "commit": "(this commit)",
+  "question": "Is the local learning coefficient of trained networks an affine meter of circuit cost (OC3)?",
+  "overall": "BROKEN (1), NEITHER (1)",
+  "learned": "The LLC separates threshold functions from the rest and rises with cost on average, but cannot rank cost 3 vs 4 (rho 0.29); confounded by residual loss depth (rho -0.64).",
+  "moved": "S2: PARTIAL → PARTIAL (OC3 meter form refuted (P456))",
+  "claims": "P456"
+ },
+ {
+  "spike": "286",
+  "date": "2026-12-27",
+  "commit": "(this commit)",
+  "question": "Does cancellation (XOR gates) break the positivity of program counts (OC1 kill test)?",
+  "overall": "HELD (2)",
+  "learned": "The mixed-Tate thesis survives cancellation: AND/XOR formula counts are non-negative and log-concave, with the codimension law for non-constant functions.",
+  "moved": "S2: PARTIAL → PARTIAL (OC1 survived its kill test (P457))",
+  "claims": "P457"
  }
 ]

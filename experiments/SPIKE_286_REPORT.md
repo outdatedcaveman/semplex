@@ -1,6 +1,6 @@
 # Spike 286: does cancellation break positivity? Formula counts with XOR gates (Occam Correspondence OC1, kill test)
 
-**Date:** 2026-12-27 · **Status:** pre-registered (this commit, before any run) · **Programme:** OC1, the mixed-Tate thesis: program counts are polynomials in the inert variable with non-negative coefficients.
+**Date:** 2026-12-27 · **Status:** answered (pre-registered in 9647bf9; verdicts below) · **Programme:** OC1, the mixed-Tate thesis: program counts are polynomials in the inert variable with non-negative coefficients.
 
 ## Question
 
@@ -25,4 +25,20 @@ Between the bounds is NEITHER (H286.2 only). Also reported: the degree in u comp
 
 ## Results
 
-(to be filled after the run)
+Exhaustive enumeration with `experiments/c/spike286_xor.c` (s ≤ 7; 3.9 × 10⁹ labelled trees at s = 7). Raw counts are in `experiments/results/spike286_raw/`; `python -m experiments.spike286 analyse` → `experiments/results/spike286.json`.
+
+| ID | Verdict | Measured |
+|---|---|---|
+| H286.1 | **HELD** | 72 of 72 polynomials with ≥ 2 terms have all monomial coefficients in u ≥ 0 |
+| H286.2 | **HELD** | 51 of 51 polynomials with ≥ 3 terms are log-concave with no internal zeros |
+
+Degree (descriptive):
+- **Non-constant f.** At s = 7, deg_u = s − 1 − L_⊕(f) for every one of the 14 non-constant f. L_⊕ is 1 for literals, 2 for AND-type and XOR-type, 3 for the OR-type functions, which need De Morgan through ⊕ with negated literals.
+- **Constants.** The degree is higher: 6 for False and 5 for True, against s − 1 − L_⊕ = 4. With ⊕, inert blocks such as y ⊕ y cost no relevant leaves.
+
+**What it means.** Cancellation (y ⊕ y = 0) does not break OC1. Counts in the ∧/⊕ basis are still polynomials in the inert variable with non-negative coefficients, and still log-concave. Three models and two bases now satisfy the mixed-Tate thesis:
+- ∧/∨ formulas at m = 2 and m = 3;
+- ∧/⊕ formulas at m = 2;
+- the ⟨2,2,2⟩ decomposition variety.
+
+The codimension law also carries over to the new basis for every non-constant function.

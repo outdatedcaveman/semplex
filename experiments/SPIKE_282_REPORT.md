@@ -1,6 +1,6 @@
 # Spike 282: an Arrhenius law for training plateaus? Plateau time versus codimension gap (Occam Correspondence OC2)
 
-**Date:** 2026-12-27 · **Status:** pre-registered (this commit, before any analysis of plateau durations) · **Programme:** `research/OCCAM_CORRESPONDENCE.md`, OC2 · **Data:** Spike 281's frozen trajectories (`experiments/results/spike281.json`), no new training.
+**Date:** 2026-12-27 · **Status:** answered (pre-registered in 9647bf9; verdicts below) · **Programme:** `research/OCCAM_CORRESPONDENCE.md`, OC2 · **Data:** Spike 281's frozen trajectories (`experiments/results/spike281.json`), no new training.
 
 ## Question
 
@@ -31,4 +31,18 @@ Between the bounds is NEITHER.
 
 ## Results
 
-(to be filled after the analysis)
+`python -m experiments.spike282 run` → `experiments/results/spike282.json`. 2,324 transitions from 618 converged runs.
+
+| ID | Verdict | Measured | Bar |
+|---|---|---|---|
+| H282.1 | **BROKEN** | α = 0.31 > 0, but R² = 0.088 | held R² ≥ 0.5; broken R² < 0.2 |
+| H282.2 | **NEITHER** | α = 0.39 (cost-3 targets), 0.24 (cost-4 targets); relative difference 46% | held ≤ 25%; broken > 50% |
+
+Mean log plateau duration by codimension gap Δ:
+
+| Δ | −2 | −1 | 0 | 1 | 2 | 3 |
+|---|---|---|---|---|---|---|
+| transitions | 9 | 3 | 1,521 | 164 | 554 | 73 |
+| mean log D | 5.09 | 5.23 | 5.19 | 5.04 | 5.91 | 6.00 |
+
+**What it means.** Plateaus before a jump of 2–3 cost units (threshold function → cost-3 or cost-4) last about twice as long, e^0.7. But the gap explains only 9% of the variance in log duration, and plateaus before a 1-unit jump (cost 3 → 4) are not longer than same-cost moves. OC2's Arrhenius law in codimension is refuted in its first instance. Plateau times are dominated by something other than the codimension gap.

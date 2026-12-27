@@ -5518,5 +5518,85 @@
   "verdict": "HELD",
   "measured": "90.6% have intermediate plateaus",
   "bar": ">= 50% held; < 20% broken"
+ },
+ {
+  "key": "282:H282.1",
+  "spike": "282",
+  "id": "H282.1",
+  "verdict": "BROKEN",
+  "measured": "alpha = 0.31, R^2 = 0.088 over 2324 transitions",
+  "bar": "R^2 >= 0.5 and alpha > 0 held; R^2 < 0.2 broken"
+ },
+ {
+  "key": "282:H282.2",
+  "spike": "282",
+  "id": "H282.2",
+  "verdict": "NEITHER",
+  "measured": "alpha 0.39 vs 0.24 (46% apart)",
+  "bar": "<= 25% held; > 50% broken"
+ },
+ {
+  "key": "283:H283.1",
+  "spike": "283",
+  "id": "H283.1",
+  "verdict": "NEITHER",
+  "measured": "best affine law fits 6/12 classes",
+  "bar": ">= 10 held; < 6 broken"
+ },
+ {
+  "key": "283:H283.2",
+  "spike": "283",
+  "id": "H283.2",
+  "verdict": "NEITHER",
+  "measured": "Spearman 0.73",
+  "bar": ">= 0.9 held; < 0.5 broken"
+ },
+ {
+  "key": "284:H284.1",
+  "spike": "284",
+  "id": "H284.1",
+  "verdict": "HELD",
+  "measured": "0/538 with a zero of Re >= 0; max Re = -1.196",
+  "bar": "100% held; >= 1% broken"
+ },
+ {
+  "key": "284:H284.2",
+  "spike": "284",
+  "id": "H284.2",
+  "verdict": "NEITHER",
+  "measured": "min angle 3.030 -> 2.902 rad (s = 5 -> 7, m = 3)",
+  "bar": "drop <= 0.1 held; > 0.3 broken"
+ },
+ {
+  "key": "285:H285.1",
+  "spike": "285",
+  "id": "H285.1",
+  "verdict": "BROKEN",
+  "measured": "Spearman 0.44 over 221 tasks",
+  "bar": ">= 0.8 held; < 0.6 broken"
+ },
+ {
+  "key": "285:H285.2",
+  "spike": "285",
+  "id": "H285.2",
+  "verdict": "NEITHER",
+  "measured": "means 1.36/3.00/3.29, residual 18%",
+  "bar": "<= 10% held; > 30% or non-increasing broken"
+ },
+ {
+  "key": "286:H286.1",
+  "spike": "286",
+  "id": "H286.1",
+  "verdict": "HELD",
+  "measured": "72/72 non-negative",
+  "bar": "all non-negative held; any negative broken"
+ },
+ {
+  "key": "286:H286.2",
+  "spike": "286",
+  "id": "H286.2",
+  "verdict": "HELD",
+  "measured": "51/51 log-concave",
+  "bar": "all held; >= 5% failing broken"
  }
 ]

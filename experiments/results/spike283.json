@@ -1,0 +1,117 @@
+{
+ "classes": [
+  {
+   "cost": 1,
+   "name": "constant",
+   "tt": 0,
+   "L": 0,
+   "n_members": 2
+  },
+  {
+   "cost": 1,
+   "name": "AND3",
+   "tt": 1,
+   "L": 3,
+   "n_members": 16
+  },
+  {
+   "cost": 1,
+   "name": "AND2",
+   "tt": 3,
+   "L": 2,
+   "n_members": 24
+  },
+  {
+   "cost": 1,
+   "name": "x0 AND (x1 OR x2)",
+   "tt": 7,
+   "L": 3,
+   "n_members": 48
+  },
+  {
+   "cost": 1,
+   "name": "x0 (projection)",
+   "tt": 15,
+   "L": 1,
+   "n_members": 6
+  },
+  {
+   "cost": 1,
+   "name": "MAJ3 (majority)",
+   "tt": 23,
+   "L": 5,
+   "n_members": 8
+  },
+  {
+   "cost": 3,
+   "name": "x0 AND (x1 XOR x2)",
+   "tt": 6,
+   "L": 5,
+   "n_members": 24
+  },
+  {
+   "cost": 3,
+   "name": "exactly-two-of-3",
+   "tt": 22,
+   "L": null,
+   "n_members": 16
+  },
+  {
+   "cost": 3,
+   "name": "all-equal (x0=x1=x2)",
+   "tt": 24,
+   "L": 6,
+   "n_members": 8
+  },
+  {
+   "cost": 3,
+   "name": "(unnamed)",
+   "tt": 28,
+   "L": 5,
+   "n_members": 48
+  },
+  {
+   "cost": 3,
+   "name": "MUX (x0 ? x1 : x2)",
+   "tt": 46,
+   "L": 4,
+   "n_members": 24
+  },
+  {
+   "cost": 3,
+   "name": "(x0 AND x1) XOR x2",
+   "tt": 30,
+   "L": 6,
+   "n_members": 24
+  },
+  {
+   "cost": 3,
+   "name": "XOR2",
+   "tt": 60,
+   "L": 4,
+   "n_members": 6
+  },
+  {
+   "cost": 4,
+   "name": "XOR3 (parity)",
+   "tt": 150,
+   "L": null,
+   "n_members": 2
+  }
+ ],
+ "excluded_unknown_L": [
+  "exactly-two-of-3",
+  "XOR3 (parity)"
+ ],
+ "N": 12,
+ "best_line": [
+  0.0,
+  1.0
+ ],
+ "best_hits": 6,
+ "spearman": 0.7332355751067664,
+ "verdicts": {
+  "H283.1": "NEITHER",
+  "H283.2": "NEITHER"
+ }
+}

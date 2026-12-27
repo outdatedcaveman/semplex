@@ -121,3 +121,35 @@ The second round builds on both.
 2. **OC6:** compare formula L at m = 3 with the n = 3 threshold atlas.
 3. **OC4:** the zero sectors of all Spike 274/278 polynomials as s grows.
 4. **OC3:** SGLD learning-coefficient estimates on atlas tasks of cost 1, 3 and 4.
+
+---
+
+## 6. First results (Spikes 282–286, 27 Dec 2026)
+
+| Assertion | Spike | Verdicts | Outcome |
+|---|---|---|---|
+| OC1 mixed-Tate thesis, kill test with XOR cancellation | 286 (P457) | 2 HELD | Survives. AND/XOR counts are non-negative (72/72) and log-concave (51/51); the codimension law holds for non-constant functions |
+| OC4 zero location | 284 (P455) | 1 HELD, 1 NEITHER | **All 538 program counts are Hurwitz-stable with margin**: every zero has Re ≤ −1.196. Zeros drift slowly toward the positive axis with size |
+| OC2 Arrhenius plateau law | 282 (P453) | 1 BROKEN, 1 NEITHER | Refuted: the codimension gap explains 9% of log plateau time |
+| OC6 affine reciprocity across models | 283 (P454) | 2 NEITHER | Unsupported: formula size and threshold cost agree in order (ρ = 0.73), not affinely (6/12) |
+| OC3 learning coefficient as complexity meter | 285 (P456) | 1 BROKEN, 1 NEITHER | Refuted as a meter (ρ = 0.44). It separates threshold functions from the rest, and is confounded by training depth |
+
+**What survives, stated as sharply as the data allow.**
+- The counting side of the Occam Correspondence is now a robust phenomenon. In two gate bases, at m = 2 and 3 and every size up to 7, program counts are polynomials in the inert variable that:
+  1. have non-negative coefficients;
+  2. are log-concave;
+  3. are Hurwitz-stable with a margin;
+  4. have degree exactly equal to the codimension.
+
+  Properties 2 and 3 together are the signature of a stability structure, of the kind that half-plane-property or Lorentzian polynomials (Brändén–Huh) carry. Such a structure would *explain* the counting law rather than observe it.
+- The dynamical side fails in its quantitative forms:
+  - plateau times do not encode codimension;
+  - the learning coefficient does not meter circuit cost;
+  - complexities in different models are not affinely related.
+
+  What remains on that side is qualitative: networks climb the ladder in order (P452), and topology tracks gate types (P451).
+- So the "correspondence" is, for now, one-sided. The Galois/counting side has structure, while the automorphic/dynamical side has order but no matching numbers.
+
+**The bold next conjecture this suggests (OC10).** The multivariate program count is a stable polynomial, with one variable per inert variable and one for size. Stability is what forces log-concavity, the zero-free half-plane and the exact codimension degree at once.
+- The first test is the half-plane property of the bivariate count in (u, t).
+- A proof would give the first theorem of the programme rather than another measurement.

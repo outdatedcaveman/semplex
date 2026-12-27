@@ -1,6 +1,6 @@
 # Spike 285: is the local learning coefficient a circuit-complexity meter? (Occam Correspondence OC3)
 
-**Date:** 2026-12-27 · **Status:** pre-registered (this commit, before any run) · **Programme:** OC3.
+**Date:** 2026-12-27 · **Status:** answered (pre-registered in 9647bf9; verdicts below) · **Programme:** OC3.
 
 ## Question
 
@@ -30,4 +30,27 @@ Between the bounds is NEITHER.
 
 ## Results
 
-(to be filled after the run)
+`python -m experiments.spike285 run` → `experiments/results/spike285.json`.
+- All 221 tasks converged to their target.
+- No negative LLC estimates (0%).
+
+| ID | Verdict | Measured | Bar |
+|---|---|---|---|
+| H285.1 | **BROKEN** | Spearman ρ(λ̂, cost) = 0.44 | held ≥ 0.8; broken < 0.6 |
+| H285.2 | **NEITHER** | means 1.36 / 3.00 / 3.29 (cost 1 / 3 / 4), increasing; cost-3 residual from the 1–4 line = 18% of range | held ≤ 10%; broken > 30% or not increasing |
+
+| cost | tasks | mean λ̂ | sd |
+|---|---|---|---|
+| 1 | 15 | 1.36 | 0.29 |
+| 3 | 128 | 3.00 | 0.44 |
+| 4 | 78 | 3.29 | 0.41 |
+
+Diagnostics (post hoc, reported for interpretation):
+- Restricted to cost 3 versus 4, ρ = 0.29.
+- λ̂ correlates with the residual loss at w*: ρ(λ̂, L(w*)) = −0.64. Cost-1 solutions sit at higher residual loss (mean 2.1e-5) than cost-3 (3.9e-6) and cost-4 (1.4e-6). The estimate therefore partly reflects how deep training went, a known sensitivity of LLC estimation at unconverged points.
+
+**What it means.**
+- The LLC separates threshold functions (cost 1) cleanly from the rest, and its means rise with cost.
+- Within the dominant cost-3 and cost-4 classes it barely distinguishes them, so it is not a circuit-complexity meter at this precision. OC3 is refuted in its affine-meter form.
+- The cost-1 and cost-3 means are numerically close to the costs themselves (1.36, 3.00), a coincidence to check, not a finding.
+- A depth-matched comparison would separate the residual-loss confound from cost: train every task to the same L(w*). That is a new spike.
