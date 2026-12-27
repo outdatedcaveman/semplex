@@ -193,7 +193,7 @@ More precisely, put B* = (wmW)². In every network computing f, at least w*(f) h
 - The bad values of c number at most Lℓ < N + 1. Choose a good c: after this step every neuron moved by C lies outside its set, and every other neuron is unchanged.
 - Invariant: every neuron moved so far is outside its set. Each neuron is moved by its own designated class, and classes are disjoint, so at the end every b_i·y ∉ I_i. ∎
 
-*Machine-checked* (`proofs/lean/Freezing.lean`, core Lean, no `sorry`; axioms propext, Classical.choice, Quot.sound):
+*Machine-checked* (`proofs/lean/Freezing.lean`, core Lean, no `sorry`; axioms propext and Quot.sound only):
 - `freezing`: given pairwise disjoint, sign-consistent classes of size > L·ℓ, with every large neuron moved by some class, one assignment y puts every neuron's b_j·y outside its window;
 - the parts it is built from: `window_count`/`window_count_dec` (monotone integer steps meet a window of ℓ integers at most ℓ times), `fill_step_pos`/`fill_step_neg` (prefix fills along a class move b·y by ≥ 1 per coordinate, through real dot products), `class_step` and the class-by-class induction `freeze_all`.
 
