@@ -94,7 +94,30 @@ For general W the same argument bounds ‖b‖₁ by the margin, which is less t
 
 So the exponential codimension law is now a theorem at its two ends for [2, 1] networks:
 - w* = 0 or 2: rate 9 (both neurons free) and rate 1 (exactly constant) respectively;
-- w* = 1: lower bound proved, rate at least 3; upper bound conjectured.
+- w* = 1: lower bound proved, rate at least 3; upper bound conjectured. **Closed by Theorem 4 below.**
+
+## Theorem 4 (proved on paper): a non-constant task leaves at most one neuron free ([2, 1], any W)
+
+**Theorem 4.** Let f : {0,1}^m → {0,1} be non-constant, and take any [2, 1] network with hidden weights in [−W, W] computing f for every inert input y ∈ {0,1}^u. Then:
+- (a) if the output depends on one hidden neuron h_i only, ‖b_i‖₁ ≤ mW − 1 (generalised carrier lemma; for W = 1 the carrier lemma gives b_i = 0);
+- (b) in every case, min(|supp b₁|, |supp b₂|) ≤ 2mW − 1.
+
+Hence N_u(f) ≤ C(m, W) · u^{2mW+1} · (2W + 1)^u, so lim sup log_{2W+1} N_u(f)/u ≤ 1 for every non-constant f. With the lower bound, **for w*(f) = 1 the law holds exactly: log_{2W+1} N_u(f)/u → 1, at every W.** For W = 1 the [2, 1] law is therefore proved at all three levels w* = 0, 1, 2.
+
+*Proof.* Write g_i = [a_i·x + b_i·y ≥ t_i], P = f⁻¹(1) (non-empty and proper). Let n_i be the sum of the magnitudes of the negative entries of b_i, p_i that of the positive ones, and s_i(y) = b_i·y + n_i, the weight of the entries y "satisfies" (positive entries with y_k = 1, negative ones with y_k = 0). So 0 ≤ s_i(y) ≤ ‖b_i‖₁, and every satisfied coordinate contributes at least 1.
+
+(a) If o = g_i or ¬g_i, then g_i(x, y) = f(x) or ¬f(x) for all y; say f. For x ∈ P and every y, a_i·x − n_i ≥ t_i; for x ∉ P and every y, a_i·x + p_i < t_i. So ‖b_i‖₁ = p_i + n_i < min_P a_i·x − max_{P^c} a_i·x ≤ ‖a_i‖₁ ≤ mW.
+
+(b) If the output depends on both neurons, it is a threshold function of (h₁, h₂) other than XOR/XNOR, i.e. an AND or OR of literals. Negating a neuron ([−a·x − b·y ≥ 1 − t]) keeps its supports, and o = g₁ ∨ g₂ = f iff ¬g₁ ∧ ¬g₂ = ¬f. So assume o = g₁ ∧ g₂.
+- Both g_i ≥ f, so a_i·x − n_i ≥ t_i on P.
+- Fix x₀ ∉ P and put e_i = t_i − a_i·x₀ + n_i. Then g_i(x₀, y) = [s_i(y) ≥ e_i], and e_i ≤ min_P a_i·x − a_i·x₀ ≤ mW. Since f(x₀) = 0, no y has s₁(y) ≥ e₁ and s₂(y) ≥ e₂.
+- *Case e₁ ≤ 0.* Then s₂(y) < e₂ for all y, so |supp b₂| ≤ ‖b₂‖₁ ≤ e₂ − 1 ≤ mW − 1. Symmetrically if e₂ ≤ 0.
+- *Case e₁, e₂ ≥ 1.* Split supp b₁ ∪ supp b₂ into U₁ (only b₁ non-zero), U₂ (only b₂), S (both, same sign) and O (both, opposite signs). Choose y to satisfy b₁ on U₁, b₂ on U₂, both on S, b₁ on k coordinates of O and b₂ on the other |O| − k. Then s₁ ≥ |U₁| + |S| + k and s₂ ≥ |U₂| + |S| + |O| − k. A suitable k ∈ [0, |O|] exists as soon as |supp b₁| ≥ e₁, |supp b₂| ≥ e₂ and |supp b₁ ∪ supp b₂| ≥ e₁ + e₂. So one of these fails: some |supp b_i| ≤ mW − 1, or |supp b₁ ∪ supp b₂| ≤ 2mW − 1.
+- In all cases min(|supp b₁|, |supp b₂|) ≤ 2mW − 1.
+
+*Count.* The output gates and thresholds give a factor polynomial in u. One neuron is arbitrary, giving (2W + 1)^{m+u} weight choices. The other has inert support at most 2mW − 1, giving at most Σ_{j<2mW} C(u, j)(2W)^j = O(u^{2mW−1}) choices. ∎
+
+*What it does not give.* For w* = 2 and W ≥ 2 it gives rate ≤ 1, not the conjectured 0. Spike 291 measured (20 + 8u)² for XOR at W = 2: polynomial, so the rate is 0 there, but this is unproved. General width is open as well. Spike 294 tests (a) and (b) exhaustively, including whether the bound 2mW − 1 is attained.
 
 ## Evidence (Spike 290, P465)
 
