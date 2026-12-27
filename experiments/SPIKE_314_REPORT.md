@@ -1,6 +1,6 @@
 # Spike 314: is the per-neuron inert headroom a polynomial of degree W − 1 in u? (leap L2, crossover law)
 
-**Date:** 2026-12-27 · **Status:** pre-registered (no counted run yet) · **Follows:** Spike 312 (H312.1 HELD, H312.2 HELD).
+**Date:** 2026-12-27 · **Status:** answered (HELD ×4) · **Follows:** Spike 312 (H312.1 HELD, H312.2 HELD).
 
 ## Question
 
@@ -34,4 +34,22 @@ If H314.2 is broken, H314.3 is evaluated on √N_u as a real number and reported
 
 ## Results
 
-(none yet)
+Run 2026-12-27 (`experiments/results/spike314.json`; the counter takes about 3 s for all six cells).
+
+| cell | predicted | counted |
+|---|---|---|
+| W = 3, u = 4 | 118,336 | 118,336 |
+| W = 4, u = 0 | 14,400 | 14,400 |
+| W = 4, u = 1 | 78,400 | 78,400 |
+| W = 4, u = 2 | 304,704 | 304,704 |
+| W = 4, u = 3 | 937,024 | 937,024 |
+| W = 4, u = 4 | 2,433,600 | 2,433,600 |
+
+| ID | Verdict | Measured |
+|---|---|---|
+| H314.1 | **HELD** | N₄(W = 3) = 118,336 |
+| H314.2 | **HELD** | all W = 4 counts are squares: √N = 120, 280, 552, 968, 1,560 |
+| H314.3 | **HELD** | 3rd differences 32, 32; 4th difference 0 (degree exactly 3) |
+| H314.4 | **HELD** | all five W = 4 counts equal the closed formula exactly |
+
+**Reading.** The XOR count on a weight grid is an exact square of a slack-budget sum (Theorem 11 in `research/NETWORK_CODIMENSION.md`). For needed units, the grid razor is *polynomial* in u, of degree W − 1 per unit (the weight budget). As W → ∞ with rescaled weights, the top terms become the ℓ₁-ball volumes, which give Theorem 7's factorial law. That is the precision crossover of leap L2, now exact.

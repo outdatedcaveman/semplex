@@ -394,6 +394,36 @@ At width 3 the rates are 3, 2, 1, 0 for w* = 0…3, with a worst deviation of 0.
 
 **Conjecture (general width).** In a [w, 1] network with W = 1, a task that needs all w neurons admits no inert weights. It is supported exactly at widths 2 (proved, Theorem 3) and 3.
 
+## Theorem 12 (proved on paper; checked on 19 exact counts): the exact XOR count on every weight grid
+
+**Setting.** [2, 1] threshold networks as in Theorems 4–6: hidden units h_j = [α_j·x + β_j·y ≥ t_j] with α_j ∈ [−W, W]², β_j ∈ [−W, W]^u, t_j ∈ [−nW, nW + 1] (n = 2 + u), and output [v₁h₁ + v₂h₂ ≥ t₀] with v ∈ {−1, 0, 1}², t₀ ∈ [−2, 3]. Let N_u(W) be the number of networks computing x₁ ⊕ x₂ for every inert input y ∈ {0,1}^u.
+
+**Theorem 12.**
+
+  N_u(W) = 16 · S_W(u)²,  S_W(u) = Σ_{a₁, a₂ = 1}^{W}  Σ_{p + n = min(a₁, a₂) − 1}  C_{p,n}(u),
+
+where C_{p,n}(u) = Σ_{i, j ≥ 0} C(u, i) C(u − i, j) C(p, i) C(n, j) is the number of integer vectors β whose positive entries sum to at most p and whose negative entries sum to at least −n.
+
+Consequences:
+- S_W is a polynomial in u of degree exactly W − 1 (from a₁ = a₂ = W).
+- S_1 = 1, S_2 = 5 + 2u, S_3 = 2(u² + 5u + 7), S_4 = (4u³ + 30u² + 86u + 90)/3. So N_u = 16, (20 + 8u)², (8(u² + 5u + 7))², …
+
+**Proof.**
+1. *The output gate is an AND or OR of literals of both units.* A threshold gate of two bits is a constant, a literal, an AND/OR of two literals; XOR and XNOR are not threshold gates. If the gate reads at most one unit, then on the slice y = 0 the network is a single threshold function equal to XOR, which is impossible. Each of the 8 AND/OR literal gates is realised by exactly one (v, t₀).
+2. *Slice y = 0.* Take an AND gate ℓ_a ∧ ℓ_b (the OR case reduces to it: by De Morgan the complemented literals AND to XNOR, and negating x₁ turns XNOR into XOR). Both literals contain the on-set {01, 10}, and are threshold functions of x; their AND excludes 00 and 11; and neither literal can be the constant 1 (the other would equal XOR). So {ℓ_a, ℓ_b} restricted to y = 0 is {OR, NAND}, in one of two role assignments.
+3. *No compensation: each literal keeps its slice-0 table on every slice.* Write the NAND-type literal as [γ·x + δ·y ≥ s] (a negated threshold unit is again of this form). From its slice-0 table, γ₁, γ₂ < 0. It must be 1 at (01, y) for every y, so γ₂ + δ·y ≥ s, hence δ·y > s and it is also 1 at (00, y). The AND then forces the OR-type literal to be 0 at (00, y). Symmetrically, the OR-type literal has positive relevant weights and is 1 at (01, y), hence 1 at (11, y), which forces the NAND-type literal to be 0 at (11, y). So both literals are the same 2-input function on every slice, and the two units can be counted independently.
+4. *Counting one unit.* A unit whose table is OR on every slice has α₁, α₂ ≥ t ≥ 1. With P = the sum of the positive entries of β and −Nn the sum of the negative ones, its conditions are P ≤ t − 1 =: p and Nn ≤ min(α₁, α₂) − t =: n. So p + n = min(α) − 1, there are min(α) thresholds, and C_{p,n}(u) inert vectors for each (the bound |β_i| ≤ W never binds, since p, n ≤ W − 1). The same count S_W(u) holds for each of the tables AND, NAND, NOR and the one-point tables x₁¬x₂, ¬x₁x₂, by negating inputs or the whole unit (the threshold range is symmetric under t ↦ 1 − t).
+5. *Total.* 8 gates × 2 role assignments × S_W(u)² = 16 S_W(u)². ∎
+
+**Checks.**
+- The formula reproduces all 13 previously counted XOR cells: W = 1, 2, 3 at u = 0…3 (Spikes 290, 291, 312) and W = 2 at u = 4.
+- It predicted 6 new cells exactly, committed before they were counted: W = 3, u = 4, and W = 4, u = 0…4 (Spike 314, HELD ×4).
+
+**What it says (leap L2's crossover, exact).**
+- *Fixed resolution.* The inert headroom of a needed unit is a *polynomial* in u, of degree W − 1, the unit's weight budget. On a grid the razor against a needed unit is polynomial, and the exponential rate of Theorem 6 comes only from free units.
+- *Continuum limit.* Rescale weights by 1/W and let W → ∞. Then C(p, i) C(n, j) → p^i n^j / (i! j!), so the top terms of C_{p,n} become Σ_{i+j=u} C(u, i) p^i n^j / (i! j!). That is the volume of {β ∈ ℝ^u : P ≤ p, Nn ≤ n}, which gives Theorem 7's factorial law.
+- *Crossover.* Degree W − 1 against dimension u: a grid of resolution 1/W behaves like continuous weights while u ≲ W, and polynomially beyond. This is L2's u* ∝ resolution, as an exact formula.
+
 ## Reading
 
 - **Formulas** (P458): the count is polynomial in u, with degree s − 1 − L(f). Complexity is the *degree* deficit.

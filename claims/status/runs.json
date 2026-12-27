@@ -2648,5 +2648,15 @@
   "learned": "XOR counts are perfect squares whose roots are polynomials in u of degree W - 1 (4; 20 + 8u; 8(u^2 + 5u + 7)): the grid razor for needed units is polynomial with degree set by the weight budget, the discrete precursor of the factorial law (tested out of sample in Spike 314).",
   "moved": "S2: PARTIAL → PARTIAL (degree-(W-1) headroom pattern (P494))",
   "claims": "P494"
+ },
+ {
+  "spike": "314",
+  "date": "2026-12-27",
+  "commit": "(this commit)",
+  "question": "Is the XOR headroom a polynomial of degree W-1, and does the closed slack-budget formula predict unseen counts exactly (leap L2 crossover)?",
+  "overall": "HELD (4)",
+  "learned": "Theorem 12: N_u(XOR, W) = 16 S_W(u)^2 exactly, with S_W a degree-(W-1) slack-budget polynomial. On a grid the razor against a needed unit is polynomial with degree equal to the weight budget; its continuum limit is the factorial law. This is the precision crossover of leap L2 as an exact formula.",
+  "moved": "S2: PARTIAL → PARTIAL (exact grid count and precision crossover (P495))",
+  "claims": "P495"
  }
 ]

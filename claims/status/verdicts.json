@@ -6086,5 +6086,37 @@
   "verdict": "HELD",
   "measured": "r3 = 3.45, 2.61, 2.18",
   "bar": "decreasing in u held"
+ },
+ {
+  "key": "314:H314.1",
+  "spike": "314",
+  "id": "H314.1",
+  "verdict": "HELD",
+  "measured": "N4(W=3) = 118336",
+  "bar": "exactly 118336 held"
+ },
+ {
+  "key": "314:H314.2",
+  "spike": "314",
+  "id": "H314.2",
+  "verdict": "HELD",
+  "measured": "W=4 counts are squares (roots 120, 280, 552, 968, 1560)",
+  "bar": "all squares held"
+ },
+ {
+  "key": "314:H314.3",
+  "spike": "314",
+  "id": "H314.3",
+  "verdict": "HELD",
+  "measured": "3rd differences 32, 32; 4th difference 0",
+  "bar": "degree exactly 3 held"
+ },
+ {
+  "key": "314:H314.4",
+  "spike": "314",
+  "id": "H314.4",
+  "verdict": "HELD",
+  "measured": "all five W=4 counts equal the formula",
+  "bar": "all equal held; any difference broken"
  }
 ]

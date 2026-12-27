@@ -10288,6 +10288,51 @@
    "claims": [
     "P494"
    ]
+  },
+  {
+   "spike": "314",
+   "date": "2026-12-27",
+   "commit": "(this commit)",
+   "question": "Is the XOR headroom a polynomial of degree W-1, and does the closed slack-budget formula predict unseen counts exactly (leap L2 crossover)?",
+   "overall": "HELD (4)",
+   "verdicts": [
+    {
+     "id": "H314.1",
+     "verdict": "HELD",
+     "measured": "N4(W=3) = 118336",
+     "bar": "exactly 118336 held"
+    },
+    {
+     "id": "H314.2",
+     "verdict": "HELD",
+     "measured": "W=4 counts are squares (roots 120, 280, 552, 968, 1560)",
+     "bar": "all squares held"
+    },
+    {
+     "id": "H314.3",
+     "verdict": "HELD",
+     "measured": "3rd differences 32, 32; 4th difference 0",
+     "bar": "degree exactly 3 held"
+    },
+    {
+     "id": "H314.4",
+     "verdict": "HELD",
+     "measured": "all five W=4 counts equal the formula",
+     "bar": "all equal held; any difference broken"
+    }
+   ],
+   "learned": "Theorem 12: N_u(XOR, W) = 16 S_W(u)^2 exactly, with S_W a degree-(W-1) slack-budget polynomial. On a grid the razor against a needed unit is polynomial with degree equal to the weight budget; its continuum limit is the factorial law. This is the precision crossover of leap L2 as an exact formula.",
+   "gaps_moved": [
+    {
+     "gap": "S2",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "exact grid count and precision crossover (P495)"
+    }
+   ],
+   "claims": [
+    "P495"
+   ]
   }
  ]
 }
