@@ -5734,5 +5734,29 @@
   "verdict": "BROKEN",
   "measured": "configuration B (W=1, m=2), u=6: M = 1",
   "bar": "M = 3 held; M <= 1 broken"
+ },
+ {
+  "key": "293:H293.1",
+  "spike": "293",
+  "id": "H293.1",
+  "verdict": "NEITHER",
+  "measured": "live = w* in 54.7% of 662 converged runs",
+  "bar": ">= 60% held; <= 25% broken"
+ },
+ {
+  "key": "293:H293.2",
+  "spike": "293",
+  "id": "H293.2",
+  "verdict": "HELD",
+  "measured": "mean live width 0.89 < 2.56 < 3.11 for w* = 1, 2, 3",
+  "bar": "strictly increasing held; else broken"
+ },
+ {
+  "key": "293:H293.3",
+  "spike": "293",
+  "id": "H293.3",
+  "verdict": "HELD",
+  "measured": "median inert ratio of live units 0.00035 (dead units 0.090)",
+  "bar": "<= 0.10 held; >= 0.30 broken"
  }
 ]

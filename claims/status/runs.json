@@ -2468,5 +2468,15 @@
   "learned": "Theorem 4 survives an exhaustive test over about 3.9e10 table pairs. Both constants are attained at m = 1 (M = 2mW-1 at W = 1 and W = 2), but with unit weights at m = 2 the worst network has min inert support 1, not 3. This suggests a sharper W = 1 rigidity (min support <= 1).",
   "moved": "S2: PARTIAL → PARTIAL (Theorems 4-6 prove the network codimension law (P469-P471); Spike 294 confirms Theorem 4's bounds exhaustively (P472))",
   "claims": "P469 P470 P471 P472"
+ },
+ {
+  "spike": "293",
+  "date": "2026-12-27",
+  "commit": "(this commit)",
+  "question": "Does gradient descent find the minimal live width w*(f), and do live units ignore inert inputs (the learning side of the network codimension law)?",
+  "overall": "HELD (2), NEITHER (1)",
+  "learned": "Training reproduces the counting order of task complexity exactly, but finds the minimal width only about half the time (misses mostly +1 unit). Units in use carry almost no inert weight, 260x less (relatively) than unused units: a dynamical counterpart of 'needed neurons absorb no inert weights'. Whether inert weights are actively suppressed or merely not grown is not yet separated.",
+  "moved": "A9: PARTIAL → PARTIAL (Live width tracks w* in order (exact) and in value (54.7%); live units ignore inert inputs (P473)); S2: PARTIAL → PARTIAL (First dynamical test of the network codimension law (P473))",
+  "claims": "P473"
  }
 ]

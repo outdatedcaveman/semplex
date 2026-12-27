@@ -9632,6 +9632,51 @@
     "P471",
     "P472"
    ]
+  },
+  {
+   "spike": "293",
+   "date": "2026-12-27",
+   "commit": "(this commit)",
+   "question": "Does gradient descent find the minimal live width w*(f), and do live units ignore inert inputs (the learning side of the network codimension law)?",
+   "overall": "HELD (2), NEITHER (1)",
+   "verdicts": [
+    {
+     "id": "H293.1",
+     "verdict": "NEITHER",
+     "measured": "live = w* in 54.7% of 662 converged runs",
+     "bar": ">= 60% held; <= 25% broken"
+    },
+    {
+     "id": "H293.2",
+     "verdict": "HELD",
+     "measured": "mean live width 0.89 < 2.56 < 3.11 for w* = 1, 2, 3",
+     "bar": "strictly increasing held; else broken"
+    },
+    {
+     "id": "H293.3",
+     "verdict": "HELD",
+     "measured": "median inert ratio of live units 0.00035 (dead units 0.090)",
+     "bar": "<= 0.10 held; >= 0.30 broken"
+    }
+   ],
+   "learned": "Training reproduces the counting order of task complexity exactly, but finds the minimal width only about half the time (misses mostly +1 unit). Units in use carry almost no inert weight, 260x less (relatively) than unused units: a dynamical counterpart of 'needed neurons absorb no inert weights'. Whether inert weights are actively suppressed or merely not grown is not yet separated.",
+   "gaps_moved": [
+    {
+     "gap": "A9",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Live width tracks w* in order (exact) and in value (54.7%); live units ignore inert inputs (P473)"
+    },
+    {
+     "gap": "S2",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "First dynamical test of the network codimension law (P473)"
+    }
+   ],
+   "claims": [
+    "P473"
+   ]
   }
  ]
 }

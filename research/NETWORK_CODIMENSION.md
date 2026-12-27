@@ -191,6 +191,14 @@ More precisely, put B* = (w + 1)^w((wmW)² + 1). In every network computing f, a
 - *Status.* Paper proof; the anti-concentration step is not machine-checked (Sperner's theorem is not in Lean core). Spikes 290–292 (widths 2 and 3, W = 1, 2) are consistent with it.
 - *Reading.* For one-hidden-layer threshold networks, this settles the exponential codimension law stated at the top: **the complexity w*(f) of a task is the exponential rate at which networks computing it lose freedom in irrelevant inputs.** The proof's mechanism is that a neuron spread over many inputs can be frozen by those inputs, and a frozen neuron is a neuron the task does not need.
 
+## Training (Spike 293, P473)
+
+Does gradient descent find what counting predicts? Width-8 tanh networks were trained on the 221 atlas tasks with w* = 1, 2, 3, with 4 inert inputs.
+- Single-unit-ablation live width orders exactly by w* (means 0.89, 2.56, 3.11) and equals w* in 54.7% of runs, missing mostly by +1.
+- Live units carry almost no inert weight: median ‖w_inert‖/‖w_rel‖ is 3.5·10⁻⁴, against 0.09 for dead units.
+
+So training reproduces the order the counting measure puts on tasks, and the "no inert weight on needed neurons" structure of Theorems 3–6. It reaches the counting measure's minimal-width choice only about half the time.
+
 ## Evidence (Spike 290, P465)
 
 | m | w* | slope log₃(N_U/N_{U−2})/2 | predicted limit |
