@@ -104,6 +104,61 @@ where τ(t) is the number of canonical formulas with t leaves and t − 1 distin
 - Only the type-B part carries structure beyond the number of minimal formulas. It is built on near-minimal formulas (L + 1 relevant leaves) and their absorptions, and it is what broke the simple Lang–Weil form in Spike 278.
 - On the m = 2 data, #B appears to factor as #B(L + 2, f) × g(s − L) with g = 1, 4, 20. That pattern is untested beyond s ≤ 5 and is an open lead.
 
+## Theorem 2: the exact leading coefficient
+
+For non-constant f and s ≥ L(f) + 2, write L = L(f), j = s − 1 − L and t = s − L. The canonical leading coefficient a_j(s, f) of N_s(f; u), whose u^j-coefficient is 2^j·a_j, equals
+
+  **a_j(s, f) = 4(2L − 1) · #min(f) · τ(t) + N₁(f) · 2^j Cat(j) + N₂(f) · 2^j C(2j, j),**
+
+where:
+- τ(t) = 2^{t−2} · 3/(2t − 1) · C(2t − 1, t − 2), i.e. 1, 6, 36, 224, 1440, 9504, …: the number of canonical tautology blocks with t leaves and t − 1 distinct fresh variables;
+- Cat(j) is the j-th Catalan number;
+- N₁(f) (respectively N₂(f)) is the number of pairs (ψ′, ℓ): ψ′ a formula over relevant literals with L + 1 leaves computing f, and ℓ a leaf of ψ′ such that **exactly one** (respectively **both**) of ψ′[ℓ := 0] ≡ f and ψ′[ℓ := 1] ≡ f holds.
+
+So the "number of top-dimensional components" of the program variety is a closed expression in three combinatorial invariants of f:
+- its minimal formulas;
+- its once-redundant leaves in near-minimal formulas;
+- its fully redundant leaves in near-minimal formulas.
+
+### Proof
+
+**Type A** is the Proposition above, which gives the first term.
+
+**Type B: the caterpillar structure.** Let φ be of type B: L + 1 relevant leaves, j fresh leaves on pairwise distinct variables. Its maximal fresh blocks are read-once, hence non-constant (Lemma 2).
+1. Setting every block to its parent's identity value yields a formula ψ′ with L + 1 relevant leaves computing f.
+2. Setting one block T to its absorbing value, and the others to identity, deletes the relevant leaves of T's sibling S. It may also delete more, through constant propagation. The result computes the non-constant f, so it keeps at least L leaves. Hence S has exactly one relevant leaf ℓ_T and propagation deletes nothing else.
+3. If two blocks had different leaves ℓ_T ≠ ℓ_T′, they lie in disjoint parts, so their variables are independent. Setting both absorbing would leave at most L − 1 leaves, which is impossible.
+4. So all blocks hang on one leaf ℓ, along the path from ℓ upward. They form a *caterpillar* D = ((ℓ ∘₁ T₁) ∘₂ T₂ ⋯) ∘_k T_k, with a gate, an orientation and a read-once block at each step, and φ = ψ′[ℓ := D].
+
+**Type B: which gates are allowed.**
+- Under assignments of its fresh variables, D evaluates to ℓ, to 0 (possible iff some step gate is ∧) or to 1 (possible iff some step gate is ∨).
+- φ computes f iff every reachable value v satisfies ψ′[ℓ := v] ≡ f.
+- So ∧ steps are allowed iff ψ′[ℓ := 0] ≡ f, and ∨ steps iff ψ′[ℓ := 1] ≡ f.
+- (ψ′, ℓ, D) is recovered uniquely from φ, so type-B formulas correspond bijectively to such triples.
+- All fresh literals are first occurrences, so the canonical labelling is unique.
+
+**Type B: counting.**
+- Read-once blocks with n leaves number c(n) = Cat(n − 1) · 2^{n−1}, with generating function C(x) = (1 − √(1 − 8x))/4.
+- With g allowed gates per step, caterpillars with j fresh leaves have generating function Σ_k (2g·C(x))^k. For g = 1 this is 2/(1 + √(1 − 8x)) − 1, whose coefficients are 2^j Cat(j). For g = 2 it is 1/√(1 − 8x) − 1, whose coefficients are 2^j C(2j, j).
+
+**τ (proof sketch).** A canonical tautology with t leaves and t − 1 distinct fresh variables repeats exactly one variable y, once positive and once negative. Every restriction of the other variables must leave the tautology y ∨ ¬y or the constant 1. The y-free blocks therefore attach as ∨-caterpillars to the three nodes of y ∨ ¬y.
+- An ∧-step at a y-leaf could delete it.
+- An ∧-step at the root leaves a non-constant block.
+
+So the generating function is (Σ_j 2^j Cat(j) x^j)³ = (2/(1 + √(1 − 8x)))³. Its coefficients are 2^n · 3/(2n + 3) · C(2n + 3, n) with n = t − 2. ∎
+
+### Verification
+
+`research/codimension_lead_formula_check.py` computes N₁ and N₂ by enumerating all near-minimal formulas. It compares the predicted a_j(s, f) with the exhaustive C counts of Spikes 274 (m = 2) and 278 (m = 3).
+
+**514 of 514 (s, f) pairs match exactly**: 56 at m = 2 and 458 at m = 3, every non-constant f with L(f) + 2 ≤ s ≤ 7. The closed form of τ reproduces the measured τ(2…7) = 1, 6, 36, 224, 1440, 9504.
+
+### Asymptotic reading
+
+- As s → ∞ with f fixed, Cat(j) grows like 4^j j^{−3/2}, while C(2j, j) and τ grow like 4^j j^{−1/2} and 8^t t^{−3/2} respectively.
+- So, up to the power of j, fully redundant leaves (N₂) and tautology insertions (type A) dominate.
+- This is the finite-size anatomy behind Kozik's constant c_f.
+
 ## Machine-checked statements (`proofs/lean/CodimensionTheorem.lean`)
 
 | Lean theorem | Statement |
