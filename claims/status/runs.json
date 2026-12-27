@@ -2488,5 +2488,15 @@
   "learned": "The inert-support bounds are 2W-1 and W-1 for every m, and they are exact. The m-dependence in Theorem 4 was slack in the proof (any x0 outside P instead of a boundary edge). This explains the refuted H294.3. A theory-first prediction held on all three criteria.",
   "moved": "S2: PARTIAL → PARTIAL (Theorem 4' exact bounds (P474) confirmed; continuous-weight law Theorem 7 (P475))",
   "claims": "P474 P475"
+ },
+ {
+  "spike": "296",
+  "date": "2026-12-27",
+  "commit": "(this commit)",
+  "question": "Are inert weights actively suppressed on the units training uses, and does weight decay make training pick the minimal width?",
+  "overall": "HELD (2), NEITHER (1)",
+  "learned": "Training removes inert weights from exactly the units it uses (to <1% of initialisation, vs ~50% kept by unused units), at u=4 and u=6: active suppression, the dynamical counterpart of the counting theorems. Weight decay shrinks all weights but leaves width selection unchanged (57-62% hit the exact minimum in every cell), so L2 is not what would make training pick the counting measure's minimal width.",
+  "moved": "A9: PARTIAL → PARTIAL (Inert-weight suppression is active (P476); minimal-width selection is not fixed by weight decay); S2: PARTIAL → PARTIAL (Dynamical side: needed units actively shed inert weight (P476))",
+  "claims": "P476"
  }
 ]

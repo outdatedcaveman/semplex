@@ -9717,6 +9717,51 @@
     "P474",
     "P475"
    ]
+  },
+  {
+   "spike": "296",
+   "date": "2026-12-27",
+   "commit": "(this commit)",
+   "question": "Are inert weights actively suppressed on the units training uses, and does weight decay make training pick the minimal width?",
+   "overall": "HELD (2), NEITHER (1)",
+   "verdicts": [
+    {
+     "id": "H296.1",
+     "verdict": "HELD",
+     "measured": "live units' median final/initial inert norm 0.0089 (dead 0.50), lambda=0, u=4",
+     "bar": "<= 0.5 held; >= 0.9 broken"
+    },
+    {
+     "id": "H296.2",
+     "verdict": "HELD",
+     "measured": "live units' median inert/relevant ratio 4.2e-4 at u=6",
+     "bar": "<= 0.10 held; >= 0.30 broken"
+    },
+    {
+     "id": "H296.3",
+     "verdict": "NEITHER",
+     "measured": "live = w* in 57.0% with lambda=1e-3 (57.6% without)",
+     "bar": ">= 60% held; <= 25% broken"
+    }
+   ],
+   "learned": "Training removes inert weights from exactly the units it uses (to <1% of initialisation, vs ~50% kept by unused units), at u=4 and u=6: active suppression, the dynamical counterpart of the counting theorems. Weight decay shrinks all weights but leaves width selection unchanged (57-62% hit the exact minimum in every cell), so L2 is not what would make training pick the counting measure's minimal width.",
+   "gaps_moved": [
+    {
+     "gap": "A9",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Inert-weight suppression is active (P476); minimal-width selection is not fixed by weight decay"
+    },
+    {
+     "gap": "S2",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Dynamical side: needed units actively shed inert weight (P476)"
+    }
+   ],
+   "claims": [
+    "P476"
+   ]
   }
  ]
 }

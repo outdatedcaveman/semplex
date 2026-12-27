@@ -263,6 +263,8 @@ Does gradient descent find what counting predicts? Width-8 tanh networks were tr
 
 So training reproduces the order the counting measure puts on tasks, and the "no inert weight on needed neurons" structure of Theorems 3–6. It reaches the counting measure's minimal-width choice only about half the time.
 
+**Spike 296 (P476).** The suppression is active. Live units' inert weights end at under 1% of their initial size, while dead units keep about half, at u = 4 and u = 6. Weight decay (λ = 10⁻³) shrinks everything further but does not move the minimal-width hit rate (57–62% in every cell).
+
 ## Evidence (Spike 290, P465)
 
 | m | w* | slope log₃(N_U/N_{U−2})/2 | predicted limit |

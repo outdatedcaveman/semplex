@@ -5782,5 +5782,29 @@
   "verdict": "HELD",
   "measured": "E, u=4: M = 3",
   "bar": "M = 3 held; M <= 1 broken"
+ },
+ {
+  "key": "296:H296.1",
+  "spike": "296",
+  "id": "H296.1",
+  "verdict": "HELD",
+  "measured": "live units' median final/initial inert norm 0.0089 (dead 0.50), lambda=0, u=4",
+  "bar": "<= 0.5 held; >= 0.9 broken"
+ },
+ {
+  "key": "296:H296.2",
+  "spike": "296",
+  "id": "H296.2",
+  "verdict": "HELD",
+  "measured": "live units' median inert/relevant ratio 4.2e-4 at u=6",
+  "bar": "<= 0.10 held; >= 0.30 broken"
+ },
+ {
+  "key": "296:H296.3",
+  "spike": "296",
+  "id": "H296.3",
+  "verdict": "NEITHER",
+  "measured": "live = w* in 57.0% with lambda=1e-3 (57.6% without)",
+  "bar": ">= 60% held; <= 25% broken"
  }
 ]

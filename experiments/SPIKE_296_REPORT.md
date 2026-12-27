@@ -1,6 +1,6 @@
 # Spike 296: are inert weights suppressed, and does weight decay make training pick the minimal width? (follows Spike 293)
 
-**Date:** 2026-12-27 · **Status:** pre-registered (no run yet) · **Follows:** Spike 293 (P473); gap A9; Theorems 3–7 of `research/NETWORK_CODIMENSION.md`.
+**Date:** 2026-12-27 · **Status:** answered (pre-registered in 8d4f181; verdicts below) · **Follows:** Spike 293 (P473); gap A9; Theorems 3–7 of `research/NETWORK_CODIMENSION.md`.
 
 ## Question
 
@@ -38,4 +38,27 @@ Between the bounds is NEITHER.
 
 ## Results
 
-(none yet)
+`python -m experiments.spike296 run λ u` for the four cells, then `python -m experiments.spike296 analyse` → `experiments/results/spike296.json`.
+
+*Infrastructure note.* A container restart killed the two u = 6 cells mid-run, after the u = 4 cells had finished and their results were saved. The u = 6 cells were rerun unchanged; code and seeds are deterministic. No result was seen before the rerun, and nothing was changed.
+
+| cell | converged | live = w* | mean live (w* = 1, 2, 3) | final/initial inert norm, live / dead | inert/relevant, live / dead |
+|---|---|---|---|---|---|
+| λ = 0, u = 4 | 165/165 | 57.6% | 0.82, 2.63, 3.02 | **0.0089** / 0.50 | 3.7·10⁻⁴ / 0.12 |
+| λ = 10⁻³, u = 4 | 165/165 | 57.0% | 0.89, 2.70, 3.23 | 0.00016 / 0.021 | 9.4·10⁻⁶ / 0.0094 |
+| λ = 0, u = 6 | 165/165 | 62.4% | 0.87, 2.60, 3.20 | 0.0067 / 0.45 | **4.2·10⁻⁴** / 0.14 |
+| λ = 10⁻³, u = 6 | 162/165 | 57.4% | 0.89, 2.68, 3.36 | 0.00012 / 0.019 | 9.7·10⁻⁶ / 0.011 |
+
+| ID | Verdict | Measured |
+|---|---|---|
+| H296.1 | **HELD** | live units' median final/initial inert ℓ₂ norm 0.0089 (≤ 0.5); dead units 0.50 |
+| H296.2 | **HELD** | live units' median inert/relevant ratio at u = 6: 4.2·10⁻⁴ (≤ 0.10) |
+| H296.3 | **NEITHER** | λ = 10⁻³, u = 4: live = w* in 57.0% (held ≥ 60%, broken ≤ 25%) |
+
+**What it means.**
+- *Suppression is active.* Gradient descent drives the inert weights of the units it uses to under 1% of their initial size. Unused units keep half of theirs. So Spike 293's tiny ratio is not non-growth. Training removes inert weights from exactly the neurons the task needs: the dynamical counterpart of the counting theorems' "needed neurons absorb (almost) no inert weight" (Theorems 3–7).
+- The effect does not weaken from u = 4 to u = 6.
+- *Weight decay does not select the minimal width.* With λ = 10⁻³ the live = w* rate stays at 57%, as without it, even though decay shrinks every weight further (dead units' inert norms fall to 2% of initialisation).
+  - The width distribution barely moves: L2 pressure shrinks weights but does not prune neurons the task can use redundantly.
+  - Training orders tasks by width in every cell. Its rate of hitting the exact minimum sits at 57–62% whatever the inert dimension or decay.
+- So the counting measure's Occam choice of width is matched in order but not in selection, and an L2 penalty is not the missing ingredient.
