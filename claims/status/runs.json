@@ -2538,5 +2538,15 @@
   "learned": "With adaptive importance sampling, AND's ln P increments fall like -ln u at u = 9..16 (slope -0.94 +- 0.23), the first numerical sight of the (u!)^-1 law; the constant task is flat. XOR estimates are heavy-tailed (product weights), so its slope (-3.7 +- 1.3) and the estimator check broke: underpowered, not a clean refutation. The mechanism holds at u = 16.",
   "moved": "S2: PARTIAL → PARTIAL (Theorem 7 rate seen for AND at u <= 16 (P481); XOR underpowered)",
   "claims": "P481"
+ },
+ {
+  "spike": "302",
+  "date": "2026-12-27",
+  "commit": "(this commit)",
+  "question": "Do all 4-input tasks needing three unit-weight neurons have counts independent of u (generalised Theorem 3)?",
+  "overall": "BROKEN (1)",
+  "learned": "Exact constancy is a width-2 phenomenon. At width 3, two neurons can confine a third neuron's pivotal region to a lattice slice where its pre-activation steps by 2 (witness f = [x1+x2 = x3+x4] AND [sum x <= 3]), so a unit inert weight is absorbed. The exponential law is unaffected: growth is polynomial.",
+  "moved": "S2: PARTIAL → PARTIAL (Width-3 exact constancy refuted at m = 4 with a mechanism (P483))",
+  "claims": "P483"
  }
 ]

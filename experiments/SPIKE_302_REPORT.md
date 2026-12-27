@@ -1,6 +1,6 @@
 # Spike 302: do needed neurons absorb no inert weights at width 3 with four inputs? (follows Spike 292)
 
-**Date:** 2026-12-27 · **Status:** pre-registered (no run yet) · **Follows:** Spike 292 (P468), Theorem 3 (P467, machine-checked).
+**Date:** 2026-12-27 · **Status:** answered (pre-registered in 5f31c29; verdicts below) · **Follows:** Spike 292 (P468), Theorem 3 (P467, machine-checked).
 
 ## Question
 
@@ -29,4 +29,23 @@ Theorem 3 (width 2, unit weights) says that neurons a task needs absorb no inert
 
 ## Results
 
-(none yet)
+`python -m experiments.spike302 run 1` (u = 0 and 1, under 2 min each), then `analyse` → `experiments/results/spike302.json`. u = 2 was not run: it would have needed about 40 times longer, and H302.1 was already decided.
+
+| ID | Verdict | Measured |
+|---|---|---|
+| H302.1 | **BROKEN** | 160 of 39,552 four-input three-neuron tasks (0.4%) have N₁ ≠ N₀, in two classes: 96 tasks 384 → 480 and 64 tasks 7,488 → 9,456 |
+| H302.2 | NO VERDICT | u = 2 not run (optional) |
+
+All other 39,392 three-neuron tasks have N₁ = N₀ exactly.
+
+**A witness (post-hoc diagnosis, found by direct search).** f = 1633 is true exactly on {0000, 1010, 0110, 1001, 0101} (x₁x₂x₃x₄), i.e. f(x) = [x₁ + x₂ = x₃ + x₄] ∧ [Σx ≤ 3]. A network computing it for both values of y:
+- n₁ = [−x₁ − x₂ − x₃ − x₄ − y ≥ −3], i.e. Σx + y ≤ 3, which carries an inert weight;
+- n₂ = [x₁ + x₂ − x₃ − x₄ ≥ 0];
+- n₃ = [x₁ + x₂ − x₃ − x₄ ≥ 1];
+- output [n₁ + n₂ − n₃ ≥ 2] = n₁ ∧ n₂ ∧ ¬n₃.
+
+**What it means.**
+- *The conjecture "needed neurons absorb no inert weights" is false at width 3.*
+- *Mechanism.* n₂ ∧ ¬n₃ confines n₁'s pivotal region to the slice x₁ + x₂ = x₃ + x₄. There Σx = 2(x₁ + x₂) takes only even values, so n₁'s pre-activation moves in steps of 2. Shifting its threshold by the inert input (3 → 2) changes nothing on the slice.
+- At width 2 this cannot happen. A neuron's pivotal region is the other neuron's half-space, where the walk lemma forces steps of 1 (Theorem 3, machine-checked). At width 3 two neurons can carve out a lattice slice with a parity gap.
+- *What survives.* The exponential codimension law (Theorem 6): the growth is polynomial (bounded support), so the rate log₃ N_u/u → 0 is unchanged. Exact constancy is a width-2 phenomenon, plus "most" of width 3: all of m = 3 and 99.6% of m = 4.

@@ -306,6 +306,9 @@ The excess over the limit at w* = 0 and 1 comes from the polynomial threshold fa
 
 ## Width 3 (Spike 292, P468)
 
+**Correction (Spike 302, P483).** Exact constancy does *not* extend to width 3 in general. At m = 4, 160 of 39,552 three-neuron tasks (0.4%) absorb inert weights. Witness: f = [x₁+x₂ = x₃+x₄] ∧ [Σx ≤ 3], where n₂ ∧ ¬n₃ confines n₁ = [Σx + y ≤ 3] to a slice on which Σx is even, so the unit inert shift is invisible. The exponential law is unaffected.
+
+
 At width 3 the rates are 3, 2, 1, 0 for w* = 0…3, with a worst deviation of 0.69 at U = 2. All 26 tasks needing three neurons at m = 3 have counts exactly independent of u; parity has 672 at u = 0, 1, 2.
 
 **Conjecture (general width).** In a [w, 1] network with W = 1, a task that needs all w neurons admits no inert weights. It is supported exactly at widths 2 (proved, Theorem 3) and 3.
