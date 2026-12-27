@@ -18,6 +18,12 @@
   "statement": "The minimal automaton is present in trained recurrent nets as an exact closed coarse-graining, not as clusters: a linear"
  },
  {
+  "claim": "P462",
+  "notes": 4,
+  "status": "COMPUTED (exhaustive)",
+  "statement": "In the ∧/⊕ formula basis, the codimension bound fails below the threshold: inert variables buy negation through y ⊕ ¬y ≡"
+ },
+ {
   "claim": "P471",
   "notes": 4,
   "status": "PROVED (paper proof)",
@@ -40,11 +46,5 @@
   "notes": 3,
   "status": "MIXED (pre-registered; H84.1 neither; H84.2 held; H84.3 held but vacuous for minimal automata)",
   "statement": "In GRUs trained on irreversible (merge/reset) automata the top learned direction lies in the π-orthogonal head of the ob"
- },
- {
-  "claim": "P223",
-  "notes": 3,
-  "status": "MIXED (pre-registered; H87.1, H87.2, H87.4, H87.5 held; H87.3 broken)",
-  "statement": "On 16 fresh irreversible automata, the top learned direction of a GRU with a linear readout is the output vector (square"
  }
 ]

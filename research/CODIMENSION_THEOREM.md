@@ -195,17 +195,33 @@ Built with `lake build CodimensionTheorem` in `proofs/lean/`. The axiom report i
     - A type B event's inert leaves are all 0. Simplifying them leaves a constant-free formula over relevant literals that is identically 1, so it is not read-once (machine-checked: `XorRO.const_not_ro`). Hence it has ≥ 2 relevant leaves.
     - So the removed leaves number s − r ≥ Σ_v occ_v + 2k_B ≥ Σ_v (⌈occ_v/2⌉ + ⌊occ_v/2⌋) + 2k_B ≥ d + k_A + 2k_B ≥ d + k.
     - Hence d ≤ s − r − k ≤ s − L_k − k ≤ s − μ(f). ∎
-    *Toward the +1 (partial).*
-    - The tight case forces a lot. Equality in the chain above means: no type B events, since each costs one more than it pays; no removed relevant leaves; every occ_v ∈ {1, 2}, doubled variables having one occurrence of each polarity; and every true leaf heading its own event. If moreover d > k, some inert variable y occurs once. Its leaf is false under the restriction, and its maximal constant block C_y contains only inert leaves.
-    - *Flip argument.* Change only y. f does not depend on y, so both restrictions compute f. Suppose y's coefficient *inside* C_y (the product of its ∧-siblings within C_y) is 1 under the restriction. Then C_y changes value.
-      - If C_y hangs under a ⊕ with sibling σ, the surviving formula F satisfies F[σ] ≡ F[¬σ]. Writing F = A ⊕ σB (σ occurs once), this gives B ≡ 0.
-      - If C_y hangs under an ∧ (so it was 1), F[σ] ≡ F[0], which gives the same conclusion.
-      - Either way σ, which is non-constant and so contains a relevant leaf, can be deleted. So L_k ≤ r − 1, which yields d ≤ s − 1 − L_k − k: the +1.
-    - *Sharper description of the tight case (2026-12-27).* If any admissible restriction (ties for doubled variables can be broken either way) is non-tight, the +1 follows. So assume every admissible restriction is tight. Then every maximal constant block is of one of two kinds: an event containing exactly one true leaf, or a zero-block under a ⊕ all of whose leaves are false. (A 1-block under an ∧ would need a true leaf outside an event.) The flip argument settles every read-once inert variable whose path to its block root crosses no ∧ node.
-    - Induction by deleting a read-once inert variable whose full coefficient vanishes identically fails exactly where the sharp formula's padding count p steps from 0 to 1, where g(s) = g(s − 1). That is where the subcase lives.
-    - *Open subcase:* y's in-block coefficient is already 0 under every admissible restriction. Ties for doubled variables can be chosen freely, and a sibling made only of once-occurring variables can be discarded, because such variables are independent. What remains is to show that some admissible choice makes the in-block coefficient 1.
-
-    *What is missing for the sharp law.* The extra 1 when padding is used. It would follow from showing that the tight case (every occ_v ≤ 2, every doubled variable's true leaf heading its own event, no other removed relevant leaves) cannot contain a read-once inert variable. Spike 299 checks both statements against the frozen exhaustive counts (m = 2, 3; s ≤ 7).
+    - **Theorem 10 (proved on paper, 2026-12-27): the exact ∧/⊕ gadget law.** For every non-constant f and every s with N_s(f) ≠ 0,
+      **deg_u N_s(f) = max over k with s ≥ L_k(f) + 2k of [k + max(0, s − L_k(f) − 2k − 1)].**
+      For large s this is s − 1 − μ(f). The value equals all 1,108 exhaustive cases (Spike 299, P478).
+    *Lower bound (constructions).*
+    - Take a formula with L_k relevant leaves and k′ ≤ k NOT gates.
+    - Replace each NOT gate ¬ψ by (y ⊕ ¬y) ⊕ ψ: 2 leaves and 1 fresh inert variable each.
+    - Add k − k′ zero-pads ψ ⊕ (y ∧ ¬y): also 2 leaves and 1 fresh variable, function unchanged.
+    - Spend the remaining p = s − L_k − 2k leaves on one zero block ⊕ (z ∧ ¬z ∧ z₁ ∧ … ∧ z_{p−2}) with p − 1 fresh variables if p ≥ 2, or on duplicating a relevant leaf x ↦ x ∧ x if p = 1.
+    *Upper bound.* Fix φ with s leaves and d distinct inert variables. Call a restriction *admissible* if every inert variable gets the value making its minority polarity true (ties free). For an admissible ρ with k events and r surviving relevant leaves, Theorem 9's chain gives E := s − r ≥ d + k and E ≥ 2k, with r ≥ L_k. Call ρ *tight* if E = d + k.
+    1. **If d ≤ k**, the k-term of the formula is at least k ≥ d, and k is feasible because s = r + E ≥ L_k + 2k.
+    2. **If some admissible ρ is non-tight**, then d ≤ E − k − 1 ≤ s − L_k − k − 1 ≤ k + max(0, s − L_k − 2k − 1).
+    3. **Otherwise every admissible ρ is tight and d > k.** Then the following holds.
+       - Tightness forces: k_B = 0; no relevant leaf is removed; every occ_v ≤ 2, each doubled variable having one occurrence of each polarity; and each of the k = #doubled true leaves lies alone in its own event.
+       - Hence every maximal constant block lies under a ⊕ and is either an *event* (value 1, exactly one true leaf) or a *zero-block* (all leaves false). A block under an ∧ would be 1 and contain a true leaf outside an event.
+       - Since d > #doubled, some inert variable y occurs once. Let B be its block and σ its non-constant sibling, which contains a relevant leaf.
+    4. **B depends on y as a function of its own variables.**
+       - In a zero-block every variable occurs once (a second leaf of a doubled variable would be true), so B is read-once, and a read-once ∧/⊕ formula depends on each of its variables.
+       - In an event, all leaves except the true leaf ℓ* are false. B = 1 then forces ℓ*'s path to B's root to cross only ⊕ nodes, since an ∧ node on it would have an all-false, hence zero, sibling. So ℓ* is in no ∧-sibling of y's path.
+       - Those ∧-siblings therefore contain at most one leaf of each variable. They are read-once over disjoint variables, and their product is not identically 0. So B = α ⊕ y·β with β ≢ 0.
+    5. **Flip.**
+       - Pick an assignment τ of B's variables under which flipping y toggles B. Let ρ′ be ρ with every doubled variable set as in τ; ρ′ is admissible.
+       - If ρ′ is non-tight, case 2 applies. If ρ′ is tight, σ stays non-constant (a removed relevant leaf would break tightness), so B is still a maximal block under a ⊕.
+       - Changing only B's once-occurring variables (which occur nowhere else) from their ρ′-values toward τ (and y if needed) toggles B and nothing else.
+       - The surviving formula F′ of ρ′ therefore satisfies F′[σ] ≡ F′[¬σ]. With F′ = A ⊕ σC (σ occurs once), this means C ≡ 0, so σ := 0 still computes f. That deletes ≥ 1 relevant leaf without adding NOT gates, so L_{k′} ≤ r′ − 1.
+       - With E′ ≥ d + k′: d ≤ s − r′ − k′ ≤ s − L_{k′} − k′ − 1 ≤ k′ + max(0, s − L_{k′} − 2k′ − 1), and k′ is feasible.
+    In every case d is at most the formula's value. ∎
+    *Status.* Paper proof; the read-once lemma it rests on is machine-checked (`proofs/lean/XorReadOnce.lean`). With Theorem 2 / P458 for ∧/∨, both formula bases now have exact codimension laws: deg_u N_s = s − 1 − L(f) for ∧/∨, and s − 1 − μ(f) (large s) for ∧/⊕, μ = min_k (L_k + k) being "relevant leaves plus negations bought".
   - **Why the ∧/∨ proof does not transfer.** (y ∧ x) ⊕ ((y ∧ x) ⊕ x) = x absorbs an inert variable with no constant subformula, so collapsing constant subtrees, the analogue of the fresh-block step, cannot bound the degree. An upper-bound proof needs a cancellation-aware restriction argument.
   - Original note: Spike 286 found the same degree law empirically for non-constant f, and a different one for constants. A proof needs another argument.
 - **Circuits (DAGs).** Sharing changes the leaf economy.
