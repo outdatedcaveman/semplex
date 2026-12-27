@@ -184,6 +184,18 @@ Built with `lake build CodimensionTheorem` in `proofs/lean/`. The axiom report i
     for large s this is s − 1 − min_k (L_k(f) + k).
     - It reproduces P462 (NAND at s = 4: k = 1, L₁ = 2, degree 1) and P463 (failure iff L_⊕ − L₁ ≥ 2).
     - Its untested prediction: functions with L_⊕ − L₂ ≥ 3 need two gadgets, first visible at s ≥ L₂ + 4.
+  - **Theorem 9 (proved on paper, 2026-12-27): the ∧/⊕ degree is determined to within one.** Let L_k(f) be the least number of relevant literal leaves in an ∧/⊕ formula computing f with at most k NOT gates, and μ(f) = min_k (L_k(f) + k). Then every ∧/⊕ formula of size s computing f has at most **s − μ(f)** distinct inert variables. The gadget-plus-padding construction gives at least max_k [k + max(0, s − L_k − 2k − 1)] (over k with s ≥ L_k + 2k), which equals s − 1 − μ(f) for large s. So s − 1 − μ ≤ deg_u N_s(f) ≤ s − μ.
+    *Proof of the upper bound.*
+    - Let φ have s leaves and d distinct inert variables. Let occ_v be the number of occurrences of inert variable v, with pos_v positive and neg_v negative.
+    - Restrict each v to the value that makes its *minority* polarity true. Then at most min(pos_v, neg_v) ≤ ⌊occ_v/2⌋ leaves of v evaluate to 1.
+    - Replace every maximal subtree that is constant under this restriction by its constant. Every inert leaf lies in one.
+    - A maximal constant subtree under an ∧ must be 1 (a 0 would make its parent constant) and is dropped. Under a ⊕, a 0 is dropped and a 1 becomes a NOT on its sibling; let k be the number of such *events*.
+    - What survives is an ∧/⊕ formula with k NOT gates on r relevant leaves computing f, so r ≥ L_k(f). (If f is constant the bound is trivial.)
+    - Each event subtree either contains an inert leaf evaluating to 1 (type A), or it does not (type B). Type A events are disjoint, so k_A ≤ Σ_v ⌊occ_v/2⌋.
+    - A type B event's inert leaves are all 0. Simplifying them leaves a constant-free formula over relevant literals that is identically 1, so it is not read-once (machine-checked: `XorRO.const_not_ro`). Hence it has ≥ 2 relevant leaves.
+    - So the removed leaves number s − r ≥ Σ_v occ_v + 2k_B ≥ Σ_v (⌈occ_v/2⌉ + ⌊occ_v/2⌋) + 2k_B ≥ d + k_A + 2k_B ≥ d + k.
+    - Hence d ≤ s − r − k ≤ s − L_k − k ≤ s − μ(f). ∎
+    *What is missing for the sharp law.* The extra 1 when padding is used. It would follow from showing that the tight case (every occ_v ≤ 2, every doubled variable's true leaf heading its own event, no other removed relevant leaves) cannot contain a read-once inert variable. Spike 299 checks both statements against the frozen exhaustive counts (m = 2, 3; s ≤ 7).
   - **Why the ∧/∨ proof does not transfer.** (y ∧ x) ⊕ ((y ∧ x) ⊕ x) = x absorbs an inert variable with no constant subformula, so collapsing constant subtrees, the analogue of the fresh-block step, cannot bound the degree. An upper-bound proof needs a cancellation-aware restriction argument.
   - Original note: Spike 286 found the same degree law empirically for non-constant f, and a different one for constants. A proof needs another argument.
 - **Circuits (DAGs).** Sharing changes the leaf economy.
