@@ -183,6 +183,18 @@ More precisely, put B* = (wmW)². In every network computing f, at least w*(f) h
 
 *Freezing lemma.* A hidden neuron g = [a·x + b·y ≥ t] is constant in x at a given y unless b·y lies in the window [t − max_x a·x, t − min_x a·x − 1]. The window contains at most ‖a‖₁ ≤ mW integers.
 
+*Deterministic freezing lemma (2026-12-27, elementary; replaces Littlewood–Offord).* Let b₁, …, b_L ∈ ([−W, W] ∩ ℤ)^u and let I₁, …, I_L be sets of at most ℓ consecutive integers. If |supp b_i| ≥ 3^L·(Lℓ + 1) for every i, then some y ∈ {0,1}^u has b_i·y ∉ I_i for all i.
+
+*Proof.*
+- Give each inert coordinate k its sign pattern σ_k = (sgn b_ik)_{i ≤ L} ∈ {−1, 0, 1}^L. Coordinates with the same pattern form a *class*.
+- For each i, the coordinates of supp b_i fall into at most 3^L classes, so some class C_i with σ_i ≠ 0 has |C_i| ≥ Lℓ + 1. Call it i's *designated* class.
+- Start from y = 0 and process the distinct designated classes one at a time. For a class C = {k₁, …, k_N}, consider y^{(c)} = (current y with y_{k₁} = … = y_{k_c} = 1 and the rest of C equal to 0), for c = 0…N.
+- Every neuron j whose pattern on C is non-zero has b_j·y^{(c)} strictly monotone in c with integer steps of size ≥ 1, so it lies in I_j for at most ℓ values of c. Neurons with pattern 0 on C do not move.
+- The bad values of c number at most Lℓ < N + 1. Choose a good c: after this step every neuron moved by C lies outside its set, and every other neuron is unchanged.
+- Invariant: every neuron moved so far is outside its set. Each neuron is moved by its own designated class, and classes are disjoint, so at the end every b_i·y ∉ I_i. ∎
+
+With this lemma, Theorem 6 holds with B* = 3^w·(w·mW + 1) and no probability at all. The windows have at most mW integers (freezing lemma below). A neuron with inert support > B* is "large"; one y freezes all large neurons; the rest of the proof is unchanged. The Littlewood–Offord route below remains valid and gives the smaller constant (wmW)².
+
 *Proof of Theorem 6.* (Simplified 2026-12-27, third push: the gap step of the first version was unnecessary, and the constant improves from (w + 1)^w((wmW)² + 1) to (wmW)².)
 - **Large neurons.** Call a hidden neuron *large* if its inert support exceeds (wmW)².
 - **Freeze.** Draw y uniformly from {0,1}^u.
@@ -284,34 +296,51 @@ so log P_u(f)/(u log u) → −w*_ℝ(f). Neurons the task does not need cost no
   - So any inert dependence c·y that is common to every x is bounded in ℓ₁ by the network's range over x, which is O(wVmW) with output weights in [−V, V]. Large thresholds cannot absorb it, because they shift both classes equally.
   - This bounds the combined inert vector of units that are on for every (x, y). What is missing: units frozen at the freezing point y* need not stay frozen for every y, so the decomposition into kinked, off and linear units is only local.
 
-### Theorem 8 (proof outline, 2026-12-27)
+### Theorem 8 (proved on paper, full version, 2026-12-27)
 
-*Definition.* For a non-constant f, let κλ(f) be the least value of (#kinked units) + [some always-on units have a non-constant combined linear part], over width-w ReLU networks computing f with margin 1 (g ≥ 1 on f⁻¹(1), g ≤ −1 on f⁻¹(0)).
+*Setting.*
+- g(x, y) = Σ_{i≤w} v_i σ(z_i) + c₀, with z_i = a_i·x + b_i·y − t_i and σ = ReLU.
+- Uniform prior: a_i ∈ [−W, W]^m, b_i ∈ [−W, W]^u, t_i ∈ [−(m + u)W, (m + u)W], v_i ∈ [−V, V], c₀ ∈ [−C₀, C₀].
+- The network *computes f with margin μ* if g ≥ μ on f⁻¹(1) and g ≤ −μ on f⁻¹(0), for every y.
+- At a fixed y, a unit is *kinked* if z_i changes sign over the cube; otherwise it is *on* or *off*.
+- κλ_μ(f) = min over networks computing f with margin μ of (#kinked + [the on-units' combined x-part Σ_on v_i a_i·x is not identically 0]).
 
-**Theorem 8.** Under the uniform box prior (weights in [−W, W], output weights in [−V, V], thresholds u-scaled), log P_u(f) = −κλ(f)·u log u + O(u).
+**Theorem 8.** For non-constant f,
+
+  −κλ₁(f) ≤ lim inf log P_u(f)/(u log u) ≤ lim sup log P_u(f)/(u log u) ≤ −κλ_{1/2}(f),
+
+where P_u(f) is the probability of computing f with margin 1. The bounds coincide whenever κλ₁(f) = κλ_{1/2}(f), i.e. when the minimal structure does not depend on the margin (for instance when V and C₀ are large compared with what f needs).
 
 *Lower bound.*
-- Take a minimiser with strict margins. Give its kinked units, and one always-on unit carrying the linear part, inert vectors in small ℓ₁-balls; each costs about 1/u!.
-- Any further always-on units are free, as long as the combined linear inert vector c = Σ v_i b_i stays in a small ball; given the others, that confines one more vector, which is one more 1/u! in total.
-- Off units are free: their thresholds sit above m + ‖b‖₁ with probability Θ(1).
+- Take a minimiser for margin 1 and make its margins strict by a small perturbation.
+- Kinked units: small balls on a_i and t_i, and inert ℓ₁-balls of radius δ; each ℓ₁-ball costs (δ/W)^u/u!.
+- On units: they stay on for every y if t_i ≤ min a_i·x − ‖b_i‖₁ − δ, and the combined inert vector c = Σ_on v_i b_i must lie in a ball of radius δ/2. Given the other on units' b, that confines one on unit's b to a ball, so one 1/u! factor for the whole linear part.
+- Off units are free: t_i > max a_i·x + ‖b_i‖₁ holds with probability Θ(1) under the u-scaled threshold range.
+- Hence P_u ≥ e^{−O(u)}(u!)^{−κλ₁}.
 
-*Upper bound.*
-1. **Large and small units.** Call units with ‖b_i‖₁ > R* large; let L ≤ w be their number. By the density bound of Theorem 7's freezing lemma, with windows widened by D_i = ‖b_i‖₁/(8L²), there is a y* placing every large unit at distance ≥ D_i from its window: it is off or fully on, uniformly in x. The probability of failure is ≤ 1/4 + L²(ℓ + 2LW)/R* < 1 for R* large.
-2. **Counting kinked units.** At y*, the kinked units are small, so at least κ of them carry bounded ℓ₁ mass. This is the κ part, as in Theorem 7.
-3. **The linear part.** Let ON be the units fully on at y*, and c = Σ_{ON, large} v_i b_i.
-   - Let Y* be the set of y keeping every large unit within D_i of z_i(y*), so every large unit stays frozen on Y*.
-   - For y ∈ Y*, g(x, y) = g(x, y*) + c·(y − y*) + s(x, y), where |s| ≤ S := V·Σ_{small} ‖b_i‖₁ ≤ wVR*.
-   - Computing f for all y then gives range_{Y*} c·y ≤ max_x g(·, y*) − min_x g(·, y*) + 2S ≤ wVmW + 2S.
-4. **Random flips.** Flip each coordinate where c·y increases (respectively decreases) independently with probability q = 1/(16L²).
-   - Each Δz_i has mean ≤ D_i/2 and variance ≤ qW‖b_i‖₁, so by Chebyshev all units stay in Y* with probability > 1/2 when R* is large.
-   - Meanwhile c·Δy reaches ±(q·Σ|c_k| − O(√‖c‖₁)) over the two choices.
-   - Hence q‖c‖₁ − O(√‖c‖₁) ≤ wVmW + 2S, so ‖c‖₁ ≤ C(m, W, V, w).
-5. **The volume factor.** If the linear part is needed (λ = 1 for this kinked count), compactness of the set of computing networks bounds the largest |v_i| over ON below by δ(f) > 0.
-   - Given the other on-units, that unit's inert vector lies in an ℓ₁-ball of radius C/δ, a factor (u!)^{−1}.
-   - Small on-units cost 1/u! by themselves.
-6. **Conclusion.** Every computing network falls into one of finitely many types, each with κ' + λ' ≥ κλ(f) bounded-ℓ₁ constraints. Summing gives P_u ≤ e^{O(u)}·(u!)^{−κλ(f)}. ∎
+*Upper bound.* Fix R* (chosen below) and call unit i *large* if ‖b_i‖₁ > R*; let L ≤ w be the number of large units, ℓ = mW, and D_i = ‖b_i‖₁/(8L²).
+1. **A deep freezing point.** Let Z be the zonotope of (b_i·y)_{i large} and μ the uniform measure on Z.
+   - By Brunn's theorem (as in Theorem 7), μ(z_i is within D_i + LW of window_i) ≤ L(ℓ + 2D_i + 2LW)/‖b_i‖₁ ≤ L(ℓ + 2LW)/R* + 1/(4L).
+   - Summed over i this is < 1 once R* > (4/3)L²(ℓ + 2LW). Rounding a good z gives y* with dist(b_i·y*, window_i) ≥ D_i for every large i.
+   - Large units are on (ON) or off (OFF) at y*. The others are SMALL.
+2. **A frozen region.** Let Y* = {y : |b_i·(y − y*)| < D_i for every large i}; on Y* every large unit keeps its status for every x. For y ∈ Y*:
+   g(x, y) − g(x, y*) = c·(y − y*) + s(x, y), where c = Σ_{ON} v_i b_i and |s| ≤ S := V·Σ_{SMALL} ‖b_i‖₁ ≤ wVR*, since σ is 1-Lipschitz.
+3. **Range bound.** For x₁ ∈ f⁻¹(1), x₀ ∈ f⁻¹(0) and y, y′ ∈ Y*:
+   c·(y − y′) ≤ g(x₁, y*) − g(x₀, y*) − 2 + 2S ≤ Σ_i |v_i|·‖a_i‖₁ + 2S ≤ wVmW + 2S =: B.
+4. **Random flips.**
+   - Let E₊ (E₋) be the coordinates whose flip from y* raises (lowers) c·y by |c_k|. Flip each coordinate of E₊ independently with probability q = 1/(16L²).
+   - Then X = c·(y − y*) has mean q·Σ_{E₊}|c_k| and variance ≤ q·LVW·‖c‖₁.
+   - Each large unit's Δ_i = b_i·(y − y*) has |mean| ≤ q‖b_i‖₁ = D_i/2 and variance ≤ qW‖b_i‖₁. By Chebyshev, P(|Δ_i| ≥ D_i) ≤ 16WL²/‖b_i‖₁, so P(y ∉ Y*) ≤ 16WL³/R* ≤ 1/4 once R* ≥ 64WL³.
+   - With probability ≥ 1/2, y ∈ Y* and X ≥ q·Σ_{E₊}|c_k| − 2√(qLVW‖c‖₁). Likewise for E₋.
+   - With step 3: q‖c‖₁ − 4√(qLVW‖c‖₁) ≤ B. Hence ‖c‖₁ ≤ C(m, W, V, w) := ((4√(qLVW) + √(16qLVW + 4qB))/(2q))².
+5. **Counting constraints.** At y* the network computes f with margin 1; its kinked units are SMALL; its on units are ON ∪ (SMALL units on at y*). Choose ε = 1/(4LmW).
+   - (a) Some SMALL unit is on at y*. It carries a bounded ℓ₁ constraint in addition to the kinked ones.
+   - (b) All on units are large, and some on unit has |v_{i₀}| ≥ ε. Given the others, b_{i₀} lies in an ℓ₁-ball of radius C/ε, a factor (2C/(εW))^u/u!.
+   - (c) All on units are large with |v_i| < ε. Their combined x-part varies by < LεmW ≤ 1/4 over the cube. Deleting it gives a network at y* that computes f with margin 1/2 and has no on-part, so #kinked ≥ κλ_{1/2}(f).
+   - In cases (a) and (b), #kinked + 1 ≥ κλ₁(f) ≥ κλ_{1/2}(f). In every case at least κλ_{1/2}(f) independent bounded-ℓ₁ constraints hold.
+6. **Volume.** There are finitely many case choices (which units are large, ON or OFF, which case, which i₀), each contributing e^{O(u)}(u!)^{−κλ_{1/2}}. ∎
 
-*Status.* A proof outline: the Chebyshev and compactness steps are stated, not written out in full. It is not machine-checked and not tested numerically. Consequence: in ReLU networks a linearly separable task (κ = 0, λ = 1, given enough width) pays one 1/u! factor, like a single needed threshold neuron, and the linear part counts as one "needed unit" however many always-on units share it.
+*Status.* Paper proof in full; it uses Brunn's theorem through step 1, as Theorem 7 does. Not machine-checked. Numerical test: Spike 305.
 
 ## Training (Spike 293, P473)
 
@@ -346,6 +375,10 @@ The excess over the limit at w* = 0 and 1 comes from the polynomial threshold fa
 - At width 2, with both neurons relevant, Piv_i is (up to complementation) the other neuron's half-space. The walk lemma forces the level set to meet it, which is Theorem 3's mechanism.
 - In the width-3 witness, Piv₁ = {x₁ + x₂ = x₃ + x₄} and the level set {Σx = 3} misses it, because Σx is even on the slice.
 - Absorbing tasks are therefore exactly those admitting a network in which some needed neuron's pivotal region avoids one of its two boundary level sets. This covers inert coordinates carried by a single neuron; coordinates shared by several neurons need the joint version.
+
+**Proposition 11′ (joint criterion, any W, shared coordinates; proved).** Fix an inert coordinate k, and fix all other inert inputs at some value y₋ₖ. Let K = {j : b_jk ≠ 0}. For each x, let D(x) ⊆ K be the set of neurons whose value changes when y_k goes from 0 to 1. For b_jk > 0 these are the neurons with a_j·x + b_j·y₋ₖ ∈ [t_j − b_jk, t_j − 1]; for b_jk < 0, the neurons with a_j·x + b_j·y₋ₖ ∈ [t_j, t_j − b_jk − 1]. The network computes f at both values of y_k iff, for every x, the output is unchanged when all neurons of D(x) are flipped at once. Proposition 11 is the case |K| = 1, W = 1.
+
+*Proof.* At fixed x and y₋ₖ, changing y_k changes h_j exactly for j ∈ D(x), so the output stays f(x) iff flipping D(x) leaves it unchanged. ∎
 
 
 
