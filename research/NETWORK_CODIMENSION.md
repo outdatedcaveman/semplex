@@ -279,6 +279,10 @@ so log P_u(f)/(u log u) → −w*_ℝ(f). Neurons the task does not need cost no
 - The lower bound follows the margin construction of Theorem 7: off units are free, kinked units and the combined linear part each cost one ℓ₁-ball.
 - The missing step is the upper bound for the linear part. It needs to show that a large combined inert vector of the units frozen on at y* is incompatible with computing f near y*.
 - Consequence if true: in ReLU networks, a linearly separable task with enough width (κ = 0, λ = 1) pays one 1/u! factor, like a single needed threshold neuron. Parity pays one per kink it needs.
+- *Partial progress on the linear part (2026-12-27).*
+  - Computing f for every y forces inf_y g(x₁, y) − sup_y g(x₀, y) ≥ 2 for every x₁ ∈ f⁻¹(1) and x₀ ∈ f⁻¹(0).
+  - So any inert dependence c·y that is common to every x is bounded in ℓ₁ by the network's range over x, which is O(wVmW) with output weights in [−V, V]. Large thresholds cannot absorb it, because they shift both classes equally.
+  - This bounds the combined inert vector of units that are on for every (x, y). What is missing: units frozen at the freezing point y* need not stay frozen for every y, so the decomposition into kinked, off and linear units is only local.
 
 ## Training (Spike 293, P473)
 
