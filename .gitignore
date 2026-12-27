@@ -17,3 +17,4 @@ experiments/c/spike297_mc
 experiments/c/spike300_is
 experiments/c/spike301_xor
 experiments/c/spike305_relu
+experiments/c/spike307_relu
