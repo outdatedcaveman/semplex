@@ -115,6 +115,8 @@ Hence N_u(f) ≤ C(m, W) · u^{2mW+1} · (2W + 1)^u, so lim sup log_{2W+1} N_u(f
 - *Case e₁, e₂ ≥ 1.* Split supp b₁ ∪ supp b₂ into U₁ (only b₁ non-zero), U₂ (only b₂), S (both, same sign) and O (both, opposite signs). Choose y to satisfy b₁ on U₁, b₂ on U₂, both on S, b₁ on k coordinates of O and b₂ on the other |O| − k. Then s₁ ≥ |U₁| + |S| + k and s₂ ≥ |U₂| + |S| + |O| − k. A suitable k ∈ [0, |O|] exists as soon as |supp b₁| ≥ e₁, |supp b₂| ≥ e₂ and |supp b₁ ∪ supp b₂| ≥ e₁ + e₂. So one of these fails: some |supp b_i| ≤ mW − 1, or |supp b₁ ∪ supp b₂| ≤ 2mW − 1.
 - In all cases min(|supp b₁|, |supp b₂|) ≤ 2mW − 1.
 
+*Machine-checked* (`proofs/lean/NetworkTheorem4.lean`, Lean 4.12, core only, no `sorry`): `carrier_general` is (a); `greedy` is the choice of y; `theorem4b` is (b) for an AND of two neurons with any x₁ ∈ P and x₀ ∉ P; `theorem4b_W` is the bound min ≤ 2mW − 1 for weights in [−W, W]. The reduction of OR and negated gates to AND, and the final count, remain on paper.
+
 *Count.* The output gates and thresholds give a factor polynomial in u. One neuron is arbitrary, giving (2W + 1)^{m+u} weight choices. The other has inert support at most 2mW − 1, giving at most Σ_{j<2mW} C(u, j)(2W)^j = O(u^{2mW−1}) choices. ∎
 
 *What it does not give.* For w* = 2 and W ≥ 2 it gives rate ≤ 1, not the conjectured 0. Spike 291 measured (20 + 8u)² for XOR at W = 2: polynomial, so the rate is 0 there, but this is unproved. General width is open as well. Spike 294 tests (a) and (b) exhaustively, including whether the bound 2mW − 1 is attained.

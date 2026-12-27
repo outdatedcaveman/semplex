@@ -34,3 +34,9 @@
 'walk' depends on axioms: [propext, Classical.choice, Quot.sound]
 'no_skip' depends on axioms: [propext, Classical.choice, Quot.sound]
 'attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== NetworkTheorem4.lean (2026-12-27, Lean 4.12.0, core only; Theorem 4 of research/NETWORK_CODIMENSION.md) ==
+'T4.greedy' depends on axioms: [propext, Quot.sound]
+'T4.carrier_general' depends on axioms: [propext, Quot.sound]
+'T4.theorem4b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'T4.theorem4b_W' depends on axioms: [propext, Classical.choice, Quot.sound]

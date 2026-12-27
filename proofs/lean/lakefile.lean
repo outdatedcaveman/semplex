@@ -108,3 +108,4 @@ lean_lib CechNerveRingBridge where
 lean_lib AuditCechNerveRingBridge where
 lean_lib CodimensionTheorem where
 lean_lib NetworkWalk where
+lean_lib NetworkTheorem4 where
