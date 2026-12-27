@@ -126,6 +126,18 @@ Hence N_u(f) ≤ C(m, W) · u^{2mW+1} · (2W + 1)^u, so lim sup log_{2W+1} N_u(f
 
 *What it leaves.* For w* = 2 and W ≥ 2 it gives rate ≤ 1. Theorem 5 closes this. General width is settled by Theorem 6. **Spike 294 (P472):** no violation of (a) or (b) over ≈3.9·10¹⁰ table pairs. Both constants are attained at m = 1 (W = 1 and 2), but at W = 1, m = 2 the worst minimum support is 1, not 3, so a sharper unit-weight bound is likely.
 
+## Theorem 4′ (proved on paper): the bound does not depend on the number of inputs
+
+**Theorem 4′.** In the setting of Theorem 4, for every m:
+- (a′) a neuron the output reads alone has ‖b‖₁ ≤ W − 1, so b = 0 at W = 1 (the carrier lemma, without the walk);
+- (b′) min(|supp b₁|, |supp b₂|) ≤ 2W − 1.
+
+*Proof.* f is non-constant, so some edge of the cube {0,1}^m joins a point x₁ ∈ P to a point x₀ ∉ P; say they differ in coordinate j. Theorem 4's proof works for any x₁ ∈ P and x₀ ∉ P, with D_i = a_i·x₁ − a_i·x₀ in place of mW. For an edge, D_i = ±a_ij ≤ W. Then (a) gives ‖b‖₁ < W. In (b), the three cases give |supp b_i| ≤ W − 1 for some i, or |supp b₁ ∪ supp b₂| ≤ 2W − 1. ∎
+
+*Tightness.* Spike 294 attains both bounds at m = 1 (M = 1 at W = 1; M = 3 and ‖b‖₁ = 1 at W = 2). Its broken H294.3 (M = 1, not 3, at W = 1, m = 2) is exactly what Theorem 4′ predicts. Spike 295 tests the m-independence at m = 3 (W = 1) and m = 2 (W = 2).
+
+*Lean.* `theorem4b_edge` and `carrier_edge` in `proofs/lean/NetworkTheorem4.lean` instantiate the machine-checked `theorem4b` and `carrier_general` at an edge.
+
 ## Theorem 5 (proved on paper): the [2, 1] law holds at every weight range
 
 **Theorem 5.** For [2, 1] threshold networks with hidden weights in [−W, W], every realisable f satisfies
