@@ -308,6 +308,17 @@ The excess over the limit at w* = 0 and 1 comes from the polynomial threshold fa
 
 **Correction (Spike 302, P483).** Exact constancy does *not* extend to width 3 in general. At m = 4, 160 of 39,552 three-neuron tasks (0.4%) absorb inert weights. Witness: f = [x₁+x₂ = x₃+x₄] ∧ [Σx ≤ 3], where n₂ ∧ ¬n₃ confines n₁ = [Σx + y ≤ 3] to a slice on which Σx is even, so the unit inert shift is invisible. The exponential law is unaffected.
 
+**Proposition 11 (exact absorption criterion; proved).** Take a unit-weight network computing f in which neuron i is the only neuron with a non-zero weight on inert coordinate k. Let Piv_i = {x : flipping h_i(x), with the other hidden values fixed, changes the output}.
+- Weight b_ik = −1 is compatible with computing f iff the level set {x : a_i·x = t_i} misses Piv_i.
+- Weight b_ik = +1 is compatible iff the level set {x : a_i·x = t_i − 1} misses Piv_i.
+
+*Proof.* Setting y_k = 1, with the other inert inputs held at a fixed value, shifts only neuron i's effective threshold by one. So h_i changes exactly on the stated level set, and nothing else changes. The output is unchanged iff those points are not pivotal for i. ∎
+
+- At width 2, with both neurons relevant, Piv_i is (up to complementation) the other neuron's half-space. The walk lemma forces the level set to meet it, which is Theorem 3's mechanism.
+- In the width-3 witness, Piv₁ = {x₁ + x₂ = x₃ + x₄} and the level set {Σx = 3} misses it, because Σx is even on the slice.
+- Absorbing tasks are therefore exactly those admitting a network in which some needed neuron's pivotal region avoids one of its two boundary level sets. This covers inert coordinates carried by a single neuron; coordinates shared by several neurons need the joint version.
+
+
 
 At width 3 the rates are 3, 2, 1, 0 for w* = 0…3, with a worst deviation of 0.69 at U = 2. All 26 tasks needing three neurons at m = 3 have counts exactly independent of u; parity has 672 at u = 0, 1, 2.
 
