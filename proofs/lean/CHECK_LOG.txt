@@ -40,3 +40,5 @@
 'T4.carrier_general' depends on axioms: [propext, Quot.sound]
 'T4.theorem4b' depends on axioms: [propext, Classical.choice, Quot.sound]
 'T4.theorem4b_W' depends on axioms: [propext, Classical.choice, Quot.sound]
+== NetworkTheorem4.lean update (2026-12-27): Theorem 5 core ==
+'T4.theorem5_core' depends on axioms: [propext, Quot.sound]

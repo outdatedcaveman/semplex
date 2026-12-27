@@ -5,7 +5,10 @@
 - the carrier lemma;
 - **Theorem 3**: for [2,1] networks with W = 1, tasks needing two neurons admit no inert weights, so their counts are exactly independent of u.
 
-The upper bound for single-neuron tasks (rate exactly 3) is conjectured. Supported exhaustively (Spikes 290 and 291; P465, P466). · **Programme:** the network analogue of `research/CODIMENSION_THEOREM.md` (P458, P461).
+- **Theorem 4** (any W): a non-constant task leaves at most one neuron with large inert support, which closes the single-neuron upper bound;
+- **Theorem 5** (any W): the full [2, 1] law, log_{2W+1} N_u(f)/u → 2 − w*(f).
+
+Their combinatorial cores are machine-checked in Lean (`proofs/lean/NetworkWalk.lean`, `proofs/lean/NetworkTheorem4.lean`). General width is conjectured. Supported exhaustively (Spikes 290 and 291; P465, P466). · **Programme:** the network analogue of `research/CODIMENSION_THEOREM.md` (P458, P461).
 
 ## Setting
 
@@ -119,7 +122,29 @@ Hence N_u(f) ≤ C(m, W) · u^{2mW+1} · (2W + 1)^u, so lim sup log_{2W+1} N_u(f
 
 *Count.* The output gates and thresholds give a factor polynomial in u. One neuron is arbitrary, giving (2W + 1)^{m+u} weight choices. The other has inert support at most 2mW − 1, giving at most Σ_{j<2mW} C(u, j)(2W)^j = O(u^{2mW−1}) choices. ∎
 
-*What it does not give.* For w* = 2 and W ≥ 2 it gives rate ≤ 1, not the conjectured 0. Spike 291 measured (20 + 8u)² for XOR at W = 2: polynomial, so the rate is 0 there, but this is unproved. General width is open as well. Spike 294 tests (a) and (b) exhaustively, including whether the bound 2mW − 1 is attained.
+*What it leaves.* For w* = 2 and W ≥ 2 it gives rate ≤ 1. Theorem 5 closes this. General width is open. Spike 294 tests (a) and (b) exhaustively, including whether the bound 2mW − 1 is attained.
+
+## Theorem 5 (proved on paper): the [2, 1] law holds at every weight range
+
+**Theorem 5.** For [2, 1] threshold networks with hidden weights in [−W, W], every realisable f satisfies
+
+  **log_{2W+1} N_u(f) / u → 2 − w*(f).**
+
+For w*(f) = 2, both neurons' inert supports are at most 3mW − 2, so N_u(f) is polynomial in u.
+
+*Proof.*
+- **w* = 0.** The lower bound, and N_u ≤ poly(u)·(2W + 1)^{2(m+u)}.
+- **w* = 1.** Theorem 4 and the lower bound.
+- **w* = 2.**
+  - The output depends on both neurons, since otherwise f is a single neuron. Reduce to o = g₁ ∧ g₂ as in Theorem 4; w*(¬f) = w*(f) by negation closure.
+  - By Theorem 4(b), say |supp b₂| ≤ 2mW − 1; let Q = supp b₂.
+  - Suppose b₁ has at least mW non-zero entries outside Q. Fix x₀ ∉ P and any y_Q. Choosing y outside Q to satisfy b₁ there gives s₁(y) ≥ mW ≥ e₁(x₀). So g₁(x₀, y) = 1, hence g₂(x₀, y) = 0. Since g₂ reads only y_Q, g₂(x₀, ·) ≡ 0.
+  - On P, g₂ ≡ 1. So g₂(·, 0) computes f, and w*(f) ≤ 1, a contradiction.
+  - Hence |supp b₁| ≤ (2mW − 1) + (mW − 1) = 3mW − 2. Both neurons have bounded inert support, and N_u(f) = O(u^{6mW}). ∎
+
+*Machine-checked core* (`proofs/lean/NetworkTheorem4.lean`, `theorem5_core`; axioms propext and Quot.sound): if ‖a₁‖₁ ≤ |supp b₁ \ supp b₂|, then g₂ alone computes f.
+
+*Reading.* At width 2 the exponential codimension law is now a theorem for every weight range: each neuron the task does not need contributes a factor 2W + 1 per inert input, and each needed neuron contributes a polynomial factor at most. For W = 1, Theorem 3 sharpens the w* = 2 case to exact constancy. The polynomial growth at W ≥ 2 is real: Spike 291 measured (20 + 8u)² for XOR. The remaining open case is general width w ≥ 3, where Spike 292 supports the law exactly.
 
 ## Evidence (Spike 290, P465)
 

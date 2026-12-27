@@ -303,4 +303,69 @@ theorem theorem4b_W (a1 b1 a2 b2 : Nat → Int) (t1 t2 W : Int) (m u : Nat) (f :
   generalize (m : Int) * W = X at *
   rcases h with h | h | h <;> omega
 
+
+/-! ### Theorem 5 core: a neuron with ≥ ‖a₁‖₁ inert coordinates outside the other's support
+    forces the other neuron to compute f alone (so w*(f) ≤ 1). -/
+
+def only1 (b c : Nat → Int) : Nat → Nat
+  | 0 => 0
+  | k + 1 => only1 b c k + (if b k ≠ 0 ∧ c k = 0 then 1 else 0)
+
+theorem dot_congr_supp (b : Nat → Int) (y y' : Nat → Bool) (u : Nat)
+    (h : ∀ k, k < u → b k ≠ 0 → y k = y' k) : dot b y u = dot b y' u := by
+  induction u with
+  | zero => rfl
+  | succ k ih =>
+    simp only [dot, ih (fun i hi hb => h i (by omega) hb)]
+    by_cases hb : b k = 0
+    · simp [hb]
+    · rw [h k (by omega) hb]
+
+theorem sw_ge_only (b c : Nat → Int) (y : Nat → Bool) (u : Nat)
+    (h : ∀ k, k < u → c k = 0 → y k = decide (0 < b k)) : (only1 b c u : Int) ≤ sw b y u := by
+  induction u with
+  | zero => simp [only1, sw]
+  | succ k ih =>
+    have ih' := ih (fun i hi hc => h i (by omega) hc)
+    simp only [only1, sw]
+    by_cases hc : c k = 0
+    · have hy := h k (by omega) hc
+      by_cases h1 : 0 < b k
+      · simp [hc, h1, hy, show b k ≠ 0 by omega]; omega
+      · by_cases h2 : b k < 0
+        · simp [hc, h1, h2, hy, show b k ≠ 0 by omega]; omega
+        · have : b k = 0 := by omega
+          simp [this]; omega
+    · have hz : ¬ (b k ≠ 0 ∧ c k = 0) := fun h => hc h.2
+      simp only [hz, if_false]
+      by_cases h1 : 0 < b k
+      · cases y k <;> simp [h1] <;> omega
+      · by_cases h2 : b k < 0
+        · cases y k <;> simp [h1, h2] <;> omega
+        · simp [h1, h2]; omega
+
+theorem theorem5_core (a1 b1 a2 b2 : Nat → Int) (t1 t2 : Int) (m u : Nat) (f : (Nat → Bool) → Bool)
+    (hf : ∀ x y, (t1 ≤ dot a1 x m + dot b1 y u ∧ t2 ≤ dot a2 x m + dot b2 y u) ↔ f x = true)
+    (x1 : Nat → Bool) (h1 : f x1 = true)
+    (big : l1 a1 m ≤ only1 b1 b2 u) :
+    ∀ x y, (t2 ≤ dot a2 x m + dot b2 y u) ↔ f x = true := by
+  intro x y
+  constructor
+  · intro hg2
+    cases hx : f x
+    · exfalso
+      let y' : Nat → Bool := fun k => if b2 k = 0 then decide (0 < b1 k) else y k
+      have e2 : dot b2 y' u = dot b2 y u :=
+        dot_congr_supp b2 y' y u (fun k _ hb => by simp [y', hb])
+      have s1 := sw_ge_only b1 b2 y' u (fun k _ hc => by simp [y', hc])
+      rw [sw_eq] at s1
+      have m1 := ((hf x1 (fun k => decide (b1 k < 0))).2 h1).1
+      rw [dot_min] at m1
+      have d := dot_diff_le a1 x1 x m
+      have := (hf x y').1 ⟨by omega, by omega⟩
+      rw [hx] at this; exact Bool.noConfusion this
+    · rfl
+  · intro hx
+    exact ((hf x y).2 hx).2
+
 end T4
