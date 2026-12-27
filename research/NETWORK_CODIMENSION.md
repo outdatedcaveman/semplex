@@ -105,6 +105,12 @@ So the exponential codimension law is now a theorem at its two ends for [2, 1] n
 
 The excess over the limit at w* = 0 and 1 comes from the polynomial threshold factors. The ratios N_{u+1}/N_u fall steadily toward 3 (w* = 1) and 9 (w* = 0): 3.78, 3.62, 3.52, 3.45, 3.39 for an m = 2 threshold function.
 
+## Width 3 (Spike 292, P468)
+
+At width 3 the rates are 3, 2, 1, 0 for w* = 0…3, with a worst deviation of 0.69 at U = 2. All 26 tasks needing three neurons at m = 3 have counts exactly independent of u; parity has 672 at u = 0, 1, 2.
+
+**Conjecture (general width).** In a [w, 1] network with W = 1, a task that needs all w neurons admits no inert weights. It is supported exactly at widths 2 (proved, Theorem 3) and 3.
+
 ## Reading
 
 - **Formulas** (P458): the count is polynomial in u, with degree s − 1 − L(f). Complexity is the *degree* deficit.

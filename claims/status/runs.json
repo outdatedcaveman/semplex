@@ -2448,5 +2448,15 @@
   "learned": "The law holds across input size and weight range with base 2W+1; at W = 1 needed neurons take zero inert weights (now Theorem 3, proved), at W = 2 boundedly many (XOR count exactly (20+8u)^2).",
   "moved": "S2: PARTIAL → PARTIAL (Network law extended (P466); Theorem 3 proved (P467))",
   "claims": "P466 P467"
+ },
+ {
+  "spike": "292",
+  "date": "2026-12-27",
+  "commit": "(this commit)",
+  "question": "Does the exponential codimension law (and Theorem 3's exact top end) hold at width 3?",
+  "overall": "HELD (2)",
+  "learned": "At width 3, rates are 3,2,1,0 by w*, and tasks needing every neuron admit no inert weights (parity: 672 at every u); the generalised Theorem 3 is supported beyond its proven width.",
+  "moved": "S2: PARTIAL → PARTIAL (Network law at width 3 (P468))",
+  "claims": "P468"
  }
 ]

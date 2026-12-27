@@ -274,3 +274,13 @@ Mouseion's search timed out during this session, so library checks for these sou
 | 281 (P452) | CF7, ordering | 2 HELD | Gradient descent climbs the codimension ladder in 98% of 618 runs and is stagewise in 91%. |
 
 The bolder next round is `research/OCCAM_CORRESPONDENCE.md`.
+
+### State after the 27 Dec push: two codimension laws
+
+| Model | Counting law (inert inputs u) | Complexity measure | Status |
+|---|---|---|---|
+| ∧/∨ formulas | polynomial: deg_u N = s − 1 − L(f); exact leading coefficient (Theorem 2) | minimal leaf count L | **proved** (P458 in Lean; P460, P461) |
+| ∧/⊕ formulas | polynomial; law governed by complexity with free negation plus gadget cost | L with free negation | predicted and confirmed exactly (P462, P463); unproved |
+| threshold networks [w,1], weights in [−W, W] | exponential: log_{2W+1} N_u / u → w − w*(f) | minimal width w* | lower bound proved; needed neurons take no inert weights, proved for w = 2 and W = 1 (Theorem 3, P467); exact at w = 3 (P468) |
+
+In each model, a uniform measure over programs with many inert inputs is an exact Occam prior on that model's own complexity measure.

@@ -9557,6 +9557,39 @@
     "P466",
     "P467"
    ]
+  },
+  {
+   "spike": "292",
+   "date": "2026-12-27",
+   "commit": "(this commit)",
+   "question": "Does the exponential codimension law (and Theorem 3's exact top end) hold at width 3?",
+   "overall": "HELD (2)",
+   "verdicts": [
+    {
+     "id": "H292.1",
+     "verdict": "HELD",
+     "measured": "26/26 three-neuron tasks have u-independent counts",
+     "bar": "none change held; any change broken"
+    },
+    {
+     "id": "H292.2",
+     "verdict": "HELD",
+     "measured": "worst deviation 0.692",
+     "bar": "<= 0.75 held; > 1.25 broken"
+    }
+   ],
+   "learned": "At width 3, rates are 3,2,1,0 by w*, and tasks needing every neuron admit no inert weights (parity: 672 at every u); the generalised Theorem 3 is supported beyond its proven width.",
+   "gaps_moved": [
+    {
+     "gap": "S2",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Network law at width 3 (P468)"
+    }
+   ],
+   "claims": [
+    "P468"
+   ]
   }
  ]
 }

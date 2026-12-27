@@ -5694,5 +5694,21 @@
   "verdict": "HELD",
   "measured": "max deviation 0.23 (W = 2, base 5)",
   "bar": "<= 0.6 held; > 1 broken"
+ },
+ {
+  "key": "292:H292.1",
+  "spike": "292",
+  "id": "H292.1",
+  "verdict": "HELD",
+  "measured": "26/26 three-neuron tasks have u-independent counts",
+  "bar": "none change held; any change broken"
+ },
+ {
+  "key": "292:H292.2",
+  "spike": "292",
+  "id": "H292.2",
+  "verdict": "HELD",
+  "measured": "worst deviation 0.692",
+  "bar": "<= 0.75 held; > 1.25 broken"
  }
 ]

@@ -1,6 +1,6 @@
 # Spike 292: does the exponential codimension law hold at width 3? (follows Spikes 290–291 and Theorem 3)
 
-**Date:** 2026-12-27 · **Status:** pre-registered (this commit, before any count) · **Follows:** P465, P466, Theorem 3 (P467).
+**Date:** 2026-12-27 · **Status:** answered (pre-registered in 2ed59bc; verdicts below) · **Follows:** P465, P466, Theorem 3 (P467).
 
 ## Question
 
@@ -33,4 +33,21 @@ Between the bounds is NEITHER. The tolerance is wider than in Spikes 290–291 b
 
 ## Results
 
-(to be filled after the run)
+Exhaustive counts with `experiments/c/spike292_w3.c` (56 distinct output gates); m = 3, u = 2 took about 2 min. Raw counts are in `experiments/results/spike292_raw/`; `python -m experiments.spike292 analyse` → `experiments/results/spike292.json`.
+
+| m | w* | functions | σ = log₃(N₂/N₀)/2 (min–max) | predicted |
+|---|---|---|---|---|
+| 2 | 0 | 2 | 3.692 | 3 |
+| 2 | 1 | 12 | 2.382–2.396 | 2 |
+| 2 | 2 | 2 | 1.203 | 1 |
+| 3 | 0 | 2 | 3.550 | 3 |
+| 3 | 1 | 54 | 2.261–2.335 | 2 |
+| 3 | 2 | 174 | 1.132–1.164 | 1 |
+| 3 | 3 | **26** (XOR₃, XNOR₃ and 24 others) | **0.000**: counts constant, e.g. 672, 672, 672 for parity | 0 |
+
+| ID | Verdict | Measured |
+|---|---|---|
+| H292.1 | **HELD** | all 26 three-neuron tasks have N₀ = N₁ = N₂ |
+| H292.2 | **HELD** | largest deviation 0.692 (constants at m = 2), within the 0.75 bar |
+
+**What it means.** At width 3 the exponential codimension law holds with rate w − w* = 3, 2, 1, 0. Its exact top end holds too: tasks that need every neuron admit no inert weights. This goes beyond Theorem 3, which is proved for width 2. The general-width statement remains a conjecture, now with exact support at widths 2 and 3. The excess over the predicted slope (up to 0.69 at w* = 0) is the polynomial threshold factor at small U.
