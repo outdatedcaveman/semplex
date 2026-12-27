@@ -9484,6 +9484,39 @@
    "claims": [
     "P464"
    ]
+  },
+  {
+   "spike": "290",
+   "date": "2026-12-27",
+   "commit": "(this commit)",
+   "question": "Does the codimension law extend to threshold networks as an exponential rate log3 N_u / u -> w - w*(f)?",
+   "overall": "HELD (2)",
+   "verdicts": [
+    {
+     "id": "H290.1",
+     "verdict": "HELD",
+     "measured": "sigma = 2.26 / 1.12 / 0.00 for w* = 0 / 1 / 2 (m = 2, 3); NEITHER before a pre-verdict definition fix",
+     "bar": "all within 0.5 held; any off by > 1 broken"
+    },
+    {
+     "id": "H290.2",
+     "verdict": "HELD",
+     "measured": "min w*=1 count 350,008 / 348,680 vs max w*=2 count 16 / 72",
+     "bar": "all w*=1 above all w*=2 held"
+    }
+   ],
+   "learned": "Threshold networks obey an exponential codimension law: each unneeded neuron contributes 3 per inert input; needed neurons absorb no inert weights at all (counts for w* = 2 tasks are exactly independent of u). A uniform prior over networks with inert inputs is an exact Occam prior on width.",
+   "gaps_moved": [
+    {
+     "gap": "S2",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Codimension law extended to threshold networks (P465); lower bound and carrier lemma proved"
+    }
+   ],
+   "claims": [
+    "P465"
+   ]
   }
  ]
 }

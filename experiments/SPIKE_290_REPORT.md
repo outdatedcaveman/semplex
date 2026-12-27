@@ -1,6 +1,6 @@
 # Spike 290: complexity as an exponential codimension rate in threshold networks (the codimension law beyond formulas)
 
-**Date:** 2026-12-27 · **Status:** pre-registered (this commit, before any count) · **Programme:** `research/COPY_FROBENIUS_PROGRAMME.md` (CF2), `research/CODIMENSION_THEOREM.md` (formula theorem P458), and the n ≤ 4 threshold atlas (`atlas/`).
+**Date:** 2026-12-27 · **Status:** answered (pre-registered in 4718d4c; verdicts below) · **Programme:** `research/COPY_FROBENIUS_PROGRAMME.md` (CF2), `research/CODIMENSION_THEOREM.md` (formula theorem P458), and the n ≤ 4 threshold atlas (`atlas/`).
 
 ## Question
 
@@ -42,4 +42,31 @@ Between the bounds is NEITHER.
 
 ## Results
 
-(to be filled after the run)
+Exhaustive counts with `experiments/c/spike290_thresh.c` take at most 16 s per (m, u). Raw data are in `experiments/results/spike290_raw/`; `python -m experiments.spike290 analyse` → `experiments/results/spike290.json`.
+- Distinct hidden-neuron tables: 14 at (m, u) = (2, 0) and 10,208 at n = m + u = 7.
+- At u = 0 they are exactly the single-neuron functions of the model.
+
+**Measurement bug fixed before the verdicts (rule 2).**
+- The first analysis set w* = 1 for *every* threshold function, using `cerp.atlas.ltfs`, which allows weights up to 5.
+- The pre-registered operative definition is "some single-neuron-relevant realisation exists", i.e. within this model with weights in {−1, 0, 1}. The gloss "i.e. f is a threshold function" was wrong for W = 1.
+- At m = 3, 48 threshold functions need a weight of 2 (e.g. x₁ ∧ (x₂ ∨ x₃)), so they need two ±1 neurons.
+- The buggy classification gave H290.1 NEITHER: those 48 functions have σ = 0 against a predicted 1. The corrected classification is below. Both values are kept in the JSON (`measurement_bug`, `w_star_buggy_general_ltf`).
+
+| m | w* | functions | N_u for u = 0, 1, … (example) | σ (min–max) | predicted |
+|---|---|---|---|---|---|
+| 2 | 0 | 2 | 75,004; 1,192,104; 16,696,044; … ; 30,966,712,776 | 2.260 | 2 |
+| 2 | 1 | 12 | 624; 2,360; 8,544; 30,088; 103,760; 351,960 | 1.119–1.120 | 1 |
+| 2 | 2 | 2 (XOR, XNOR) | **16; 16; 16; 16; 16; 16** | 0.000 | 0 |
+| 3 | 0 | 2 | 1,192,104; … ; 30,966,712,776 | 2.260 | 2 |
+| 3 | 1 | 54 | 2,568; 8,864; 30,744; 105,424; 356,648 | 1.116–1.121 | 1 |
+| 3 | 2 | 174 | **constant in u** (e.g. 32 or 72 for every u) | 0.000 | 0 |
+
+| ID | Verdict | Measured |
+|---|---|---|
+| H290.1 | **HELD** (corrected definition; NEITHER before the fix) | every realisable f within 0.26 of 2 − w*(f) |
+| H290.2 | **HELD** | smallest w* = 1 count at u = U: 350,008 (m = 2) and 348,680 (m = 3); largest w* = 2 count: 16 and 72 |
+
+**What it means.**
+- The codimension law extends from formulas to threshold networks, in exponential form. Each neuron the task does not need contributes a factor 3 = 2W + 1 per inert input, so log₃ N_u(f)/u → w − w*(f), with w* the task's minimal number of neurons.
+- Neurons the task does need absorb **no** inert weights at all: for w* = 2 the count does not depend on u.
+- A uniform prior over networks with many inert inputs is therefore an exact Occam prior on network width. Each extra required neuron costs a factor 3^{−u}.

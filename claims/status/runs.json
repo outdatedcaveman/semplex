@@ -2428,5 +2428,15 @@
   "learned": "Copies of duplicators are a much better proxy for divergence than F-12's meetings (false alarms 11,946 -> 134) but not exact: harmfulness is higher-order (curried duplicators, duplicators applied to outside variables).",
   "moved": "S1: PARTIAL → PARTIAL (B3 refined equivalence refuted; approximate proxy recorded (P464))",
   "claims": "P464"
+ },
+ {
+  "spike": "290",
+  "date": "2026-12-27",
+  "commit": "(this commit)",
+  "question": "Does the codimension law extend to threshold networks as an exponential rate log3 N_u / u -> w - w*(f)?",
+  "overall": "HELD (2)",
+  "learned": "Threshold networks obey an exponential codimension law: each unneeded neuron contributes 3 per inert input; needed neurons absorb no inert weights at all (counts for w* = 2 tasks are exactly independent of u). A uniform prior over networks with inert inputs is an exact Occam prior on width.",
+  "moved": "S2: PARTIAL → PARTIAL (Codimension law extended to threshold networks (P465); lower bound and carrier lemma proved)",
+  "claims": "P465"
  }
 ]

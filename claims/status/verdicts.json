@@ -5654,5 +5654,21 @@
   "verdict": "BROKEN",
   "measured": "4 non-SN explorations without active meeting",
   "bar": "0 held; >= 1 broken"
+ },
+ {
+  "key": "290:H290.1",
+  "spike": "290",
+  "id": "H290.1",
+  "verdict": "HELD",
+  "measured": "sigma = 2.26 / 1.12 / 0.00 for w* = 0 / 1 / 2 (m = 2, 3); NEITHER before a pre-verdict definition fix",
+  "bar": "all within 0.5 held; any off by > 1 broken"
+ },
+ {
+  "key": "290:H290.2",
+  "spike": "290",
+  "id": "H290.2",
+  "verdict": "HELD",
+  "measured": "min w*=1 count 350,008 / 348,680 vs max w*=2 count 16 / 72",
+  "bar": "all w*=1 above all w*=2 held"
  }
 ]
