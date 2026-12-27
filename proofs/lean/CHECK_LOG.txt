@@ -51,3 +51,4 @@
 'XorRO.const_not_ro' depends on axioms: [propext, Quot.sound]
 == NetworkWalk.lean update (2026-12-27): Theorem 3 AND case end to end ==
 'theorem3_and' depends on axioms: [propext, Classical.choice, Quot.sound]
+'theorem3_or' depends on axioms: [propext, Classical.choice, Quot.sound]

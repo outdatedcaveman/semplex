@@ -77,7 +77,10 @@ For general W the same argument bounds ‖b‖₁ by the margin, which is less t
 *Walk lemma.* Let S = {x : A₂(x) + c ≥ 0} with x, z ∈ S. Flip the coordinates where x and z differ one at a time: first those whose flip does not lower A₂, then the rest.
 - A₂ first rises from A₂(x), then falls to A₂(z), so the walk stays in S.
 - A₁ changes by at most 1 per flip, since a₁ ∈ {−1, 0, 1}^m. So A₁ takes every integer value between A₁(x) and A₁(z) inside S.
-- *Machine-checked end to end for the AND case:* `theorem3_and` (both neurons relevant, every weight in {−1, 0, 1} ⇒ every inert weight is zero), via `no_neg` and `no_pos`. The OR and negated-gate cases reduce to it by complementation (on paper).
+- *Machine-checked end to end:*
+  - `theorem3_and` (both neurons relevant, every weight in {−1, 0, 1} ⇒ every inert weight is zero), via `no_neg` and `no_pos`;
+  - `theorem3_or`, by complementation (dot_neg, unit_neg).
+  - Gates with negated inputs are these up to negating a neuron.
 - *Machine-checked* (`proofs/lean/NetworkWalk.lean`, Lean 4.12, core only, no `sorry`; axioms propext, Classical.choice, Quot.sound): `walk` (the lemma itself, for an arbitrary second weight vector a₂ and threshold), `no_skip` (the contradiction used in steps 3 and 4 below) and `attain` (a non-constant ±1 neuron attains both t and t − 1, the core of the carrier lemma). The Lean proof uses a local induction on Hamming distance in place of the two-phase order: flip one differing coordinate j, at x if that does not lower A₂ and otherwise at z, where the same flip raises A₂, because the two changes are negatives of each other.
 
 *No negative inert weight.*

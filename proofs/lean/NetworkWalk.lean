@@ -293,3 +293,37 @@ theorem theorem3_and (a1 b1 a2 b2 : Nat → Int) (t1 t2 : Int) (m u : Nat)
   have p1 := no_pos a1 b1 a2 b2 t1 t2 m u k hk hu1 (by omega) f hf x0 hx0 z2 hz2 hz2'
   have p2 := no_pos a2 b2 a1 b1 t2 t1 m u k hk hu2 (by omega) f hf' x0 hx0 z1 hz1 hz1'
   omega
+
+/-! ### Theorem 3, OR case, by complementation -/
+
+theorem dot_neg (a : Nat → Int) (x : Nat → Bool) (m : Nat) : dot (fun i => -a i) x m = - dot a x m := by
+  induction m with
+  | zero => rfl
+  | succ n ih => simp only [dot, ih]; cases x n <;> simp <;> omega
+
+theorem unit_neg (a : Nat → Int) (m : Nat) (h : UnitW a m) : UnitW (fun i => -a i) m := by
+  intro i hi; have := h i hi; show -1 ≤ -a i ∧ -a i ≤ 1; constructor <;> omega
+
+/-- Theorem 3, OR case: both neurons relevant ⇒ every inert weight is zero -/
+theorem theorem3_or (a1 b1 a2 b2 : Nat → Int) (t1 t2 : Int) (m u : Nat)
+    (hu1 : UnitW a1 m) (hu2 : UnitW a2 m) (hb1 : UnitW b1 u) (hb2 : UnitW b2 u)
+    (f : (Nat → Bool) → Bool)
+    (hf : ∀ x y, (t1 ≤ dot a1 x m + dot b1 y u ∨ t2 ≤ dot a2 x m + dot b2 y u) ↔ f x = true)
+    (x0 : Nat → Bool) (hx0 : f x0 = false)
+    (z1 : Nat → Bool) (hz1 : f z1 = true) (hz1' : dot a1 z1 m < t1)   -- f ≠ neuron 1 alone
+    (z2 : Nat → Bool) (hz2 : f z2 = true) (hz2' : dot a2 z2 m < t2) : -- f ≠ neuron 2 alone
+    ∀ k, k < u → b1 k = 0 ∧ b2 k = 0 := by
+  have hf' : ∀ x y, (1 - t1 ≤ dot (fun i => -a1 i) x m + dot (fun i => -b1 i) y u ∧
+                     1 - t2 ≤ dot (fun i => -a2 i) x m + dot (fun i => -b2 i) y u) ↔ (!f x) = true := by
+    intro x y
+    rw [dot_neg, dot_neg, dot_neg, dot_neg]
+    have := hf x y
+    cases hfx : f x <;> simp [hfx] at this ⊢ <;> omega
+  have h := theorem3_and (fun i => -a1 i) (fun i => -b1 i) (fun i => -a2 i) (fun i => -b2 i)
+    (1 - t1) (1 - t2) m u (unit_neg a1 m hu1) (unit_neg a2 m hu2) (unit_neg b1 u hb1) (unit_neg b2 u hb2)
+    (fun x => !f x) hf' x0 (by simp [hx0]) z1 (by simp [hz1]) (by rw [dot_neg]; omega)
+    z2 (by simp [hz2]) (by rw [dot_neg]; omega)
+  intro k hk
+  have := h k hk
+  simp at this
+  omega
