@@ -5982,5 +5982,21 @@
   "verdict": "BROKEN",
   "measured": "AND slope +1.01 +- 0.73 (vs -1; underpowered); const +0.045",
   "bar": "AND within 0.5 and const within 0.4 held; AND off >= 1.0 broken"
+ },
+ {
+  "key": "304:H304.0",
+  "spike": "304",
+  "id": "H304.0",
+  "verdict": "HELD",
+  "measured": "s <= 7 counts equal Spike 286 exactly",
+  "bar": "all equal held; any difference broken"
+ },
+ {
+  "key": "304:H304.1",
+  "spike": "304",
+  "id": "H304.1",
+  "verdict": "HELD",
+  "measured": "14/14 degrees at s = 8 equal the prediction",
+  "bar": "all match held; any mismatch broken"
  }
 ]

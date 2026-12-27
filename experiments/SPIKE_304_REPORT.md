@@ -1,6 +1,6 @@
 # Spike 304: Theorem 10 at a size never counted (∧/⊕, m = 2, s = 8; theory-first)
 
-**Date:** 2026-12-27 · **Status:** pre-registered (no run yet) · **Follows:** Theorem 10 (P482), Spike 299 (P478).
+**Date:** 2026-12-27 · **Status:** answered (pre-registered in 4ce402e; verdicts below) · **Follows:** Theorem 10 (P482), Spike 299 (P478).
 
 ## Question
 
@@ -30,4 +30,17 @@ It agreed with all 1,108 existing exhaustive cases (s ≤ 7). The proof is not m
 
 ## Results
 
-(none yet)
+`python -m experiments.spike304 run`, then `analyse` → `experiments/results/spike304.json`. s = 8 took about 4 h on 4 shards; it was detached from its 5-hour safety timeout once the runtime estimate was corrected (s = 7 took 10 min single-threaded; growth about 95× per size).
+
+| f (x₁x₂ truth table) | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| measured deg_u N₈ | 5 | 5 | 6 | 5 | 6 | 5 | 4 | 5 | 5 | 6 | 4 | 6 | 4 | 4 |
+| Theorem 10 | 5 | 5 | 6 | 5 | 6 | 5 | 4 | 5 | 5 | 6 | 4 | 6 | 4 | 4 |
+
+| ID | Verdict | Measured |
+|---|---|---|
+| H304.0 | **HELD** | counts for s ≤ 7 equal Spike 286's frozen counts exactly |
+| H304.1 | **HELD** | all 14 degrees at s = 8 equal Theorem 10's prediction |
+
+**What it means.** Theorem 10's exact ∧/⊕ law, fixed before the count, holds at a size outside every dataset used to develop or test it. With Spike 299 (1,108 cases, s ≤ 7) and Spike 306 (the key lemma, s ≤ 5), the law is checked at three levels: conclusion, new size, and proof step.
+

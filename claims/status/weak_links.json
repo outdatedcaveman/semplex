@@ -12,16 +12,16 @@
   "statement": "Feature learning moves nets from the NTK toward the Occam completion: 91% agreement with Occam vs 81–83% with the NTK; w"
  },
  {
+  "claim": "P462",
+  "notes": 6,
+  "status": "COMPUTED (exhaustive)",
+  "statement": "In the ∧/⊕ formula basis, the codimension bound fails below the threshold: inert variables buy negation through y ⊕ ¬y ≡"
+ },
+ {
   "claim": "P186",
   "notes": 5,
   "status": "EXPLORATORY (the registered cluster-based closure test H57.1 is BROKEN; the probe analysis was run after the verdicts)",
   "statement": "The minimal automaton is present in trained recurrent nets as an exact closed coarse-graining, not as clusters: a linear"
- },
- {
-  "claim": "P462",
-  "notes": 5,
-  "status": "COMPUTED (exhaustive)",
-  "statement": "In the ∧/⊕ formula basis, the codimension bound fails below the threshold: inert variables buy negation through y ⊕ ¬y ≡"
  },
  {
   "claim": "P475",

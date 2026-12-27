@@ -10084,6 +10084,39 @@
    "claims": [
     "P488"
    ]
+  },
+  {
+   "spike": "304",
+   "date": "2026-12-27",
+   "commit": "(this commit)",
+   "question": "Does Theorem 10 predict the AND/XOR u-degree at a size never counted (m = 2, s = 8)?",
+   "overall": "HELD (2)",
+   "verdicts": [
+    {
+     "id": "H304.0",
+     "verdict": "HELD",
+     "measured": "s <= 7 counts equal Spike 286 exactly",
+     "bar": "all equal held; any difference broken"
+    },
+    {
+     "id": "H304.1",
+     "verdict": "HELD",
+     "measured": "14/14 degrees at s = 8 equal the prediction",
+     "bar": "all match held; any mismatch broken"
+    }
+   ],
+   "learned": "Theorem 10's exact AND/XOR law, fixed in advance, holds at a new size (s = 8); checked now at three levels (conclusion on 1,108 cases, a new size, the key proof lemma).",
+   "gaps_moved": [
+    {
+     "gap": "S2",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Theorem 10 confirmed theory-first at s = 8 (P489)"
+    }
+   ],
+   "claims": [
+    "P489"
+   ]
   }
  ]
 }

@@ -2588,5 +2588,15 @@
   "learned": "Shrinking the prior did not reveal the ReLU rate: AND increments stay flat (about -6.4). The binding limit is estimator precision (per-cell error about 0.7 against a 0.58 total effect), not the l1 radius. Theorem 8 remains numerically unconfirmed.",
   "moved": "S2: PARTIAL → PARTIAL (ReLU numerics still unconfirmed; precision identified as the limit (P488))",
   "claims": "P488"
+ },
+ {
+  "spike": "304",
+  "date": "2026-12-27",
+  "commit": "(this commit)",
+  "question": "Does Theorem 10 predict the AND/XOR u-degree at a size never counted (m = 2, s = 8)?",
+  "overall": "HELD (2)",
+  "learned": "Theorem 10's exact AND/XOR law, fixed in advance, holds at a new size (s = 8); checked now at three levels (conclusion on 1,108 cases, a new size, the key proof lemma).",
+  "moved": "S2: PARTIAL → PARTIAL (Theorem 10 confirmed theory-first at s = 8 (P489))",
+  "claims": "P489"
  }
 ]
