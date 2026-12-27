@@ -101,6 +101,13 @@ So "normalisation ⇔ bounded duplication" is **refuted as stated**. Only the su
 
 Post hoc, every inspected open exception copies a **neutral** term, a variable-headed application whose copies never fire. The candidate repair is to count a meeting only when the copied argument can reduce to an abstraction ("non-meeting modulo neutral copies"). It is untested.
 
+### B3 refined (Spike 289, P464): **BROKEN twice (27 Dec).**
+"Normalises iff no copier copies a copier" fails both ways.
+- 134 normalising runs copy a duplicator. Example: λx.δ(λz.δ(z x)), where the duplicator applies its argument only to an outside variable.
+- 4 divergent runs never do. Example: W₃ copies the curried duplicator λa.λb.(δ b) a.
+
+It still removes 99% of F-12's false alarms (11,946 → 134). Harmfulness of a copy is higher-order. An exact syntactic version is unlikely in the untyped setting; typed (graded) fragments are the place to look.
+
 ## 5. Next tests, in order (each can kill its bridge)
 1. **B3, next spike (number 278 or later; 274–277 went to the Copy-Frobenius tests).** Pre-register "non-meeting modulo neutral copies" as a necessary condition for uniform SN on the Spike 273 pool. Store every exception. If it holds, try to prove it in F-12's Agda (`P0NonMeetingDuplicators` is the sufficient half). That would give an exact characterisation of uniform safety on this fragment.
 2. **B2, sharpened question.** Under ω = 2, find a constraint that cuts off the 2/3 pentagon profile, or a spectral point that realises a non-cut profile at k = 4 or 5. Candidates:

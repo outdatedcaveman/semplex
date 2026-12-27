@@ -9451,6 +9451,39 @@
    "claims": [
     "P463"
    ]
+  },
+  {
+   "spike": "289",
+   "date": "2026-12-27",
+   "commit": "(this commit)",
+   "question": "Does a run normalise iff no copier copies a copier (B3 refined)?",
+   "overall": "BROKEN (2)",
+   "verdicts": [
+    {
+     "id": "H289.1",
+     "verdict": "BROKEN",
+     "measured": "134 SN explorations with an active meeting",
+     "bar": "0 held; >= 1 broken"
+    },
+    {
+     "id": "H289.2",
+     "verdict": "BROKEN",
+     "measured": "4 non-SN explorations without active meeting",
+     "bar": "0 held; >= 1 broken"
+    }
+   ],
+   "learned": "Copies of duplicators are a much better proxy for divergence than F-12's meetings (false alarms 11,946 -> 134) but not exact: harmfulness is higher-order (curried duplicators, duplicators applied to outside variables).",
+   "gaps_moved": [
+    {
+     "gap": "S1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "B3 refined equivalence refuted; approximate proxy recorded (P464)"
+    }
+   ],
+   "claims": [
+    "P464"
+   ]
   }
  ]
 }

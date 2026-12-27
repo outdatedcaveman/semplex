@@ -5638,5 +5638,21 @@
   "verdict": "HELD",
   "measured": "no negative coefficient; 299/299 log-concave",
   "bar": "none negative and all log-concave held"
+ },
+ {
+  "key": "289:H289.1",
+  "spike": "289",
+  "id": "H289.1",
+  "verdict": "BROKEN",
+  "measured": "134 SN explorations with an active meeting",
+  "bar": "0 held; >= 1 broken"
+ },
+ {
+  "key": "289:H289.2",
+  "spike": "289",
+  "id": "H289.2",
+  "verdict": "BROKEN",
+  "measured": "4 non-SN explorations without active meeting",
+  "bar": "0 held; >= 1 broken"
  }
 ]

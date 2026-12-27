@@ -370,12 +370,12 @@
   "title": "Spectral programme: does the spectrum of a copy semiring classify the theory? (research/SPECTRAL_PROGRAM.md)",
   "status": "PARTIAL",
   "leverage": "MEDIUM",
-  "have": "B1 arithmetic: the places of the copy semiring are Ostrowski's (classical). B2 tensors: the K2,3 routing rate is not a spectral point (violates Vrana–Christandl min-cut, 6 < 8); an LP with all known constraints admits a non-l1 profile on GHZ-on-subsets (open). B4 (Spike 272, P443): the soft extension's beta = 4 end is the tropical path-norm point (rho 0.82/0.94); the interior's log-linear shape is within noise. B3 (Spike 273, P444): on F-12's testers, uniform SN does not imply non-meeting (144 exceptions), so 'normalisation iff bounded duplication' is refuted as stated.",
+  "have": "B1 arithmetic: the places of the copy semiring are Ostrowski's (classical). B2 tensors: the K2,3 routing rate is not a spectral point (violates Vrana–Christandl min-cut, 6 < 8); an LP with all known constraints admits a non-l1 profile on GHZ-on-subsets (open). B4 (Spike 272, P443): the soft extension's beta = 4 end is the tropical path-norm point (rho 0.82/0.94); the interior's log-linear shape is within noise. B3 (Spike 273, P444): on F-12's testers, uniform SN does not imply non-meeting (144 exceptions), so 'normalisation iff bounded duplication' is refuted as stated. Spike 289 (P464): 'normalises iff no copier copies a copier' is false both ways (134 and 4 counterexamples), though it removes 99% of F-12's false alarms; harmfulness of copies is higher-order.",
   "missing": "A bridge where the spectrum decides something not already known: B2's non-l1 profile, B3's refined (neutral-copy) condition, B5 matching.",
   "closes_when": "One pre-registered bridge test in which a spectral prediction that differs from the known answer holds.",
-  "next": "Pre-register Spike 274: non-meeting modulo neutral copies as a necessary condition for uniform SN on the same pool; finish the B2 prior-art read (arXiv 2604.18283, 2604.01386).",
+  "next": "Typed fragments (graded/quantitative types) where curried duplicators are visible to the type; B2 sharpened question under omega = 2.",
   "blocked_by": "",
-  "claims": "P443 P444"
+  "claims": "P443 P444 P464"
  },
  {
   "id": "S2",

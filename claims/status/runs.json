@@ -2418,5 +2418,15 @@
   "learned": "First pre-registered theoretical prediction of the programme confirmed exactly: inert variables are a computational resource (they buy negations via y xor ~y) wherever gates lack absorbing values; the codimension law is complexity-with-free-negation plus gadget cost.",
   "moved": "S2: PARTIAL → PARTIAL (Gadget prediction confirmed (P463))",
   "claims": "P463"
+ },
+ {
+  "spike": "289",
+  "date": "2026-12-27",
+  "commit": "(this commit)",
+  "question": "Does a run normalise iff no copier copies a copier (B3 refined)?",
+  "overall": "BROKEN (2)",
+  "learned": "Copies of duplicators are a much better proxy for divergence than F-12's meetings (false alarms 11,946 -> 134) but not exact: harmfulness is higher-order (curried duplicators, duplicators applied to outside variables).",
+  "moved": "S1: PARTIAL → PARTIAL (B3 refined equivalence refuted; approximate proxy recorded (P464))",
+  "claims": "P464"
  }
 ]
