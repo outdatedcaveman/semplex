@@ -19,3 +19,4 @@ experiments/c/spike301_xor
 experiments/c/spike305_relu
 experiments/c/spike307_relu
 experiments/c/spike309_is
+experiments/c/spike315_is
