@@ -57,3 +57,7 @@
 'Freeze.window_count' depends on axioms: [propext, Quot.sound]
 'Freeze.window_count_dec' depends on axioms: [propext, Quot.sound]
 'Freeze.freeze_step' depends on axioms: [propext, Quot.sound]
+== Freezing.lean update (2026-12-27): full deterministic freezing lemma (given sign classes) ==
+'Freeze.class_step' depends on axioms: [propext, Quot.sound]
+'Freeze.freeze_all' depends on axioms: [propext, Quot.sound]
+'Freeze.freezing' depends on axioms: [propext, Quot.sound]
