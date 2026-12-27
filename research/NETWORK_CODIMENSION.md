@@ -424,6 +424,28 @@ Consequences:
 - *Continuum limit.* Rescale weights by 1/W and let W → ∞. Then C(p, i) C(n, j) → p^i n^j / (i! j!), so the top terms of C_{p,n} become Σ_{i+j=u} C(u, i) p^i n^j / (i! j!). That is the volume of {β ∈ ℝ^u : P ≤ p, Nn ≤ n}, which gives Theorem 7's factorial law.
 - *Crossover.* Degree W − 1 against dimension u: a grid of resolution 1/W behaves like continuous weights while u ≲ W, and polynomially beyond. This is L2's u* ∝ resolution, as an exact formula.
 
+## Proposition 13 (proved on paper; matches Spike 309): an atom at zero makes the razor exponential
+
+**Setting.** As in Theorem 7 (real weights, uniform priors on relevant weights and thresholds), but each inert weight is 0 with probability q and otherwise U[−1, 1] (spike-and-slab).
+
+**Proposition 13.** For f realisable at width w with minimal width w*,
+
+  log P_u(f) = w*·u·log q + O(√u),  so D(u) = log P_u − log P_{u−1} → w*·log q, with D(u) − w*·log q of order u^{−1/2} and positive.
+
+**Proof sketch.**
+- A free unit accepts any inert vector, so it costs nothing.
+- Take a needed unit with margins (p, n), the slack above and below its threshold on the relevant rows. If k of its u inert weights are non-zero, they must satisfy P ≤ p and Nn ≤ n. The probability of that is V_k ≤ c^k / k! for a constant c depending on (p, n) (the ℓ₁-volume of Theorem 7).
+- So the unit is admissible with probability Σ_k C(u, k) q^{u−k} (1−q)^k V_k = q^u Σ_k C(u, k) (y^k / k!)(1 + o(1))^k with y = c(1 − q)/q.
+- The sum is exp(2√(uy) + O(log u)): its largest terms sit at k ≈ √(uy).
+- Averaging over the relevant parameters keeps the form, because the margins have a density bounded away from 0 near any interior realising network (as in Theorem 7). Multiplying over the w* needed units gives the claim.
+
+**Check (Spike 309, P491).**
+- Predicted: D → log ½ = −0.69 (AND) and 2 log ½ = −1.39 (XOR), approached from above.
+- Measured mean D over u = 9…16: −0.63 and −1.23, both above the limit as predicted.
+- Measured slopes on ln u: −0.05 and −0.15, against −1 and −2 under the uniform prior.
+
+**Reading.** Under a prior with an atom, a needed unit pays log(1/q) per irrelevant input: the cost of one "off" bit, i.e. MDL scaling. Under a density prior it pays about log u (Theorem 7). The razor's class is decided by whether the prior's support has an atom at zero, not by the architecture. This is the content of leaps L2 and L5 combined. A Laplace prior has a density, so Proposition 13 does not apply to it, and it should behave like Theorem 7. That is an untested consequence.
+
 ## Reading
 
 - **Formulas** (P458): the count is polynomial in u, with degree s − 1 − L(f). Complexity is the *degree* deficit.

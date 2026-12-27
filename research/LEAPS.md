@@ -45,7 +45,7 @@ The codimension laws (Theorems 1–10, `research/CODIMENSION_THEOREM.md`, `resea
 **Status (27 Dec).** Two tests held.
 - *Spike 309 (P491), HELD ×3:* the same real-weight networks switch class when only the prior changes. With an atom at zero (spike-and-slab, q = ½), the slope of D on ln u is −0.05 (AND) and −0.15 (XOR), against −0.94 and −2.08 under the uniform prior. D sits near log ½ per needed unit.
 - *Spike 312 (P494), HELD ×2:* inert headroom grows with resolution (XOR ratios 1 < 1.96 < 3.45 at u = 1) and declines in u at W = 3.
-- *Sharper form found (post hoc; Spike 314 tests it out of sample):* XOR counts are perfect squares, √N_u = 4, 20 + 8u, 8(u² + 5u + 7) at W = 1, 2, 3. The per-unit headroom is a polynomial of degree W − 1 in u, so the grid razor for a needed unit is polynomial with degree equal to the weight budget, and the factorial law is its continuum limit.
+- *Now a theorem (Theorem 12, P495; Spike 314 HELD ×4, six exact predictions):* N_u(XOR, W) = 16·S_W(u)², with S_W a slack-budget polynomial of degree W − 1. Original post-hoc observation: XOR counts are perfect squares, √N_u = 4, 20 + 8u, 8(u² + 5u + 7) at W = 1, 2, 3. The per-unit headroom is a polynomial of degree W − 1 in u, so the grid razor for a needed unit is polynomial with degree equal to the weight budget, and the factorial law is its continuum limit.
 
 ---
 
@@ -88,7 +88,7 @@ The codimension laws (Theorems 1–10, `research/CODIMENSION_THEOREM.md`, `resea
 
 **Test.** Compare posterior mass on minimal and non-minimal mechanisms under uniform and Laplace priors as u grows (importance sampling as in Spike 301).
 
-**Status (27 Dec): HELD for spike-and-slab (Spike 309, P491).** An atom at zero restores MDL-type scaling: about log 2 per needed unit per irrelevant input, against u·log u under the uniform prior. L5 merges into L2: what matters is whether the prior has an atom (a discrete "off" state), not the model. Open: a Laplace prior has a density and no atom, so it should stay factorial. That would be a sharp test of the atom-versus-density dichotomy.
+**Status (27 Dec): HELD for spike-and-slab (Spike 309, P491), with a proof sketch (Proposition 13: D → w*·log q, approached from above as u^{−1/2}).** An atom at zero restores MDL-type scaling: about log 2 per needed unit per irrelevant input, against u·log u under the uniform prior. L5 merges into L2: what matters is whether the prior has an atom (a discrete "off" state), not the model. Open: a Laplace prior has a density and no atom, so it should stay factorial. That would be a sharp test of the atom-versus-density dichotomy.
 
 ---
 
