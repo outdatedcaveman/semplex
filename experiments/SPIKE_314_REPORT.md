@@ -15,6 +15,7 @@ Spike 312's XOR counts are perfect squares, one factor per needed neuron, at eve
 
 - **Counter.** The frozen `experiments/c/spike291_thresh.c`, m = 2.
 - **Cells.** W = 3, u = 4 (Spike 312's driver may already have started this cell; its file had not been written or read when this report was committed). W = 4, u = 0…4.
+- **Counter change before any counted cell (method fix, recorded).** The frozen counter enumerates all pairs of distinct hidden truth tables (D² work, D ≈ 10⁵–10⁶ at n = 6). Its W = 3, u = 4 cell had run for over 30 minutes without finishing. It is replaced for this spike by `experiments/c/spike314_xor.c`. That counter counts the same network family but only for f = XOR, using the fact that an XOR network's output gate must be an AND or OR of literals of both hidden units, which reduces the work to small filtered sets. Before any counted cell, it reproduced all 13 known XOR counts exactly (W = 1, 2, 3 at u = 0…3; W = 2 at u = 4 = 2,704). The frozen counter's W = 3, u = 4 run (started by Spike 312's driver) is left running as an independent check where it finishes.
 - **Script.** `python -m experiments.spike314 run` / `analyse` → `experiments/results/spike314.json`.
 
 ## Hypotheses and kill criteria

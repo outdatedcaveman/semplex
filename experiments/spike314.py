@@ -1,4 +1,4 @@
-"""Spike 314: XOR inert headroom as a polynomial of degree W-1 (frozen Spike 291 counter).
+"""Spike 314: XOR inert headroom as a polynomial of degree W-1 (fast XOR counter, same family as Spike 291).
 
 python -m experiments.spike314 run      -> experiments/results/spike314_raw/W{W}_u{u}.txt
 python -m experiments.spike314 analyse  -> experiments/results/spike314.json
@@ -14,19 +14,19 @@ import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 RAW = ROOT / "experiments" / "results" / "spike314_raw"
-CSRC = ROOT / "experiments" / "c" / "spike291_thresh.c"
+CSRC = ROOT / "experiments" / "c" / "spike314_xor.c"  # fast XOR-only counter (validated; see report)
 F = 6
 CELLS = [(3, 4)] + [(4, u) for u in range(5)]
 
 
 def run():
     RAW.mkdir(parents=True, exist_ok=True)
-    exe = pathlib.Path(tempfile.gettempdir()) / "spike314_thresh"
+    exe = pathlib.Path(tempfile.gettempdir()) / "spike314_xor"
     subprocess.run(["gcc", "-O3", "-o", str(exe), str(CSRC)], check=True)
     for W, u in CELLS:
         f = RAW / f"W{W}_u{u}.txt"
         if not (f.exists() and f.stat().st_size > 0):
-            f.write_text(subprocess.run([str(exe), "2", str(u), str(W)], check=True, capture_output=True, text=True).stdout)
+            f.write_text(subprocess.run([str(exe), str(u), str(W)], check=True, capture_output=True, text=True).stdout)
             print("done", W, u, flush=True)
 
 
