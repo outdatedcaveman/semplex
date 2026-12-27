@@ -69,7 +69,7 @@ None.
 - P467: stated PROVED, but rests on weaker support -> effectively EMPIRICALLY-SUPPORTED
 - P469: stated PROVED, but rests on weaker support -> effectively EMPIRICALLY-SUPPORTED
 - P470: stated PROVED, but rests on weaker support -> effectively EMPIRICALLY-SUPPORTED
-- P473: stated EMPIRICALLY-SUPPORTED, but rests on weaker support -> effectively CONJECTURE
+- P471: stated PROVED, but rests on weaker support -> effectively EMPIRICALLY-SUPPORTED
 - P474: stated PROVED, but rests on weaker support -> effectively EMPIRICALLY-SUPPORTED
 - P476: stated EMPIRICALLY-SUPPORTED, but rests on weaker support -> effectively CONJECTURE
 - P477: stated PROVED, but rests on weaker support -> effectively HEURISTIC
@@ -86,7 +86,6 @@ Upgrading these (e.g. mechanizing a paper proof in Lean) lifts every note that r
 - P069 (21 note(s)): PROVED (paper proof) + PARTLY MECHANIZED (P160) + EMPIRICALLY-CONFIRMED (H14.1) | Theorem 15: under task-symmetric initialization and equivariant training, circuit probability is constant on task-symmet
 - P127 (11 note(s)): EXPLORATORY (post hoc) | Feature learning moves nets from the NTK toward the Occam completion: 91% agreement with Occam vs 81–83% with the NTK; w
 - P186 (5 note(s)): EXPLORATORY (the registered cluster-based closure test H57.1 is BROKEN; the probe analysis was run after the verdicts) | The minimal automaton is present in trained recurrent nets as an exact closed coarse-graining, not as clusters: a linear
-- P471 (5 note(s)): PROVED (paper proof) | Theorem 6: for one-hidden-layer threshold networks [w,1] of any width with hidden weights in [−W, W], log_{2W+1} N_u(f)/
 - P462 (4 note(s)): COMPUTED (exhaustive) | In the ∧/⊕ formula basis, the codimension bound fails below the threshold: inert variables buy negation through y ⊕ ¬y ≡
 - P475 (4 note(s)): PROVED (paper proof) | Theorem 7 (continuous-weight codimension law): for [w,1] threshold networks with real weights drawn uniformly from a box
 - P216 (3 note(s)): REFUTED (generalised C43; pre-registered H81.1–H81.3 broken) | The selection rule does not extend, as generalised (modes = eigenvectors of the predictive kernel, value = eigenvalue sh

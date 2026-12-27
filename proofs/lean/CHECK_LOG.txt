@@ -52,3 +52,8 @@
 == NetworkWalk.lean update (2026-12-27): Theorem 3 AND case end to end ==
 'theorem3_and' depends on axioms: [propext, Classical.choice, Quot.sound]
 'theorem3_or' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== Freezing.lean (2026-12-27, Lean 4.12.0, core only; deterministic freezing lemma core, Theorem 6) ==
+'Freeze.window_count' depends on axioms: [propext, Quot.sound]
+'Freeze.window_count_dec' depends on axioms: [propext, Quot.sound]
+'Freeze.freeze_step' depends on axioms: [propext, Quot.sound]

@@ -193,6 +193,8 @@ More precisely, put B* = (wmW)². In every network computing f, at least w*(f) h
 - The bad values of c number at most Lℓ < N + 1. Choose a good c: after this step every neuron moved by C lies outside its set, and every other neuron is unchanged.
 - Invariant: every neuron moved so far is outside its set. Each neuron is moved by its own designated class, and classes are disjoint, so at the end every b_i·y ∉ I_i. ∎
 
+*Machine-checked core* (`proofs/lean/Freezing.lean`, core Lean, no `sorry`): `window_count` and `window_count_dec` (a monotone sequence with integer steps ≥ 1 meets a window of ℓ integers at most ℓ times) and `freeze_step` (L such windows leave a good step among more than L·ℓ). The class-by-class induction and the pigeonhole over sign patterns are on paper.
+
 With this lemma, Theorem 6 holds with B* = 3^w·(w·mW + 1) and no probability at all. The windows have at most mW integers (freezing lemma below). A neuron with inert support > B* is "large"; one y freezes all large neurons; the rest of the proof is unchanged. The Littlewood–Offord route below remains valid and gives the smaller constant (wmW)².
 
 *Proof of Theorem 6.* (Simplified 2026-12-27, third push: the gap step of the first version was unnecessary, and the constant improves from (w + 1)^w((wmW)² + 1) to (wmW)².)
