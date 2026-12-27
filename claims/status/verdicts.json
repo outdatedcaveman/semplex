@@ -5614,5 +5614,29 @@
   "verdict": "HELD",
   "measured": "72/72 AND/XOR counts Hurwitz-stable, max Re -0.798",
   "bar": "100% held; >= 1% broken"
+ },
+ {
+  "key": "288:H288.1",
+  "spike": "288",
+  "id": "H288.1",
+  "verdict": "HELD",
+  "measured": "8/8 predicted functions have degree 2 > 1 at s = 7",
+  "bar": "all 8 held; >= 4 obey broken"
+ },
+ {
+  "key": "288:H288.2",
+  "spike": "288",
+  "id": "H288.2",
+  "verdict": "HELD",
+  "measured": "508/508 cheap-negation pairs obey the law",
+  "bar": "100% held; >= 5% fail broken"
+ },
+ {
+  "key": "288:H288.3",
+  "spike": "288",
+  "id": "H288.3",
+  "verdict": "HELD",
+  "measured": "no negative coefficient; 299/299 log-concave",
+  "bar": "none negative and all log-concave held"
  }
 ]

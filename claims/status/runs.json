@@ -2408,5 +2408,15 @@
   "learned": "P455's Hurwitz stability is a corollary of strongly decaying coefficient ratios, not an independent structure; OC10 loses its main motivation. The theorem P458 now carries the counting side.",
   "moved": "S2: PARTIAL → PARTIAL (P455 corrected by P459; first theorem P458 proved (codimension law))",
   "claims": "P459 P458"
+ },
+ {
+  "spike": "288",
+  "date": "2026-12-27",
+  "commit": "(this commit)",
+  "question": "Does the negation-gadget model predict exactly which functions break the codimension law in the AND/XOR basis at m = 3?",
+  "overall": "HELD (3)",
+  "learned": "First pre-registered theoretical prediction of the programme confirmed exactly: inert variables are a computational resource (they buy negations via y xor ~y) wherever gates lack absorbing values; the codimension law is complexity-with-free-negation plus gadget cost.",
+  "moved": "S2: PARTIAL → PARTIAL (Gadget prediction confirmed (P463))",
+  "claims": "P463"
  }
 ]

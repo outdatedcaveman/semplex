@@ -9412,6 +9412,45 @@
     "P459",
     "P458"
    ]
+  },
+  {
+   "spike": "288",
+   "date": "2026-12-27",
+   "commit": "(this commit)",
+   "question": "Does the negation-gadget model predict exactly which functions break the codimension law in the AND/XOR basis at m = 3?",
+   "overall": "HELD (3)",
+   "verdicts": [
+    {
+     "id": "H288.1",
+     "verdict": "HELD",
+     "measured": "8/8 predicted functions have degree 2 > 1 at s = 7",
+     "bar": "all 8 held; >= 4 obey broken"
+    },
+    {
+     "id": "H288.2",
+     "verdict": "HELD",
+     "measured": "508/508 cheap-negation pairs obey the law",
+     "bar": "100% held; >= 5% fail broken"
+    },
+    {
+     "id": "H288.3",
+     "verdict": "HELD",
+     "measured": "no negative coefficient; 299/299 log-concave",
+     "bar": "none negative and all log-concave held"
+    }
+   ],
+   "learned": "First pre-registered theoretical prediction of the programme confirmed exactly: inert variables are a computational resource (they buy negations via y xor ~y) wherever gates lack absorbing values; the codimension law is complexity-with-free-negation plus gadget cost.",
+   "gaps_moved": [
+    {
+     "gap": "S2",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Gadget prediction confirmed (P463)"
+    }
+   ],
+   "claims": [
+    "P463"
+   ]
   }
  ]
 }

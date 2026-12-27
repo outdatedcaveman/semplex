@@ -1,6 +1,6 @@
 # Spike 288: inert variables as negations: predicted failures of the codimension law in the ∧/⊕ basis at three variables (follows Spike 286 and P462)
 
-**Date:** 2026-12-27 · **Status:** pre-registered (this commit, before any m = 3 ∧/⊕ count exists) · **Follows:** Spike 286 (P457), P462, the codimension theorem (P458).
+**Date:** 2026-12-27 · **Status:** answered (pre-registered in 2821903; verdicts below) · **Follows:** Spike 286 (P457), P462, the codimension theorem (P458).
 
 ## Question
 
@@ -48,4 +48,24 @@ Between the bounds is NEITHER.
 
 ## Results
 
-(to be filled after the run)
+Code and data:
+- Exhaustive enumeration with `experiments/c/spike288_xor3.c`: s ≤ 7; at s = 7, 1.9 × 10¹⁰ labelled trees in 4 shards of about 27 CPU-min.
+- Shards merged by the same logic as `spike288.run` into `experiments/results/spike288_raw/`.
+- `python -m experiments.spike288 analyse` → `experiments/results/spike288.json`.
+- The dynamic-programming L_⊕ agrees with the counts for every function (0 mismatches).
+
+| ID | Verdict | Measured | Bar |
+|---|---|---|---|
+| H288.1 | **HELD** | All 8 predicted functions have deg_u P_{7,f} = 2 > s − 1 − L_⊕ = 1 | held all 8; broken ≥ 4 obey |
+| H288.2 | **HELD** | 508 of 508 (s, f) pairs with L_⊕ − L_¬ ≤ 1 and s ≥ L_⊕ + 2 obey deg = s − 1 − L_⊕ | held 100%; broken ≥ 5% fail |
+| H288.3 | **HELD** | No negative coefficient; 299 of 299 polynomials with ≥ 3 terms log-concave | — |
+
+- The 8 functions are 127, 191, 223, 239, 247, 251, 253 and 254: every function with exactly one zero in its truth table, i.e. the 3-input ORs of literals.
+- In ∧/⊕ an OR costs 5 leaves, e.g. via De Morgan through ⊕. With free negation it costs 3, as ¬(¬a ∧ ¬b ∧ ¬c).
+- One or two (y ⊕ ¬y) gadgets plus inert material give 2 inert variables at s = 7, where the law allows 1.
+
+**What it means.**
+- A prediction derived from theory before any count existed (the negation-gadget model, P462) picked out exactly the 8 functions that violate the naive codimension law, and no others.
+- Inert material is a **computational resource** in bases without absorbing values: the number of inert variables a task can absorb depends on how cheaply its negations can be bought with them.
+- The codimension law generalises as "complexity with free negation, plus the gadget cost". In the ∧/∨ basis absorbing values make gadgets useless, so Theorem P458 holds there.
+- OC1 positivity and CF9 log-concavity extend to m = 3 in the ∧/⊕ basis.
