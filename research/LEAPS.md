@@ -1,0 +1,94 @@
+# Leaps: six conjectures beyond the codimension laws
+
+**Date:** 2026-12-27 · **Status:** conjectures, deliberately ahead of proof. Each has a falsifiable prediction; tested ones say so.
+
+The codimension laws (Theorems 1–10, `research/CODIMENSION_THEOREM.md`, `research/NETWORK_CODIMENSION.md`) are the launchpad, not the destination. They say that the volume of programs computing a task falls, as irrelevant inputs are added, at a rate fixed by the task's complexity. The leaps below ask what follows if that volume law is the *real* engine of simplicity, rather than a curiosity about inert variables.
+
+---
+
+## L1. Irrelevance-induced Occam: dummy inputs make learners simpler
+
+**Conjecture.** Padding a task with irrelevant input dimensions pushes gradient-trained networks toward the minimal circuit, monotonically in the number of dummy dimensions u, until optimisation itself fails.
+
+**Why it would matter.**
+- Irrelevant features are normally treated as noise that hurts learning.
+- The volume laws say the opposite about *which solution* is found: the measure of a solution with k surplus units relative to the minimal one shrinks like (u!)^{−k} (real weights) or (2W+1)^{−ku} (grids).
+- If learners follow volume at all, dummy dimensions are a free, data-independent Occam regulariser.
+
+**Prediction.** The minimal-width hit rate rises with u, and the gain comes from fewer surplus units.
+
+**Status.** Being tested (Spike 308, u = 0, 2, 4, 6). Faint prior hint: 57.6% at u = 4 → 62.4% at u = 6 (Spike 296).
+
+---
+
+## L2. Three universality classes of Occam's razor, set by the parameter type
+
+**Conjecture.** The functional form of the razor depends only on how an irrelevant input can enter a program, not on the model.
+
+| class | how an inert input enters | volume law in u | proved instance |
+|---|---|---|---|
+| **polynomial** | through a bounded number of syntactic slots (leaves) | deg_u N = s − 1 − complexity | ∧/∨, ∧/⊕ formulas (Theorems 1, 2, 10) |
+| **exponential** | one finite-alphabet parameter per (unit, input) | (alphabet)^{u·(free units)} | threshold grids (Theorem 6) |
+| **factorial** | one continuous parameter per (unit, input) | (u!)^{−needed units} | real-weight threshold (Theorem 7); ReLU (Theorem 8) |
+
+**The sharp new prediction: precision crossover.**
+- A weight grid of resolution δ sits *between* the classes. A needed unit's inert weights must lie in an ℓ₁-ball of radius r; on the grid that ball contains Σ_k 2^k C(u, k) C(r/δ, k) points.
+- That count is factorial-like, (2r/δ)^u/u!, for u ≪ r/δ, and polynomial, about (2u)^{r/δ}/(r/δ)!, for u ≫ r/δ.
+- So **a quantised network with b bits per weight switches from a factorial to an exponential razor at u* ≈ r·2^b.** Weight precision decides which Occam class a network lives in, and below u* a quantised network is as Occam-biased as a continuous one.
+
+**Why it would matter.** It is a classification of Occam razors in the spirit of Erlangen: three classes, determined by one structural datum. It would also predict when quantisation changes inductive bias.
+
+**Test.** Count networks on finer grids (W = 1…8, rescaled weights) at m = 2 and locate the crossover u* ∝ W.
+
+---
+
+## L3. The inert spectrum: a complexity invariant finer than any size measure
+
+**Conjecture.** The full sequence N₀(f), N₁(f), N₂(f), … (the *inert spectrum*) refines every size-based complexity measure. Its corrections beyond the leading rate detect arithmetic structure in f (parity gaps, lattice slices) that circuit size cannot see.
+
+**Evidence already in hand.** At m = 4, all 39,552 tasks needing three unit-weight neurons have the same w* = 3, yet 160 of them have N₁/N₀ = 1.25 or 1.26 while the rest have exactly 1 (Spike 302). Their spectra separate them, and the separation has a mechanism: a parity gap in a neuron's pivotal region.
+
+**Prediction.** Tasks with equal minimal width but different spectra differ in learnability: absorbing tasks give gradient descent extra flat directions.
+
+**Test.** Compare the minimal-width hit rates and convergence speeds of absorbing and non-absorbing tasks with equal w*.
+
+---
+
+## L4. Mechanism phase transitions in program space
+
+**Conjecture.** As u grows, the mechanism that dominates the uniform measure changes at sharp thresholds. Below u*(f) ≈ (margin radius of the minimal mechanism), redundant, large-margin mechanisms carry most of the volume; above it, the minimal mechanism wins super-exponentially.
+
+**Evidence.** In the ReLU tests (Spikes 305, 307), the log-probability increments are flat where the theory predicts curvature. That is the signature of the redundant phase if u < u*. In the threshold tests, where the margin radius is ≲ 2, the minimal phase is reached by u ≈ 9 (Spikes 300–301).
+
+**Prediction.** The fraction of sampled computing networks that are minimal shows an S-shaped jump near u*. Learners trained below u* use redundant mechanisms, and above it minimal ones; this ties L1 to L2.
+
+---
+
+## L5. The volume razor is harsher than description length
+
+**Conjecture.** The uniform weight prior charges each needed unit about u·log u nats (Theorem 7). A description-length (MDL) prior charges about m·log u: one has to name which m of the m + u inputs a unit reads. So **the volume razor is super-MDL by a factor of about u/m**.
+
+**Why it would matter.**
+- Volume-based (Bayesian, random-initialisation) Occam and MDL Occam are often treated as the same thing. Here they provably differ in order of growth.
+- Consequence: Bayesian posteriors over continuous-weight networks concentrate on minimal-width circuits far faster than MDL predicts as irrelevant features grow, and sparse priors (Laplace, spike-and-slab) should restore MDL scaling.
+
+**Test.** Compare posterior mass on minimal and non-minimal mechanisms under uniform and Laplace priors as u grows (importance sampling as in Spike 301).
+
+---
+
+## L6. Gauge capacity: networks can hide information in parity gaps
+
+**Conjecture.** The parity-gap mechanism (Spike 302) is a family of *function-preserving* weight directions, i.e. a gauge freedom of the parameter-to-function map. Its size grows with width and input dimension. Wide networks can then carry weight-encoded information that is invisible on every input: steganographic capacity tied to the arithmetic of the task.
+
+**Prediction.** The maximal inert support carried by a needed neuron grows with width at fixed m (0 at width 2 by Theorem 3, > 0 at width 3 by Spike 302), with a formula in terms of lattice slices of the task's minimal circuits.
+
+**Test.** For each width-3 absorbing task, compute the maximal inert support over minimal networks, and extend to width 4.
+
+---
+
+## Order of attack
+
+1. L1 now: it is cheap, decisive, and would be the most surprising.
+2. L2's crossover next: a precise number, u* ∝ resolution, from counters we already have.
+3. L3 and L4 from existing data plus one sampler run each.
+4. L5 and L6 after that.
