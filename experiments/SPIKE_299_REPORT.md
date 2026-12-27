@@ -1,6 +1,6 @@
 # Spike 299: Theorem 9 and the sharp gadget law against the exhaustive ∧/⊕ counts (theory-first; follows Spikes 286 and 288)
 
-**Date:** 2026-12-27 · **Status:** pre-registered (no analysis yet) · **Follows:** P462, P463; Theorem 9 in `research/CODIMENSION_THEOREM.md`.
+**Date:** 2026-12-27 · **Status:** answered (pre-registered in 14a3f47; verdicts below) · **Follows:** P462, P463; Theorem 9 in `research/CODIMENSION_THEOREM.md`.
 
 ## Question
 
@@ -32,4 +32,18 @@ H299.2 with between 0 and 5% mismatching is NEITHER. Also reported: how often Th
 
 ## Results
 
-(none yet)
+`python -m experiments.spike299 analyse` → `experiments/results/spike299.json`. Sanity: the new L₀ equals the frozen L_⊕ for every function (m = 2 and 3; 0 mismatches).
+
+| ID | Verdict | Measured |
+|---|---|---|
+| H299.1 | **HELD** | 0 violations of deg ≤ s − μ(f) over 1,108 (s, f) pairs; the bound is attained in 384 |
+| H299.2 | **HELD** | the sharp gadget law equals the measured degree in **all 1,108 pairs** (0 mismatches) |
+
+**What it means.**
+- The degree of ∧/⊕ program counts in the inert variables is, on every function of up to three variables and every size up to 7, exactly
+  max over k with s ≥ L_k + 2k of [k + max(0, s − L_k − 2k − 1)].
+  That is: buy k negations with (y ⊕ ¬y) gadgets at 2 leaves and 1 inert variable each, then pad once with an identically-0 block of p ≥ 2 leaves carrying p − 1 inert variables.
+- This includes P462 (the four OR-type functions at s = 4) and P463 (the eight 3-input ORs at s = 7) as special cases.
+- Theorem 9 proves the upper bound to within one. The remaining "+1" in the padding regime is exact in the data but unproved.
+- The ∧/⊕ basis now has the same shape as ∧/∨ (P458): the degree is a complexity measure, here μ(f) = min_k (L_k + k), "relevant leaves plus negations bought", read off from counts.
+

@@ -1,0 +1,19 @@
+{
+ "sanity": {
+  "m2": {
+   "L0_vs_frozen_Lxor_mismatch": []
+  },
+  "m3": {
+   "L0_vs_frozen_Lxor_mismatch": []
+  }
+ },
+ "pairs": 1108,
+ "theorem9_violations": [],
+ "theorem9_attained": 384,
+ "sharp_mismatches": [],
+ "sharp_mismatch_fraction": 0.0,
+ "verdicts": {
+  "H299.1": "HELD",
+  "H299.2": "HELD"
+ }
+}

@@ -9762,6 +9762,40 @@
    "claims": [
     "P476"
    ]
+  },
+  {
+   "spike": "299",
+   "date": "2026-12-27",
+   "commit": "(this commit)",
+   "question": "Do Theorem 9 (AND/XOR degree <= s - mu) and the sharp gadget law hold on the frozen exhaustive AND/XOR counts?",
+   "overall": "HELD (2)",
+   "verdicts": [
+    {
+     "id": "H299.1",
+     "verdict": "HELD",
+     "measured": "0 violations over 1,108 (s,f) pairs; bound attained in 384",
+     "bar": "no violation held; any violation broken"
+    },
+    {
+     "id": "H299.2",
+     "verdict": "HELD",
+     "measured": "sharp law matches all 1,108 pairs",
+     "bar": "all match held; >= 5% mismatch broken"
+    }
+   ],
+   "learned": "The AND/XOR u-degree equals max_k [k + max(0, s - L_k - 2k - 1)] exactly on every function of <= 3 variables up to size 7: negations bought with (y XOR NOT y) gadgets plus one padding block. Theorem 9 proves it to within one. AND/XOR now has a codimension law like AND/OR, with complexity mu = min_k (L_k + k).",
+   "gaps_moved": [
+    {
+     "gap": "S2",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "AND/XOR gadget law: proved within one (P477), exact on all data (P478)"
+    }
+   ],
+   "claims": [
+    "P477",
+    "P478"
+   ]
   }
  ]
 }

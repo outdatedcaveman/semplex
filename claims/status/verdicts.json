@@ -5806,5 +5806,21 @@
   "verdict": "NEITHER",
   "measured": "live = w* in 57.0% with lambda=1e-3 (57.6% without)",
   "bar": ">= 60% held; <= 25% broken"
+ },
+ {
+  "key": "299:H299.1",
+  "spike": "299",
+  "id": "H299.1",
+  "verdict": "HELD",
+  "measured": "0 violations over 1,108 (s,f) pairs; bound attained in 384",
+  "bar": "no violation held; any violation broken"
+ },
+ {
+  "key": "299:H299.2",
+  "spike": "299",
+  "id": "H299.2",
+  "verdict": "HELD",
+  "measured": "sharp law matches all 1,108 pairs",
+  "bar": "all match held; >= 5% mismatch broken"
  }
 ]
