@@ -368,4 +368,60 @@ theorem theorem5_core (a1 b1 a2 b2 : Nat → Int) (t1 t2 : Int) (m u : Nat) (f :
   · intro hx
     exact ((hf x y).2 hx).2
 
+
+/-! ### Theorem 4′: evaluate at an edge of the cube, so the bounds do not depend on m -/
+
+theorem dot_edge (a : Nat → Int) (x1 x0 : Nat → Bool) (j m : Nat) (W : Int)
+    (hj : -W ≤ a j ∧ a j ≤ W) (hW : 0 ≤ W) (hx : ∀ i, i ≠ j → x1 i = x0 i) :
+    dot a x1 m - dot a x0 m ≤ W := by
+  have key : ∀ m, (j < m → -W ≤ dot a x1 m - dot a x0 m ∧ dot a x1 m - dot a x0 m ≤ W) ∧
+                  (¬ j < m → dot a x1 m = dot a x0 m) := by
+    intro m
+    induction m with
+    | zero => exact ⟨fun h => absurd h (by omega), fun _ => rfl⟩
+    | succ k ih =>
+      obtain ⟨ih1, ih2⟩ := ih
+      by_cases hk : k = j
+      · subst hk
+        have e := ih2 (by omega)
+        refine ⟨fun _ => ?_, fun h => absurd (by omega) h⟩
+        simp only [dot, e]
+        cases x1 k <;> cases x0 k <;> simp <;> omega
+      · have ex := hx k hk
+        refine ⟨fun h => ?_, fun h => ?_⟩
+        · have := ih1 (by omega)
+          simp only [dot, ex]; omega
+        · simp only [dot, ex, ih2 (by omega)]
+  by_cases h : j < m
+  · exact ((key m).1 h).2
+  · rw [(key m).2 h]; omega
+
+/-- Theorem 4′(a′): at an edge, a lone neuron has ‖b‖₁ < W -/
+theorem carrier_edge (a b : Nat → Int) (t W : Int) (m u j : Nat) (f : (Nat → Bool) → Bool)
+    (hf : ∀ x y, (t ≤ dot a x m + dot b y u) ↔ f x = true)
+    (x1 x0 : Nat → Bool) (h1 : f x1 = true) (h0 : f x0 = false)
+    (hW : 0 ≤ W) (hj : -W ≤ a j ∧ a j ≤ W) (hx : ∀ i, i ≠ j → x1 i = x0 i) :
+    l1 b u < W := by
+  have := carrier_general a b t m u f hf x1 x0 h1 h0
+  have := dot_edge a x1 x0 j m W hj hW hx
+  omega
+
+/-- Theorem 4′(b′): at an edge, some inert support is at most 2W − 1 -/
+theorem theorem4b_edge (a1 b1 a2 b2 : Nat → Int) (t1 t2 W : Int) (m u j : Nat)
+    (f : (Nat → Bool) → Bool)
+    (hf : ∀ x y, (t1 ≤ dot a1 x m + dot b1 y u ∧ t2 ≤ dot a2 x m + dot b2 y u) ↔ f x = true)
+    (x1 x0 : Nat → Bool) (h1 : f x1 = true) (h0 : f x0 = false)
+    (hW : 0 ≤ W) (hj1 : -W ≤ a1 j ∧ a1 j ≤ W) (hj2 : -W ≤ a2 j ∧ a2 j ≤ W)
+    (hx : ∀ i, i ≠ j → x1 i = x0 i) :
+    (min (supp b1 u) (supp b2 u) : Int) ≤ 2 * W - 1 := by
+  have h := theorem4b a1 b1 a2 b2 t1 t2 m u f hf x1 x0 h1 h0
+  have d1 := dot_edge a1 x1 x0 j m W hj1 hW hx
+  have d2 := dot_edge a2 x1 x0 j m W hj2 hW hx
+  have hU := uni_eq b1 b2 u
+  have hB := both_le b1 b2 u
+  have : (min (supp b1 u) (supp b2 u) : Int) ≤ supp b1 u := by omega
+  have : (min (supp b1 u) (supp b2 u) : Int) ≤ supp b2 u := by omega
+  have : (min (supp b1 u) (supp b2 u) : Int) ≤ uni b1 b2 u := by omega
+  rcases h with h | h | h <;> omega
+
 end T4

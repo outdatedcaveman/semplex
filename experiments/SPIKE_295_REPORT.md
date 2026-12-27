@@ -1,6 +1,6 @@
 # Spike 295: is the inert-support bound independent of the number of inputs? (theory-first test of Theorem 4′; follows Spike 294)
 
-**Date:** 2026-12-27 · **Status:** pre-registered (no run yet) · **Follows:** Spike 294 (P472), Theorem 4 (P469).
+**Date:** 2026-12-27 · **Status:** answered (pre-registered in 54a8a76; verdicts below) · **Follows:** Spike 294 (P472), Theorem 4 (P469).
 
 ## Question
 
@@ -40,4 +40,20 @@ H295.3 with M = 2 is NEITHER.
 
 ## Results
 
-(none yet)
+`python -m experiments.spike295 run` → `experiments/results/spike295.json` (about 30 s in all; no cuts; 3.1·10⁹ table pairs).
+
+| config | W | m | u | max ‖b‖₁ lifted (new / old bound) | M (new / old bound) |
+|---|---|---|---|---|---|
+| D | 1 | 3 | 1…5 | 0 (0 / 2) | 1 at every u (1 / 5) |
+| E | 2 | 2 | 1…4 | 1 (1 / 3) | 1, 2, 3, 3 (3 / 7) |
+
+| ID | Verdict | Measured |
+|---|---|---|
+| H295.1 | **HELD** | M ≤ 2W − 1 in D and E at every u |
+| H295.2 | **HELD** | max lifted ‖b‖₁ = W − 1 exactly (0 at W = 1, 1 at W = 2) |
+| H295.3 | **HELD** | E, u = 4: M = 3 = 2W − 1 |
+
+**What it means.**
+- Theorem 4′'s bounds do not depend on the number of relevant inputs, and they are exact. With Spikes 294–295, both bounds are attained at m = 1 (W = 1, 2) and at m = 2 (W = 1 via M = 1; W = 2 via M = 3, ‖b‖₁ = 1); at m = 3, W = 1, M = 1.
+- The refuted H294.3 is fully explained: the old bound 2mW − 1 came from a slack choice of x₀ in the proof, not from the networks.
+- This was a theory-first prediction made before the run (commit 54a8a76), and all three criteria held.

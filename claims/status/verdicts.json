@@ -5758,5 +5758,29 @@
   "verdict": "HELD",
   "measured": "median inert ratio of live units 0.00035 (dead units 0.090)",
   "bar": "<= 0.10 held; >= 0.30 broken"
+ },
+ {
+  "key": "295:H295.1",
+  "spike": "295",
+  "id": "H295.1",
+  "verdict": "HELD",
+  "measured": "M <= 2W-1 everywhere (D: W=1, m=3, M=1; E: W=2, m=2, M<=3)",
+  "bar": "no violation held; any violation broken"
+ },
+ {
+  "key": "295:H295.2",
+  "spike": "295",
+  "id": "H295.2",
+  "verdict": "HELD",
+  "measured": "max lifted ||b||_1 = W-1 exactly (0, 1)",
+  "bar": "no violation held; any violation broken"
+ },
+ {
+  "key": "295:H295.3",
+  "spike": "295",
+  "id": "H295.3",
+  "verdict": "HELD",
+  "measured": "E, u=4: M = 3",
+  "bar": "M = 3 held; M <= 1 broken"
  }
 ]

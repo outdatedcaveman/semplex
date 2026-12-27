@@ -9677,6 +9677,46 @@
    "claims": [
     "P473"
    ]
+  },
+  {
+   "spike": "295",
+   "date": "2026-12-27",
+   "commit": "(this commit)",
+   "question": "Are the [2,1] inert-support bounds independent of the number of relevant inputs, as Theorem 4' predicts (theory-first)?",
+   "overall": "HELD (3)",
+   "verdicts": [
+    {
+     "id": "H295.1",
+     "verdict": "HELD",
+     "measured": "M <= 2W-1 everywhere (D: W=1, m=3, M=1; E: W=2, m=2, M<=3)",
+     "bar": "no violation held; any violation broken"
+    },
+    {
+     "id": "H295.2",
+     "verdict": "HELD",
+     "measured": "max lifted ||b||_1 = W-1 exactly (0, 1)",
+     "bar": "no violation held; any violation broken"
+    },
+    {
+     "id": "H295.3",
+     "verdict": "HELD",
+     "measured": "E, u=4: M = 3",
+     "bar": "M = 3 held; M <= 1 broken"
+    }
+   ],
+   "learned": "The inert-support bounds are 2W-1 and W-1 for every m, and they are exact. The m-dependence in Theorem 4 was slack in the proof (any x0 outside P instead of a boundary edge). This explains the refuted H294.3. A theory-first prediction held on all three criteria.",
+   "gaps_moved": [
+    {
+     "gap": "S2",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Theorem 4' exact bounds (P474) confirmed; continuous-weight law Theorem 7 (P475)"
+    }
+   ],
+   "claims": [
+    "P474",
+    "P475"
+   ]
   }
  ]
 }

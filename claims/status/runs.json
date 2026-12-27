@@ -2478,5 +2478,15 @@
   "learned": "Training reproduces the counting order of task complexity exactly, but finds the minimal width only about half the time (misses mostly +1 unit). Units in use carry almost no inert weight, 260x less (relatively) than unused units: a dynamical counterpart of 'needed neurons absorb no inert weights'. Whether inert weights are actively suppressed or merely not grown is not yet separated.",
   "moved": "A9: PARTIAL → PARTIAL (Live width tracks w* in order (exact) and in value (54.7%); live units ignore inert inputs (P473)); S2: PARTIAL → PARTIAL (First dynamical test of the network codimension law (P473))",
   "claims": "P473"
+ },
+ {
+  "spike": "295",
+  "date": "2026-12-27",
+  "commit": "(this commit)",
+  "question": "Are the [2,1] inert-support bounds independent of the number of relevant inputs, as Theorem 4' predicts (theory-first)?",
+  "overall": "HELD (3)",
+  "learned": "The inert-support bounds are 2W-1 and W-1 for every m, and they are exact. The m-dependence in Theorem 4 was slack in the proof (any x0 outside P instead of a boundary edge). This explains the refuted H294.3. A theory-first prediction held on all three criteria.",
+  "moved": "S2: PARTIAL → PARTIAL (Theorem 4' exact bounds (P474) confirmed; continuous-weight law Theorem 7 (P475))",
+  "claims": "P474 P475"
  }
 ]
