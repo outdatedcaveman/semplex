@@ -186,3 +186,110 @@ theorem attain (a : Nat → Int) (t : Int) (m : Nat) (hu : UnitW a m) (x z : Nat
   obtain ⟨y1, -, e1⟩ := walk a (fun _ => 0) 0 m hu _ x z rfl h0x h0z t (Or.inr ⟨by omega, hx⟩)
   obtain ⟨y0, -, e0⟩ := walk a (fun _ => 0) 0 m hu _ x z rfl h0x h0z (t - 1) (Or.inr ⟨hz, by omega⟩)
   exact ⟨⟨y1, e1⟩, ⟨y0, e0⟩⟩
+
+/-! ### Theorem 3 (AND case), end to end
+
+  Two hidden neurons gᵢ(x, y) = [tᵢ ≤ aᵢ·x + bᵢ·y] with all weights in {−1, 0, 1}, combined by AND,
+  compute f(x) for every inert y.  If f is not computed by either neuron alone (relevance), every
+  inert weight is zero.  (OR and negated gates reduce to this case by complementation.) -/
+
+def ind (k : Nat) : Nat → Bool := fun i => decide (i = k)
+
+theorem dot_false (b : Nat → Int) (u : Nat) : dot b (fun _ => false) u = 0 := by
+  induction u with
+  | zero => rfl
+  | succ n ih => simp [dot, ih]
+
+theorem dot_ind (b : Nat → Int) (k u : Nat) (hk : k < u) : dot b (ind k) u = b k := by
+  induction u with
+  | zero => omega
+  | succ n ih =>
+    by_cases h : k = n
+    · subst h
+      have : dot b (ind k) k = 0 := by
+        rw [dot_congr b (ind k) (fun _ => false) k (fun i hi => by simp [ind]; omega)]
+        exact dot_false b k
+      simp [dot, this, ind]
+    · have := ih (by omega)
+      simp [dot, this, ind, show n ≠ k from fun e => h e.symm]
+
+/-- no negative inert weight on neuron 1 -/
+theorem no_neg (a1 b1 a2 b2 : Nat → Int) (t1 t2 : Int) (m u k : Nat) (hk : k < u)
+    (hu1 : UnitW a1 m) (f : (Nat → Bool) → Bool)
+    (hf : ∀ x y, (t1 ≤ dot a1 x m + dot b1 y u ∧ t2 ≤ dot a2 x m + dot b2 y u) ↔ f x = true)
+    (x0 : Nat → Bool) (hx0 : f x0 = true)
+    (z : Nat → Bool) (hz : f z = false) (hz2 : t2 ≤ dot a2 z m) :
+    b1 k ≠ -1 := by
+  intro hneg
+  have e1 := dot_ind b1 k u hk
+  have f0 := dot_false b1 u
+  have g0 := dot_false b2 u
+  -- points of P satisfy a1·x ≥ t1 + 1 (use y = e_k)
+  have hP : ∀ x, f x = true → t1 + 1 ≤ dot a1 x m := by
+    intro x hx
+    have := ((hf x (ind k)).2 hx).1
+    omega
+  -- z: a1·z < t1
+  have hz1 : dot a1 z m < t1 := by
+    by_cases hc : dot a1 z m < t1
+    · exact hc
+    · exfalso
+      have := (hf z (fun _ => false)).1 ⟨by omega, by omega⟩
+      rw [hz] at this; exact Bool.noConfusion this
+  have hx0b := (hf x0 (fun _ => false)).2 hx0
+  apply no_skip a1 a2 t2 t1 m hu1 x0 z (by omega) hz2 (by have := hP x0 hx0; omega) (by omega)
+  intro y hy heq
+  have hfy := (hf y (fun _ => false)).1 ⟨by omega, by omega⟩
+  have := hP y hfy
+  omega
+
+/-- no positive inert weight on neuron 1, given that neuron 2 has none negative at k -/
+theorem no_pos (a1 b1 a2 b2 : Nat → Int) (t1 t2 : Int) (m u k : Nat) (hk : k < u)
+    (hu1 : UnitW a1 m) (hb2 : 0 ≤ b2 k) (f : (Nat → Bool) → Bool)
+    (hf : ∀ x y, (t1 ≤ dot a1 x m + dot b1 y u ∧ t2 ≤ dot a2 x m + dot b2 y u) ↔ f x = true)
+    (x0 : Nat → Bool) (hx0 : f x0 = true)
+    (z : Nat → Bool) (hz : f z = false) (hz2 : t2 ≤ dot a2 z m) :
+    b1 k ≠ 1 := by
+  intro hpos
+  have e1 := dot_ind b1 k u hk
+  have e2 := dot_ind b2 k u hk
+  have f0 := dot_false b1 u
+  have g0 := dot_false b2 u
+  -- forbidden: a1·x = t1 − 1 with a2·x + b2k ≥ t2
+  have forbid : ∀ x, t2 - b2 k ≤ dot a2 x m → dot a1 x m ≠ t1 - 1 := by
+    intro x hx heq
+    have h1 := (hf x (ind k)).1 ⟨by omega, by omega⟩
+    have h2 := ((hf x (fun _ => false)).2 h1).1
+    omega
+  have hz1 : dot a1 z m < t1 := by
+    by_cases hc : dot a1 z m < t1
+    · exact hc
+    · exfalso
+      have := (hf z (fun _ => false)).1 ⟨by omega, by omega⟩
+      rw [hz] at this; exact Bool.noConfusion this
+  have hz1' : dot a1 z m ≤ t1 - 2 := by
+    have := forbid z (by omega)
+    omega
+  have hx0b := (hf x0 (fun _ => false)).2 hx0
+  exact no_skip a1 a2 (t2 - b2 k) (t1 - 1) m hu1 x0 z (by omega) (by omega) (by omega) (by omega) forbid
+
+/-- Theorem 3, AND case: both neurons relevant ⇒ every inert weight is zero -/
+theorem theorem3_and (a1 b1 a2 b2 : Nat → Int) (t1 t2 : Int) (m u : Nat)
+    (hu1 : UnitW a1 m) (hu2 : UnitW a2 m) (hb1 : UnitW b1 u) (hb2 : UnitW b2 u)
+    (f : (Nat → Bool) → Bool)
+    (hf : ∀ x y, (t1 ≤ dot a1 x m + dot b1 y u ∧ t2 ≤ dot a2 x m + dot b2 y u) ↔ f x = true)
+    (x0 : Nat → Bool) (hx0 : f x0 = true)
+    (z1 : Nat → Bool) (hz1 : f z1 = false) (hz1' : t1 ≤ dot a1 z1 m)   -- f ≠ neuron 1 alone
+    (z2 : Nat → Bool) (hz2 : f z2 = false) (hz2' : t2 ≤ dot a2 z2 m) : -- f ≠ neuron 2 alone
+    ∀ k, k < u → b1 k = 0 ∧ b2 k = 0 := by
+  intro k hk
+  -- the swapped specification (neuron 2 first)
+  have hf' : ∀ x y, (t2 ≤ dot a2 x m + dot b2 y u ∧ t1 ≤ dot a1 x m + dot b1 y u) ↔ f x = true := by
+    intro x y; rw [← hf x y]; exact ⟨fun ⟨p, q⟩ => ⟨q, p⟩, fun ⟨p, q⟩ => ⟨q, p⟩⟩
+  have n1 := no_neg a1 b1 a2 b2 t1 t2 m u k hk hu1 f hf x0 hx0 z2 hz2 hz2'
+  have n2 := no_neg a2 b2 a1 b1 t2 t1 m u k hk hu2 f hf' x0 hx0 z1 hz1 hz1'
+  have r1 := hb1 k hk
+  have r2 := hb2 k hk
+  have p1 := no_pos a1 b1 a2 b2 t1 t2 m u k hk hu1 (by omega) f hf x0 hx0 z2 hz2 hz2'
+  have p2 := no_pos a2 b2 a1 b1 t2 t1 m u k hk hu2 (by omega) f hf' x0 hx0 z1 hz1 hz1'
+  omega

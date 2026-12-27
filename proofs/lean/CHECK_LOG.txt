@@ -49,3 +49,5 @@
 == XorReadOnce.lean (2026-12-27, Lean 4.12.0, core only; gadget-law padding lemma) ==
 'XorRO.ro_nonconst' depends on axioms: [propext, Quot.sound]
 'XorRO.const_not_ro' depends on axioms: [propext, Quot.sound]
+== NetworkWalk.lean update (2026-12-27): Theorem 3 AND case end to end ==
+'theorem3_and' depends on axioms: [propext, Classical.choice, Quot.sound]
