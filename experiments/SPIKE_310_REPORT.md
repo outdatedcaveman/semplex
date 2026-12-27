@@ -1,6 +1,6 @@
 # Spike 310: a phase transition to the minimal mechanism in program space, and its absence in gradient descent (leaps L4 + L1′)
 
-**Date:** 2026-12-27 · **Status:** pre-registered (no counted run yet) · **Follows:** Spike 308 (P490), `research/LEAPS.md` (L4, L1′).
+**Date:** 2026-12-27 · **Status:** answered (HELD ×2) · **Follows:** Spike 308 (P490), `research/LEAPS.md` (L4, L1′).
 
 ## Question
 
@@ -24,4 +24,19 @@ Between the bounds is NEITHER. Caveat stated in advance: Spike 308's GD runs use
 
 ## Results
 
-(none yet)
+Run 2026-12-27 (`experiments/results/spike310.json`), 14 cells, 10⁵ passing draws each.
+
+| u | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|---|
+| live-1 share (pooled) | 0.870 | 0.927 | 0.957 | 0.972 | 0.995 | 0.998 | 0.999 |
+| seed A / B | 0.871 / 0.869 | 0.927 / 0.928 | 0.951 / 0.962 | 0.975 / 0.969 | 0.995 / 0.996 | 0.997 / 0.998 | 1.000 / 0.999 |
+
+| ID | Verdict | Measured |
+|---|---|---|
+| H310.1 | **HELD** | monotone; 0.995 at u = 4 (bar 0.98) |
+| H310.2 | **HELD** | volume share +0.130 from u = 0 to 6, GD +0.030: separation 0.100 (bar 0.05) |
+
+**Reading.**
+- Under the uniform measure, the non-minimal mechanisms' share falls from 13% to 0.06% over six irrelevant inputs, roughly a factor of 3 per input, steepest between u = 3 and 4. That is the predicted transition into the minimal phase.
+- Gradient descent shows no such movement (Spike 308). The volume razor tightens with irrelevant inputs and SGD does not; the gap is a u-indexed measure of how far SGD is from a Bayesian sampler.
+- Caveat: the two sides use different architectures and tasks (stated in advance). The dev run's u = 2 value, 0.980, lies above both counted seeds (0.951, 0.962). Weighted shares at small u carry more sampling noise than the seed agreement at other u suggests.

@@ -1,6 +1,6 @@
 # Spike 309: does an atom at zero in the weight prior switch Occam's razor from factorial to exponential? (leaps L2 + L5)
 
-**Date:** 2026-12-27 · **Status:** pre-registered (no counted run yet) · **Follows:** Spike 300 (P481), Spike 301 (P484), `research/LEAPS.md` (L2, L5).
+**Date:** 2026-12-27 · **Status:** answered (HELD ×3) · **Follows:** Spike 300 (P481), Spike 301 (P484), `research/LEAPS.md` (L2, L5).
 
 ## Question
 
@@ -29,4 +29,17 @@ A needed unit is then valid mainly when almost all its inert weights are exactly
 
 ## Results
 
-(none yet)
+Run 2026-12-27 (`experiments/results/spike309.json`), 36 cells, 10⁵ passing draws each.
+
+| Task | slope of D on ln u (u = 9…16) | mean D | uniform prior (Spikes 300/301) |
+|---|---|---|---|
+| AND (1 needed unit) | −0.05 | −0.63 | slope −0.94 ± 0.23 |
+| XOR (2 needed units) | −0.15 | −1.23 | slope −2.08 ± 0.35 |
+
+| ID | Verdict | Measured |
+|---|---|---|
+| H309.1 | **HELD** | slopes −0.05 (AND) and −0.15 (XOR), against bars −0.4 and −0.6 |
+| H309.2 | **HELD** | mean D −0.63 (AND, log ½ = −0.69) and −1.23 (XOR, 2 log ½ = −1.39) |
+| H309.3 | **HELD** | 18/18 cells agree across seeds |
+
+**Reading.** The same networks and tasks, with only the inert prior changed, switch from a factorial razor (each needed unit costs about log u per irrelevant input) to an exponential one (each needed unit costs log(1/q) per input, here log 2). The functional form of Occam's razor is a property of the prior's support, an atom at zero or not, and not of the architecture or the task. Under the atom, D per needed unit approaches log q, which is the MDL price of one "this weight is off" bit. The continuous prior pays more than MDL (u log u against u log 2), as L5 conjectured.
