@@ -1053,3 +1053,6 @@ What was read: arXiv abstracts; the full blog pages; the Nature/Crossref abstrac
   - What it changes here:
     - It is the anti-concentration step of Theorem 6, the exponential codimension law at every width.
     - The note proves the integer 0/1 version it needs directly from Sperner, so it relies on the citation only for attribution.
+- **Brunn's theorem (concavity of section volumes), as stated in Wikipedia, "Brunn–Minkowski theorem", §4.1 "Concavity of the radius function (Brunn's theorem)"; standard reference R. J. Gardner, "The Brunn–Minkowski inequality", Bull. Amer. Math. Soc. 39 (2002), 355–405.**
+  - Read: the Wikipedia section (verbatim: "This shows that the radius function is concave on its support … This result is sometimes known as Brunn's theorem", where r(x) = μ(K(x))^{1/(n−1)} for slices K(x) = K ∩ {x₁ = x} of a convex body K). Gardner's survey was not accessible (HTTP 403); citation details checked.
+  - What it changes here: it is the density bound in the freezing lemma of Theorem 7 (continuous-weight law). The marginal of a uniform point of a d-dimensional zonotope has a density whose 1/(d−1) power is concave, so its maximum is ≤ d/length.

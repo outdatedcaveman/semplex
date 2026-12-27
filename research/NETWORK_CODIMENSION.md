@@ -9,6 +9,8 @@
 - **Theorem 5** (any W): the full [2, 1] law, log_{2W+1} N_u(f)/u → 2 − w*(f).
 
 - **Theorem 6** (any width, any W): the full law log_{2W+1} N_u(f)/u → w − w*(f), via Erdős's Littlewood–Offord bound. Paper proof.
+- **Theorem 4′**: the two-neuron bounds are 2W − 1 and W − 1, independent of m (Lean: edge corollaries).
+- **Theorem 7** (real weights): log P_u(f) = −w*(f)·u log u + O(u), the continuous-weight law (zonotope freezing via Brunn's theorem). Paper proof.
 
 The combinatorial cores of Theorems 3–5 are machine-checked in Lean (`proofs/lean/NetworkWalk.lean`, `proofs/lean/NetworkTheorem4.lean`). Supported exhaustively (Spikes 290 and 291; P465, P466). · **Programme:** the network analogue of `research/CODIMENSION_THEOREM.md` (P458, P461).
 
@@ -166,7 +168,7 @@ For w*(f) = 2, both neurons' inert supports are at most 3mW − 2, so N_u(f) is 
 
   **log_{2W+1} N_u(f) / u → w − w*(f).**
 
-More precisely, put B* = (w + 1)^w((wmW)² + 1). In every network computing f, at least w*(f) hidden neurons have inert support at most B*. Hence N_u(f) ≤ poly_{m,W,w}(u) · (2W + 1)^{(w − w*(f))u}.
+More precisely, put B* = (wmW)². In every network computing f, at least w*(f) hidden neurons have inert support at most B*. Hence N_u(f) ≤ poly_{m,W,w}(u) · (2W + 1)^{(w − w*(f))u}.
 
 *Anti-concentration lemma (Erdős's Littlewood–Offord bound, integer 0/1 form).* Let c₁…c_s be non-zero integers and y uniform on {0,1}^s. Then, for every integer z, P(c·y = z) ≤ C(s, ⌊s/2⌋)/2^s ≤ 1/√s.
 
@@ -177,20 +179,17 @@ More precisely, put B* = (w + 1)^w((wmW)² + 1). In every network computing f, a
 
 *Freezing lemma.* A hidden neuron g = [a·x + b·y ≥ t] is constant in x at a given y unless b·y lies in the window [t − max_x a·x, t − min_x a·x − 1]. The window contains at most ‖a‖₁ ≤ mW integers.
 
-*Proof of Theorem 6.*
-- **Gap.** Put B₀ = (wmW)² + 1 and B_{j+1} = (w + 1)B_j. Among the w + 1 intervals (B_j, B_{j+1}], j = 0…w, one contains no neuron's inert support size.
-  - Call a neuron *small* if its support is ≤ B_j and *large* if it is > B_{j+1}.
-  - Let S be the union of the small neurons' supports; |S| ≤ wB_j.
-  - Each large neuron then has more than B_{j+1} − wB_j ≥ B_j > (wmW)² non-zero inert weights outside S.
-- **Freeze.** Set y_S = 0 and draw the other inert inputs uniformly.
-  - Each large neuron i has b_i·y = b_i|_{S^c}·y_{S^c}.
-  - By the two lemmas, the probability that this value lands in its window is ≤ mW/√(B_j) < 1/w.
-  - By the union bound, some y* puts every large neuron outside its window, i.e. makes each one constant in x.
+*Proof of Theorem 6.* (Simplified 2026-12-27, third push: the gap step of the first version was unnecessary, and the constant improves from (w + 1)^w((wmW)² + 1) to (wmW)².)
+- **Large neurons.** Call a hidden neuron *large* if its inert support exceeds (wmW)².
+- **Freeze.** Draw y uniformly from {0,1}^u.
+  - By the two lemmas, each large neuron's b_i·y lands in its window with probability ≤ mW/√|supp b_i| < 1/w.
+  - There are at most w large neurons, so by the union bound some y* puts every one of them outside its window, i.e. makes each constant in x.
 - **Contradiction.** At y*:
-  - the small neurons are neurons in x with shifted thresholds [a_i·x ≥ t_i − b_i·y*], valid in the model because thresholds realise every behaviour;
-  - the large neurons are constants.
-  - The network still computes f, because it does so for every y. So f has a width-w network in which only the small neurons can be non-constant, and w*(f) ≤ w − #large.
-- **Count.** At least w*(f) neurons are not large, so their support is ≤ B_w = B*.
+  - every hidden neuron is a neuron in x with a shifted threshold [a_i·x ≥ t_i − b_i·y*], valid in the model because thresholds realise every behaviour;
+  - the large ones are constants.
+  - The network still computes f, because it does so for every y. So w*(f) ≤ w − #large.
+- (The first version also set the small neurons' inputs to 0. That is not needed: whatever y* is, a small neuron at y* is a valid neuron in x.)
+- **Count.** At least w*(f) neurons are not large, so their support is ≤ B*.
   - Choosing which neurons are small: 2^w.
   - Each small neuron's inert weights: Σ_{j≤B*} C(u, j)(2W)^j = O(u^{B*}).
   - Each other neuron: (2W + 1)^{m+u}.
@@ -202,6 +201,55 @@ More precisely, put B* = (w + 1)^w((wmW)² + 1). In every network computing f, a
 - *Deeper networks.* Inert inputs enter only the first layer, so the same freezing argument applies to any feed-forward threshold architecture: the rate is w₁ − w₁*(f), where w₁ is the first-layer width and w₁* the least number of non-constant first-layer neurons over networks of that architecture computing f.
 - *Status.* Paper proof; the anti-concentration step is not machine-checked (Sperner's theorem is not in Lean core). Spikes 290–292 (widths 2 and 3, W = 1, 2) are consistent with it.
 - *Reading.* For one-hidden-layer threshold networks, this settles the exponential codimension law stated at the top: **the complexity w*(f) of a task is the exponential rate at which networks computing it lose freedom in irrelevant inputs.** The proof's mechanism is that a neuron spread over many inputs can be frozen by those inputs, and a frozen neuron is a neuron the task does not need.
+
+## Theorem 7 (proved on paper): the continuous-weight law, log P_u(f) ≈ −w*(f) · u log u
+
+With real weights, counting becomes volume.
+
+*Setting.* Draw all parameters of a [w, 1] threshold network uniformly:
+- hidden a_i ∈ [−W, W]^m, b_i ∈ [−W, W]^u, t_i ∈ [−(m + u)W, (m + u)W];
+- output v ∈ [−V, V]^w, t₀ ∈ [−wV, wV].
+
+Let P_u(f) be the probability that the network computes f for every inert input. Let w*_ℝ(f) be the least number of non-constant hidden neurons in a real-weight width-w network computing f. Real weights rescale into any box, so this is the minimal one-hidden-layer threshold width (bounded by w): the atlas's own measure, with no weight-range dependence.
+
+**Theorem 7.** For every f realisable at width w,
+
+  **log P_u(f) = −w*_ℝ(f) · u log u + O(u),**
+
+so log P_u(f)/(u log u) → −w*_ℝ(f). Neurons the task does not need cost nothing; each needed neuron costs a factor 1/u! (up to exponential factors), because its inert weights must lie in an ℓ₁-ball of bounded radius.
+
+*Freezing lemma (real weights).* Let b₁, …, b_L ∈ [−W, W]^u and let I₁, …, I_L be intervals of length ≤ ℓ. If ‖b_i‖₁ > L²(ℓ + 2LW) for every i, then some y ∈ {0,1}^u has b_i·y ∉ I_i for all i.
+
+*Proof.*
+- Let B be the L × u matrix with rows b_i, and Z = {Bλ : λ ∈ [0,1]^u} its zonotope.
+- *Rounding.* For z ∈ Z, the polytope {λ ∈ [0,1]^u : Bλ = z} has a vertex. A vertex has at most L fractional coordinates, since at least u − L box constraints are tight. Rounding these to 0 or 1 gives y ∈ {0,1}^u with |b_i·y − z_i| ≤ LW for all i.
+- *A spread-out point.* Let μ be the uniform measure on Z within its affine hull, of dimension 1 ≤ d ≤ L.
+  - The marginal density g of z_i is proportional to the (d−1)-volume of slices of Z. By Brunn's theorem, g^{1/(d−1)} is concave on its support (constant if d = 1).
+  - The support is the projection of Z, an interval of length ‖b_i‖₁. Z is centrally symmetric, so g is symmetric and maximal at the centre.
+  - Concavity gives g(x) ≥ g_max(1 − 2|x − c|/‖b_i‖₁)^{d−1}. Integrating, g_max ≤ d/‖b_i‖₁ ≤ L/‖b_i‖₁.
+- *Avoiding the windows.* Then μ(z_i ∈ I_i ± LW) ≤ L(ℓ + 2LW)/‖b_i‖₁ < 1/L. By the union bound, some z ∈ Z has every z_i at distance > LW from I_i. Its rounding y has b_i·y ∉ I_i. ∎
+
+*Upper bound.*
+- In a network computing f, call neuron i *large* if ‖b_i‖₁ > R* := w²W(m + 2w).
+- Neuron i is non-constant in x at y only if b_i·y lies in a window of length ≤ ‖a_i‖₁ ≤ mW.
+- The freezing lemma (L ≤ w, ℓ = mW) gives one y* making every large neuron constant. As in Theorem 6, at least w*_ℝ(f) neurons are not large.
+- Hence P_u(f) ≤ C(w, w*) · P(‖b‖₁ ≤ R*)^{w*} for b uniform on [−W, W]^u. Since vol{‖b‖₁ ≤ R} = (2R)^u/u!, this probability is ≤ (R*/W)^u/u!.
+- So log P_u(f) ≤ −w* log u! + O(u) = −w* u log u + O(u).
+
+*Lower bound.*
+- Take a real network for f with w* non-constant neurons, with strict margins δ (hidden) and γ (output). Margins exist because the input set is finite.
+- Perturbing each needed neuron's a_i by < δ/(4m) per entry and t_i by < δ/4, and allowing inert weights with ‖b_i‖₁ < δ/4, changes no hidden value.
+- Unneeded neurons are arbitrary, provided Σ_{j unneeded} |v_j| < γ/4 and the output parameters move by < γ/4.
+- This region has probability ≥ e^{−O(u)} · ((δ/2)^u/(u!(2W)^u))^{w*} (the 1/u from each threshold range is polynomial).
+- So log P_u(f) ≥ −w* u log u − O(u). ∎
+
+*Reading.*
+- The discrete law (Theorem 6) and the continuous law read the same structure at two scales. With a finite weight grid, needed neurons have bounded inert *support*, and free neurons contribute a factor 2W + 1 per inert input. With real weights, needed neurons have bounded inert *ℓ₁ mass*, free neurons cost nothing, and each needed neuron costs 1/u!.
+- In both cases the complexity measure is the number of neurons that must be non-constant. In the continuous case it is exactly the atlas's minimal width, with no dependence on the weight range.
+- Under a uniform prior on weights, the prior mass of a task falls like (u!)^{−w*(f)}: an Occam prior on minimal width that grows super-exponentially strong as irrelevant inputs are added.
+- The same structure appears in training (Spike 293): live units carry almost no inert weight. Spike 296 tests whether that is active suppression.
+
+*Status.* Paper proof, not machine-checked (it uses Brunn's theorem). The freezing lemma also gives a Sperner-free proof of Theorem 6 (with B* = w²W(m + 2w)), since an integer vector's support is at most its ℓ₁ mass.
 
 ## Training (Spike 293, P473)
 
