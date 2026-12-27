@@ -55,8 +55,10 @@ def analyse():
         v3 = "HELD" if (d4[0] == 0 and all(x != 0 for x in d3)) else "BROKEN"
     else:
         v3 = "NEITHER" if abs(d4[0]) <= 0.01 * (sum(r) / len(r)) else "BROKEN"
-    out = {"N_W3_u4": n34, "N_W4": N4, "sqrt_W4": r, "d3": d3, "d4": d4,
-           "verdicts": {"H314.1": v1, "H314.2": v2, "H314.3": v3}}
+    pred4 = [14400, 78400, 304704, 937024, 2433600]
+    v4 = "HELD" if N4 == pred4 else "BROKEN"
+    out = {"N_W3_u4": n34, "pred_W4": pred4, "N_W4": N4, "sqrt_W4": r, "d3": d3, "d4": d4,
+           "verdicts": {"H314.1": v1, "H314.2": v2, "H314.3": v3, "H314.4": v4}}
     (ROOT / "experiments" / "results" / "spike314.json").write_text(json.dumps(out, indent=1))
     print(json.dumps(out, indent=1))
 
