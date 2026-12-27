@@ -79,6 +79,31 @@ The leading coefficient of N_s(f; u) is therefore #A(s, f) + #B(s, f).
 - The theorem predicts every H274.1/H278.2 observation: 68 pairs at m = 2 and 470 at m = 3, all with deg = s − 1 − L. It was proved after those observations, so they are confirmations of the statement, not tests of it.
 - The corollary's F ∈ {j, j + 1} is checked by an exhaustive Python enumeration for m = 2, s ≤ 5: `research/codimension_theorem_check.py`.
 
+## Proposition: the exact type-A part of the leading coefficient
+
+For non-constant f and s ≥ L(f) + 2, the number of canonical top-degree formulas of type A is
+
+  **#A(s, f) = 4 · (2L(f) − 1) · #min(f) · τ(s − L(f)),**
+
+where τ(t) is the number of canonical formulas with t leaves and t − 1 distinct fresh variables computing the constant 1. By duality, τ(t) is also the count for the constant 0. Measured: τ = 1, 6, 36, 224 for t = 2…5.
+
+*Proof.*
+- Let φ be of type A: R = L relevant leaves, F = j + 1 fresh leaves, exactly one fresh variable repeated. Under every assignment σ of the fresh variables, the restriction (Lemma 1) is a relevant-only formula computing f with at most L leaves. It therefore has exactly L leaves: no assignment deletes a relevant leaf.
+- Any fresh block that is non-constant could be set to the absorbing value of its parent. Its sibling contains a relevant leaf by maximality, so that would delete it. Hence every fresh block is constant.
+- A block containing no repeated variable is read-once, hence non-constant (Lemma 2). So there is exactly one fresh block, it contains the repeated variable and all j + 1 fresh leaves, and it is constantly equal to the identity value of its parent: a tautology under ∧, a contradiction under ∨.
+- Removing it leaves a formula with L relevant leaves computing f, i.e. a minimal formula ψ.
+- Conversely, any minimal ψ, any of its 2L − 1 subtrees h, either orientation, and either (∧, tautology) or (∨, contradiction) gives a distinct type-A formula. The block's fresh variables are numbered within the block, so canonical labels do not interact with the position.
+- Hence #A = #min · (2L − 1) · 2 · (τ_∧ + τ_∨) = 4(2L − 1) · #min · τ. ∎
+
+*Check.* `research/codimension_typeA_check.py` enumerates every top-degree formula for m = 2, s ≤ 5 and separates the two types: #A equals the formula in all 28 (s, f) cases. Examples:
+- f = x̄₂ (L = 1), s = 5: #A = 144, #B = 160, leading coefficient 304.
+- AND-type (L = 2), s = 5: #A = 144, #B = 320, leading coefficient 464.
+
+**Consequence.**
+- The leading coefficient is lead = 4(2L − 1) · #min(f) · τ(s − L) + #B(s, f).
+- Only the type-B part carries structure beyond the number of minimal formulas. It is built on near-minimal formulas (L + 1 relevant leaves) and their absorptions, and it is what broke the simple Lang–Weil form in Spike 278.
+- On the m = 2 data, #B appears to factor as #B(L + 2, f) × g(s − L) with g = 1, 4, 20. That pattern is untested beyond s ≤ 5 and is an open lead.
+
 ## Machine-checked statements (`proofs/lean/CodimensionTheorem.lean`)
 
 | Lean theorem | Statement |
