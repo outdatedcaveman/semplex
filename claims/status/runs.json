@@ -2508,5 +2508,15 @@
   "learned": "The AND/XOR u-degree equals max_k [k + max(0, s - L_k - 2k - 1)] exactly on every function of <= 3 variables up to size 7: negations bought with (y XOR NOT y) gadgets plus one padding block. Theorem 9 proves it to within one. AND/XOR now has a codimension law like AND/OR, with complexity mu = min_k (L_k + k).",
   "moved": "S2: PARTIAL → PARTIAL (AND/XOR gadget law: proved within one (P477), exact on all data (P478))",
   "claims": "P477 P478"
+ },
+ {
+  "spike": "298",
+  "date": "2026-12-27",
+  "commit": "(this commit)",
+  "question": "Does an L1 penalty on output weights make gradient descent pick the minimal live width?",
+  "overall": "NEITHER (2)",
+  "learned": "L1 output sparsity removes surplus units (overshoot 27.9% -> 16.4% -> 11.3%) and raises the minimal-width hit rate with a clear dose-response, where L2 did nothing. Undershoot is a baseline artefact of single-unit ablation (14.5% without penalty), which the pre-registered bar did not account for.",
+  "moved": "A9: PARTIAL → PARTIAL (Sparsity (L1) pressure, not L2, moves training toward minimal width (P479))",
+  "claims": "P479"
  }
 ]

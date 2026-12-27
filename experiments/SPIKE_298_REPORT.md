@@ -1,6 +1,6 @@
 # Spike 298: does an L1 pruning pressure make training pick the minimal width? (follows Spikes 293 and 296)
 
-**Date:** 2026-12-27 · **Status:** pre-registered (no run yet) · **Follows:** Spike 296 (P476), Spike 293 (P473); gap A9.
+**Date:** 2026-12-27 · **Status:** answered (pre-registered in d62ee8e; verdicts below) · **Follows:** Spike 296 (P476), Spike 293 (P473); gap A9.
 
 ## Question
 
@@ -27,4 +27,23 @@ Between the bounds is NEITHER. If fewer than half the λ₁ = 10⁻³ runs conve
 
 ## Results
 
-(none yet)
+`python -m experiments.spike298 run λ₁` for both cells, then `analyse` → `experiments/results/spike298.json`. Baseline: Spike 296, λ = 0, u = 4 (same tasks, seeds and initialisation).
+
+| cell | converged | live = w* | live > w* | live < w* | mean live (w* = 1, 2, 3) | live inert norm, final/initial |
+|---|---|---|---|---|---|---|
+| baseline (no penalty) | 165/165 | 57.6% | 27.9% | 14.5% | 0.82, 2.63, 3.02 | 0.0089 |
+| λ₁ = 10⁻³ | 159/165 | **69.2%** | 16.4% | 14.5% | 0.82, 2.32, 2.88 | 0.00018 |
+| λ₁ = 3·10⁻³ | 159/165 | **75.5%** | 11.3% | 13.2% | 0.82, 2.23, 2.81 | 0.00003 |
+
+The 6 non-converged runs in each cell are w* = 2 and 3 tasks.
+
+| ID | Verdict | Measured |
+|---|---|---|
+| H298.1 | **NEITHER** | λ₁ = 10⁻³: live = w* in 69.2% (held ≥ 70%, broken ≤ 57.6%) |
+| H298.2 | **NEITHER** | λ₁ = 3·10⁻³: 96.4% converged (≥ 90% ✓), live < w* in 13.2% (held ≤ 10%, broken ≥ 25%) |
+
+**What it means.**
+- An L1 pressure on the output weights does what L2 decay did not (P476): it moves training toward the counting measure's minimal width. The hit rate rises from 57.6% to 69.2% to 75.5% as λ₁ grows.
+- The gain comes entirely from removing surplus units: overshoot falls from 27.9% to 16.4% to 11.3%. Undershoot stays at the baseline's 13–15%.
+- The undershoot is the known artefact of single-unit ablation on redundantly shared tasks, already present without any penalty. H298.2's ≤ 10% bar was set below that baseline, which was not checked before registering; the verdict is reported as it came out (NEITHER).
+- Neither hypothesis clears its pre-registered bar, but both move in the predicted direction with a clear dose-response. Width selection is a matter of sparsity pressure (L1), not weight magnitude (L2).

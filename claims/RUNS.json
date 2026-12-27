@@ -9796,6 +9796,39 @@
     "P477",
     "P478"
    ]
+  },
+  {
+   "spike": "298",
+   "date": "2026-12-27",
+   "commit": "(this commit)",
+   "question": "Does an L1 penalty on output weights make gradient descent pick the minimal live width?",
+   "overall": "NEITHER (2)",
+   "verdicts": [
+    {
+     "id": "H298.1",
+     "verdict": "NEITHER",
+     "measured": "live = w* in 69.2% at lambda1=1e-3 (baseline 57.6%; 75.5% at 3e-3)",
+     "bar": ">= 70% held; <= 57.6% broken"
+    },
+    {
+     "id": "H298.2",
+     "verdict": "NEITHER",
+     "measured": "96.4% converged; live < w* in 13.2% at 3e-3 (baseline 14.5%)",
+     "bar": ">= 90% conv and <= 10% below held; < 70% conv or >= 25% below broken"
+    }
+   ],
+   "learned": "L1 output sparsity removes surplus units (overshoot 27.9% -> 16.4% -> 11.3%) and raises the minimal-width hit rate with a clear dose-response, where L2 did nothing. Undershoot is a baseline artefact of single-unit ablation (14.5% without penalty), which the pre-registered bar did not account for.",
+   "gaps_moved": [
+    {
+     "gap": "A9",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Sparsity (L1) pressure, not L2, moves training toward minimal width (P479)"
+    }
+   ],
+   "claims": [
+    "P479"
+   ]
   }
  ]
 }

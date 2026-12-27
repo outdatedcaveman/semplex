@@ -1,0 +1,41 @@
+{
+ "cells": {
+  "l1_0.001": {
+   "n": 165,
+   "n_conv": 159,
+   "frac_live_eq_wstar": 0.6918238993710691,
+   "mean_live_by_wstar": {
+    "1": 0.8222222222222222,
+    "2": 2.3157894736842106,
+    "3": 2.8771929824561404
+   },
+   "median_suppression_live": 0.00017774125861668244,
+   "median_suppression_dead": 0.6247142712793748,
+   "median_ratio_live": 5.6987371714707974e-06,
+   "median_ratio_dead": 0.13639775668344914,
+   "frac_live_below_wstar": 0.14465408805031446,
+   "frac_converged": 0.9636363636363636
+  },
+  "l1_0.003": {
+   "n": 165,
+   "n_conv": 159,
+   "frac_live_eq_wstar": 0.7547169811320755,
+   "mean_live_by_wstar": {
+    "1": 0.8222222222222222,
+    "2": 2.2280701754385963,
+    "3": 2.807017543859649
+   },
+   "median_suppression_live": 2.9609577049068065e-05,
+   "median_suppression_dead": 0.7596488459266026,
+   "median_ratio_live": 9.109623082073794e-07,
+   "median_ratio_dead": 0.17394898999007816,
+   "frac_live_below_wstar": 0.1320754716981132,
+   "frac_converged": 0.9636363636363636
+  }
+ },
+ "baseline_spike296_l0_u4": 0.5757575757575758,
+ "verdicts": {
+  "H298.1": "NEITHER",
+  "H298.2": "NEITHER"
+ }
+}

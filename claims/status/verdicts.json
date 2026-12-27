@@ -5822,5 +5822,21 @@
   "verdict": "HELD",
   "measured": "sharp law matches all 1,108 pairs",
   "bar": "all match held; >= 5% mismatch broken"
+ },
+ {
+  "key": "298:H298.1",
+  "spike": "298",
+  "id": "H298.1",
+  "verdict": "NEITHER",
+  "measured": "live = w* in 69.2% at lambda1=1e-3 (baseline 57.6%; 75.5% at 3e-3)",
+  "bar": ">= 70% held; <= 57.6% broken"
+ },
+ {
+  "key": "298:H298.2",
+  "spike": "298",
+  "id": "H298.2",
+  "verdict": "NEITHER",
+  "measured": "96.4% converged; live < w* in 13.2% at 3e-3 (baseline 14.5%)",
+  "bar": ">= 90% conv and <= 10% below held; < 70% conv or >= 25% below broken"
  }
 ]
