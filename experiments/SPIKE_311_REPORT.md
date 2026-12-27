@@ -1,6 +1,6 @@
 # Spike 311: can the inert-absorbing tasks be predicted from structure alone? (leaps L3 + L6)
 
-**Date:** 2026-12-27 · **Status:** pre-registered (no analysis yet) · **Follows:** Spike 302 (P483), Proposition 11, `research/LEAPS.md` (L3, L6).
+**Date:** 2026-12-27 · **Status:** answered (H311.1 BROKEN, H311.2 HELD) · **Follows:** Spike 302 (P483), Proposition 11, `research/LEAPS.md` (L3, L6).
 
 ## Question
 
@@ -26,4 +26,13 @@ Between 1 and 9 exceptions is NEITHER. Exceptions are listed.
 
 ## Results
 
-(none yet)
+Run 2026-12-27 (`experiments/results/spike311.json`).
+
+| ID | Verdict | Measured |
+|---|---|---|
+| H311.1 | **BROKEN** | 64 of the 160 absorbing tasks lie outside A\* (criterion: ≥ 10) |
+| H311.2 | **HELD** | all 96 three-neuron tasks in A\* absorb (0 exceptions) |
+
+**Reading.** The slice-with-gap mechanism is real and sufficient: every three-neuron task it produces absorbs inert weight, all with the same counts (N₀ = 384 → N₁ = 480). It is not the only mechanism, so the conjecture "exactly the slice-with-gap tasks" is refuted.
+
+**Post-hoc observation, not a verdict.** The 64 exceptions are all linear threshold functions with integer weights in [−2, 2], e.g. f = 383 = [x₁ + x₂ + x₃ + 2x₄ ≤ 2]. At weight bound W = 1 such a function needs three neurons to emulate the weight 2, and every one of the 64 three-neuron functions of this kind absorbs (N₀ = 7,488 → N₁ = 9,456). Checked against the full set: absorbing = slice-with-gap (96) ⊔ weight-2 threshold functions needing three W = 1 neurons (64), with no overlap and no remainder. Because this law was found after looking at the data, it is pre-registered as a held-out test in Spike 313 (u = 2).
