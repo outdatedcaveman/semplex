@@ -5942,5 +5942,29 @@
   "verdict": "HELD",
   "measured": "0 formulas above Theorem 10's value (279,348 formulas)",
   "bar": "zero held; any broken"
+ },
+ {
+  "key": "305:H305.0",
+  "spike": "305",
+  "id": "H305.0",
+  "verdict": "HELD",
+  "measured": "seeds agree in 26/27 cells",
+  "bar": ">= 90% held; <= 70% broken"
+ },
+ {
+  "key": "305:H305.1",
+  "spike": "305",
+  "id": "H305.1",
+  "verdict": "BROKEN",
+  "measured": "slopes: AND +0.36 +- 0.49 (vs -1), XOR -3.05 +- 0.66 (vs -2), const -0.003",
+  "bar": "AND within 0.5, XOR within 0.6, const within 0.4 held; AND or XOR off >= 1.0 broken"
+ },
+ {
+  "key": "305:H305.2",
+  "spike": "305",
+  "id": "H305.2",
+  "verdict": "HELD",
+  "measured": "sigma_XOR - sigma_AND = -3.41",
+  "bar": "<= -0.5 held; >= 0 broken"
  }
 ]

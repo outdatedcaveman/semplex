@@ -10012,6 +10012,45 @@
    "claims": [
     "P486"
    ]
+  },
+  {
+   "spike": "305",
+   "date": "2026-12-27",
+   "commit": "(this commit)",
+   "question": "Is the ReLU codimension law's rate (Theorem 8) visible at u = 9..16 by importance sampling?",
+   "overall": "HELD (2), BROKEN (1)",
+   "verdicts": [
+    {
+     "id": "H305.0",
+     "verdict": "HELD",
+     "measured": "seeds agree in 26/27 cells",
+     "bar": ">= 90% held; <= 70% broken"
+    },
+    {
+     "id": "H305.1",
+     "verdict": "BROKEN",
+     "measured": "slopes: AND +0.36 +- 0.49 (vs -1), XOR -3.05 +- 0.66 (vs -2), const -0.003",
+     "bar": "AND within 0.5, XOR within 0.6, const within 0.4 held; AND or XOR off >= 1.0 broken"
+    },
+    {
+     "id": "H305.2",
+     "verdict": "HELD",
+     "measured": "sigma_XOR - sigma_AND = -3.41",
+     "bar": "<= -0.5 held; >= 0 broken"
+    }
+   ],
+   "learned": "The ReLU rate is not visible at u <= 16: AND increments are flat (about -3.2), because the prior needed for margin-1 XOR lets the needed unit's l1-ball radius slack/|v| reach about 15, so the 1/u! regime needs u >> 15. Theorem 8 stays proved on paper but numerically unconfirmed. XOR still falls faster than AND.",
+   "gaps_moved": [
+    {
+     "gap": "S2",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "ReLU law numerically unconfirmed at reachable u (P487)"
+    }
+   ],
+   "claims": [
+    "P487"
+   ]
   }
  ]
 }

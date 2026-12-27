@@ -346,7 +346,9 @@ where P_u(f) is the probability of computing f with margin 1. The bounds coincid
    - In cases (a) and (b), #kinked + 1 ≥ κλ₁(f) ≥ κλ_{1/2}(f). In every case at least κλ_{1/2}(f) independent bounded-ℓ₁ constraints hold.
 6. **Volume.** There are finitely many case choices (which units are large, ON or OFF, which case, which i₀), each contributing e^{O(u)}(u!)^{−κλ_{1/2}}. ∎
 
-*Status.* Paper proof in full; it uses Brunn's theorem through step 1, as Theorem 7 does. Not machine-checked. Numerical test: Spike 305.
+*Status.* Paper proof in full; it uses Brunn's theorem through step 1, as Theorem 7 does. Not machine-checked.
+
+*Numerics (Spike 305, P487).* Not confirmed. Under a prior wide enough for margin-1 XOR (|v| ≤ 8), AND's increments are flat at u ≤ 16 (slope +0.36 ± 0.49 against −1). The needed unit's ℓ₁-ball radius slack/|v| reaches about 15, so the 1/u! regime starts only at u ≫ 15, out of range for exhaustive inert checking. XOR falls faster than AND, and the constant task is flat.
 
 ## Training (Spike 293, P473)
 

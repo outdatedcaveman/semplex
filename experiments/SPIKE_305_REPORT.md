@@ -1,6 +1,6 @@
 # Spike 305: the ReLU codimension law (Theorem 8), by importance sampling
 
-**Date:** 2026-12-27 · **Status:** pre-registered (no counted run yet) · **Follows:** Theorem 8 (P485), Spikes 300–301 (P481, P484).
+**Date:** 2026-12-27 · **Status:** answered (pre-registered in a9588a2; verdicts below) · **Follows:** Theorem 8 (P485), Spikes 300–301 (P481, P484).
 
 ## Question
 
@@ -40,4 +40,23 @@ Between the bounds is NEITHER. The slope s.e. is reported; if it exceeds 0.5 for
 
 ## Results
 
-(none yet)
+`python -m experiments.spike305 run 4` (54 cells), then `analyse` → `experiments/results/spike305.json`.
+
+| task (κλ) | D(u) = ln P_u − ln P_{u−1}, u = 9…16 | slope on ln u (± s.e.) | prediction |
+|---|---|---|---|
+| constant (0) | 0.08, −0.06, −0.03, −0.03, 0.04, 0.01, 0.06, −0.03 | **−0.003 ± 0.051** | 0 |
+| AND (1) | −3.34, −3.15, −2.91, −3.28, −3.60, −2.86, −3.69, −2.54 | **+0.36 ± 0.49** | −1 |
+| XOR (2) | −4.41, −7.86, −7.96, −7.26, −4.13, −7.95, −9.29, −6.71 | −3.05 ± 0.66 (underpowered) | −2 |
+
+| ID | Verdict | Measured |
+|---|---|---|
+| H305.0 | **HELD** | seeds agree in 26/27 cells (96%) |
+| H305.1 | **BROKEN** | AND off by 1.36 (≥ 1.0); XOR off by 1.05 (underpowered, s.e. 0.66); constant within 0.003 |
+| H305.2 | **HELD** | σ_XOR − σ_AND = −3.41 |
+
+**What it means.**
+- The ReLU law's rate is *not* seen at u ≤ 16. AND's increments are flat at about −3.2 per inert input instead of falling like −ln u. XOR falls faster than AND, as predicted, but its slope is too noisy to pin down. The constant task is flat, as predicted.
+- *Why (post-hoc diagnosis).* In Theorem 8 each needed unit's inert vector must lie in an ℓ₁-ball of radius r ≈ (output slack)/|v|. To make margin-1 XOR realisable at all, the prior had to allow |v| ≤ 8 and |c₀| ≤ 16 (the narrower boxes tried during development gave zero XOR passes). With these, r reaches about 15 for AND (slack up to ~15, |v| ≥ 1). The ball then barely constrains b ∈ [−1, 1]^u until u ≫ 15, and an unconstrained cube gives constant increments. In the threshold tests (Spikes 300–301) the radius is ≲ 2, which is why the −ln u rate appeared by u ≈ 9.
+- So H305.1 is refuted as stated: the rate is not visible at u ≤ 16 under this prior. Theorem 8 is an asymptotic statement and is not contradicted, but it is *not numerically confirmed*. Reaching u ≫ 15 is out of range for exhaustive inert checking (2^u patterns).
+- Lesson for any repeat: choose the prior so that slack/|v| stays small (for example, a task set that excludes XOR with V ≈ 2), or replace exhaustive y-checking with a worst-case search that scales to u ≈ 50.
+

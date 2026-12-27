@@ -2568,5 +2568,15 @@
   "learned": "The proof's key lemma (collapse under an admissible restriction keeps f with k NOTs, r >= L_k, E >= d + k, E >= 2k) holds in every case up to s = 5, checked step by step over a complete enumeration.",
   "moved": "S2: PARTIAL → PARTIAL (Theorem 10's key lemma verified exhaustively (P486))",
   "claims": "P486"
+ },
+ {
+  "spike": "305",
+  "date": "2026-12-27",
+  "commit": "(this commit)",
+  "question": "Is the ReLU codimension law's rate (Theorem 8) visible at u = 9..16 by importance sampling?",
+  "overall": "HELD (2), BROKEN (1)",
+  "learned": "The ReLU rate is not visible at u <= 16: AND increments are flat (about -3.2), because the prior needed for margin-1 XOR lets the needed unit's l1-ball radius slack/|v| reach about 15, so the 1/u! regime needs u >> 15. Theorem 8 stays proved on paper but numerically unconfirmed. XOR still falls faster than AND.",
+  "moved": "S2: PARTIAL → PARTIAL (ReLU law numerically unconfirmed at reachable u (P487))",
+  "claims": "P487"
  }
 ]
