@@ -45,3 +45,7 @@
 == NetworkTheorem4.lean update (2026-12-27): Theorem 4-prime edge corollaries ==
 'T4.theorem4b_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'T4.carrier_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== XorReadOnce.lean (2026-12-27, Lean 4.12.0, core only; gadget-law padding lemma) ==
+'XorRO.ro_nonconst' depends on axioms: [propext, Quot.sound]
+'XorRO.const_not_ro' depends on axioms: [propext, Quot.sound]
