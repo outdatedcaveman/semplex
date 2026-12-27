@@ -1063,3 +1063,10 @@ What was read: arXiv abstracts; the full blog pages; the Nature/Crossref abstrac
     - **Prior art for the lower-bound halves** of our network codimension law (the lower bound in `research/NETWORK_CODIMENSION.md`, and the lower bound of Theorem 7). They are the same construction: zero the extra neurons' output weights and leave their inputs free.
     - What Theorems 4–7 add is the **matching upper bound** in the inert-input limit. In *every* network computing f, all but w − w* neurons have bounded inert support (discrete) or ℓ₁ mass (continuous), via the freezing argument. This yields an exact rate rather than a one-sided bound.
     - Their Section 7 limitation (inputs irrelevant to the target) is exactly the regime these theorems settle.
+- **Kane & Williams, "Super-Linear Gate and Super-Quadratic Wire Lower Bounds for Depth-Two and Depth-Three Threshold Circuits", arXiv:1511.07860, STOC 2016.**
+  - Read: abstract; Lemma 1.1 and the Section 2 statement of the Littlewood–Offord lemma (HTML).
+  - Claims: Lemma 1.1, "Random Restrictions on Linear Threshold Functions": for a random restriction fixing all but one element of each part of an equal partition 𝒫 of [n], Pr[f is not forced to a constant] = O(|𝒫|/√n). An LTF stays undetermined exactly when the free part of its sum lands in an interval whose length is the restricted weights' total magnitude, and Littlewood–Offord bounds that probability (their Lemma 2.1: O(1)/√k if ≥ k coefficients have |a_i| ≥ |I|).
+  - What it changes here:
+    - **The freezing mechanism of Theorem 6 is theirs.** Littlewood–Offord forces threshold gates to constants under random assignments; we apply it to the inert inputs, with the relevant inputs as the "window".
+    - Their goal is circuit lower bounds. Ours is the exact counting rate log_{2W+1} N_u/u → w − w*. The application and the continuous (zonotope + Brunn) version, Theorem 7, are not in it.
+    - Theorem 6 and P471 must credit Kane–Williams for the technique.
