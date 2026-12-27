@@ -25,3 +25,7 @@
 'Fm.fresh_block_bound' depends on axioms: [propext, Quot.sound]
 'Fm.linear_allfresh_not_const' depends on axioms: [propext, Quot.sound]
 'Fm.lower_bound' depends on axioms: [propext, Quot.sound]
+== CodimensionTheorem.lean update (2026-12-27): distinct-count step closed ==
+'Fm.codim_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fm.codim_upper_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fm.lower_bound' depends on axioms: [propext, Quot.sound]

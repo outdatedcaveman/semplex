@@ -13,8 +13,11 @@
       computes no constant (the constant case of the theorem).
   (D) `lower_bound`: ψ ∧ taut t computes what ψ computes, has leaves ψ + t leaves and uses the
       fresh variables 0, …, t−2.
-  The remaining step of the theorem, "#distinct fresh variables ≤ F, with equality iff they are
-  pairwise distinct", is elementary list combinatorics and is not formalised here.
+  (E) `codim_upper`: φ computes a non-constant f and uses ≥ 1 distinct fresh variable ⇒ some
+      relevant-only ψ computes f with leaves ψ + dc φ + 1 ≤ leaves φ, i.e. dc φ ≤ s − 1 − L(f).
+      `codim_upper_const`: a formula computing a constant has dc φ + 1 ≤ leaves φ.
+      Together with (D) this is the full codimension theorem (P458); dc = number of distinct fresh
+      variables, via a self-contained `dedup`.
 -/
 
 inductive Fm where
@@ -475,5 +478,102 @@ theorem lower_bound (ψ : Fm) (f : (Nat → Bool) → Bool) (hc : ψ.Computes f)
     ∀ j, j ≤ k → j ∈ (and ψ (taut k)).fv := by
   refine ⟨fun ρ σ => by simp [eval, taut_true, hc ρ σ], by simp [leaves, taut_leaves], ?_⟩
   intro j hj; simp only [fv, List.mem_append]; exact Or.inr (taut_fv k j hj)
+
+/-! ## Closing the distinct-count step -/
+
+/-- remove duplicates (keeps the last occurrence) -/
+def dedup : List Nat → List Nat
+  | [] => []
+  | x :: xs => if x ∈ xs then dedup xs else x :: dedup xs
+
+/-- no duplicates -/
+def nd : List Nat → Prop
+  | [] => True
+  | x :: xs => x ∉ xs ∧ nd xs
+
+theorem dedup_length_le (l : List Nat) : (dedup l).length ≤ l.length := by
+  induction l with
+  | nil => simp [dedup]
+  | cons x xs ih =>
+    unfold dedup
+    split
+    · simp only [List.length_cons]; omega
+    · simp only [List.length_cons]; omega
+
+theorem nd_of_dedup_length (l : List Nat) (h : (dedup l).length = l.length) : nd l := by
+  induction l with
+  | nil => trivial
+  | cons x xs ih =>
+    unfold dedup at h
+    split at h
+    · have := dedup_length_le xs
+      simp only [List.length_cons] at h; omega
+    · rename_i hx
+      simp only [List.length_cons] at h
+      exact ⟨hx, ih (by omega)⟩
+
+theorem nd_append (a b : List Nat) (h : nd (a ++ b)) :
+    nd a ∧ nd b ∧ ∀ j, j ∈ a → j ∉ b := by
+  induction a with
+  | nil => exact ⟨trivial, h, fun j hj => by simp at hj⟩
+  | cons x xs ih =>
+    obtain ⟨hx, hrest⟩ := h
+    obtain ⟨h1, h2, h3⟩ := ih hrest
+    refine ⟨⟨fun hm => hx (List.mem_append_left _ hm), h1⟩, h2, fun j hj => ?_⟩
+    simp only [List.mem_cons] at hj
+    rcases hj with rfl | hj
+    · exact fun hb => hx (List.mem_append_right _ hb)
+    · exact h3 j hj
+
+theorem lin_of_nd (φ : Fm) (h : nd φ.fv) : φ.Lin := by
+  induction φ with
+  | rel => trivial
+  | fr => trivial
+  | and a b iha ihb =>
+    obtain ⟨h1, h2, h3⟩ := nd_append _ _ h
+    exact ⟨iha h1, ihb h2, h3⟩
+  | or a b iha ihb =>
+    obtain ⟨h1, h2, h3⟩ := nd_append _ _ h
+    exact ⟨iha h1, ihb h2, h3⟩
+
+theorem fl_eq_length (φ : Fm) : φ.fl = φ.fv.length := by
+  induction φ with
+  | rel => rfl
+  | fr => rfl
+  | and a b iha ihb => simp [fl, fv, iha, ihb]
+  | or a b iha ihb => simp [fl, fv, iha, ihb]
+
+/-- number of distinct fresh variables -/
+def dc (φ : Fm) : Nat := (dedup φ.fv).length
+
+/-- **Codimension upper bound (full).** If φ computes a non-constant f and uses at least one fresh
+    variable, some relevant-only ψ computes f with  leaves ψ + dc φ + 1 ≤ leaves φ.
+    With L(f) ≤ leaves ψ this is  dc φ ≤ s − 1 − L(f). -/
+theorem codim_upper (φ : Fm) (f : (Nat → Bool) → Bool)
+    (hc : φ.Computes f) (hn : NonConst f) (hd : 1 ≤ dc φ) :
+    ∃ ψ : Fm, ψ.RelOnly ∧ ψ.Computes f ∧ ψ.leaves + dc φ + 1 ≤ φ.leaves := by
+  have hle : dc φ ≤ φ.fl := by rw [fl_eq_length]; exact dedup_length_le _
+  have hs := leaves_eq φ
+  by_cases hlt : dc φ < φ.fl
+  · obtain ⟨ψ, h1, h2, h3⟩ := restriction_bound φ f hc hn
+    exact ⟨ψ, h1, h2, by omega⟩
+  · have heq : dc φ = φ.fl := by omega
+    have hnd : nd φ.fv := nd_of_dedup_length _ (by rw [← fl_eq_length]; exact heq)
+    obtain ⟨ψ, h1, h2, h3⟩ := fresh_block_bound φ f hc hn (lin_of_nd φ hnd) (by omega)
+    exact ⟨ψ, h1, h2, by omega⟩
+
+/-- **Constant case (full).** A formula computing a constant has fewer distinct fresh variables
+    than leaves. -/
+theorem codim_upper_const (φ : Fm) (c : Bool) (hc : φ.Computes (fun _ => c)) :
+    dc φ + 1 ≤ φ.leaves := by
+  have hle : dc φ ≤ φ.fl := by rw [fl_eq_length]; exact dedup_length_le _
+  have hs := leaves_eq φ
+  by_cases hr : φ.rl = 0
+  · by_cases hlt : dc φ < φ.fl
+    · omega
+    · have heq : dc φ = φ.fl := by omega
+      have hnd : nd φ.fv := nd_of_dedup_length _ (by rw [← fl_eq_length]; exact heq)
+      exact absurd hc (linear_allfresh_not_const φ (lin_of_nd φ hnd) hr c)
+  · omega
 
 end Fm
