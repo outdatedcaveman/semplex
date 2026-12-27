@@ -107,3 +107,4 @@ lean_lib AuditContextualCoalgebraicRing where
 lean_lib CechNerveRingBridge where
 lean_lib AuditCechNerveRingBridge where
 lean_lib CodimensionTheorem where
+lean_lib NetworkWalk where

@@ -29,3 +29,8 @@
 'Fm.codim_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Fm.codim_upper_const' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Fm.lower_bound' depends on axioms: [propext, Quot.sound]
+
+== NetworkWalk.lean (2026-12-27, Lean 4.12.0, core only; walk lemma of P467 Theorem 3) ==
+'walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'no_skip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'attain' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -70,6 +70,7 @@ For general W the same argument bounds ‖b‖₁ by the margin, which is less t
 *Walk lemma.* Let S = {x : A₂(x) + c ≥ 0} with x, z ∈ S. Flip the coordinates where x and z differ one at a time: first those whose flip does not lower A₂, then the rest.
 - A₂ first rises from A₂(x), then falls to A₂(z), so the walk stays in S.
 - A₁ changes by at most 1 per flip, since a₁ ∈ {−1, 0, 1}^m. So A₁ takes every integer value between A₁(x) and A₁(z) inside S.
+- *Machine-checked* (`proofs/lean/NetworkWalk.lean`, Lean 4.12, core only, no `sorry`; axioms propext, Classical.choice, Quot.sound): `walk` (the lemma itself, for an arbitrary second weight vector a₂ and threshold), `no_skip` (the contradiction used in steps 3 and 4 below) and `attain` (a non-constant ±1 neuron attains both t and t − 1, the core of the carrier lemma). The Lean proof uses a local induction on Hamming distance in place of the two-phase order: flip one differing coordinate j, at x if that does not lower A₂ and otherwise at z, where the same flip raises A₂, because the two changes are negatives of each other.
 
 *No negative inert weight.*
 1. Suppose b₁ₖ = −1. Set y = e_k. Every x ∈ P must still give g₁ = 1, so A₁ − 1 ≥ 0, i.e. A₁ ≥ 1 on P.

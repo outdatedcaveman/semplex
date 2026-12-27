@@ -66,7 +66,7 @@ None.
 - P458: stated PROVED, but rests on weaker support -> effectively EMPIRICALLY-SUPPORTED
 - P459: stated EMPIRICALLY-SUPPORTED, but rests on weaker support -> effectively HEURISTIC
 - P463: stated EMPIRICALLY-SUPPORTED, but rests on weaker support -> effectively HEURISTIC
-- P468: stated EMPIRICALLY-SUPPORTED, but rests on weaker support -> effectively CONJECTURE
+- P467: stated PROVED, but rests on weaker support -> effectively EMPIRICALLY-SUPPORTED
 
 ## Weakest links behind the status notes
 
@@ -102,7 +102,6 @@ Upgrading these (e.g. mechanizing a paper proof in Lean) lifts every note that r
 - P270 (1 note(s)): MIXED (pre-registered; H146.1 held; H146.3 broken; H146.2 no verdict by guard) | On 3- to 5-bit parity targets at n = 6 (48 of 64 inputs seen), depth-2 and depth-3 tanh nets complete held-out inputs al
 - P409 (1 note(s)): a_j | **In its own continuous dictionary the ReLU learner sits at the minimising end of the soft Kan extension, while the cont
 - P462 (1 note(s)): COMPUTED (exhaustive) | In the ∧/⊕ formula basis, the codimension bound fails below the threshold: inert variables buy negation through y ⊕ ¬y ≡
-- P467 (1 note(s)): PROVED (paper proof) + exhaustively consistent | Theorem 3: in a [2,1] threshold network with hidden weights in {−1,0,1} computing a task that needs two neurons (neither
 
 ## Corrections: claims to re-review
 
