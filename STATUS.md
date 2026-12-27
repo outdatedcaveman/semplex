@@ -3690,7 +3690,7 @@ Progress counts a closed gap as 1 and a partial one as ½. It measures the gap l
 ## 6. Ledger health
 
 - Claims: 449. Empirical: 148; Other: 144; Refuted: 56; Proved in Lean: 44; Exploratory: 19; Proved on paper: 16; Kernel-checked: 6; Computed: 6; Conjecture: 5; Method note: 5.
-- Problems: 1. Claims stated stronger than their support: 64.
+- Problems: 0. Claims stated stronger than their support: 64.
 - Frozen spike files (rule 2): 1001.
 
 Weakest links (fixing one lifts every note that rests on it):
