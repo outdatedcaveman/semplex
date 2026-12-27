@@ -1,6 +1,6 @@
 # Spike 307: the ReLU law with a small-slack prior (follows Spike 305)
 
-**Date:** 2026-12-27 · **Status:** pre-registered (no run yet) · **Follows:** Spike 305 (P487), Theorem 8 (P485).
+**Date:** 2026-12-27 · **Status:** answered (pre-registered in 373aa06; verdicts below) · **Follows:** Spike 305 (P487), Theorem 8 (P485).
 
 ## Question
 
@@ -29,4 +29,21 @@ Between the bounds is NEITHER. If the AND slope s.e. exceeds 0.5, H307.1 is flag
 
 ## Results
 
-(none yet)
+`python -m experiments.spike307 run 4` (36 cells), then `analyse` → `experiments/results/spike307.json`.
+
+| task | D(u), u = 9…16 | slope on ln u (± s.e.) | prediction |
+|---|---|---|---|
+| constant | −0.00, −0.01, 0.04, 0.02, −0.04, 0.00, 0.04, 0.03 | **+0.045 ± 0.051** | 0 |
+| AND | −6.03, −6.06, −8.21, −5.34, −8.22, −5.37, −5.65, −5.98 | **+1.01 ± 0.73** (underpowered) | −1 |
+
+| ID | Verdict | Measured |
+|---|---|---|
+| H307.0 | **NEITHER** | seeds agree in 15/18 cells (83%; held ≥ 90%, broken ≤ 70%) |
+| H307.1 | **BROKEN** | AND slope off by 2.0 (s.e. 0.73, flagged underpowered); constant within 0.05 |
+
+**What it means.**
+- The small-slack prior did not reveal Theorem 8's rate. AND's increments are flat at about −6.4 per inert input. Spike 305's diagnosis (a large ℓ₁ radius delays the regime) is therefore *not* confirmed prospectively.
+- The binding limit is the estimator's precision. Over u = 9…16 a slope of −1 changes the increments by only ln(16/9) ≈ 0.58 in total, while each ReLU increment carries an error of about ±0.7, from heavy-tailed importance weights that also show in the 83% seed agreement. In the threshold tests (Spikes 300–301) the per-cell errors were 0.05–0.12, which is why the rate was measurable there.
+- Theorem 8 therefore remains proved on paper and numerically unconfirmed. Neither ReLU spike contradicts it, since both are consistent with a small curvature hidden in noise, but neither supports it.
+- A decisive test needs per-cell errors of about 0.1 at u ≈ 9–16 (roughly 50× more effective samples), or a variance-reduced estimator for ReLU validity.
+

@@ -2578,5 +2578,15 @@
   "learned": "The ReLU rate is not visible at u <= 16: AND increments are flat (about -3.2), because the prior needed for margin-1 XOR lets the needed unit's l1-ball radius slack/|v| reach about 15, so the 1/u! regime needs u >> 15. Theorem 8 stays proved on paper but numerically unconfirmed. XOR still falls faster than AND.",
   "moved": "S2: PARTIAL → PARTIAL (ReLU law numerically unconfirmed at reachable u (P487))",
   "claims": "P487"
+ },
+ {
+  "spike": "307",
+  "date": "2026-12-27",
+  "commit": "(this commit)",
+  "question": "With a small-slack prior (needed l1 radius <= 3), is the ReLU law's rate visible at u = 9..16?",
+  "overall": "BROKEN (1), NEITHER (1)",
+  "learned": "Shrinking the prior did not reveal the ReLU rate: AND increments stay flat (about -6.4). The binding limit is estimator precision (per-cell error about 0.7 against a 0.58 total effect), not the l1 radius. Theorem 8 remains numerically unconfirmed.",
+  "moved": "S2: PARTIAL → PARTIAL (ReLU numerics still unconfirmed; precision identified as the limit (P488))",
+  "claims": "P488"
  }
 ]

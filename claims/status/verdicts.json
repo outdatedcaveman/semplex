@@ -5966,5 +5966,21 @@
   "verdict": "HELD",
   "measured": "sigma_XOR - sigma_AND = -3.41",
   "bar": "<= -0.5 held; >= 0 broken"
+ },
+ {
+  "key": "307:H307.0",
+  "spike": "307",
+  "id": "H307.0",
+  "verdict": "NEITHER",
+  "measured": "seeds agree in 15/18 cells (83%)",
+  "bar": ">= 90% held; <= 70% broken"
+ },
+ {
+  "key": "307:H307.1",
+  "spike": "307",
+  "id": "H307.1",
+  "verdict": "BROKEN",
+  "measured": "AND slope +1.01 +- 0.73 (vs -1; underpowered); const +0.045",
+  "bar": "AND within 0.5 and const within 0.4 held; AND off >= 1.0 broken"
  }
 ]

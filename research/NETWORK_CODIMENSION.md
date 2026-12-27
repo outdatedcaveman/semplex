@@ -348,7 +348,7 @@ where P_u(f) is the probability of computing f with margin 1. The bounds coincid
 
 *Status.* Paper proof in full; it uses Brunn's theorem through step 1, as Theorem 7 does. Not machine-checked.
 
-*Numerics (Spike 305, P487).* Not confirmed. Under a prior wide enough for margin-1 XOR (|v| ≤ 8), AND's increments are flat at u ≤ 16 (slope +0.36 ± 0.49 against −1). The needed unit's ℓ₁-ball radius slack/|v| reaches about 15, so the 1/u! regime starts only at u ≫ 15, out of range for exhaustive inert checking. XOR falls faster than AND, and the constant task is flat.
+*Numerics (Spike 305, P487).* Not confirmed. Under a prior wide enough for margin-1 XOR (|v| ≤ 8), AND's increments are flat at u ≤ 16 (slope +0.36 ± 0.49 against −1). The needed unit's ℓ₁-ball radius slack/|v| reaches about 15, so the 1/u! regime starts only at u ≫ 15, out of range for exhaustive inert checking. XOR falls faster than AND, and the constant task is flat. *Spike 307 (P488)* repeated the test with a small-slack prior (radius ≤ 3). AND's increments were still flat (slope +1.01 ± 0.73). The limit is estimator precision, since a −1 slope changes the increments by only 0.58 over u = 9…16, not the radius. Theorem 8 remains numerically unconfirmed.
 
 ## Training (Spike 293, P473)
 

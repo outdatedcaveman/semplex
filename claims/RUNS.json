@@ -10051,6 +10051,39 @@
    "claims": [
     "P487"
    ]
+  },
+  {
+   "spike": "307",
+   "date": "2026-12-27",
+   "commit": "(this commit)",
+   "question": "With a small-slack prior (needed l1 radius <= 3), is the ReLU law's rate visible at u = 9..16?",
+   "overall": "BROKEN (1), NEITHER (1)",
+   "verdicts": [
+    {
+     "id": "H307.0",
+     "verdict": "NEITHER",
+     "measured": "seeds agree in 15/18 cells (83%)",
+     "bar": ">= 90% held; <= 70% broken"
+    },
+    {
+     "id": "H307.1",
+     "verdict": "BROKEN",
+     "measured": "AND slope +1.01 +- 0.73 (vs -1; underpowered); const +0.045",
+     "bar": "AND within 0.5 and const within 0.4 held; AND off >= 1.0 broken"
+    }
+   ],
+   "learned": "Shrinking the prior did not reveal the ReLU rate: AND increments stay flat (about -6.4). The binding limit is estimator precision (per-cell error about 0.7 against a 0.58 total effect), not the l1 radius. Theorem 8 remains numerically unconfirmed.",
+   "gaps_moved": [
+    {
+     "gap": "S2",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "ReLU numerics still unconfirmed; precision identified as the limit (P488)"
+    }
+   ],
+   "claims": [
+    "P488"
+   ]
   }
  ]
 }
