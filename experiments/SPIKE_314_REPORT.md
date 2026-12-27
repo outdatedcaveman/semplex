@@ -24,8 +24,8 @@ Spike 312's XOR counts are perfect squares, one factor per needed neuron, at eve
 | H314.1 | Out-of-sample point at W = 3 | N₄(W = 3) = 8²·(16 + 20 + 7)² = 118,336 exactly | any other value |
 | H314.2 | Square structure at W = 4 | N_u(W = 4) is a perfect square for all u = 0…4 | not a square for some u |
 | H314.3 | Degree W − 1 = 3 at W = 4 | the 4th finite difference of √N_u over u = 0…4 is 0 and the 3rd is non-zero | the 4th difference is non-zero, or the 3rd is 0 |
-
 | H314.4 | Exact formula (added before any W = 4 cell was run) | N_u(W = 4) = 14,400; 78,400; 304,704; 937,024; 2,433,600 at u = 0…4 | any cell differs |
+
 
 **H314.4's formula.** Q_W(u) = 4 Σ_{a₁,a₂=1..W} Σ_{p+n = min(a₁,a₂)−1} C_{p,n}(u), with C_{p,n}(u) = Σ_{i,j} C(u,i) C(u−i,j) C(p,i) C(n,j), and N_u = Q_W(u)². Mechanism: a needed AND-type unit with relevant weights (a₁, −a₂) has min(a₁, a₂) valid thresholds. A threshold leaves slack p above and n below, with p + n = min(a₁, a₂) − 1. Its inert weights must have positive part summing to ≤ p and negative part summing to ≤ n, and C_{p,n}(u) counts such integer vectors. This reproduces every XOR count at W ≤ 3 and at W = 2, u = 4. It gives deg_u Q_W = W − 1 (from a₁ = a₂ = W), and it predicts N₄(W = 3) = 344² = 118,336 (H314.1).
 
