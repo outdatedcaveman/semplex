@@ -18,16 +18,22 @@
   "statement": "The minimal automaton is present in trained recurrent nets as an exact closed coarse-graining, not as clusters: a linear"
  },
  {
+  "claim": "P471",
+  "notes": 5,
+  "status": "PROVED (paper proof)",
+  "statement": "Theorem 6: for one-hidden-layer threshold networks [w,1] of any width with hidden weights in [−W, W], log_{2W+1} N_u(f)/"
+ },
+ {
   "claim": "P462",
   "notes": 4,
   "status": "COMPUTED (exhaustive)",
   "statement": "In the ∧/⊕ formula basis, the codimension bound fails below the threshold: inert variables buy negation through y ⊕ ¬y ≡"
  },
  {
-  "claim": "P471",
+  "claim": "P475",
   "notes": 4,
   "status": "PROVED (paper proof)",
-  "statement": "Theorem 6: for one-hidden-layer threshold networks [w,1] of any width with hidden weights in [−W, W], log_{2W+1} N_u(f)/"
+  "statement": "Theorem 7 (continuous-weight codimension law): for [w,1] threshold networks with real weights drawn uniformly from a box"
  },
  {
   "claim": "P216",
@@ -40,11 +46,5 @@
   "notes": 3,
   "status": "MIXED (pre-registered; H83.1 held; H83.2 neither; H83.3 broken; 4 NaN runs excluded, both values recorded)",
   "statement": "Closure all the way down holds for symmetric concepts and only partly for irreversible ones: the dominant geometry (70% "
- },
- {
-  "claim": "P220",
-  "notes": 3,
-  "status": "MIXED (pre-registered; H84.1 neither; H84.2 held; H84.3 held but vacuous for minimal automata)",
-  "statement": "In GRUs trained on irreversible (merge/reset) automata the top learned direction lies in the π-orthogonal head of the ob"
  }
 ]

@@ -548,7 +548,7 @@ The number of programs computing a task, counted with u inert (irrelevant) input
 - **∧/∨ formulas (PROVED; P458 in Lean, P460, P461).** deg_u N_s(f) = s − 1 − L(f) for s ≥ L + 2, with an exact leading coefficient.
 - **∧/⊕ formulas (PROVED on paper, Theorem 10, P482; exact on all 1,108 exhaustive cases, P478).** deg_u N_s(f) = max over k with s ≥ L_k + 2k of [k + max(0, s − L_k − 2k − 1)], i.e. s − 1 − μ(f) for large s, μ = min_k (L_k + k): relevant leaves plus negations bought with (y ⊕ ¬y) gadgets.
 - **Threshold networks, finite weight grid (PROVED on paper, Theorem 6, P471).** log_{2W+1} N_u(f)/u → w − w*(f) for one-hidden-layer networks of any width w, with w*(f) the least number of non-constant neurons. For width 2: exact support bounds 2W − 1 and W − 1 (Theorem 4′, P474), and with unit weights needed neurons take *no* inert weight (Theorem 3, P467, machine-checked).
-- **Threshold networks, real weights (PROVED on paper, Theorem 7, P475).** Under a uniform box prior, log P_u(f) = −w*(f)·u log u + O(u). The rate is seen numerically for AND (P481); for XOR the test is pending (Spike 301).
+- **Threshold networks, real weights (PROVED on paper, Theorem 7, P475).** Under a uniform box prior, log P_u(f) = −w*(f)·u log u + O(u). The rate is seen numerically at u = 9…16: slope −0.94 ± 0.23 for AND (w* = 1, P481) and −2.08 ± 0.35 for XOR (w* = 2, P484).
 - **C-codim-1, needed neurons absorb no inert weights at any width (REFUTED by Spike 302, P483).**
   - It held at width 2 (Theorem 3) and for all 26 three-neuron tasks at m = 3 (P468).
   - At m = 4, 160 of 39,552 three-neuron tasks (0.4%) have counts that grow with u, in two orbit classes (384 → 480 and 7,488 → 9,456 from u = 0 to 1).

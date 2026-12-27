@@ -2548,5 +2548,15 @@
   "learned": "Exact constancy is a width-2 phenomenon. At width 3, two neurons can confine a third neuron's pivotal region to a lattice slice where its pre-activation steps by 2 (witness f = [x1+x2 = x3+x4] AND [sum x <= 3]), so a unit inert weight is absorbed. The exponential law is unaffected: growth is polynomial.",
   "moved": "S2: PARTIAL → PARTIAL (Width-3 exact constancy refuted at m = 4 with a mechanism (P483))",
   "claims": "P483"
+ },
+ {
+  "spike": "301",
+  "date": "2026-12-27",
+  "commit": "(this commit)",
+  "question": "Is Theorem 7's -2 ln u rate visible for XOR with roulette-on-relevant-draws importance sampling?",
+  "overall": "HELD (3)",
+  "learned": "Theorem 7's (u!)^-w* law is seen numerically for both levels: AND loses ~u per inert input, XOR ~u^2 (slope -2.08 +- 0.35). Roulette on relevant draws removed the heavy tail of Spike 300's XOR estimates.",
+  "moved": "S2: PARTIAL → PARTIAL (Theorem 7 rate confirmed for w* = 2 (P484))",
+  "claims": "P484"
  }
 ]

@@ -5902,5 +5902,29 @@
   "verdict": "NO VERDICT",
   "measured": "u = 2 not run (optional cell; H302.1 already decided)",
   "bar": "-"
+ },
+ {
+  "key": "301:H301.0",
+  "spike": "301",
+  "id": "H301.0",
+  "verdict": "HELD",
+  "measured": "seeds agree in 16/16 cells",
+  "bar": ">= 90% held; <= 70% broken"
+ },
+ {
+  "key": "301:H301.1",
+  "spike": "301",
+  "id": "H301.1",
+  "verdict": "HELD",
+  "measured": "slope -2.08 +- 0.35 over u = 9..16",
+  "bar": "within 0.5 of -2 held; >= 1.0 off broken"
+ },
+ {
+  "key": "301:H301.2",
+  "spike": "301",
+  "id": "H301.2",
+  "verdict": "HELD",
+  "measured": "sigma_XOR - sigma_AND = -1.14",
+  "bar": "<= -0.5 held; >= 0 broken"
  }
 ]

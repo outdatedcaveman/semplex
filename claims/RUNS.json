@@ -9940,6 +9940,45 @@
    "claims": [
     "P483"
    ]
+  },
+  {
+   "spike": "301",
+   "date": "2026-12-27",
+   "commit": "(this commit)",
+   "question": "Is Theorem 7's -2 ln u rate visible for XOR with roulette-on-relevant-draws importance sampling?",
+   "overall": "HELD (3)",
+   "verdicts": [
+    {
+     "id": "H301.0",
+     "verdict": "HELD",
+     "measured": "seeds agree in 16/16 cells",
+     "bar": ">= 90% held; <= 70% broken"
+    },
+    {
+     "id": "H301.1",
+     "verdict": "HELD",
+     "measured": "slope -2.08 +- 0.35 over u = 9..16",
+     "bar": "within 0.5 of -2 held; >= 1.0 off broken"
+    },
+    {
+     "id": "H301.2",
+     "verdict": "HELD",
+     "measured": "sigma_XOR - sigma_AND = -1.14",
+     "bar": "<= -0.5 held; >= 0 broken"
+    }
+   ],
+   "learned": "Theorem 7's (u!)^-w* law is seen numerically for both levels: AND loses ~u per inert input, XOR ~u^2 (slope -2.08 +- 0.35). Roulette on relevant draws removed the heavy tail of Spike 300's XOR estimates.",
+   "gaps_moved": [
+    {
+     "gap": "S2",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Theorem 7 rate confirmed for w* = 2 (P484)"
+    }
+   ],
+   "claims": [
+    "P484"
+   ]
   }
  ]
 }

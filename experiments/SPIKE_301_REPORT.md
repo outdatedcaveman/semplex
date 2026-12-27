@@ -1,6 +1,6 @@
 # Spike 301: Theorem 7's −2 ln u rate for XOR, with roulette on relevant draws (follows Spike 300)
 
-**Date:** 2026-12-27 · **Status:** pre-registered (no counted run yet) · **Follows:** Spike 300 (P481), Theorem 7 (P475).
+**Date:** 2026-12-27 · **Status:** answered (pre-registered in 14b2f80; verdicts below) · **Follows:** Spike 300 (P481), Theorem 7 (P475).
 
 ## Question
 
@@ -32,4 +32,23 @@ Between the bounds is NEITHER. The propagated s.e. of σ is reported; if it exce
 
 ## Results
 
-(none yet)
+`python -m experiments.spike301 run 4` (32 cells, 10⁶ passing relevant draws each, about 4 min per cell), then `analyse` → `experiments/results/spike301.json`.
+
+| u | ln P (seed A, B) | relative s.e. (A, B) |
+|---|---|---|
+| 1 | −12.46, −12.46 | 0.02, 0.02 |
+| 4 | −25.00, −25.00 | 0.19, 0.33 |
+| 8 | −45.76, −45.63 | 0.06, 0.11 |
+| 12 | −67.36, −67.52 | 0.33, 0.23 |
+| 16 | −90.89, −91.94 | 0.69, 0.40 |
+
+| ID | Verdict | Measured |
+|---|---|---|
+| H301.0 | **HELD** | seeds agree within 3 combined s.e. in 16/16 cells |
+| H301.1 | **HELD** | slope of D(u) on ln u over u = 9…16: **−2.08 ± 0.35** (bar: within 0.5 of −2) |
+| H301.2 | **HELD** | σ_XOR − σ_AND = −2.08 − (−0.94) = −1.14 (≤ −0.5) |
+
+**What it means.**
+- Theorem 7's super-exponential law is now seen numerically for both levels it distinguishes. A one-neuron task (AND, Spike 300) loses a factor of about u per inert input (slope −0.94 ± 0.23). A two-neuron task (XOR) loses about u² (slope −2.08 ± 0.35). The probability of a task under a uniform weight prior falls like (u!)^{−w*}.
+- XOR reaches P ≈ e^{−91} at u = 16. Roulette on the relevant draws removed the heavy tail that made Spike 300's XOR part underpowered, and the two seeds now agree everywhere.
+
