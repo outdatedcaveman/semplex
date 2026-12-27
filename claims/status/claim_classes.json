@@ -13,7 +13,7 @@
  },
  {
   "class": "Proved in Lean",
-  "claims": 38
+  "claims": 39
  },
  {
   "class": "Exploratory",
@@ -21,7 +21,7 @@
  },
  {
   "class": "Proved on paper",
-  "claims": 13
+  "claims": 12
  },
  {
   "class": "Kernel-checked",

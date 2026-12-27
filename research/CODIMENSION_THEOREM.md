@@ -1,6 +1,6 @@
 # The finite-size codimension theorem for And/Or formulas
 
-**Date:** 2026-12-27 · **Status:** paper proof, cross-checked against the exhaustive counts of Spikes 274 and 278 (s ≤ 7, m = 2 and 3). Not machine-checked. · **Programme:** `research/COPY_FROBENIUS_PROGRAMME.md` (CF2), `research/OCCAM_CORRESPONDENCE.md`.
+**Date:** 2026-12-27 · **Status:** proved. The core steps are machine-checked in Lean 4.12 (core library, no `sorry`, axioms `propext` and `Quot.sound` only): `proofs/lean/CodimensionTheorem.lean`. The step "#distinct fresh variables ≤ #fresh leaves, with equality iff they are pairwise distinct" is elementary and proved on paper only. The theorem is also cross-checked against the exhaustive counts of Spikes 274 and 278 (s ≤ 7, m = 2 and 3). · **Programme:** `research/COPY_FROBENIUS_PROGRAMME.md` (CF2), `research/OCCAM_CORRESPONDENCE.md`.
 
 This is the first theorem of the programme. It turns the measured law "complexity is codimension" (P445, P449) into a proof, and it explains why the simple Lang–Weil constant failed (P449, H278.1).
 
@@ -78,6 +78,17 @@ The leading coefficient of N_s(f; u) is therefore #A(s, f) + #B(s, f).
 
 - The theorem predicts every H274.1/H278.2 observation: 68 pairs at m = 2 and 470 at m = 3, all with deg = s − 1 − L. It was proved after those observations, so they are confirmations of the statement, not tests of it.
 - The corollary's F ∈ {j, j + 1} is checked by an exhaustive Python enumeration for m = 2, s ≤ 5: `research/codimension_theorem_check.py`.
+
+## Machine-checked statements (`proofs/lean/CodimensionTheorem.lean`)
+
+| Lean theorem | Statement |
+|---|---|
+| `Fm.restriction_bound` | φ computes a non-constant f ⇒ some relevant-only ψ computes f with leaves(ψ) ≤ rl(φ). So L(f) ≤ s − F. |
+| `Fm.fresh_block_bound` | Additionally fresh-linear (`Lin`: no fresh variable twice) with ≥ 1 fresh leaf ⇒ leaves(ψ) + 1 ≤ rl(φ). So L(f) ≤ s − F − 1. |
+| `Fm.linear_allfresh_not_const` | A fresh-linear formula with no relevant leaves computes no constant: the constant case. |
+| `Fm.lower_bound` | ψ ∧ taut(k) computes what ψ computes, has leaves(ψ) + k + 2 leaves, and uses fresh variables 0…k. |
+
+Built with `lake build CodimensionTheorem` in `proofs/lean/`. The axiom report is in `proofs/lean/CHECK_LOG.txt`.
 
 ## What it does not cover
 

@@ -19,3 +19,9 @@
 'Cerp.eval_pbToExpr' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Cerp.tseitinTNetGo_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Cerp.tseitinTNetMiter_lrat_unsat_implies_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== CodimensionTheorem.lean (2026-12-27, Lean 4.12.0, core only; P458) ==
+'Fm.restriction_bound' depends on axioms: [propext, Quot.sound]
+'Fm.fresh_block_bound' depends on axioms: [propext, Quot.sound]
+'Fm.linear_allfresh_not_const' depends on axioms: [propext, Quot.sound]
+'Fm.lower_bound' depends on axioms: [propext, Quot.sound]
