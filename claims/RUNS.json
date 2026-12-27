@@ -9378,6 +9378,40 @@
    "claims": [
     "P457"
    ]
+  },
+  {
+   "spike": "287",
+   "date": "2026-12-27",
+   "commit": "(this commit)",
+   "question": "Is the Hurwitz stability of program counts explained by strong log-concavity (Katkova-Vishnyakova)?",
+   "overall": "HELD (2)",
+   "verdicts": [
+    {
+     "id": "H287.1",
+     "verdict": "HELD",
+     "measured": "rho_max <= 0.302 < 0.4655 in 209/209",
+     "bar": "100% held; >= 10% fail broken"
+    },
+    {
+     "id": "H287.2",
+     "verdict": "HELD",
+     "measured": "72/72 AND/XOR counts Hurwitz-stable, max Re -0.798",
+     "bar": "100% held; >= 1% broken"
+    }
+   ],
+   "learned": "P455's Hurwitz stability is a corollary of strongly decaying coefficient ratios, not an independent structure; OC10 loses its main motivation. The theorem P458 now carries the counting side.",
+   "gaps_moved": [
+    {
+     "gap": "S2",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "P455 corrected by P459; first theorem P458 proved (codimension law)"
+    }
+   ],
+   "claims": [
+    "P459",
+    "P458"
+   ]
   }
  ]
 }

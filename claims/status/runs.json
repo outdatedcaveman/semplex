@@ -2398,5 +2398,15 @@
   "learned": "The mixed-Tate thesis survives cancellation: AND/XOR formula counts are non-negative and log-concave, with the codimension law for non-constant functions.",
   "moved": "S2: PARTIAL → PARTIAL (OC1 survived its kill test (P457))",
   "claims": "P457"
+ },
+ {
+  "spike": "287",
+  "date": "2026-12-27",
+  "commit": "(this commit)",
+  "question": "Is the Hurwitz stability of program counts explained by strong log-concavity (Katkova-Vishnyakova)?",
+  "overall": "HELD (2)",
+  "learned": "P455's Hurwitz stability is a corollary of strongly decaying coefficient ratios, not an independent structure; OC10 loses its main motivation. The theorem P458 now carries the counting side.",
+  "moved": "S2: PARTIAL → PARTIAL (P455 corrected by P459; first theorem P458 proved (codimension law))",
+  "claims": "P459 P458"
  }
 ]

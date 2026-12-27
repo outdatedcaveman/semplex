@@ -1,6 +1,6 @@
 # Spike 287: is the Hurwitz stability of program counts just strong log-concavity? (null check on P455; follows Spike 284)
 
-**Date:** 2026-12-27 · **Status:** pre-registered (this commit, before any coefficient-ratio computation) · **Follows:** Spike 284 (P455) · **Data:** frozen polynomials of Spikes 274 (∧/∨, m = 2), 278 (∧/∨, m = 3) and 286 (∧/⊕, m = 2).
+**Date:** 2026-12-27 · **Status:** answered (pre-registered in 8124f2f; verdicts below) · **Follows:** Spike 284 (P455) · **Data:** frozen polynomials of Spikes 274 (∧/∨, m = 2), 278 (∧/∨, m = 3) and 286 (∧/⊕, m = 2).
 
 ## Question
 
@@ -31,4 +31,17 @@ Between the bounds is NEITHER.
 
 ## Results
 
-(to be filled after the run)
+`python -m experiments.spike287 run` → `experiments/results/spike287.json`. 610 polynomials: 538 ∧/∨ and 72 ∧/⊕.
+
+| ID | Verdict | Measured | Bar |
+|---|---|---|---|
+| H287.1 | **HELD** | ρ_max ≤ 0.4655 in all 209 polynomials of degree ≥ 3; ρ_max is at most 0.302 (median 0.104, 90th percentile 0.215) | held 100%; broken ≥ 10% fail |
+| H287.2 | **HELD** | 0 of 72 ∧/⊕ polynomials have a zero with Re ≥ 0; the largest real part is −0.798 | held 100%; broken ≥ 1% |
+
+- 67.7% of the ∧/∨ polynomials in Spike 284 have degree ≤ 2, where positive coefficients already force stability.
+
+**What it means: a correction to P455.**
+- The Hurwitz stability of program counts is a consequence of their strong log-concavity. Every count satisfies the Katkova–Vishnyakova ratio condition with a wide margin (0.30 against 0.4655).
+- It is not an independent structural property. P455's reading, a stability structure possibly beyond log-concavity, is withdrawn.
+- What remains to be explained is why consecutive coefficient ratios decay so fast. That is a statement about the counts themselves; see `research/CODIMENSION_THEOREM.md` for the structure of the leading terms.
+- OC10 (multivariate stability) loses its main motivation.

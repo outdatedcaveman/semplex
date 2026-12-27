@@ -1,0 +1,86 @@
+# The finite-size codimension theorem for And/Or formulas
+
+**Date:** 2026-12-27 · **Status:** paper proof, cross-checked against the exhaustive counts of Spikes 274 and 278 (s ≤ 7, m = 2 and 3). Not machine-checked. · **Programme:** `research/COPY_FROBENIUS_PROGRAMME.md` (CF2), `research/OCCAM_CORRESPONDENCE.md`.
+
+This is the first theorem of the programme. It turns the measured law "complexity is codimension" (P445, P449) into a proof, and it explains why the simple Lang–Weil constant failed (P449, H278.1).
+
+## Setting
+
+- **Formulas.** Plane binary trees whose internal nodes are ∧ or ∨ and whose leaves are literals. A literal is a relevant variable x₁, …, x_m or a fresh variable y₁, y₂, …, either plain or negated.
+- **Computing f.** A formula φ computes f : {0,1}^m → {0,1} if φ(x, y) = f(x) for every assignment to all its variables.
+- **Complexity L(f).** The least number of leaves of a formula over relevant literals only that computes f, with L(constant) := 0 (Kozik's convention).
+- **Counts.** For s leaves and u available fresh variables, N_s(f; u) is the number of formulas with s leaves over x₁…x_m, y₁…y_u computing f.
+  - Naming fresh variables canonically gives N_s(f; u) = Σ_i a_i(s, f) · 2^i · u(u−1)⋯(u−i+1), where a_i counts the canonical formulas with exactly i distinct fresh variables.
+  - So deg_u N_s(f; u) = D_s(f) := max{ i : a_i(s, f) > 0 }, the largest number of distinct fresh variables in a formula with s leaves computing f.
+
+## Theorem
+
+For every f : {0,1}^m → {0,1} and every s ≥ L(f) + 2,
+
+  **D_s(f) = s − 1 − L(f),** hence **deg_u N_s(f; u) = s − 1 − L(f).**
+
+So the number of size-s programs for f grows as u^{s−1−L(f)} in the number of available inert variables. Within the u^{s−1} growth of all formulas that can use s − 1 distinct inert variables, f occupies **codimension L(f) + 1**, exactly and at every finite size. Kozik's theorem (2008) is the limit statement, for size → ∞ then k → ∞, p_k(f) ~ c_f k^{−(L(f)+1)}. The finite-size statement is not in the sources read for this programme (Kozik; Genitrini–Mailler 1507.08448); it may well be folklore.
+
+## Two lemmas
+
+**Lemma 1 (restriction).** Let φ compute f and let σ assign constants to some fresh variables. Simplify φ|σ by the rules c ∧ ψ → ψ or 0, and c ∨ ψ → ψ or 1 (identity or absorbing value of c).
+- The result is either a constant or a formula whose leaves are a subset of the leaves of φ not assigned by σ.
+- In both cases it computes f.
+
+*Proof.* Each rule preserves the function. φ does not depend on fresh variables, so fixing any of them leaves the computed function f. ∎
+
+**Lemma 2 (read-once formulas are non-constant).** A formula with at least one leaf, in which every variable occurs at most once, is not a constant function.
+
+*Proof.* Induction on the tree. A leaf is a literal, which is non-constant. For ψ₁ ∘ ψ₂ (∘ ∈ {∧, ∨}) with disjoint variable sets and ψ₁, ψ₂ non-constant, choose an assignment making ψ₂ the identity value of ∘. Then ψ₁ ∘ ψ₂ equals ψ₁ under that assignment and still varies with ψ₁'s variables. ∎
+
+## Proof of the theorem
+
+Let φ have s leaves and compute f. Write F for its number of fresh leaves, R = s − F for its number of relevant leaves, and j ≤ F for its number of distinct fresh variables.
+
+**Upper bound, f non-constant.**
+- Assign all fresh variables arbitrarily and apply Lemma 1. The result computes the non-constant f, so it is a formula over at most R relevant leaves. Hence L(f) ≤ R = s − F.
+  - If F > j, then L(f) ≤ s − j − 1, i.e. j ≤ s − 1 − L(f).
+  - If F = j, every fresh variable occurs exactly once.
+    - If j = 0, then j ≤ s − 1 − L(f) because s ≥ L(f) + 1.
+    - If j ≥ 1, call a maximal subtree all of whose leaves are fresh a *fresh block*.
+- φ is not itself a fresh block: otherwise φ would be read-once over fresh variables, hence non-constant in them (Lemma 2), contradicting that it computes f.
+- Take a fresh block T with parent node p and sibling subtree S. By maximality, S contains a relevant leaf.
+- T is read-once, so by Lemma 2 some assignment to T's variables makes T equal to the *absorbing* value of p (0 for ∧, 1 for ∨). Extend it arbitrarily to the other fresh variables; they are distinct from T's.
+- By Lemma 1 the result computes the non-constant f, and all of S's leaves have been deleted. Hence L(f) ≤ R − 1 = s − j − 1.
+
+In every case j ≤ s − 1 − L(f).
+
+**Upper bound, f constant (L = 0).** If j = s, all s leaves are distinct fresh variables. φ is then read-once and non-constant (Lemma 2), so it cannot compute a constant. Hence j ≤ s − 1.
+
+**Lower bound.** Let t = s − L(f) ≥ 2.
+- The formula T_t = (((y₁ ∨ ¬y₁) ∨ y₂) ∨ ⋯) ∨ y_{t−1} has t leaves and t − 1 distinct fresh variables, and is identically 1. Its dual C_t is identically 0.
+- For non-constant f with a minimal formula ψ (L(f) leaves), φ = ψ ∧ T_t has s leaves and s − 1 − L(f) fresh variables, and computes f.
+- For f ≡ 1 take T_s; for f ≡ 0 take C_s.
+
+So D_s(f) ≥ s − 1 − L(f). ∎
+
+## Corollary: the anatomy of the leading coefficient
+
+For non-constant f and s ≥ L(f) + 2, a formula attains the top degree j = s − 1 − L(f) exactly when one of two cases holds.
+- If F ≥ j + 2, the proof gives L(f) ≤ s − F ≤ L(f) − 1, which is impossible. So F ∈ {j, j + 1}.
+
+| Type | Fresh leaves | Relevant leaves | Typical example |
+|---|---|---|---|
+| **A** | F = j + 1: one fresh variable occurs twice, the rest once | R = L(f) | ψ ∧ ((y ∨ ¬y) ∨ …), a minimal formula with a tautology block |
+| **B** | F = j: every fresh variable once | R = L(f) + 1 | x ∨ (x ∧ y): one extra relevant leaf absorbs a read-once fresh block |
+
+The leading coefficient of N_s(f; u) is therefore #A(s, f) + #B(s, f).
+- Type B is built on **near-minimal formulas with L(f) + 1 relevant leaves**, and on where their absorptions can occur.
+- That is why the leading coefficient is not "number of minimal formulas × a universal shape factor". Spike 278 (P449, H278.1) refuted that form exactly: functions of equal L but different structure, e.g. AND₃-type versus AND-OR-type, admit different numbers of type-B absorptions.
+- The refutation is now explained: Lang–Weil's "components" are two strata, minimal formulas plus tautologies (A) and near-minimal formulas plus absorptions (B).
+
+## Cross-check against the data
+
+- The theorem predicts every H274.1/H278.2 observation: 68 pairs at m = 2 and 470 at m = 3, all with deg = s − 1 − L. It was proved after those observations, so they are confirmations of the statement, not tests of it.
+- The corollary's F ∈ {j, j + 1} is checked by an exhaustive Python enumeration for m = 2, s ≤ 5: `research/codimension_theorem_check.py`.
+
+## What it does not cover
+
+- **∧/⊕ formulas.** ⊕ has no absorbing value, so the fresh-block step fails. Spike 286 found the same degree law empirically for non-constant f, and a different one for constants. A proof needs another argument.
+- **Circuits (DAGs).** Sharing changes the leaf economy.
+- **The constants c_f.** The corollary describes the leading coefficient; it does not compute it.

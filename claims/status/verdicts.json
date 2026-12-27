@@ -5598,5 +5598,21 @@
   "verdict": "HELD",
   "measured": "51/51 log-concave",
   "bar": "all held; >= 5% failing broken"
+ },
+ {
+  "key": "287:H287.1",
+  "spike": "287",
+  "id": "H287.1",
+  "verdict": "HELD",
+  "measured": "rho_max <= 0.302 < 0.4655 in 209/209",
+  "bar": "100% held; >= 10% fail broken"
+ },
+ {
+  "key": "287:H287.2",
+  "spike": "287",
+  "id": "H287.2",
+  "verdict": "HELD",
+  "measured": "72/72 AND/XOR counts Hurwitz-stable, max Re -0.798",
+  "bar": "100% held; >= 1% broken"
  }
 ]
