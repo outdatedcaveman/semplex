@@ -5670,5 +5670,29 @@
   "verdict": "HELD",
   "measured": "min w*=1 count 350,008 / 348,680 vs max w*=2 count 16 / 72",
   "bar": "all w*=1 above all w*=2 held"
+ },
+ {
+  "key": "291:H291.1",
+  "spike": "291",
+  "id": "H291.1",
+  "verdict": "HELD",
+  "measured": "0/6,652 two-neuron tasks change count with u",
+  "bar": "none change held; any change broken"
+ },
+ {
+  "key": "291:H291.2",
+  "spike": "291",
+  "id": "H291.2",
+  "verdict": "HELD",
+  "measured": "max deviation 0.26 (m = 4)",
+  "bar": "<= 0.6 held; > 1 broken"
+ },
+ {
+  "key": "291:H291.3",
+  "spike": "291",
+  "id": "H291.3",
+  "verdict": "HELD",
+  "measured": "max deviation 0.23 (W = 2, base 5)",
+  "bar": "<= 0.6 held; > 1 broken"
  }
 ]

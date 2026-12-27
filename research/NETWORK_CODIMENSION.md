@@ -1,6 +1,11 @@
 # Complexity as an exponential codimension rate in threshold networks
 
-**Date:** 2026-12-27 · **Status:** a lower bound and a key lemma proved on paper; the general upper bound is conjectured and supported exhaustively (Spike 290, P465). · **Programme:** the network analogue of `research/CODIMENSION_THEOREM.md` (P458, P461).
+**Date:** 2026-12-27 · **Status:** proved on paper:
+- the lower bound;
+- the carrier lemma;
+- **Theorem 3**: for [2,1] networks with W = 1, tasks needing two neurons admit no inert weights, so their counts are exactly independent of u.
+
+The upper bound for single-neuron tasks (rate exactly 3) is conjectured. Supported exhaustively (Spikes 290 and 291; P465, P466). · **Programme:** the network analogue of `research/CODIMENSION_THEOREM.md` (P458, P461).
 
 ## Setting
 
@@ -43,6 +48,52 @@ For general W the same argument bounds ‖b‖₁ by the margin, which is less t
 **What is not proved.** For networks whose output gate depends genuinely on both neurons, the conjecture says those neurons absorb no inert weights for W = 1.
 - The boundary flips of a neuron with a nonzero inert weight would have to be masked by the other neuron everywhere. Masking that keeps the neuron relevant is not excluded by the simple argument above.
 - Spike 290 finds no such network: for every task needing both neurons, the count is *exactly independent of u*. That covers m = 2, 3 and u ≤ 5, 4.
+
+
+## Theorem 3 (proved): needed neurons absorb no inert weights ([2, 1], W = 1)
+
+**Theorem.** Let f need two neurons in the model, i.e. f is neither constant nor computable by one hidden neuron with weights in {−1, 0, 1}. Then in every [2, 1] network with hidden weights in {−1, 0, 1} computing f, all inert weights are zero. Consequently N_u(f) = N₀(f) for every u.
+
+*Proof.*
+
+*Reduction.*
+- The output [v₁h₁ + v₂h₂ ≥ t₀] is a threshold function of (h₁, h₂): a constant, a (possibly negated) projection, or an AND/OR of possibly negated inputs. XOR is not a threshold function.
+- Constants and projections would make f constant or a single neuron, so the output is an AND or an OR.
+- The negation of a neuron [a·z ≥ t] is the neuron [−a·z ≥ 1 − t], still with weights in {−1, 0, 1}.
+- The single-neuron class is closed under complement. Complementing f in the OR case, we may therefore assume o = g₁ ∧ g₂, with g_i = [A_i(x) + b_i·y ≥ 0] and A_i(x) = a_i·x − t_i, where a_i, b_i ∈ {−1, 0, 1}.
+
+*Relevance.*
+- Let P = {x : f(x) = 1} = {A₁ ≥ 0, A₂ ≥ 0}. P is nonempty because f is not constant 0.
+- f ≠ [A₂ ≥ 0], since f is not a single neuron. So some z ∉ P has A₂(z) ≥ 0, and therefore A₁(z) ≤ −1.
+- Symmetrically, with the roles of the two neurons exchanged.
+
+*Walk lemma.* Let S = {x : A₂(x) + c ≥ 0} with x, z ∈ S. Flip the coordinates where x and z differ one at a time: first those whose flip does not lower A₂, then the rest.
+- A₂ first rises from A₂(x), then falls to A₂(z), so the walk stays in S.
+- A₁ changes by at most 1 per flip, since a₁ ∈ {−1, 0, 1}^m. So A₁ takes every integer value between A₁(x) and A₁(z) inside S.
+
+*No negative inert weight.*
+1. Suppose b₁ₖ = −1. Set y = e_k. Every x ∈ P must still give g₁ = 1, so A₁ − 1 ≥ 0, i.e. A₁ ≥ 1 on P.
+2. No x has A₁(x) = 0 and A₂(x) ≥ 0: such x would lie in P with A₁ = 0.
+3. The walk inside S = {A₂ ≥ 0}, from a point of P (A₁ ≥ 1) to z (A₁ ≤ −1), passes through A₁ = 0. This is a contradiction.
+4. Symmetrically, b₂ has no negative entry.
+
+*No positive inert weight.*
+1. Suppose b₁ₖ = +1. Set y = e_k; then b₂ₖ ∈ {0, 1}.
+2. No x has A₁(x) = −1 and A₂(x) + b₂ₖ ≥ 0: there o = 1 at y = e_k, so x ∈ P, but A₁(x) = −1 < 0.
+3. In particular A₁(z) ≠ −1, so A₁(z) ≤ −2.
+4. The walk inside S = {A₂ + b₂ₖ ≥ 0}, which contains P and z, goes from A₁ ≥ 0 to A₁ ≤ −2 and passes through −1. This is a contradiction.
+5. Symmetrically for b₂.
+
+*Count.*
+- Both hidden neurons are non-constant, since a constant neuron would make f a single neuron, and they use no inert weights.
+- Their useful thresholds lie in [min a·x + 1, max a·x], independent of u. The output layer does not depend on u.
+- Hence N_u(f) = N₀(f). ∎
+
+*Check.* Spikes 290 and 291 find N_u(f) constant in u for every such task: 2 at m = 2, 174 at m = 3 and 6,652 at m = 4.
+
+So the exponential codimension law is now a theorem at its two ends for [2, 1] networks:
+- w* = 0 or 2: rate 9 (both neurons free) and rate 1 (exactly constant) respectively;
+- w* = 1: lower bound proved, rate at least 3; upper bound conjectured.
 
 ## Evidence (Spike 290, P465)
 

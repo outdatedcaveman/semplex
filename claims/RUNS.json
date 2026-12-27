@@ -9517,6 +9517,46 @@
    "claims": [
     "P465"
    ]
+  },
+  {
+   "spike": "291",
+   "date": "2026-12-27",
+   "commit": "(this commit)",
+   "question": "Does the exponential codimension law hold at m = 4 (W = 1) and at weight range 2 (base 5)?",
+   "overall": "HELD (3)",
+   "verdicts": [
+    {
+     "id": "H291.1",
+     "verdict": "HELD",
+     "measured": "0/6,652 two-neuron tasks change count with u",
+     "bar": "none change held; any change broken"
+    },
+    {
+     "id": "H291.2",
+     "verdict": "HELD",
+     "measured": "max deviation 0.26 (m = 4)",
+     "bar": "<= 0.6 held; > 1 broken"
+    },
+    {
+     "id": "H291.3",
+     "verdict": "HELD",
+     "measured": "max deviation 0.23 (W = 2, base 5)",
+     "bar": "<= 0.6 held; > 1 broken"
+    }
+   ],
+   "learned": "The law holds across input size and weight range with base 2W+1; at W = 1 needed neurons take zero inert weights (now Theorem 3, proved), at W = 2 boundedly many (XOR count exactly (20+8u)^2).",
+   "gaps_moved": [
+    {
+     "gap": "S2",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Network law extended (P466); Theorem 3 proved (P467)"
+    }
+   ],
+   "claims": [
+    "P466",
+    "P467"
+   ]
   }
  ]
 }
