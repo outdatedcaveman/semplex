@@ -15,8 +15,28 @@ Spike 297 confirmed Theorem 7's mechanism but could not reach its asymptotic reg
   - The second component's volume is exact: 2^u·F_u(2), with F_u(2) = (2^u − u)/u! (Irwin–Hall). It is sampled by drawing from the simplex {x ≥ 0, Σx ≤ 2} by exponential spacings, rejecting if any x_k > 1, then attaching random signs.
   - Each draw carries the weight Π_i p(b_i)/q(b_i), with p uniform on the cube. The estimator is unbiased because q covers the whole cube.
   - Validity is checked on all 4·2^u rows. Early exit, with the four extreme y's for (b₁, b₂) checked first.
-- **Range.** u = 1…16 for all three tasks. Per cell, stop at 2,000 hits or 2·10⁹ relevant draws.
+- **Range.** u = 1…16 for all three tasks. Per cell, stop after 100,000 passing relevant draws or 2·10⁹ relevant draws (third and fourth amendments below).
 - **Code.** `experiments/c/spike300_is.c`; `python -m experiments.spike300 run [WORKERS]` → `experiments/results/spike300_raw/`; `python -m experiments.spike300 analyse` → `experiments/results/spike300.json`.
+
+**Amendment before any counted run** (2026-12-27; only timing tests with seed 7 at u ≤ 10 had been run).
+- A single radius-2 ball is far wider than the valid inert region (ℓ₁ ≈ 0.3–0.5), giving about one hit per 10⁶ inert draws at u = 10 for AND.
+- The proposal is now a mixture: 0.25·Uniform(cube) + 0.15 each of Uniform({‖b‖₁ ≤ R} ∩ cube) for R = 2, 1, ½, ¼, ⅛.
+- Volumes are exact: (2R)^u/u! for R ≤ 1, and 2^u·F_u(2) for R = 2. The weight is p/q summed over all components containing b. It remains unbiased.
+- The pre-run tests agreed with Spike 297 at u = 2 (AND 1.0·10⁻⁴ vs 1.17·10⁻⁴; XOR 8.8·10⁻⁸ vs 8.9·10⁻⁸).
+
+**Second and third amendments before any counted run** (2026-12-27; still only seed-7 timing tests).
+- *Adaptive proposal.* Fixed radii gave effective sample sizes near 1 at u ≥ 10, because valid inert mass sits just inside each neuron's margin m_i = min_x |a_i·x − t_i| (volume ∝ r^u).
+  - Each neuron's proposal is now 0.2·Uniform(cube) + 0.2 each of Uniform({‖b‖₁ ≤ c·m_i} ∩ cube) for c = 0.7, 1, 1.4, 2, with radius capped at 3.
+  - Volumes come from the Irwin–Hall CDF F_u(R) = (1/u!)·Σ_{k ≤ R} (−1)^k C(u,k)(R − k)^u.
+  - The proposal depends only on the already-drawn relevant parameters, so the estimator stays unbiased.
+- *Stopping rule.* Each cell stops after 20,000 passing relevant draws (cap 2·10⁹ draws), with K = 8 inert draws each, replacing the 2,000-hit rule. Variance across relevant draws dominated: a hit target was met after about 15 relevant draws.
+- *Uncertainty.* The standard error of P_u is computed across relevant draws. The analysis uses it to report the uncertainty of D(u) and σ.
+
+**Fourth amendment before any counted run** (2026-12-27; still only seed-7 timing tests).
+- *Stopping rule.* 100,000 passing relevant draws per cell, replacing 20,000.
+- *XOR thresholds.* A network passing the y = 0 XOR check must have both neurons non-constant at y = 0, i.e. t_i ∈ (−2, 2]. A constant neuron leaves a single-neuron function, which cannot be XOR.
+  - For XOR, t_i is therefore drawn from U[−2, 2] and each draw is reweighted by (4/(2T))², T = 2 + u. This is exact.
+  - The constant and AND tasks keep the full prior range, since a constant neuron can be part of an AND network.
 
 ## Hypotheses and kill criteria
 
