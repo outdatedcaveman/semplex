@@ -124,7 +124,7 @@ Hence N_u(f) ≤ C(m, W) · u^{2mW+1} · (2W + 1)^u, so lim sup log_{2W+1} N_u(f
 
 *Count.* The output gates and thresholds give a factor polynomial in u. One neuron is arbitrary, giving (2W + 1)^{m+u} weight choices. The other has inert support at most 2mW − 1, giving at most Σ_{j<2mW} C(u, j)(2W)^j = O(u^{2mW−1}) choices. ∎
 
-*What it leaves.* For w* = 2 and W ≥ 2 it gives rate ≤ 1. Theorem 5 closes this. General width is open. Spike 294 tests (a) and (b) exhaustively, including whether the bound 2mW − 1 is attained.
+*What it leaves.* For w* = 2 and W ≥ 2 it gives rate ≤ 1. Theorem 5 closes this. General width is settled by Theorem 6. **Spike 294 (P472):** no violation of (a) or (b) over ≈3.9·10¹⁰ table pairs. Both constants are attained at m = 1 (W = 1 and 2), but at W = 1, m = 2 the worst minimum support is 1, not 3, so a sharper unit-weight bound is likely.
 
 ## Theorem 5 (proved on paper): the [2, 1] law holds at every weight range
 

@@ -9590,6 +9590,48 @@
    "claims": [
     "P468"
    ]
+  },
+  {
+   "spike": "294",
+   "date": "2026-12-27",
+   "commit": "(this commit)",
+   "question": "Are Theorem 4's inert-support bounds for [2,1] threshold networks true, and is the bound 2mW-1 attained?",
+   "overall": "HELD (2), BROKEN (1)",
+   "verdicts": [
+    {
+     "id": "H294.1",
+     "verdict": "HELD",
+     "measured": "M <= 2mW-1 in every configuration (max M: A 1, B 1, C 3)",
+     "bar": "no violation held; any violation broken"
+    },
+    {
+     "id": "H294.2",
+     "verdict": "HELD",
+     "measured": "max ||b||_1 of lifted neurons: 0 at W=1, 1 at W=2 (bounds 0, 1)",
+     "bar": "no violation held; any violation broken"
+    },
+    {
+     "id": "H294.3",
+     "verdict": "BROKEN",
+     "measured": "configuration B (W=1, m=2), u=6: M = 1",
+     "bar": "M = 3 held; M <= 1 broken"
+    }
+   ],
+   "learned": "Theorem 4 survives an exhaustive test over about 3.9e10 table pairs. Both constants are attained at m = 1 (M = 2mW-1 at W = 1 and W = 2), but with unit weights at m = 2 the worst network has min inert support 1, not 3. This suggests a sharper W = 1 rigidity (min support <= 1).",
+   "gaps_moved": [
+    {
+     "gap": "S2",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Theorems 4-6 prove the network codimension law (P469-P471); Spike 294 confirms Theorem 4's bounds exhaustively (P472)"
+    }
+   ],
+   "claims": [
+    "P469",
+    "P470",
+    "P471",
+    "P472"
+   ]
   }
  ]
 }

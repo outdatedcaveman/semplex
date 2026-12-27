@@ -1,6 +1,6 @@
 # Spike 294: is Theorem 4's inert-support bound true and tight? (follows Spikes 290–292, Theorem 3)
 
-**Date:** 2026-12-27 · **Status:** pre-registered (no run yet) · **Follows:** P465–P468; Theorem 4 in `research/NETWORK_CODIMENSION.md`.
+**Date:** 2026-12-27 · **Status:** answered (pre-registered in 1b2dec8; verdicts below) · **Follows:** P465–P468; Theorem 4 in `research/NETWORK_CODIMENSION.md`.
 
 ## Question
 
@@ -42,4 +42,24 @@ H294.3 between (M = 2) is NEITHER.
 
 ## Results
 
-(none yet)
+`python -m experiments.spike294 run` → `experiments/results/spike294.json`. No configuration was cut. A, u = 8 took 27 min (3.2·10¹⁰ table pairs); all runs together checked about 3.9·10¹⁰ pairs.
+
+| config | W | m | u | distinct tables | max ‖b‖₁, lifted (bound (a)) | M (bound (b)) |
+|---|---|---|---|---|---|---|
+| A | 1 | 1 | 1…8 | 14 … 118,100 | 0 (0) | 1 at every u (1) |
+| B | 1 | 2 | 1…6 | 56 … 34,994 | 0 (0) | **1** at every u (3) |
+| C | 2 | 1 | 1…5 | 14 … 61,798 | 1 (1) | 1, 2, 3, 3, 3 (3) |
+
+| ID | Verdict | Measured |
+|---|---|---|
+| H294.1 | **HELD** | M ≤ 2mW − 1 everywhere: no network violates Theorem 4(b) |
+| H294.2 | **HELD** | no lifted neuron exceeds ‖b‖₁ ≤ mW − 1; b = 0 at W = 1 |
+| H294.3 | **BROKEN** | configuration B, u = 6: M = 1 (bound 3; the criterion broke at M ≤ 1) |
+
+**What it means.**
+- Theorem 4 survives an exhaustive test with no counterexample.
+- Both of its constants are attained at m = 1:
+  - (a) with ‖b‖₁ = mW − 1 = 1 at W = 2, e.g. [2x + y ≥ 2];
+  - (b) with M = 2mW − 1, which is 1 at W = 1 and 3 at W = 2 (reached from u = 3 on).
+- So 2mW − 1 cannot be improved uniformly.
+- At W = 1 and m = 2, though, the worst network has min support 1, not 3. With unit weights the bound is not tight in m, which is a sharper statement than Theorem 4 proves. A natural conjecture is that at W = 1 the minimum inert support is at most 1 for every m. That would extend the walk-lemma rigidity of Theorem 3 to single-neuron tasks. It is open, and supported only at m = 1, 2.

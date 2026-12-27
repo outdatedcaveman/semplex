@@ -2458,5 +2458,15 @@
   "learned": "At width 3, rates are 3,2,1,0 by w*, and tasks needing every neuron admit no inert weights (parity: 672 at every u); the generalised Theorem 3 is supported beyond its proven width.",
   "moved": "S2: PARTIAL → PARTIAL (Network law at width 3 (P468))",
   "claims": "P468"
+ },
+ {
+  "spike": "294",
+  "date": "2026-12-27",
+  "commit": "(this commit)",
+  "question": "Are Theorem 4's inert-support bounds for [2,1] threshold networks true, and is the bound 2mW-1 attained?",
+  "overall": "HELD (2), BROKEN (1)",
+  "learned": "Theorem 4 survives an exhaustive test over about 3.9e10 table pairs. Both constants are attained at m = 1 (M = 2mW-1 at W = 1 and W = 2), but with unit weights at m = 2 the worst network has min inert support 1, not 3. This suggests a sharper W = 1 rigidity (min support <= 1).",
+  "moved": "S2: PARTIAL → PARTIAL (Theorems 4-6 prove the network codimension law (P469-P471); Spike 294 confirms Theorem 4's bounds exhaustively (P472))",
+  "claims": "P469 P470 P471 P472"
  }
 ]
