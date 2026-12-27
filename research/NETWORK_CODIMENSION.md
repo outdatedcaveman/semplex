@@ -263,7 +263,7 @@ so log P_u(f)/(u log u) → −w*_ℝ(f). Neurons the task does not need cost no
 
 *Status.* Paper proof, not machine-checked (it uses Brunn's theorem). The freezing lemma also gives a Sperner-free proof of Theorem 6 (with B* = w²W(m + 2w)), since an integer vector's support is at most its ℓ₁ mass.
 
-## Conjecture 8: the law for ReLU networks (stated, not proved)
+## Conjecture 8 → Theorem 8: the law for ReLU networks (proof outline below)
 
 *Setting.* One-hidden-layer ReLU networks g(x, y) = Σ_i v_i σ(a_i·x + b_i·y − t_i) + c with real parameters drawn uniformly from a box (t_i ∈ [−(m + u)W, (m + u)W]). The network computes f if g ≥ 1 where f = 1 and g ≤ −1 where f = 0, for every y.
 
@@ -283,6 +283,35 @@ so log P_u(f)/(u log u) → −w*_ℝ(f). Neurons the task does not need cost no
   - Computing f for every y forces inf_y g(x₁, y) − sup_y g(x₀, y) ≥ 2 for every x₁ ∈ f⁻¹(1) and x₀ ∈ f⁻¹(0).
   - So any inert dependence c·y that is common to every x is bounded in ℓ₁ by the network's range over x, which is O(wVmW) with output weights in [−V, V]. Large thresholds cannot absorb it, because they shift both classes equally.
   - This bounds the combined inert vector of units that are on for every (x, y). What is missing: units frozen at the freezing point y* need not stay frozen for every y, so the decomposition into kinked, off and linear units is only local.
+
+### Theorem 8 (proof outline, 2026-12-27)
+
+*Definition.* For a non-constant f, let κλ(f) be the least value of (#kinked units) + [some always-on units have a non-constant combined linear part], over width-w ReLU networks computing f with margin 1 (g ≥ 1 on f⁻¹(1), g ≤ −1 on f⁻¹(0)).
+
+**Theorem 8.** Under the uniform box prior (weights in [−W, W], output weights in [−V, V], thresholds u-scaled), log P_u(f) = −κλ(f)·u log u + O(u).
+
+*Lower bound.*
+- Take a minimiser with strict margins. Give its kinked units, and one always-on unit carrying the linear part, inert vectors in small ℓ₁-balls; each costs about 1/u!.
+- Any further always-on units are free, as long as the combined linear inert vector c = Σ v_i b_i stays in a small ball; given the others, that confines one more vector, which is one more 1/u! in total.
+- Off units are free: their thresholds sit above m + ‖b‖₁ with probability Θ(1).
+
+*Upper bound.*
+1. **Large and small units.** Call units with ‖b_i‖₁ > R* large; let L ≤ w be their number. By the density bound of Theorem 7's freezing lemma, with windows widened by D_i = ‖b_i‖₁/(8L²), there is a y* placing every large unit at distance ≥ D_i from its window: it is off or fully on, uniformly in x. The probability of failure is ≤ 1/4 + L²(ℓ + 2LW)/R* < 1 for R* large.
+2. **Counting kinked units.** At y*, the kinked units are small, so at least κ of them carry bounded ℓ₁ mass. This is the κ part, as in Theorem 7.
+3. **The linear part.** Let ON be the units fully on at y*, and c = Σ_{ON, large} v_i b_i.
+   - Let Y* be the set of y keeping every large unit within D_i of z_i(y*), so every large unit stays frozen on Y*.
+   - For y ∈ Y*, g(x, y) = g(x, y*) + c·(y − y*) + s(x, y), where |s| ≤ S := V·Σ_{small} ‖b_i‖₁ ≤ wVR*.
+   - Computing f for all y then gives range_{Y*} c·y ≤ max_x g(·, y*) − min_x g(·, y*) + 2S ≤ wVmW + 2S.
+4. **Random flips.** Flip each coordinate where c·y increases (respectively decreases) independently with probability q = 1/(16L²).
+   - Each Δz_i has mean ≤ D_i/2 and variance ≤ qW‖b_i‖₁, so by Chebyshev all units stay in Y* with probability > 1/2 when R* is large.
+   - Meanwhile c·Δy reaches ±(q·Σ|c_k| − O(√‖c‖₁)) over the two choices.
+   - Hence q‖c‖₁ − O(√‖c‖₁) ≤ wVmW + 2S, so ‖c‖₁ ≤ C(m, W, V, w).
+5. **The volume factor.** If the linear part is needed (λ = 1 for this kinked count), compactness of the set of computing networks bounds the largest |v_i| over ON below by δ(f) > 0.
+   - Given the other on-units, that unit's inert vector lies in an ℓ₁-ball of radius C/δ, a factor (u!)^{−1}.
+   - Small on-units cost 1/u! by themselves.
+6. **Conclusion.** Every computing network falls into one of finitely many types, each with κ' + λ' ≥ κλ(f) bounded-ℓ₁ constraints. Summing gives P_u ≤ e^{O(u)}·(u!)^{−κλ(f)}. ∎
+
+*Status.* A proof outline: the Chebyshev and compactness steps are stated, not written out in full. It is not machine-checked and not tested numerically. Consequence: in ReLU networks a linearly separable task (κ = 0, λ = 1, given enough width) pays one 1/u! factor, like a single needed threshold neuron, and the linear part counts as one "needed unit" however many always-on units share it.
 
 ## Training (Spike 293, P473)
 
