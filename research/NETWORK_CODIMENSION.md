@@ -467,6 +467,37 @@ The capacity bounds for the two absorbing classes are argued above and confirmed
 
 **What it says (leap L6).** A task's *gauge capacity*, the number of irrelevant weights it lets a minimal network carry for free, is a well-defined integer. It is read off as the degree of the task's count in u. It separates tasks that every size measure puts together: all three classes above have w* = 3.
 
+## Theorem 15 (proved; the slack-region theorem): every grid count is a subset-sum count of slack regions
+
+**Setting.** [w, 1] threshold networks with hidden weights in [−W, W] and a fixed output gate family; f : {0,1}^m → {0,1} such that every hidden unit is needed (no network computing f has a unit that is constant over x on the slice y = 0). A *relevant configuration* c is everything except the inert weights: the relevant weights α_j, thresholds t_j and the output gate. Its **slack region** is
+
+  A(c) = { s ∈ ℤ^w : the network c with every pre-activation shifted by s_j computes f on the relevant inputs }.
+
+Inert coordinate i contributes a vector v_i = (β_{1i}, …, β_{wi}) ∈ [−W, W]^w.
+
+**Theorem 15.**
+1. A network computes f on every inert slice iff every subset sum Σ_{i∈Y} v_i (Y ⊆ {1…u}) lies in A(c). Hence
+
+  N_u(f) = Σ_c Φ_{A(c)}(u),  Φ_A(u) = #{(v₁,…,v_u) ∈ ([−W,W]^w)^u : all 2^u subset sums lie in A}.
+
+2. (Newton positivity.) N_u(f) = Σ_k C(u, k)·F_k(f), where F_k(f) ≥ 0 counts the configurations with k inert vectors, all non-zero, whose subset sums lie in A(c).
+3. (Degree = capacity.) Each A(c) is finite, because shifting a needed unit far enough makes it constant. So F_k = 0 for k > κ(f) := max_c κ(A(c)), where κ(A) is the largest number of non-zero vectors of [−W, W]^w whose subset sums all lie in A. N_u(f) is a polynomial of degree exactly κ(f).
+4. (Box case.) If A(c) = Π_j [−n_j, p_j] is a box, then Φ_{A(c)}(u) = Π_j C_{p_j, n_j}(u). Theorem 12 is the case where every slack region of an XOR network is a box.
+
+**Proof.**
+- (1) Inert inputs enter unit j only through the shift β_j·y = Σ_{i∈Y} β_{ji}, where Y is the set of active inert inputs. So the network computes f at slice y iff the shift vector lies in A(c).
+- (2) Classify by the support K of non-zero inert vectors, as in Proposition 14.
+- (3) A(c) is finite since every unit is needed. Hence κ(A) is bounded by the total extent of A along the coordinate axes.
+- (4) For a box, the condition separates into coordinates. Per coordinate, all subset sums lie in [−n, p] iff the positive parts sum to ≤ p and the negative parts to ≥ −n; C_{p,n} counts such vectors. ∎
+
+**What it unifies.**
+- *Compensation* (Spike 316) is exactly the non-box part of A(c). For an AND gate, A(c) = {(s_a, s_b) : T_a(s_a) ∧ T_b(s_b) = f}, a union of boxes. Its non-box points are masked flips.
+- *Gauge capacity* (Proposition 14) is κ.
+- *Free units* (Theorem 6): a constant unit's slack region contains a whole coordinate line, so κ = ∞ and growth is exponential.
+- *Continuous weights* (Theorem 7): Φ becomes the volume of inert vectors whose zonotope of subset sums fits in A, which is the Brunn/zonotope argument.
+
+**Algorithm.** N_u(f) can be computed in time independent of 2^u. Group units by their *table trajectory* s ↦ T(s), build each A(c) once, and count Φ_A by a dynamic programme over the set of attained subset sums (`experiments/spike321.py`). It reproduces every counted [2,1] cell tried before registration: XOR at W = 2; m = 3 at W = 2, u ≤ 4; and the compensating classes f = 6, 25, 27 at W = 3, u ≤ 4.
+
 ## Reading
 
 - **Formulas** (P458): the count is polynomial in u, with degree s − 1 − L(f). Complexity is the *degree* deficit.
