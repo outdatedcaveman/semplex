@@ -11035,6 +11035,33 @@
    "claims": [
     "P515"
    ]
+  },
+  {
+   "spike": "334",
+   "date": "2026-12-28",
+   "commit": "(this commit)",
+   "question": "Does the revised W = 2 law (5^u quadratic + cubic) predict u = 9?",
+   "overall": "HELD (1)",
+   "verdicts": [
+    {
+     "id": "H334.1",
+     "verdict": "HELD",
+     "measured": "both N9 exact (513906743504; 512109856208)",
+     "bar": "both equal held"
+    }
+   ],
+   "learned": "At W = 2 one-unit counts are 5^u x integer quadratic + cubic; exponential-part degree = W.",
+   "gaps_moved": [
+    {
+     "gap": "S2",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "W = 2 law confirmed out of sample (P516)"
+    }
+   ],
+   "claims": [
+    "P516"
+   ]
   }
  ]
 }

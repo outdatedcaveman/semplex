@@ -2858,5 +2858,15 @@
   "learned": "The polynomial part at W = 2 is cubic, not quadratic: post hoc 5^u(quadratic) + cubic fits u <= 7 and passes at u = 8; out-of-sample test in Spike 334.",
   "moved": "S2: PARTIAL → PARTIAL (W = 2 form corrected (P515))",
   "claims": "P515"
+ },
+ {
+  "spike": "334",
+  "date": "2026-12-28",
+  "commit": "(this commit)",
+  "question": "Does the revised W = 2 law (5^u quadratic + cubic) predict u = 9?",
+  "overall": "HELD (1)",
+  "learned": "At W = 2 one-unit counts are 5^u x integer quadratic + cubic; exponential-part degree = W.",
+  "moved": "S2: PARTIAL → PARTIAL (W = 2 law confirmed out of sample (P516))",
+  "claims": "P516"
  }
 ]

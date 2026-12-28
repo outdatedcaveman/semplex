@@ -6494,5 +6494,13 @@
   "verdict": "BROKEN",
   "measured": "6/6 cells at u = 6..8 differ",
   "bar": "all equal held"
+ },
+ {
+  "key": "334:H334.1",
+  "spike": "334",
+  "id": "H334.1",
+  "verdict": "HELD",
+  "measured": "both N9 exact (513906743504; 512109856208)",
+  "bar": "both equal held"
  }
 ]
