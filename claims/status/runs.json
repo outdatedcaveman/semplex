@@ -2708,5 +2708,15 @@
   "learned": "GD keeps about twice the inert weight on absorbing tasks. For the weight-2 class this is a live-width confound (real-weight nets solve them with one unit); for the parity-gap class part survives stratification by live width (1.70 at width 2, 1.20 at width 3). Weak support for L3.",
   "moved": "A9: PARTIAL → PARTIAL (inert spectrum partly predicts what GD keeps (P500))",
   "claims": "P500"
+ },
+ {
+  "spike": "318",
+  "date": "2026-12-28",
+  "commit": "(this commit)",
+  "question": "With common random numbers, does a Laplace prior only rescale the factorial razor (density) or change its form (atom-like)?",
+  "overall": "HELD (3)",
+  "learned": "A peaked density prior gains a constant 0.80 nats per needed unit per input (95-96% of log density ratio 0.839), with no growth in u: it rescales the factorial razor. Only an atom at zero changes the razor's form. Resolves Spike 315.",
+  "moved": "S2: PARTIAL → PARTIAL (atom-vs-density dichotomy decided (P501))",
+  "claims": "P501"
  }
 ]

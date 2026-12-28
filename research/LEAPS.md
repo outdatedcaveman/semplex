@@ -90,7 +90,7 @@ The codimension laws (Theorems 1–10, `research/CODIMENSION_THEOREM.md`, `resea
 
 **Test.** Compare posterior mass on minimal and non-minimal mechanisms under uniform and Laplace priors as u grows (importance sampling as in Spike 301).
 
-**Status (27 Dec): HELD for spike-and-slab (Spike 309, P491), with a proof sketch (Proposition 13: D → w*·log q, approached from above as u^{−1/2}).** An atom at zero restores MDL-type scaling: about log 2 per needed unit per irrelevant input, against u·log u under the uniform prior. L5 merges into L2: what matters is whether the prior has an atom (a discrete "off" state), not the model. Open: a Laplace prior has a density and no atom, so it should stay factorial. That would be a sharp test of the atom-versus-density dichotomy.
+**Status (27 Dec): HELD for spike-and-slab (Spike 309, P491), with a proof sketch (Proposition 13: D → w*·log q, approached from above as u^{−1/2}).** An atom at zero restores MDL-type scaling: about log 2 per needed unit per irrelevant input, against u·log u under the uniform prior. L5 merges into L2: what matters is whether the prior has an atom (a discrete "off" state), not the model. **Decided (Spike 318, P501):** estimated on the same draws as the uniform prior, a Laplace prior gains a constant 0.80 nats per needed unit per input (95% of the log density ratio) with no growth in u. A density rescales the factorial razor; only an atom changes its form.
 
 ---
 

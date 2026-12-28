@@ -10516,6 +10516,45 @@
    "claims": [
     "P500"
    ]
+  },
+  {
+   "spike": "318",
+   "date": "2026-12-28",
+   "commit": "(this commit)",
+   "question": "With common random numbers, does a Laplace prior only rescale the factorial razor (density) or change its form (atom-like)?",
+   "overall": "HELD (3)",
+   "verdicts": [
+    {
+     "id": "H318.1",
+     "verdict": "HELD",
+     "measured": "mean Delta AND 0.805, XOR 1.598",
+     "bar": "AND in [0.55,0.90] and XOR in [1.10,1.80] held"
+    },
+    {
+     "id": "H318.2",
+     "verdict": "HELD",
+     "measured": "slopes AND +0.23, XOR -0.12",
+     "bar": "AND <= 0.4 and XOR <= 0.8 held; >= 0.8 / 1.6 broken"
+    },
+    {
+     "id": "H318.3",
+     "verdict": "HELD",
+     "measured": "paired s.e. 0.038, 0.010",
+     "bar": "<= 0.10 and 0.20 held"
+    }
+   ],
+   "learned": "A peaked density prior gains a constant 0.80 nats per needed unit per input (95-96% of log density ratio 0.839), with no growth in u: it rescales the factorial razor. Only an atom at zero changes the razor's form. Resolves Spike 315.",
+   "gaps_moved": [
+    {
+     "gap": "S2",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "atom-vs-density dichotomy decided (P501)"
+    }
+   ],
+   "claims": [
+    "P501"
+   ]
   }
  ]
 }
