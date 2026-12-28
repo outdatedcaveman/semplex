@@ -11372,6 +11372,51 @@
    "claims": [
     "P524"
    ]
+  },
+  {
+   "spike": "340",
+   "date": "2026-12-28",
+   "commit": "(this commit)",
+   "question": "Is depth a tail exponent (products of L Gaussian factors behave like tail exp(-(L/2)|x|^(2/L)))?",
+   "overall": "HELD (3), BROKEN (1)",
+   "verdicts": [
+    {
+     "id": "H340.1",
+     "verdict": "HELD",
+     "measured": "c(prod2) = -0.002; L/u gap to Laplace 0.027",
+     "bar": "|c| <= 0.03 and gap <= 0.06"
+    },
+    {
+     "id": "H340.2",
+     "verdict": "HELD",
+     "measured": "gamma(prod3) = 0.691; ratio to matched prior 1.069",
+     "bar": "0.57-0.77 and ratio in [0.85, 1.15], converging"
+    },
+    {
+     "id": "H340.3",
+     "verdict": "BROKEN",
+     "measured": "gamma(prod4) = 0.516 (passes); ratio 1.154 (fails by 0.004)",
+     "bar": "0.40-0.60 and ratio in [0.85, 1.15]"
+    },
+    {
+     "id": "H340.4",
+     "verdict": "HELD",
+     "measured": "L(256) 779.8 > 393.3 > 180.1 > 106.5",
+     "bar": "decreasing with depth"
+    }
+   ],
+   "learned": "Depth acts as a tail exponent: depth 2 on the MDL line, depth 3 u^(2/3), depth 4 u^(1/2); exponents match the predicted single-layer priors to 0.002, the depth-4 constant converges slowly.",
+   "gaps_moved": [
+    {
+     "gap": "S2",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "depth-as-tail confirmed at the volume level (P525)"
+    }
+   ],
+   "claims": [
+    "P525"
+   ]
   }
  ]
 }

@@ -6630,5 +6630,125 @@
   "verdict": "HELD",
   "measured": "error -0.229 (Cauchy, free fit)",
   "bar": "|error| <= 1.0"
+ },
+ {
+  "key": "339:H339.1",
+  "spike": "339",
+  "id": "H339.1",
+  "verdict": "HELD",
+  "measured": "c = 0.4986 (uniform)",
+  "bar": "|c - 0.5| <= 0.03"
+ },
+ {
+  "key": "339:H339.2",
+  "spike": "339",
+  "id": "H339.2",
+  "verdict": "HELD",
+  "measured": "c = 0.2488 (beta 4)",
+  "bar": "|c - 0.25| <= 0.03"
+ },
+ {
+  "key": "339:H339.3",
+  "spike": "339",
+  "id": "H339.3",
+  "verdict": "HELD",
+  "measured": "c = -0.0007 (Gaussian)",
+  "bar": "|c| <= 0.03"
+ },
+ {
+  "key": "339:H339.4",
+  "spike": "339",
+  "id": "H339.4",
+  "verdict": "HELD",
+  "measured": "gamma = 0.485 (Laplace)",
+  "bar": "0.4 <= gamma <= 0.6, L/u falling"
+ },
+ {
+  "key": "339:H339.5",
+  "spike": "339",
+  "id": "H339.5",
+  "verdict": "HELD",
+  "measured": "L(256) - L(128) = 1.054 (Cauchy)",
+  "bar": "0.5 <= dL <= 2.0"
+ },
+ {
+  "key": "341:H341.1",
+  "spike": "341",
+  "id": "H341.1",
+  "verdict": "HELD",
+  "measured": "noise share 0.879 > 0.772 > 0.473",
+  "bar": "L1 > L2 > L3"
+ },
+ {
+  "key": "341:H341.2",
+  "spike": "341",
+  "id": "H341.2",
+  "verdict": "HELD",
+  "measured": "accuracy 0.896 < 0.918 < 0.930 (L3 > L1 in 6/6)",
+  "bar": "L3 > L2 > L1"
+ },
+ {
+  "key": "341:H341.3",
+  "spike": "341",
+  "id": "H341.3",
+  "verdict": "HELD",
+  "measured": "drops 0.072 > 0.051 > 0.035",
+  "bar": "L1 > L2 > L3"
+ },
+ {
+  "key": "342:H342.1",
+  "spike": "342",
+  "id": "H342.1",
+  "verdict": "HELD",
+  "measured": "noise share 0.878 > 0.814 > 0.717",
+  "bar": "depth1 > diag2 > diag3"
+ },
+ {
+  "key": "342:H342.2",
+  "spike": "342",
+  "id": "H342.2",
+  "verdict": "HELD",
+  "measured": "accuracy 0.725 > 0.700 > 0.679",
+  "bar": "diag3 > diag2 > depth1"
+ },
+ {
+  "key": "342:H342.3",
+  "spike": "342",
+  "id": "H342.3",
+  "verdict": "HELD",
+  "measured": "dense - depth1: share +0.005, acc +0.002",
+  "bar": "within 0.05 and 0.01"
+ },
+ {
+  "key": "340:H340.1",
+  "spike": "340",
+  "id": "H340.1",
+  "verdict": "HELD",
+  "measured": "c(prod2) = -0.002; L/u gap to Laplace 0.027",
+  "bar": "|c| <= 0.03 and gap <= 0.06"
+ },
+ {
+  "key": "340:H340.2",
+  "spike": "340",
+  "id": "H340.2",
+  "verdict": "HELD",
+  "measured": "gamma(prod3) = 0.691; ratio to matched prior 1.069",
+  "bar": "0.57-0.77 and ratio in [0.85, 1.15], converging"
+ },
+ {
+  "key": "340:H340.3",
+  "spike": "340",
+  "id": "H340.3",
+  "verdict": "BROKEN",
+  "measured": "gamma(prod4) = 0.516 (passes); ratio 1.154 (fails by 0.004)",
+  "bar": "0.40-0.60 and ratio in [0.85, 1.15]"
+ },
+ {
+  "key": "340:H340.4",
+  "spike": "340",
+  "id": "H340.4",
+  "verdict": "HELD",
+  "measured": "L(256) 779.8 > 393.3 > 180.1 > 106.5",
+  "bar": "decreasing with depth"
  }
 ]

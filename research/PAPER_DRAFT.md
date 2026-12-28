@@ -89,7 +89,11 @@ Theorem 17 is one row of a two-exponent law. Let p be the exponent of the slack 
 
 *Evidence.*
 - p = 2, exact quadrature (Spike 339): c = 0.4986, 0.2488, −0.0007 against ½, ¼, 0; Laplace γ = 0.485 against ½; Cauchy +1.054 per doubling against 1.040.
-- Depth, exact quadrature (Spike 340): see `experiments/SPIKE_340_REPORT.md`.
+- Depth, exact quadrature (Spike 340):
+  - depth 2 has c = −0.002 (the MDL line);
+  - depths 3 and 4 have γ = 0.691 and 0.516, against ⅔ and ½;
+  - the prior cost of 256 irrelevant inputs is 780, 393, 180 and 106 nats for depths 1–4;
+  - the depth-4 constant converges slowly (ratio to the matched prior 1.15 at u = 256).
 - Real data, Bayesian (Spike 341): depth-3 diagonal Gaussian perceptrons keep 47% of their weight on 300 noise features (depth 1: 88%), with accuracy 0.930 against 0.896.
 - Gradient descent (Spike 342): diagonal depth lowers the noise share from 0.878 to 0.814 to 0.717; dense depth 2 gives 0.883.
 

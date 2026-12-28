@@ -2908,5 +2908,45 @@
   "learned": "Every regime of the razor-tail theorem is confirmed for one needed unit; free-fit c on u = 32..256: 0.999, 0.748, 0.494, -0.001. Spike 336's misses were the log u correction.",
   "moved": "S2: PARTIAL → PARTIAL (Theorem 17 confirmed in all regimes for one unit (P521); multi-unit case (Conjecture 17b) open)",
   "claims": "P521"
+ },
+ {
+  "spike": "339",
+  "date": "2026-12-28",
+  "commit": "(this commit)",
+  "question": "Does the razor law hold at p = 2 (probable correctness: CLT slack)?",
+  "overall": "HELD (5)",
+  "learned": "Probable correctness lowers every light-tailed razor coefficient by exactly 1/2 and puts the Gaussian prior on the MDL line; the two-exponent law holds at ten (p, beta) points.",
+  "moved": "S2: PARTIAL → PARTIAL (two-exponent razor law confirmed at p = 2 (P522))",
+  "claims": "P522"
+ },
+ {
+  "spike": "341",
+  "date": "2026-12-28",
+  "commit": "(this commit)",
+  "question": "Does depth act as a tail exponent on real data (Bayesian deep diagonal perceptrons)?",
+  "overall": "HELD (3)",
+  "learned": "Products of Gaussian factors make the posterior ignore noise features; depth 3 beats a single-layer Cauchy prior.",
+  "moved": "S2: PARTIAL → PARTIAL (depth-as-tail confirmed on real data (P523))",
+  "claims": "P523"
+ },
+ {
+  "spike": "342",
+  "date": "2026-12-28",
+  "commit": "(this commit)",
+  "question": "Training front: does gradient descent follow the razor law's depth pattern, with no effect for dense layers?",
+  "overall": "HELD (3)",
+  "learned": "GD reproduces the volume pattern: diagonal depth sparsifies, dense depth does nothing (rotation invariance). Caveat: without weight decay GD keeps the initialisation outside the data span.",
+  "moved": "S2: PARTIAL → PARTIAL (training dynamics agree with the volume razor (P524))",
+  "claims": "P524"
+ },
+ {
+  "spike": "340",
+  "date": "2026-12-28",
+  "commit": "(this commit)",
+  "question": "Is depth a tail exponent (products of L Gaussian factors behave like tail exp(-(L/2)|x|^(2/L)))?",
+  "overall": "HELD (3), BROKEN (1)",
+  "learned": "Depth acts as a tail exponent: depth 2 on the MDL line, depth 3 u^(2/3), depth 4 u^(1/2); exponents match the predicted single-layer priors to 0.002, the depth-4 constant converges slowly.",
+  "moved": "S2: PARTIAL → PARTIAL (depth-as-tail confirmed at the volume level (P525))",
+  "claims": "P525"
  }
 ]

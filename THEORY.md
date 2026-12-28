@@ -620,6 +620,10 @@ Tests of the leap conjectures in `research/LEAPS.md`:
   - Θ(log u) for polynomial tails.
 - **MDL is the critical line β = p** of a phase diagram, not a universal law: factorial above it, stretched below it.
 - **Confirmed at p = 2 (P522).** Coefficients 0.4986, 0.2488, −0.0007 against ½, ¼, 0; Laplace γ = 0.485 against ½; Cauchy 1.054 per doubling against 1.040. Probable correctness lowers every coefficient by exactly ½.
-- **Depth is a tail exponent (Proposition 19).** A product of L Gaussian factors has tail exp(−(L/2)|x|^{2/L}). On real data (P523), Bayesian perceptrons with depth-L diagonal weights keep 88%, 77% and 47% of their weight on 300 noise features (L = 1, 2, 3), with accuracy 0.896, 0.918, 0.930.
+- **Depth is a tail exponent (Proposition 19; P525).** A product of L Gaussian factors has tail exp(−(L/2)|x|^{2/L}). By exact quadrature (Spike 340):
+  - depth 2 lies on the MDL line at the Laplace rate;
+  - depth 3 gives u^{0.691} and depth 4 gives u^{0.516}, matching the predicted single-layer priors to within 0.002 in the exponent;
+  - the depth-4 ratio test was BROKEN, 1.154 against a bound of 1.15, converging slowly;
+  - the prior cost of 256 irrelevant inputs falls from 780 nats (depth 1) to 106 (depth 4). On real data (P523), Bayesian perceptrons with depth-L diagonal weights keep 88%, 77% and 47% of their weight on 300 noise features (L = 1, 2, 3), with accuracy 0.896, 0.918, 0.930.
 - **Independence, not tails (Propositions 20 and 21).** Rotation-invariant priors all give the Gaussian razor. A dense Gaussian layer is rotation invariant, so dense depth gives no razor change; only multiplicative structure tied to the input coordinates does.
 - **Training front (P524).** Gradient descent shows the same pattern: diagonal depth lowers the noise share from 0.878 to 0.814 to 0.717, while dense depth 2 gives 0.883. This is consistent with known implicit-bias results (Gunasekar et al. 2018). Caveat: without weight decay, gradient descent keeps its initialisation outside the data span.
