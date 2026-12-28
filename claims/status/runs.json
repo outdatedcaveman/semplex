@@ -2868,5 +2868,15 @@
   "learned": "At W = 2 one-unit counts are 5^u x integer quadratic + cubic; exponential-part degree = W.",
   "moved": "S2: PARTIAL → PARTIAL (W = 2 law confirmed out of sample (P516))",
   "claims": "P516"
+ },
+ {
+  "spike": "335",
+  "date": "2026-12-28",
+  "commit": "(this commit)",
+  "question": "Is the tanh parity-gap learning effect real inert weight or a ratio artefact?",
+  "overall": "HELD (2)",
+  "learned": "In tanh networks the effect is real (2.3x more inert weight, reproduces Spike 322 exactly); only the ReLU claim was a ratio artefact. Tanh retains, ReLU does not.",
+  "moved": "A9: PARTIAL → PARTIAL (tanh effect confirmed in norms (P517))",
+  "claims": "P517"
  }
 ]

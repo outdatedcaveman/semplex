@@ -1,0 +1,10 @@
+{
+ "median_task_inert_norm_A_over_N": 2.313650330635733,
+ "stratified_ratio_statistic_reproduced": 1.3180853218651984,
+ "stratified_inert_norm": 1.8075443895370746,
+ "stratified_relevant_norm": 1.3292614625785584,
+ "verdicts": {
+  "H335.1": "HELD",
+  "H335.2": "HELD"
+ }
+}

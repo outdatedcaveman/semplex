@@ -6502,5 +6502,21 @@
   "verdict": "HELD",
   "measured": "both N9 exact (513906743504; 512109856208)",
   "bar": "both equal held"
+ },
+ {
+  "key": "335:H335.1",
+  "spike": "335",
+  "id": "H335.1",
+  "verdict": "HELD",
+  "measured": "median per-task inert norm A/N = 2.31",
+  "bar": ">= 1.10 held; <= 1.00 broken"
+ },
+ {
+  "key": "335:H335.2",
+  "spike": "335",
+  "id": "H335.2",
+  "verdict": "HELD",
+  "measured": "stratified inert-norm ratio 1.81",
+  "bar": ">= 1.10 held; <= 1.00 broken"
  }
 ]

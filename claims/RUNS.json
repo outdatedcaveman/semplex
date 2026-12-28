@@ -11062,6 +11062,39 @@
    "claims": [
     "P516"
    ]
+  },
+  {
+   "spike": "335",
+   "date": "2026-12-28",
+   "commit": "(this commit)",
+   "question": "Is the tanh parity-gap learning effect real inert weight or a ratio artefact?",
+   "overall": "HELD (2)",
+   "verdicts": [
+    {
+     "id": "H335.1",
+     "verdict": "HELD",
+     "measured": "median per-task inert norm A/N = 2.31",
+     "bar": ">= 1.10 held; <= 1.00 broken"
+    },
+    {
+     "id": "H335.2",
+     "verdict": "HELD",
+     "measured": "stratified inert-norm ratio 1.81",
+     "bar": ">= 1.10 held; <= 1.00 broken"
+    }
+   ],
+   "learned": "In tanh networks the effect is real (2.3x more inert weight, reproduces Spike 322 exactly); only the ReLU claim was a ratio artefact. Tanh retains, ReLU does not.",
+   "gaps_moved": [
+    {
+     "gap": "A9",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "tanh effect confirmed in norms (P517)"
+    }
+   ],
+   "claims": [
+    "P517"
+   ]
   }
  ]
 }
