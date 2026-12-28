@@ -627,3 +627,14 @@ Tests of the leap conjectures in `research/LEAPS.md`:
   - the prior cost of 256 irrelevant inputs falls from 780 nats (depth 1) to 106 (depth 4). On real data (P523), Bayesian perceptrons with depth-L diagonal weights keep 88%, 77% and 47% of their weight on 300 noise features (L = 1, 2, 3), with accuracy 0.896, 0.918, 0.930.
 - **Independence, not tails (Propositions 20 and 21).** Rotation-invariant priors all give the Gaussian razor. A dense Gaussian layer is rotation invariant, so dense depth gives no razor change; only multiplicative structure tied to the input coordinates does.
 - **Training front (P524).** Gradient descent shows the same pattern: diagonal depth lowers the noise share from 0.878 to 0.814 to 0.717, while dense depth 2 gives 0.883. This is consistent with known implicit-bias results (Gunasekar et al. 2018). Caveat: without weight decay, gradient descent keeps its initialisation outside the data span.
+
+## Round 10: the dual-norm law, two units, and gated networks, 28 December (P526–P528)
+
+- **Theorem 18′ (dual norm).** If the irrelevant inputs range over a symmetric convex set Y and the unit must be correct for all of them, the slack body is the polar Y°. For ℓ^q balls, p = q/(q − 1). The razor exponent is the volume mismatch 1/p − 1/β between the polar of the input set and the prior's level set. The cube case is machine-checked (`proofs/lean/DualCube.lean`).
+- **Confirmed at p = 3 and 4 (P526; 8 HELD, 1 BROKEN).**
+  - the smallest predicted coefficient, 1/12 at (p, β) = (3, 4), is measured as 0.082;
+  - the MDL line moves to β = 4 at p = 4 (c = −0.001);
+  - the Cauchy rate scales as 1/p (0.699 and 0.521 per doubling).
+  - The miss: p = 4 with Laplace, where the predicted u^{1/4} cannot be resolved at u ≤ 256.
+- **Theorem 22 (exact XOR factorisation, real weights).** P_net = Σ_g P(g)·Σ P_T1·P_T2. It matches a full-network Monte Carlo at u = 0–3. It proves Conjecture 17b for XOR: twice the one-unit razor. The coefficients are tested in Spike 344.
+- **Gated MLPs (P527).** One elementwise input gate before a ReLU MLP trained with weight decay cuts the weight on 300 noise features from 0.78 to 0.48 (cancer) and from 0.67 to 0.24 (digits); two gates cut it to 0.16 and 0.016. Accuracy improves in 17–18 of 18 runs. An extra dense layer does nothing, as Proposition 21 predicts.

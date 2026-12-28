@@ -1,4 +1,4 @@
-# The razor law: how the geometry of correctness and the tail of the prior set the cost of irrelevant inputs
+# The razor law: Occam's razor as a mismatch between the polar of the input set and the level set of the prior
 
 *Draft, 2026-12-28. Target: COLT or JMLR. Status: working draft built from `research/NETWORK_CODIMENSION.md`; every claim cites its register row (P-numbers in `claims/REGISTER.md`) or a spike.*
 
@@ -87,7 +87,13 @@ Theorem 17 is one row of a two-exponent law. Let p be the exponent of the slack 
 - Depth acts on β. A product of L factors with tail exponent β has tail exponent β/L, so Gaussian depth L behaves like β = 2/L (Proposition 19).
 - Only along a privileged basis: dense Gaussian layers are rotation invariant and leave the razor at its depth-1 value (Proposition 21). This matches the implicit bias of gradient descent: the hard-margin SVM "regardless of depth" for fully connected networks, and ℓ_{2/L}-type bridges for convolutional ones (Gunasekar et al., arXiv:1806.00468).
 
+*Dual-norm reading (Theorem 18′).* If the irrelevant inputs range over a symmetric convex set Y, the slack body is its polar. For ℓ^q balls, p = q/(q − 1): the Boolean cube gives ℓ¹, the Euclidean ball gives ℓ², and one-hot inputs give ℓ^∞.
+
+*Several units (Theorem 22).* For XOR in [2,1] networks the prior mass factorises exactly into two single-unit masses (no compensation, real weights), so the razor coefficient doubles.
+
 *Evidence.*
+- p = 3 and 4, exact quadrature (Spike 343): c = 0.332, 0.082 (prediction 1/12), 0.2485 and −0.001, against ⅓, 1/12, ¼ and 0. Cauchy rates 0.699 and 0.521 per doubling against 0.693 and 0.520. One miss: u^{1/4} is unresolvable at u ≤ 256.
+- Trained gated MLPs (Spike 345): with 300 noise features, two input gates keep breast-cancer accuracy at its noise-free value (0.941 against 0.940) and put 1.6% of the first-layer weight on noise for digits. Extra dense layers change nothing.
 - p = 2, exact quadrature (Spike 339): c = 0.4986, 0.2488, −0.0007 against ½, ¼, 0; Laplace γ = 0.485 against ½; Cauchy +1.054 per doubling against 1.040.
 - Depth, exact quadrature (Spike 340):
   - depth 2 has c = −0.002 (the MDL line);
