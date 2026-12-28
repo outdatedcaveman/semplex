@@ -77,3 +77,8 @@
 'BoxRed.neg_le_dot' depends on axioms: [propext, Quot.sound]
 'BoxRed.dot_argmax' depends on axioms: [propext, Quot.sound]
 'BoxRed.dot_argmin' depends on axioms: [propext, Quot.sound]
+
+== DualCube.lean (2026-12-28, core only, omega): cube case of the dual-norm reading (Theorem 18') ==
+'DualCube.dual_cube' depends on axioms: [propext, Quot.sound]
+'DualCube.sdot_le_l1' depends on axioms: [propext, Quot.sound]
+'DualCube.sdot_signs' depends on axioms: [propext, Quot.sound]
