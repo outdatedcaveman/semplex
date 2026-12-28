@@ -43,6 +43,6 @@ Run 2026-12-28 (`experiments/results/spike322.json`; raw `spike322_u2.json`, `sp
 - The threshold model's inert spectrum, an arithmetic property invisible to every size measure, predicts a measurable difference in what smooth networks learn. That is L3's learnability claim, now with the Spike 319 confound removed.
 
 **Caveats.**
-- The permutation shuffles runs, not tasks. With 3 seeds per task the runs are not independent, so the p-values are somewhat optimistic.
+- The pre-registered permutation shuffles runs, not tasks. With 3 seeds per task the runs are not independent. A task-level permutation run afterwards (labels shuffled per task, 2,000 shuffles; not a verdict) gives p = 0.0075 (u = 2) and 0.0050 (u = 4), so the conclusion does not rest on the run-level p.
 - Parity-gap tasks still end with fewer live units on average (2.33 against 2.64). Stratification controls for this, but strata with fewer than 5 runs per group are dropped.
 - One architecture and one learning rate.
