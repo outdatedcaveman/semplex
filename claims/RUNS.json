@@ -10660,6 +10660,45 @@
    "claims": [
     "P504"
    ]
+  },
+  {
+   "spike": "323",
+   "date": "2026-12-28",
+   "commit": "(this commit)",
+   "question": "Does a slack-region enumeration prove the capacity law at width 3 for every u?",
+   "overall": "HELD (3)",
+   "verdicts": [
+    {
+     "id": "H323.1",
+     "verdict": "HELD",
+     "measured": "96/96 parity-gap F = (384, 96, 0, ...)",
+     "bar": "all held; >= 5 differ broken"
+    },
+    {
+     "id": "H323.2",
+     "verdict": "HELD",
+     "measured": "64/64 weight-2 F = (7488, 1968, 192, 0, ...)",
+     "bar": "all held; >= 5 differ broken"
+    },
+    {
+     "id": "H323.3",
+     "verdict": "HELD",
+     "measured": "408/408 non-absorbing kappa = 0, F0 = N0",
+     "bar": "all held; >= 5 differ broken"
+    }
+   ],
+   "learned": "The capacity law is proved (computer-assisted) for 568 width-3 tasks and every u: capacities exactly 1 (parity gap), 2 (weight emulation), 0 (others). The open weight-2 bound of Proposition 14 is closed by exhaustive computation.",
+   "gaps_moved": [
+    {
+     "gap": "S2",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "capacity law proved for all u on 568 tasks (P505)"
+    }
+   ],
+   "claims": [
+    "P505"
+   ]
   }
  ]
 }

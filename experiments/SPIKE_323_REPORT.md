@@ -1,6 +1,6 @@
 # Spike 323: a computer-assisted proof that gauge capacity holds for every u (Theorem 15 at width 3)
 
-**Date:** 2026-12-28 · **Status:** pre-registered (no counted run yet) · **Follows:** Spike 317 (P499), Theorem 15 (slack regions).
+**Date:** 2026-12-28 · **Status:** answered (HELD ×3) · **Follows:** Spike 317 (P499), Theorem 15 (slack regions).
 
 ## Question
 
@@ -32,4 +32,19 @@ Between 1 and 4 exceptions is NEITHER.
 
 ## Results
 
-(none yet)
+Run 2026-12-28 (`experiments/results/spike323.json`, raw `spike323_raw.jsonl`).
+
+**Execution note.** The sequential run was slow on the weight-2 tasks. The 400 sampled non-absorbing tasks were therefore computed in three parallel shards by the same `task()` function, and merged into the raw file once the sequential run had reached the non-absorbing list. The 4 tasks computed by both agreed exactly, and the sequential process was then stopped. No code or criterion changed.
+
+| ID | Verdict | Measured |
+|---|---|---|
+| H323.1 | **HELD** | 96/96 parity-gap tasks: F = (384, 96, 0, 0, 0, 0), κ = 1 |
+| H323.2 | **HELD** | 64/64 weight-2 tasks: F = (7,488, 1,968, 192, 0, 0, 0), κ = 2 |
+| H323.3 | **HELD** | 408/408 non-absorbing tasks: κ = 0, F₀ = N₀ |
+
+**Reading.** By Theorem 15, these 568 tasks satisfy, for every u:
+- parity gap: N_u = 384 + 96u;
+- weight emulation: N_u = 7,488 + 1,968u + 192·C(u, 2);
+- non-absorbing: N_u = N₀.
+
+So the capacity law of Proposition 14 is **proved** for them, computer-assisted. Proposition 14's open capacity-2 bound for weight emulation is closed by exhaustive computation. Correctness rests on the enumeration, which is cross-checked by F₀ = N₀ for all 568 tasks and by the counted u ≤ 3 values of Spikes 302, 313 and 317.

@@ -13,7 +13,7 @@
  },
  {
   "claim": "P475",
-  "notes": 7,
+  "notes": 8,
   "status": "PROVED (paper proof)",
   "statement": "Theorem 7 (continuous-weight codimension law): for [w,1] threshold networks with real weights drawn uniformly from a box"
  },
@@ -30,21 +30,21 @@
   "statement": "The minimal automaton is present in trained recurrent nets as an exact closed coarse-graining, not as clusters: a linear"
  },
  {
-  "claim": "P216",
-  "notes": 3,
-  "status": "REFUTED (generalised C43; pre-registered H81.1–H81.3 broken)",
-  "statement": "The selection rule does not extend, as generalised (modes = eigenvectors of the predictive kernel, value = eigenvalue sh"
+  "claim": "P460",
+  "notes": 4,
+  "status": "PROVED (paper proof) + exhaustively checked",
+  "statement": "Exact type-A part of the leading coefficient: for non-constant f and s ≥ L(f) + 2, the number of canonical top-degree An"
  },
  {
-  "claim": "P218",
-  "notes": 3,
-  "status": "MIXED (pre-registered; H83.1 held; H83.2 neither; H83.3 broken; 4 NaN runs excluded, both values recorded)",
-  "statement": "Closure all the way down holds for symmetric concepts and only partly for irreversible ones: the dominant geometry (70% "
+  "claim": "P461",
+  "notes": 4,
+  "status": "PROVED (paper proof; τ by proof sketch) + exhaustively verified",
+  "statement": "Exact leading coefficient of And/Or program counts: for non-constant f and s ≥ L + 2 (j = s−1−L, t = s−L), a_j(s, f) = 4"
  },
  {
-  "claim": "P220",
-  "notes": 3,
-  "status": "MIXED (pre-registered; H84.1 neither; H84.2 held; H84.3 held but vacuous for minimal automata)",
-  "statement": "In GRUs trained on irreversible (merge/reset) automata the top learned direction lies in the π-orthogonal head of the ob"
+  "claim": "P494",
+  "notes": 4,
+  "status": "HELD (H312.1–2)",
+  "statement": "Weight resolution extends the inert headroom of needed units. XOR in [2,1] threshold networks: N_u/N_{u−1} at u = 1, 2, "
  }
 ]

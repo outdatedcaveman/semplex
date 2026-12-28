@@ -463,7 +463,7 @@ where Δ_k(f) is the number of networks at u = k whose k inert coordinates each 
 - Weight-2 tasks have capacity 2 (the two neurons that jointly emulate the weight 2 each carry one unit of slack): N_u = 7,488 + 1,968u + 192·C(u, 2), confirmed at u = 3 (13,968 for all 64 tasks).
 - Non-absorbing tasks have capacity 0: N_u = N₀ (Theorem 3's phenomenon at width 3).
 
-The capacity bounds for the two absorbing classes are argued above and confirmed exhaustively for u ≤ 3; a written proof of the weight-2 bound is open.
+The capacity bounds for all 160 absorbing tasks, and for 408 sampled non-absorbing tasks, are now **proved for every u by exhaustive computation**: Theorem 15's slack-region enumeration gives F = (384, 96, 0, …), (7,488, 1,968, 192, 0, …) and (N₀, 0, …) respectively (Spike 323, P505). A human-readable proof of the weight-2 bound is still open.
 
 **What it says (leap L6).** A task's *gauge capacity*, the number of irrelevant weights it lets a minimal network carry for free, is a well-defined integer. It is read off as the degree of the task's count in u. It separates tasks that every size measure puts together: all three classes above have w* = 3.
 

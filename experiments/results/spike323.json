@@ -1,0 +1,15 @@
+{
+ "n": {
+  "slice_gap": 96,
+  "weight2": 64,
+  "non": 408
+ },
+ "diff_slice": [],
+ "diff_w2": [],
+ "diff_non": [],
+ "verdicts": {
+  "H323.1": "HELD",
+  "H323.2": "HELD",
+  "H323.3": "HELD"
+ }
+}

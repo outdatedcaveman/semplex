@@ -2748,5 +2748,15 @@
   "learned": "With confounds controlled, GD keeps about 30% more inert weight on parity-gap tasks at u = 2 and 4: the threshold-model inert spectrum predicts a difference in smooth-network learning that size measures cannot see. Run-level permutation makes p somewhat optimistic.",
   "moved": "A9: PARTIAL → PARTIAL (inert spectrum predicts learning with confounds controlled (P504))",
   "claims": "P504"
+ },
+ {
+  "spike": "323",
+  "date": "2026-12-28",
+  "commit": "(this commit)",
+  "question": "Does a slack-region enumeration prove the capacity law at width 3 for every u?",
+  "overall": "HELD (3)",
+  "learned": "The capacity law is proved (computer-assisted) for 568 width-3 tasks and every u: capacities exactly 1 (parity gap), 2 (weight emulation), 0 (others). The open weight-2 bound of Proposition 14 is closed by exhaustive computation.",
+  "moved": "S2: PARTIAL → PARTIAL (capacity law proved for all u on 568 tasks (P505))",
+  "claims": "P505"
  }
 ]
