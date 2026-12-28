@@ -64,6 +64,7 @@ The codimension laws (Theorems 1–10, `research/CODIMENSION_THEOREM.md`, `resea
 - *Post hoc:* the 64 are exactly the threshold functions needing a weight of 2, which unit-weight networks emulate with three neurons.
 - So the inert spectrum sees two arithmetic mechanisms that w* cannot distinguish: a parity gap on a slice, and weight emulation.
 - *Learnability (Spike 319, P500):* GD keeps about 2× more inert weight on absorbing tasks (p = 5 × 10⁻¹²). For the weight-2 class this is a live-width confound; part of the effect survives for the parity-gap class (1.70× and 1.20× at equal live width). Weak support.
+- *Mechanism (Spikes 325, 328; P506, P509):* not unit margins (refuted) but **cross-unit cancellation**. Inert weights of (mostly two) units cancel in the output, the smooth analogue of multi-unit slack directions.
 - *Held out (Spike 313, P497):* at u = 2 the same 160 tasks, and no others, absorb, with one count per class. **L6's gauge capacity depends on the mechanism:** the parity gap has capacity exactly 1 (N_u = 384 + 96u, linear), while weight emulation grows quadratically (second difference 192).
 
 ---
