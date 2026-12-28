@@ -6270,5 +6270,21 @@
   "verdict": "HELD",
   "measured": "s.e. 0.04, 0.03",
   "bar": "<= 0.10 / 0.20 held"
+ },
+ {
+  "key": "321:H321.1",
+  "spike": "321",
+  "id": "H321.1",
+  "verdict": "HELD",
+  "measured": "28/28 cells exact",
+  "bar": "all equal held; >= 3 differ broken"
+ },
+ {
+  "key": "321:H321.2",
+  "spike": "321",
+  "id": "H321.2",
+  "verdict": "HELD",
+  "measured": "compensating set at W=4 = {6, 25, 27}",
+  "bar": "exactly {6,25,27} held"
  }
 ]

@@ -2728,5 +2728,15 @@
   "learned": "Even a density ten times the uniform's at zero gives a constant per-input gain below the density bound and no log-u growth: only a true atom changes the razor's form. The 1/beta deficit model predicts XOR exactly and underpredicts the AND deficit.",
   "moved": "S2: PARTIAL → PARTIAL (near-atom density stays factorial (P502))",
   "claims": "P502"
+ },
+ {
+  "spike": "321",
+  "date": "2026-12-28",
+  "commit": "(this commit)",
+  "question": "Does the slack-region theorem (as an algorithm independent of 2^u) predict unseen direct counts at W = 4, and is the compensating set stable?",
+  "overall": "HELD (2)",
+  "learned": "Grid network counts are subset-sum counts of slack regions (Theorem 15), confirmed on a never-counted weight range with no fitted constant; compensation (non-box regions) is stable in W once open.",
+  "moved": "S2: PARTIAL → PARTIAL (slack-region theorem confirmed out of sample (P503))",
+  "claims": "P503"
  }
 ]

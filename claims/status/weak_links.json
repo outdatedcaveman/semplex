@@ -12,16 +12,16 @@
   "statement": "Feature learning moves nets from the NTK toward the Occam completion: 91% agreement with Occam vs 81–83% with the NTK; w"
  },
  {
+  "claim": "P475",
+  "notes": 7,
+  "status": "PROVED (paper proof)",
+  "statement": "Theorem 7 (continuous-weight codimension law): for [w,1] threshold networks with real weights drawn uniformly from a box"
+ },
+ {
   "claim": "P462",
   "notes": 6,
   "status": "COMPUTED (exhaustive)",
   "statement": "In the ∧/⊕ formula basis, the codimension bound fails below the threshold: inert variables buy negation through y ⊕ ¬y ≡"
- },
- {
-  "claim": "P475",
-  "notes": 6,
-  "status": "PROVED (paper proof)",
-  "statement": "Theorem 7 (continuous-weight codimension law): for [w,1] threshold networks with real weights drawn uniformly from a box"
  },
  {
   "claim": "P186",

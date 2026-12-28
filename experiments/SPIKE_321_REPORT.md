@@ -1,6 +1,6 @@
 # Spike 321: the slack-region theorem as a counting algorithm, tested on unseen direct counts (W = 4)
 
-**Date:** 2026-12-28 · **Status:** pre-registered (predictions committed; no direct count yet) · **Follows:** Spike 316 (P498), Theorem 15.
+**Date:** 2026-12-28 · **Status:** answered (HELD ×2) · **Follows:** Spike 316 (P498), Theorem 15.
 
 ## Question
 
@@ -38,4 +38,14 @@ Two things are tested here:
 
 ## Results
 
-(none yet)
+Run 2026-12-28 (`experiments/results/spike321.json`). The direct count took 15 s; the slack-region predictions took about 5 min per function.
+
+| ID | Verdict | Measured |
+|---|---|---|
+| H321.1 | **HELD** | 28/28 cells equal the slack-region prediction exactly |
+| H321.2 | **HELD** | the classes above the box formula at W = 4 are exactly {6, 25, 27} |
+
+**Reading.**
+- The slack-region theorem is now confirmed on a weight range never counted, with no fitted constant, including the compensating classes whose slack regions are not boxes.
+- The compensating set is stable from W = 3 to W = 4. f = 25's channel, which opened at W = 3, stays open.
+- Because the algorithm's cost does not depend on 2^u, Theorem 15 gives exact counts at sizes that direct enumeration cannot reach. For example, at W = 3 every class has degree exactly 4 = 2(W − 1), compensating ones included: F₅ = 0 (computed to u = 9, a consequence rather than a verdict).

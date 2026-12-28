@@ -10594,6 +10594,39 @@
    "claims": [
     "P502"
    ]
+  },
+  {
+   "spike": "321",
+   "date": "2026-12-28",
+   "commit": "(this commit)",
+   "question": "Does the slack-region theorem (as an algorithm independent of 2^u) predict unseen direct counts at W = 4, and is the compensating set stable?",
+   "overall": "HELD (2)",
+   "verdicts": [
+    {
+     "id": "H321.1",
+     "verdict": "HELD",
+     "measured": "28/28 cells exact",
+     "bar": "all equal held; >= 3 differ broken"
+    },
+    {
+     "id": "H321.2",
+     "verdict": "HELD",
+     "measured": "compensating set at W=4 = {6, 25, 27}",
+     "bar": "exactly {6,25,27} held"
+    }
+   ],
+   "learned": "Grid network counts are subset-sum counts of slack regions (Theorem 15), confirmed on a never-counted weight range with no fitted constant; compensation (non-box regions) is stable in W once open.",
+   "gaps_moved": [
+    {
+     "gap": "S2",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "slack-region theorem confirmed out of sample (P503)"
+    }
+   ],
+   "claims": [
+    "P503"
+   ]
   }
  ]
 }
