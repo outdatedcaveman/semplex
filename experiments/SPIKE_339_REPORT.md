@@ -1,6 +1,6 @@
 # Spike 339: the razor law at p = 2: does probable correctness halve the razor?
 
-**Date:** 2026-12-28 · **Status:** pre-registered · **Follows:** Spikes 336, 338 (p = 1, P518, P521); Theorem 18 in `research/RAZOR_LAW.md`.
+**Date:** 2026-12-28 · **Status:** answered (HELD ×5) · **Follows:** Spikes 336, 338 (p = 1, P518, P521); Theorem 18 in `research/RAZOR_LAW.md`.
 
 ## Question
 
@@ -49,3 +49,28 @@ Predictions, −log P_u ≍:
 | H339.3 | Gaussian on the MDL line: c = 0 | \|c\| ≤ 0.03 | |
 | H339.4 | Laplace: Θ(u^{1/2}) | 0.4 ≤ γ ≤ 0.6 and L(256)/256 < L(128)/128 | |
 | H339.5 | Cauchy: Θ(log u) | 0.5 ≤ L(256) − L(128) ≤ 2.0 | |
+
+## Results
+
+Run 2026-12-28 (`experiments/results/spike339.json`). L = −log P_u:
+
+| prior | u = 16 | 32 | 64 | 128 | 256 |
+|---|---|---|---|---|---|
+| uniform | 44.51 | 89.62 | 188.75 | 406.89 | 885.17 |
+| β = 4 | 41.48 | 80.07 | 161.36 | 333.51 | 698.43 |
+| Gaussian | 31.04 | 55.12 | 102.36 | 195.87 | 381.88 |
+| Laplace | 23.31 | 34.10 | 49.88 | 72.63 | 105.10 |
+| Cauchy | 12.93 | 14.09 | 15.19 | 16.26 | 17.31 |
+
+| ID | Verdict | Measured | Predicted |
+|---|---|---|---|
+| H339.1 | **HELD** | c = 0.4986 | ½ |
+| H339.2 | **HELD** | c = 0.2488 | ¼ |
+| H339.3 | **HELD** | c = −0.0007 | 0 (MDL line) |
+| H339.4 | **HELD** | γ = 0.485; L/u falling | ½ |
+| H339.5 | **HELD** | L(256) − L(128) = 1.054 | ≈ (3/2) ln 2 = 1.040 |
+
+**Reading.**
+- Theorem 18 holds at p = 2 with no free parameter. Changing what "computing f" means, from exactly to probably correct, lowers every light-tailed coefficient by exactly ½: 1 → ½, ¾ → ¼, ½ → 0.
+- It moves the Gaussian prior onto the MDL line, and the Laplace prior from the MDL line into the stretched phase (u^{1/2}). It halves the Cauchy log rate.
+- Together with Spikes 336 and 338 (p = 1), the law −log P_u ≍ (1/p − 1/β)·u log u (β > p), u (β = p), u^{β/p} (β < p) is confirmed at ten (p, β) points.

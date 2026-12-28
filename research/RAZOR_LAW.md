@@ -74,8 +74,20 @@ Heavy tails make irrelevant inputs cheap only together with coordinate independe
 
 *Prior art for 1–2.* For i.i.d. weights with density ∝ e^{−|t|^p}, the joint density depends only on ‖θ‖_p. So the measure of a cone is its share of the ℓ^p ball: a one-line fact. Barthe, Guédon, Mendelson & Naor (arXiv:math/0503650) "propose realizations in terms of independent random variables" of distributions on B_p^n. We read their abstract only.
 
+## Proposition 21 (depth sparsifies only along a privileged basis; exact)
+
+Take a dense linear layer W ∈ ℝ^{n×d} with i.i.d. N(0,1) entries, followed by anything: further dense layers, or an output vector a. The first-layer input weights enter only through W, and W has the same law as W·R for every rotation R of the input space.
+- For a linear readout, θ = Wᵀa is, given a, distributed as N(0, ‖a‖²I). Its direction is uniform on the sphere, exactly as for one Gaussian perceptron.
+- So a dense deep *linear* threshold classifier with Gaussian layers has exactly the depth-1 Gaussian prior over functions, at every depth and width. There is no depth razor at all.
+- For a dense threshold first layer, each first-layer unit is a Gaussian perceptron, so by Corollary 17a each needed unit pays the depth-1 Gaussian razor (½ per needed unit at p = 1), whatever follows downstream.
+
+Depth turns into a heavier tail, and so into a weaker razor and an input-sparse prior over functions, only when the multiplicative structure is tied to the input coordinates: diagonal or elementwise factorisations, sparse connectivity, axis-aligned gating.
+
+This is the volume-side counterpart of a known gradient-descent result. On fully connected linear networks, gradient descent "converges to the hard margin linear support vector machine solution, regardless of depth". On linear convolutional networks it converges to a predictor "related to the ℓ_{2/L} bridge penalty in the frequency domain" (Gunasekar, Lee, Soudry & Srebro, arXiv:1806.00468). Prior volume (Propositions 19–21) and implicit bias agree on where depth makes a network sparse.
+
 ## What would refute it
 
 - Spike 339 (p = 2, probable correctness): the coefficients ½, ¼ and 0 for uniform, β = 4 and Gaussian priors; Θ(u^{1/2}) for Laplace; Θ(log u) for Cauchy.
 - Spike 340 (depth): depth 2 on the MDL line, with the same linear rate as a Laplace prior; depth 3 and 4 stretched, matching exp(−(L/2)|x|^{2/L}) priors.
 - Spike 341 (real data): deeper diagonal factorisations put less weight on noise features and generalise better with many of them.
+- Spike 342 (training front): gradient descent on the same data shows the diagonal depth effect and no depth effect for dense layers.
