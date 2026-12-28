@@ -2758,5 +2758,25 @@
   "learned": "The capacity law is proved (computer-assisted) for 568 width-3 tasks and every u: capacities exactly 1 (parity gap), 2 (weight emulation), 0 (others). The open weight-2 bound of Proposition 14 is closed by exhaustive computation.",
   "moved": "S2: PARTIAL → PARTIAL (capacity law proved for all u on 568 tasks (P505))",
   "claims": "P505"
+ },
+ {
+  "spike": "325",
+  "date": "2026-12-28",
+  "commit": "(this commit)",
+  "question": "Is relevant-input margin (smooth slack) the mechanism of the parity-gap learning effect?",
+  "overall": "BROKEN (2), NEITHER (1)",
+  "learned": "The margin mechanism is refuted: parity-gap units have smaller margins and inert weight does not track margin. The effect replicates in direction on new seeds (1.23). The link between the inert spectrum and learning stays empirical.",
+  "moved": "A9: PARTIAL → PARTIAL (margin mechanism refuted (P506))",
+  "claims": "P506"
+ },
+ {
+  "spike": "326",
+  "date": "2026-12-28",
+  "commit": "(this commit)",
+  "question": "Does the slack-region formula with free units (thresholds folded into shifts) predict unseen counts exactly?",
+  "overall": "HELD (1)",
+  "learned": "Theorem 15 extends to free units and unbounded regions, covering the exponential regime (constant and threshold tasks) as well as the polynomial one.",
+  "moved": "S2: PARTIAL → PARTIAL (slack-region theorem covers free units (P507))",
+  "claims": "P507"
  }
 ]

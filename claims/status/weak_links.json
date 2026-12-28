@@ -13,7 +13,7 @@
  },
  {
   "claim": "P475",
-  "notes": 8,
+  "notes": 9,
   "status": "PROVED (paper proof)",
   "statement": "Theorem 7 (continuous-weight codimension law): for [w,1] threshold networks with real weights drawn uniformly from a box"
  },
@@ -31,19 +31,19 @@
  },
  {
   "claim": "P460",
-  "notes": 4,
+  "notes": 5,
   "status": "PROVED (paper proof) + exhaustively checked",
   "statement": "Exact type-A part of the leading coefficient: for non-constant f and s ≥ L(f) + 2, the number of canonical top-degree An"
  },
  {
   "claim": "P461",
-  "notes": 4,
+  "notes": 5,
   "status": "PROVED (paper proof; τ by proof sketch) + exhaustively verified",
   "statement": "Exact leading coefficient of And/Or program counts: for non-constant f and s ≥ L + 2 (j = s−1−L, t = s−L), a_j(s, f) = 4"
  },
  {
   "claim": "P494",
-  "notes": 4,
+  "notes": 5,
   "status": "HELD (H312.1–2)",
   "statement": "Weight resolution extends the inert headroom of needed units. XOR in [2,1] threshold networks: N_u/N_{u−1} at u = 1, 2, "
  }

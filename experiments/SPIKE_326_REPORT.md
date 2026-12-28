@@ -1,6 +1,6 @@
 # Spike 326: the slack-region theorem with free units (the exponential case), tested on unseen counts
 
-**Date:** 2026-12-28 · **Status:** pre-registered (predictions committed; no direct count yet) · **Follows:** Spike 321 (P503).
+**Date:** 2026-12-28 · **Status:** answered (HELD) · **Follows:** Spike 321 (P503).
 
 ## Question
 
@@ -39,4 +39,16 @@ which covers every f, with or without free units. `experiments/slackfree.py` imp
 
 ## Results
 
-(none yet)
+Run 2026-12-28 (`experiments/results/spike326.json`). The direct count took 14 s; the predictions took 33 s.
+
+| ID | Verdict | Measured |
+|---|---|---|
+| H326.1 | **HELD** | 9/9 direct counts equal the predictions, from 0 up to 30,966,712,776 |
+
+**Reading.** The slack-region formula, with thresholds folded into the shift, is exact for every task type:
+- constant tasks with two free units;
+- threshold tasks with one free unit (exponential growth);
+- two-unit tasks (constant at W = 1);
+- unrealisable tasks.
+
+Theorem 15 therefore covers the exponential regime (Theorem 6), not only the polynomial one.

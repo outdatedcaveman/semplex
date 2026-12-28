@@ -1,6 +1,6 @@
 # Spike 325: the mechanism of the parity-gap learning effect: do units with more slack keep more inert weight? (leap L3)
 
-**Date:** 2026-12-28 · **Status:** pre-registered (no counted run yet) · **Follows:** Spike 322 (P504).
+**Date:** 2026-12-28 · **Status:** answered (BROKEN, BROKEN, NEITHER) · **Follows:** Spike 322 (P504).
 
 ## Question
 
@@ -29,4 +29,17 @@ Otherwise NEITHER.
 
 ## Results
 
-(none yet)
+Run 2026-12-28 (`experiments/results/spike325.json`, raw `spike325_runs.json`), 1,424 live units in converged runs.
+
+| ID | Verdict | Measured |
+|---|---|---|
+| H325.1 | **BROKEN** | ρ(ratio, margin) = −0.044 (p = 0.95) |
+| H325.2 | **BROKEN** | median margin A / N = 0.042 / 0.070 = 0.60 |
+| H325.3 | **NEITHER** | group coefficient 0.080 → 0.068 with log margin (shrinks 15%) |
+
+**Reading.**
+- The slack-as-margin mechanism is refuted. Live units on parity-gap tasks have *smaller* relevant margins, and inert weight does not track margin.
+- Whatever makes gradient descent keep more inert weight on parity-gap tasks, it is not that those units sit in tanh's flat region.
+- *Replication (post hoc, not a verdict):* on these new seeds Spike 322's stratified statistic is 1.23 (run-level permutation p = 0.027). The effect replicates in direction, somewhat weaker than 1.32.
+- A smaller margin with more retained inert weight points to the opposite picture: units close to their decision boundary on some relevant rows, where the inert inputs' contribution is partly cancelled rather than suppressed.
+- The threshold-model notion of slack (a gap in the attained pre-activation values) has no direct smooth analogue in margin. The link between the inert spectrum and learning stays empirical.

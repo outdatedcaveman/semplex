@@ -1,0 +1,16 @@
+{
+ "n_units": 1424,
+ "spearman_ratio_margin": -0.04400453726956775,
+ "p_rho": 0.9481037924151696,
+ "median_margin_A": 0.04224394496589565,
+ "median_margin_N": 0.07003816864683383,
+ "group_effect_log": 0.07954649705644787,
+ "group_effect_log_given_margin": 0.06773454384657443,
+ "margin_coef": -0.03650314492424767,
+ "shrink": 0.14849117996348005,
+ "verdicts": {
+  "H325.1": "BROKEN",
+  "H325.2": "BROKEN",
+  "H325.3": "NEITHER"
+ }
+}
