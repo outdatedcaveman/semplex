@@ -6206,5 +6206,21 @@
   "verdict": "HELD",
   "measured": "8/8 non-absorbing N3 = N0",
   "bar": "all equal held; >= 2 differ broken"
+ },
+ {
+  "key": "319:H319.1",
+  "spike": "319",
+  "id": "H319.1",
+  "verdict": "HELD",
+  "measured": "median ratio 2.06, p = 4.6e-12, AUC 0.72",
+  "bar": ">= 1.10 and p < 0.01 held; <= 1.00 broken"
+ },
+ {
+  "key": "319:H319.2",
+  "spike": "319",
+  "id": "H319.2",
+  "verdict": "HELD",
+  "measured": "parity-gap 1.56, weight-2 4.09",
+  "bar": "each >= 1.05 held; any <= 0.95 broken"
  }
 ]

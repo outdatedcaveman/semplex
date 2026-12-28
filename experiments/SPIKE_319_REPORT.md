@@ -1,6 +1,6 @@
 # Spike 319: do inert-absorbing tasks let gradient descent keep more weight on irrelevant inputs? (leap L3)
 
-**Date:** 2026-12-28 · **Status:** pre-registered (no counted run yet) · **Follows:** Spikes 311, 313 (P493, P497), Spike 308 (training procedure).
+**Date:** 2026-12-28 · **Status:** answered (HELD ×2, with a confound stated below) · **Follows:** Spikes 311, 313 (P493, P497), Spike 308 (training procedure).
 
 ## Question
 
@@ -24,4 +24,24 @@ Otherwise NEITHER. Convergence rates and live widths are reported descriptively.
 
 ## Results
 
-(none yet)
+Run 2026-12-28 (`experiments/results/spike319.json`, raw `spike319_runs.json`). All 640 runs converged. Four runs, all weight-2, had no live unit and are excluded, as the measure requires.
+
+| group | median inert/relevant ratio (live units) | mean live width |
+|---|---|---|
+| absorbing (160 tasks) | 4.48 × 10⁻⁴ | 1.82 |
+| matched non-absorbing (160) | 2.18 × 10⁻⁴ | 2.75 |
+
+| ID | Verdict | Measured |
+|---|---|---|
+| H319.1 | **HELD** | median ratio 2.06 (bar 1.10), one-sided p = 4.6 × 10⁻¹², AUC 0.72 |
+| H319.2 | **HELD** | parity-gap 1.56, weight-2 4.09 against their own matches (bar 1.05 each) |
+
+**Confound (found after the verdicts; it limits what the verdict means).**
+- The weight-2 tasks are threshold functions with integer weights in [−2, 2]. They need three neurons only because of the unit-weight bound. A real-weight tanh network solves each with **one** live unit (live width 1.00 in all 124 analysable runs), against 2.81 for their matches. Their ratio difference compares one-unit with multi-unit solutions, so it is not evidence for the gauge mechanism.
+- The parity-gap tasks are not threshold functions. Stratified by live width, their ratio over matched tasks is 1.70 (live width 2; 127 vs 72 runs), 1.20 (live width 3; 52 vs 98) and 0.82 (live width 4; 9 vs 19, few runs).
+
+**Reading.**
+- Gradient descent keeps about twice as much weight on irrelevant inputs for the tasks the threshold model marks as absorbing.
+- For the weight-2 class the effect is explained by real-weight networks solving those tasks with fewer units.
+- For the parity-gap class part of the effect survives stratification at live widths 2 and 3. That is weak support for L3's claim that the inert spectrum predicts something about learning beyond w*.
+- A clean test needs tasks matched on real-weight minimal width as well.

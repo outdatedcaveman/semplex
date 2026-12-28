@@ -2698,5 +2698,15 @@
   "learned": "Gauge capacity is an exact integer per mechanism (parity gap 1, weight emulation 2, otherwise 0) and equals the degree of the count in u (Proposition 14), predicted at a size never counted before.",
   "moved": "S2: PARTIAL → PARTIAL (capacity law confirmed at u = 3 (P499))",
   "claims": "P499"
+ },
+ {
+  "spike": "319",
+  "date": "2026-12-28",
+  "commit": "(this commit)",
+  "question": "Do inert-absorbing tasks let GD keep more weight on irrelevant inputs (leap L3, learnability)?",
+  "overall": "HELD (2), confounded",
+  "learned": "GD keeps about twice the inert weight on absorbing tasks. For the weight-2 class this is a live-width confound (real-weight nets solve them with one unit); for the parity-gap class part survives stratification by live width (1.70 at width 2, 1.20 at width 3). Weak support for L3.",
+  "moved": "A9: PARTIAL → PARTIAL (inert spectrum partly predicts what GD keeps (P500))",
+  "claims": "P500"
  }
 ]

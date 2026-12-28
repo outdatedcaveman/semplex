@@ -10483,6 +10483,39 @@
    "claims": [
     "P499"
    ]
+  },
+  {
+   "spike": "319",
+   "date": "2026-12-28",
+   "commit": "(this commit)",
+   "question": "Do inert-absorbing tasks let GD keep more weight on irrelevant inputs (leap L3, learnability)?",
+   "overall": "HELD (2), confounded",
+   "verdicts": [
+    {
+     "id": "H319.1",
+     "verdict": "HELD",
+     "measured": "median ratio 2.06, p = 4.6e-12, AUC 0.72",
+     "bar": ">= 1.10 and p < 0.01 held; <= 1.00 broken"
+    },
+    {
+     "id": "H319.2",
+     "verdict": "HELD",
+     "measured": "parity-gap 1.56, weight-2 4.09",
+     "bar": "each >= 1.05 held; any <= 0.95 broken"
+    }
+   ],
+   "learned": "GD keeps about twice the inert weight on absorbing tasks. For the weight-2 class this is a live-width confound (real-weight nets solve them with one unit); for the parity-gap class part survives stratification by live width (1.70 at width 2, 1.20 at width 3). Weak support for L3.",
+   "gaps_moved": [
+    {
+     "gap": "A9",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "inert spectrum partly predicts what GD keeps (P500)"
+    }
+   ],
+   "claims": [
+    "P500"
+   ]
   }
  ]
 }
