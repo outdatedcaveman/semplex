@@ -11417,6 +11417,120 @@
    "claims": [
     "P525"
    ]
+  },
+  {
+   "spike": "343",
+   "date": "2026-12-28",
+   "commit": "(this commit)",
+   "question": "Does the razor law hold at new slack exponents p = 3 and 4 (irrelevant inputs in l_q balls, dual norm)?",
+   "overall": "HELD (8), BROKEN (1)",
+   "verdicts": [
+    {
+     "id": "H343.1",
+     "verdict": "HELD",
+     "measured": "c = 0.3319 (p3 uniform)",
+     "bar": "|c - 1/3| <= 0.03"
+    },
+    {
+     "id": "H343.2",
+     "verdict": "HELD",
+     "measured": "c = 0.0819 (p3 beta 4)",
+     "bar": "|c - 1/12| <= 0.03"
+    },
+    {
+     "id": "H343.3",
+     "verdict": "HELD",
+     "measured": "gamma = 0.727 (p3 Gaussian)",
+     "bar": "0.57-0.77"
+    },
+    {
+     "id": "H343.4",
+     "verdict": "HELD",
+     "measured": "gamma = 0.372 (p3 Laplace)",
+     "bar": "0.23-0.43"
+    },
+    {
+     "id": "H343.5",
+     "verdict": "HELD",
+     "measured": "c = 0.2485 (p4 uniform)",
+     "bar": "|c - 1/4| <= 0.03"
+    },
+    {
+     "id": "H343.6",
+     "verdict": "HELD",
+     "measured": "c = -0.0010 (p4 beta 4)",
+     "bar": "|c| <= 0.03"
+    },
+    {
+     "id": "H343.7",
+     "verdict": "HELD",
+     "measured": "gamma = 0.486 (p4 Gaussian)",
+     "bar": "0.40-0.60"
+    },
+    {
+     "id": "H343.8",
+     "verdict": "BROKEN",
+     "measured": "gamma = 0.389 (p4 Laplace)",
+     "bar": "0.15-0.35"
+    },
+    {
+     "id": "H343.9",
+     "verdict": "HELD",
+     "measured": "Cauchy 0.699 / 0.521 per doubling",
+     "bar": "[0.25, 2.0] x 3/p"
+    }
+   ],
+   "learned": "The dual-norm reading holds: coefficient 1/12 measured as 0.082, the MDL line moves to beta = 4 at p = 4, the Cauchy rate scales as 1/p; the u^(1/4) regime is not resolvable at u <= 256.",
+   "gaps_moved": [
+    {
+     "gap": "S2",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "razor law at p = 3, 4 (P526)"
+    }
+   ],
+   "claims": [
+    "P526"
+   ]
+  },
+  {
+   "spike": "345",
+   "date": "2026-12-28",
+   "commit": "(this commit)",
+   "question": "Do coordinate-wise input gates make trained MLPs ignore irrelevant inputs (and dense depth not)?",
+   "overall": "HELD (3)",
+   "verdicts": [
+    {
+     "id": "H345.1",
+     "verdict": "HELD",
+     "measured": "noise share 0.78>0.48>0.16 (cancer), 0.67>0.24>0.016 (digits)",
+     "bar": "dense > gate1 > gate2 on both"
+    },
+    {
+     "id": "H345.2",
+     "verdict": "HELD",
+     "measured": "gate1/gate2 beat dense in 18/18 and 17/18 runs on each dataset",
+     "bar": "mean acc gates > dense on both"
+    },
+    {
+     "id": "H345.3",
+     "verdict": "HELD",
+     "measured": "dense2 - dense: acc <= 0.005, share <= 0.034",
+     "bar": "within 0.02 and 0.05"
+    }
+   ],
+   "learned": "One elementwise input gate turns a ReLU MLP trained with weight decay into an irrelevance-robust learner; two gates keep cancer accuracy at its noise-free value with 300 noise features; extra dense layers do nothing.",
+   "gaps_moved": [
+    {
+     "gap": "S2",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "practical consequence in trained nonlinear networks (P527)"
+    }
+   ],
+   "claims": [
+    "P527"
+   ]
   }
  ]
 }

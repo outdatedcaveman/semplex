@@ -87,6 +87,34 @@ Depth turns into a heavier tail, and so into a weaker razor and an input-sparse 
 
 This is the volume-side counterpart of a known gradient-descent result. On fully connected linear networks, gradient descent "converges to the hard margin linear support vector machine solution, regardless of depth". On linear convolutional networks it converges to a predictor "related to the ℓ_{2/L} bridge penalty in the frequency domain" (Gunasekar, Lee, Soudry & Srebro, arXiv:1806.00468). Prior volume (Propositions 19–21) and implicit bias agree on where depth makes a network sparse.
 
+## Theorem 18′ (the dual-norm reading of p)
+
+Suppose the irrelevant inputs range over a symmetric convex set Y and the unit must be correct for every y ∈ Y. Then the inert contribution's worst case is sup_{y∈Y} v·y = ‖v‖_{Y°}, the dual (polar) norm, so the slack body is the polar body Y°.
+- For Y the unit ball of ℓ^q, the slack is ℓ^p with p = q/(q − 1).
+- The Boolean cube {0,1}^u, a translate of the ℓ^∞ ball, gives ℓ¹; the translation only shifts the threshold, which is Theorem 17's two one-sided budgets.
+- ℓ² inputs give ℓ²: Spike 339's computation is the exact worst case over the Euclidean ball, as well as the CLT form of probable correctness.
+- One-hot inputs (the ℓ¹ ball) give ℓ^∞.
+
+**The razor law in one sentence:** the cost of irrelevant inputs is the volume mismatch between the polar of the set the irrelevant inputs live in and the level set of the prior, with exponent 1/p − 1/β.
+
+## Theorem 22 (exact two-unit factorisation for XOR; real weights)
+
+Theorem 12's no-compensation argument uses only threshold logic. With real weights, therefore, a [2,1] network computes XOR on every inert slice iff its output gate g is an AND/OR of literals and each hidden unit keeps the matching 2-input table on every slice. Hence
+
+  P_net(u) = Σ_g P(g) · Σ_{(T1,T2): g(T1,T2) = XOR} P_T1(u)·P_T2(u),
+
+exactly, for any prior that is i.i.d. across units.
+
+By Theorem 17 applied to each table, −log P_net(u) = 2(1 − 1/β)·u log u + O(u) for β > 1, and correspondingly in the other regimes (twice the one-unit rate, from the dominant pair). This proves Conjecture 17b for XOR, the first w* = 2 case.
+
+Checks: the formula matches a full-network Monte Carlo at u = 0–3 (Spike 344's pre-registration check, |z| ≤ 1.9). The coefficients are tested in Spike 344.
+
+## Practical corollary (Spike 345)
+
+One elementwise gate s ⊙ x in front of a ReLU MLP is a depth-2 diagonal factorisation of every input column. Two gates are depth 3. Dense hidden layers are rotation invariant in the input space. So the razor law predicts, for training with weight decay:
+- gates cut the weight on irrelevant inputs and improve accuracy;
+- extra dense layers do not.
+
 ## What would refute it
 
 - Spike 339 (p = 2, probable correctness): the coefficients ½, ¼ and 0 for uniform, β = 4 and Gaussian priors; Θ(u^{1/2}) for Laplace; Θ(log u) for Cauchy.

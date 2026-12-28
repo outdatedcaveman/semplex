@@ -1,6 +1,6 @@
 # Spike 343: the razor law at new slack exponents p = 3 and 4 (the dual-norm reading)
 
-**Date:** 2026-12-28 · **Status:** pre-registered · **Follows:** Spikes 336, 338, 339 (P518, P521, P522); Theorem 18 in `research/RAZOR_LAW.md`.
+**Date:** 2026-12-28 · **Status:** answered (HELD ×8, BROKEN ×1) · **Follows:** Spikes 336, 338, 339 (P518, P521, P522); Theorem 18 in `research/RAZOR_LAW.md`.
 
 ## Question
 
@@ -56,3 +56,37 @@ Theorem 18 then predicts −log P_u ≍ (1/p − 1/β)·u log u (β > p), u (β 
 | H343.9 | Cauchy: Θ(log u), rate ∝ 1/p | L(256) − L(128) ∈ [0.25, 2.0]·(3/p) for p = 3 and 4 |
 
 Each hypothesis is broken if its condition fails.
+
+## Results
+
+Run 2026-12-28 (`experiments/results/spike343.json`). L = −log P_u:
+
+| case | u = 16 | 32 | 64 | 128 | 256 |
+|---|---|---|---|---|---|
+| p3 uniform | 33.71 | 64.53 | 131.40 | 277.61 | 597.27 |
+| p3 gennorm4 | 30.68 | 55.00 | 104.06 | 204.37 | 410.82 |
+| p3 gauss | 20.54 | 31.21 | 48.91 | 78.34 | 127.17 |
+| p3 laplace | 15.02 | 18.59 | 22.90 | 28.18 | 34.72 |
+| p3 cauchy | 10.55 | 11.32 | 12.05 | 12.76 | 13.45 |
+| p4 uniform | 31.51 | 58.43 | 115.64 | 238.87 | 505.16 |
+| p4 gennorm4 | 28.46 | 48.85 | 88.24 | 165.55 | 318.65 |
+| p4 gauss | 18.29 | 25.46 | 35.65 | 50.05 | 70.34 |
+| p4 laplace | 13.42 | 15.64 | 18.09 | 20.89 | 24.14 |
+| p4 cauchy | 9.97 | 10.55 | 11.09 | 11.62 | 12.14 |
+
+| ID | Verdict | Measured | Predicted |
+|---|---|---|---|
+| H343.1 | **HELD** | c = 0.3319 | ⅓ |
+| H343.2 | **HELD** | c = 0.0819 | 1/12 = 0.0833 |
+| H343.3 | **HELD** | γ = 0.727 | ⅔ |
+| H343.4 | **HELD** | γ = 0.372 | ⅓ |
+| H343.5 | **HELD** | c = 0.2485 | ¼ |
+| H343.6 | **HELD** | c = −0.0010 | 0 (MDL line) |
+| H343.7 | **HELD** | γ = 0.486 | ½ |
+| H343.8 | **BROKEN** | γ = 0.389 | ¼ (band 0.15–0.35) |
+| H343.9 | **HELD** | per doubling 0.699 (p = 3) and 0.521 (p = 4) | (3/p) ln 2 = 0.693 and 0.520 |
+
+**Reading.**
+- The dual-norm reading of Theorem 18 holds at two new slack exponents. The smallest non-zero coefficient in the series, 1/12 at (p, β) = (3, 4), is measured as 0.082. The MDL line moves to β = 4 at p = 4 (c = −0.001), and the Cauchy log rate scales as 1/p.
+- One regime test failed. At p = 4 with Laplace (predicted u^0.25), the leading term is about 4 at u = 256. The fitted exponent, 0.39, reflects lower-order terms the range cannot separate. The sub-MDL character is still visible (L/u falls from 0.84 at u = 16 to 0.094 at u = 256), but the registered exponent band was missed.
+- With Spikes 336, 338, 339 and 340, the law has now been tested in 23 (p, prior) cases, with two misses, both from slow convergence of lower-order terms.
