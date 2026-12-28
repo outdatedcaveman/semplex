@@ -6590,5 +6590,45 @@
   "verdict": "HELD",
   "measured": "noise share 0.896 > 0.880 > 0.052",
   "bar": "cube > Gauss > Cauchy"
+ },
+ {
+  "key": "338:H338.1",
+  "spike": "338",
+  "id": "H338.1",
+  "verdict": "HELD",
+  "measured": "error -0.036 nats (uniform, c = 1)",
+  "bar": "|error| <= 0.5"
+ },
+ {
+  "key": "338:H338.2",
+  "spike": "338",
+  "id": "H338.2",
+  "verdict": "HELD",
+  "measured": "error -0.068 (beta 4, c = 0.75)",
+  "bar": "|error| <= 0.5"
+ },
+ {
+  "key": "338:H338.3",
+  "spike": "338",
+  "id": "H338.3",
+  "verdict": "HELD",
+  "measured": "error -0.286 (Gaussian, c = 0.5)",
+  "bar": "|error| <= 0.5"
+ },
+ {
+  "key": "338:H338.4",
+  "spike": "338",
+  "id": "H338.4",
+  "verdict": "HELD",
+  "measured": "error -0.034 (Laplace, c = 0)",
+  "bar": "|error| <= 0.5"
+ },
+ {
+  "key": "338:H338.5",
+  "spike": "338",
+  "id": "H338.5",
+  "verdict": "HELD",
+  "measured": "error -0.229 (Cauchy, free fit)",
+  "bar": "|error| <= 1.0"
  }
 ]

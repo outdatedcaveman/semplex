@@ -606,6 +606,7 @@ Tests of the leap conjectures in `research/LEAPS.md`:
   - a Cauchy prior has a logarithmic razor (+2.13 per doubling, against 3 ln 2 predicted);
   - the coefficients are ordered by tail.
 - **Correction (P520).** P501/P502's "a density only rescales the factorial razor" holds only for bounded support. The atom/density dichotomy is the bounded-support slice of the tail classification.
-- **Not confirmed as registered (P518, H336.1–3 BROKEN).** The light-tailed coefficients 1, 0.75, 0.5 were missed by 0.13–0.18. The registered statistic does not cancel a log u term. A post-hoc fit gives 0.997, 0.746, 0.489, which goes to an out-of-sample test (Spike 338).
+- **Not confirmed as registered (P518, H336.1–3 BROKEN).** The light-tailed coefficients 1, 0.75, 0.5 were missed by 0.13–0.18. The registered statistic does not cancel a log u term. A post-hoc fit gave 0.997, 0.746, 0.489.
+- **Confirmed out of sample (P521, Spike 338).** With c fixed at 1, ¾, ½ and 0, the forecasts of −log P_256 were within 0.04–0.29 nats; a free fit on u = 32…256 gives 0.999, 0.748, 0.494, −0.001. Every regime of Theorem 17 is confirmed for one needed unit. The multi-unit case (Conjecture 17b) is open.
 - **Real data (P519).** A Cauchy-prior Bayesian perceptron keeps 5% of its weight on 300 noise features (Gauss 88%, cube 90%) and loses half as much accuracy. The Gauss/cube contrast is within noise.
 - **Lean.** The box-reduction lemma (extreme subset sums are Σv⁺ and −Σv⁻) is checked in core Lean (`proofs/lean/BoxReduction.lean`).

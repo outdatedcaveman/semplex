@@ -1,6 +1,6 @@
 # Spike 338: do the light-tailed razor coefficients predict u = 256?
 
-**Date:** 2026-12-28 · **Status:** pre-registered · **Follows:** Spike 336 (H336.1–3 BROKEN under a statistic that ignored a log u term; P518).
+**Date:** 2026-12-28 · **Status:** answered (HELD ×5) · **Follows:** Spike 336 (H336.1–3 BROKEN under a statistic that ignored a log u term; P518).
 
 ## Question
 
@@ -37,3 +37,22 @@ Theorem 17 predicts −log P_u = c·u log u + O(u) with c = 1 (bounded support),
 | H338.5 | Cauchy's logarithmic law extrapolates | within 1.0 | |
 
 After the verdicts, the free four-parameter c on u = 32…256 is reported as a description; it is not a verdict.
+
+## Results
+
+Run 2026-12-28 (`experiments/results/spike338.json`).
+
+| ID | prior | forecast | L(256) computed | error | Verdict |
+|---|---|---|---|---|---|
+| H338.1 | uniform (c = 1) | 1260.498 | 1260.463 | −0.036 | **HELD** |
+| H338.2 | β = 4 (c = 0.75) | 1091.672 | 1091.604 | −0.068 | **HELD** |
+| H338.3 | Gaussian (c = ½) | 780.098 | 779.811 | −0.286 | **HELD** |
+| H338.4 | Laplace (c = 0) | 386.415 | 386.382 | −0.034 | **HELD** |
+| H338.5 | Cauchy (free fit) | 23.772 | 23.543 | −0.229 | **HELD** |
+
+Description, not a verdict: the free fit L = c·u log u + a·u + b·log u + d on u = 32…256 gives c = 0.9992 (uniform), 0.7485 (β = 4), 0.4935 (Gaussian), −0.0008 (Laplace) and 0.0016 (Cauchy).
+
+**Reading.**
+- The light-tailed coefficients of Theorem 17 hold out of sample. The theoretical values c = 1, ¾ and ½ forecast −log P_256 to within 0.04–0.29 nats, against about 2.2 nats per 0.05 error in c, so c is confirmed to about ±0.007.
+- Spike 336's misses were the log u correction, as diagnosed. Its verdicts stand as recorded (BROKEN under the registered statistic).
+- With Spike 336's heavy-tail results, every regime of Theorem 17 is now confirmed numerically for one needed unit.

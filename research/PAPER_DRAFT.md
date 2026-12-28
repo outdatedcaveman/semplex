@@ -18,7 +18,7 @@ With real weights, the cost of irrelevant inputs is set by the tail of the weigh
 - Θ(u^β) for β < 1;
 - Θ(log u) for polynomial tails.
 
-The known contrast between point-mass and density priors is the bounded-support slice of this classification. Exact quadrature confirms the heavy-tailed regimes. The light-tailed coefficients are recovered by a fit including a log u correction and are being tested out of sample (Spikes 336, 338). On a real dataset with up to 300 noise features, a Bayesian perceptron under a Cauchy prior keeps about 5% of its weight on noise, against 88–90% under Gaussian or bounded priors, and loses half as much accuracy (Spike 337).
+The known contrast between point-mass and density priors is the bounded-support slice of this classification. Exact quadrature confirms every regime. The light-tailed coefficients 1, ¾, ½ forecast −log P_u at u = 256 to within 0.3 nats (Spikes 336, 338). On a real dataset with up to 300 noise features, a Bayesian perceptron under a Cauchy prior keeps about 5% of its weight on noise, against 88–90% under Gaussian or bounded priors, and loses half as much accuracy (Spike 337).
 
 ## 1. Introduction
 
@@ -84,7 +84,8 @@ Corollary 17a: without masked flips, each needed unit has its own scale, so the 
 - **Tail coefficients** (Spike 336): exact quadrature for a single AND unit with five active-weight tails, u = 8 … 128.
   - Heavy tails, as registered: untruncated Laplace gives −log P_u/u → 1.53 (exponential, no atom); Cauchy adds 2.13 per doubling of u (prediction ≈ 3 ln 2 = 2.08); the tails are ordered as predicted.
   - Light tails: the registered two-point statistic missed c = 1, 0.75, 0.5 by 0.13–0.18, because it ignores a b·log u correction (b ≈ 2–3).
-  - A post-hoc fit including log u gives 0.997, 0.746, 0.489. *Out-of-sample test at u = 256: Spike 338.*
+  - A post-hoc fit including log u gave 0.997, 0.746, 0.489.
+  - *Out of sample (Spike 338):* with c fixed at its theoretical value, the forecasts of −log P_256 were within 0.036, 0.068 and 0.286 nats (0.034 for Laplace). The free fit on u = 32…256 gives 0.999, 0.748, 0.494.
 - **Real data** (Spike 337): breast-cancer, 60 training points, u ∈ {0, 30, 100, 300} noise features; posteriors from exact Gibbs sampling.
   - At u = 300 the test accuracy is 0.923 (Cauchy), 0.890 (Gauss) and 0.887 (cube).
   - The noise share of ‖θ‖² is 0.05, 0.88 and 0.90.

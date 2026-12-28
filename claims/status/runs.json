@@ -2898,5 +2898,15 @@
   "learned": "Heavy-tailed priors let a scale-invariant Bayesian perceptron ignore 300 noise features (5% of weight on noise); the Gauss/cube contrast is within split noise.",
   "moved": "S2: PARTIAL → PARTIAL (first real-data consequence of the counting theory (P519))",
   "claims": "P519"
+ },
+ {
+  "spike": "338",
+  "date": "2026-12-28",
+  "commit": "(this commit)",
+  "question": "Do the theoretical light-tailed razor coefficients (c = 1, 3/4, 1/2, 0) forecast -log P_256 out of sample?",
+  "overall": "HELD (5)",
+  "learned": "Every regime of the razor-tail theorem is confirmed for one needed unit; free-fit c on u = 32..256: 0.999, 0.748, 0.494, -0.001. Spike 336's misses were the log u correction.",
+  "moved": "S2: PARTIAL → PARTIAL (Theorem 17 confirmed in all regimes for one unit (P521); multi-unit case (Conjecture 17b) open)",
+  "claims": "P521"
  }
 ]

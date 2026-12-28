@@ -516,7 +516,7 @@ and the capacity of a task is the largest κ(A(c)) over its configurations.
 
 **Reading.** Capacity 2 comes from a correlated, two-unit gauge move. That is a qualitatively different source of hidden capacity from a single unit's slack, and only networks that split one large weight across several units have it. The computation fixes the shapes for all 160 absorbers. Explaining from first principles which tasks have which shapes is open.
 
-## Theorem 17 (proved on paper for one needed unit; tested in Spike 336): the razor-tail theorem
+## Theorem 17 (proved on paper for one needed unit; confirmed numerically in every regime, Spikes 336 and 338): the razor-tail theorem
 
 Theorems 7 and 13 use priors of bounded support. A threshold unit is invariant under rescaling its incoming weights and threshold by s > 0, so with an unbounded prior the active weights can grow and make room for the inert ones. The cost of irrelevant inputs is then set by the prior's tail, not only by its density at 0.
 
@@ -553,6 +553,8 @@ Theorems 7 and 13 use priors of bounded support. A threshold unit is invariant u
   - *Cases 3–5:* take s ∈ [Ku, 2Ku] with K ≥ 4E|v|/κ, so G_u ≥ ½. The prior cost of that shell is e^{−O(u)}, e^{−O(u^β)}, or u^{−O(1)}. ∎
 
 *Constants.* In case 5 the constant is the number of coordinates of θ that must be large together. For f = AND at m = 2 all three must be, so −log P_u ≈ 3α log u. With E|v| < ∞ the shell is s ≈ u.
+
+**Numerics (Spikes 336, 338; P518, P521).** For one AND unit with Laplace inert weights, exact quadrature to u = 256 gives the following. Laplace has L/u → 1.53. Cauchy adds +2.13 per doubling, against 3 ln 2. With c fixed at 1, ¾ and ½, the u = 256 forecasts held to within 0.04–0.29 nats. The free-fit c is 0.999, 0.748 and 0.494. The two-point statistic registered in Spike 336 missed the light-tailed values, because of a b·log u correction with b ≈ 2–3.
 
 **Corollary 17a (networks without compensation).** In a [w, 1] network whose needed units have box slack regions (Theorem 15: no masked flips), each needed unit has its own scale. The bounds multiply: the cost is w*·(1 − 1/β)·u log u + O(u) in case 2, and likewise w*× the other rates.
 
