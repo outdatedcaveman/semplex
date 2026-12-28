@@ -19,8 +19,9 @@ Spike 345 found that input gates make trained MLPs ignore 300 noise features on 
 - Models:
   - Spike 345's dense, dense2, gate1 and gate2 (identical training);
   - grouplasso: a dense MLP with a proximal group soft-threshold on the first-layer columns, strength 2·10⁻³;
-  - L1-logistic regression (`LogisticRegressionCV`, 6 values of C, 3-fold);
+  - L1-logistic regression (`LogisticRegressionCV` with `l1_ratios=(1,)`, saga, 6 strengths, 3-fold, scored on accuracy);
   - random forest (300 trees).
+- *Code fix before any result (recorded).* The first launch (commit e136635) crashed at its first L1-logistic fit, before any accuracy was computed: scikit-learn 1.10 removed the `penalty` argument of `LogisticRegressionCV`. The call was changed to the l1_ratios API. As a sanity check, on breast-cancer at u = 1000 it fits in 4 s and keeps 8 non-zero coefficients. Nothing else changed.
 - *Sanity check before registration:* data shapes; group lasso at u = 1000 zeroes about a quarter of the columns in one run (750 of 1020 non-zero).
 
 ## Hypotheses (u = 1000)

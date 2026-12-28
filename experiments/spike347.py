@@ -5,8 +5,8 @@ synthetic make_classification (20 base features: 6 informative, 4 redundant; n =
 u in {0, 1000} added N(0,1) noise features; 4 splits; neural models 1 init each.
 Models: dense, dense2, gate1, gate2 (Spike 345's definitions and training: ReLU width 32, GD + momentum, lr 0.05,
 3000 steps, weight decay 1e-3); grouplasso = dense MLP with a proximal group soft-threshold on the first-layer input
-columns, strength 2e-3 (the convex equivalent of gate1 at its optimum); L1-logistic (LogisticRegressionCV, l1,
-liblinear, 6 Cs, 3-fold); random forest (300 trees).
+columns, strength 2e-3 (the convex equivalent of gate1 at its optimum); L1-logistic (LogisticRegressionCV with l1_ratios=(1,),
+saga, 6 strengths, 3-fold; the API of scikit-learn 1.10); random forest (300 trees).
 usage: python -m experiments.spike347 run | analyse
 """
 import json, sys
@@ -64,7 +64,7 @@ def run():
                         accs[m].append(float(np.mean(s5.predict(m, P, X[te]) == (y[te] > 0.5))))
                     P = train_grouplasso(X[tr], y[tr], np.random.default_rng(347_100 + 10 * s + i))
                     accs["grouplasso"].append(float(np.mean(s5.predict("dense", P, X[te]) == (y[te] > 0.5))))
-                lr = LogisticRegressionCV(Cs=6, cv=3, penalty="l1", solver="liblinear", max_iter=2000).fit(X[tr], y[tr])
+                lr = LogisticRegressionCV(alphas=6, l1_ratios=(1.0,), cv=3, solver="saga", max_iter=3000, scoring="accuracy").fit(X[tr], y[tr])
                 accs["l1logit"].append(float(lr.score(X[te], y[te])))
                 rf = RandomForestClassifier(n_estimators=300, random_state=s, n_jobs=1).fit(X[tr], y[tr])
                 accs["forest"].append(float(rf.score(X[te], y[te])))
