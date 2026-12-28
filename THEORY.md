@@ -579,3 +579,10 @@ Tests of the leap conjectures in `research/LEAPS.md`:
 - **A near-atom density is still factorial (P502).** Laplace β = 0.1 (density at 0 ten times the uniform's) gains a constant 1.91 / 4.26 nats per input, with no log-u growth.
 - **Capacity law proved for every u (P505).** A slack-region enumeration gives exact full-support counts for all 160 absorbing width-3 tasks and 408 non-absorbing ones. Capacities are exactly 1 (parity gap), 2 (weight emulation) and 0, so their counts are polynomials of degree 1, 2 and 0 in u for all u (computer-assisted).
 - **The inert spectrum predicts learning (P504).** With popcount, real-weight width and live width controlled, GD keeps about 30% more weight on irrelevant inputs for parity-gap tasks (u = 2 and 4; task-level permutation p < 0.01).
+
+## Round 4: the classification is complete at width 3, 28 December (P506–P508)
+
+- **Complete inert spectrum at width 3 (P508).** A computer-assisted enumeration covers all 39,552 four-input tasks needing three unit-weight neurons, valid for every u. 39,392 are exactly constant, the 96 parity-gap tasks grow linearly (384 + 96u), and the 64 weight-2 tasks grow quadratically (7,488 + 1,968u + 192·C(u, 2)).
+- **Capacity is a cube dimension (Proposition 16).** It is the dimension of the largest Hilbert cube in the slack region. Weight-2 capacity 2 comes from a parallelogram whose second generator moves the two weight-emulating units in opposite directions, a two-unit gauge direction.
+- **Free units (P507).** Folding thresholds into the shifts extends Theorem 15 to unbounded slack regions (the exponential regime). It predicted 9/9 unseen counts exactly.
+- **Refuted: the margin mechanism (P506).** The parity-gap learning effect is not explained by units sitting in tanh's flat region: their margins are smaller and inert weight does not track margin. The effect replicates in direction (1.23).
