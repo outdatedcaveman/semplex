@@ -6158,5 +6158,53 @@
   "verdict": "NEITHER",
   "measured": "slice-gap exactly linear (576); weight-2 11616 vs linear 11424, multiplicative 11941",
   "bar": "all linear held; >= multiplicative or < linear broken"
+ },
+ {
+  "key": "316:H316.1",
+  "spike": "316",
+  "id": "H316.1",
+  "verdict": "HELD",
+  "measured": "W=2, u=4 equals quadratic extrapolation in 7/7 classes",
+  "bar": "all held; >= 2 differ broken"
+ },
+ {
+  "key": "316:H316.2",
+  "spike": "316",
+  "id": "H316.2",
+  "verdict": "BROKEN",
+  "measured": "f=22,24,30,60 exact at W=3; f=25 exceeds by 176u (4 cells)",
+  "bar": "all 25 cells exact held; >= 3 differ broken"
+ },
+ {
+  "key": "316:H316.3",
+  "spike": "316",
+  "id": "H316.3",
+  "verdict": "HELD",
+  "measured": "f=6, 27 equal at u=0 and exceed at u=1..4 (W=3)",
+  "bar": "exceed at every u>=1 held"
+ },
+ {
+  "key": "317:H317.1",
+  "spike": "317",
+  "id": "H317.1",
+  "verdict": "HELD",
+  "measured": "96/96 parity-gap tasks N3 = 672",
+  "bar": "all equal held; >= 5 differ broken"
+ },
+ {
+  "key": "317:H317.2",
+  "spike": "317",
+  "id": "H317.2",
+  "verdict": "HELD",
+  "measured": "64/64 weight-2 tasks N3 = 13968",
+  "bar": "all equal held; >= 5 differ broken"
+ },
+ {
+  "key": "317:H317.3",
+  "spike": "317",
+  "id": "H317.3",
+  "verdict": "HELD",
+  "measured": "8/8 non-absorbing N3 = N0",
+  "bar": "all equal held; >= 2 differ broken"
  }
 ]

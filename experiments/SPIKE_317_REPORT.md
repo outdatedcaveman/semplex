@@ -1,6 +1,6 @@
 # Spike 317: gauge capacity at u = 3, linear for the parity gap, quadratic for weight emulation? (leap L6)
 
-**Date:** 2026-12-28 · **Status:** pre-registered (no counted run yet) · **Follows:** Spike 313 (P497).
+**Date:** 2026-12-28 · **Status:** answered (HELD ×3) · **Follows:** Spike 313 (P497).
 
 ## Question
 
@@ -35,4 +35,16 @@ Between the bounds is NEITHER.
 
 ## Results
 
-(none yet)
+Run 2026-12-28 (`experiments/results/spike317.json`), 168 functions at u = 3.
+
+| ID | Verdict | Measured |
+|---|---|---|
+| H317.1 | **HELD** | all 96 parity-gap tasks: N₃ = 672 |
+| H317.2 | **HELD** | all 64 weight-2 tasks: N₃ = 13,968 |
+| H317.3 | **HELD** | all 8 non-absorbing tasks: N₃ = N₀ |
+
+**Reading.** Gauge capacity is an exact, mechanism-level integer:
+- the parity gap: capacity 1, N_u = 384 + 96u;
+- weight emulation: capacity 2, N_u = 7,488 + 1,968u + 192·C(u, 2).
+
+Both were predicted at a size never counted before. The count of an absorbing task is a polynomial in u whose degree is the number of inert weights its mechanism can hide (Proposition 14 in `research/NETWORK_CODIMENSION.md`).

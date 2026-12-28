@@ -446,6 +446,27 @@ Consequences:
 
 **Reading.** Under a prior with an atom, a needed unit pays log(1/q) per irrelevant input: the cost of one "off" bit, i.e. MDL scaling. Under a density prior it pays about log u (Theorem 7). The razor's class is decided by whether the prior's support has an atom at zero, not by the architecture. This is the content of leaps L2 and L5 combined. A Laplace prior has a density, so Proposition 13 does not apply to it, and it should behave like Theorem 7. That is an untested consequence.
 
+## Proposition 14 (capacity law; proved on paper given the capacity bound, checked exhaustively at u ≤ 3): gauge capacity is the degree of the count
+
+**Setting.** Any architecture in this document with a finite weight grid; f fixed. Say f has *capacity c* if every network computing f (at every u) has at most c non-zero inert weights, counted over all units and inert coordinates.
+
+**Proposition 14.** If f has capacity c, then
+
+  N_u(f) = Σ_{k=0}^{c} C(u, k)·Δ_k(f),
+
+where Δ_k(f) is the number of networks at u = k whose k inert coordinates each carry at least one non-zero weight. So N_u(f) is a polynomial of degree ≤ c in u.
+
+**Proof.** Classify networks at size u by the set K ⊆ {1…u} of inert coordinates that carry a non-zero weight; |K| ≤ c. Deleting the other coordinates gives a bijection between the networks with support exactly K and the networks at size |K| with full support. This works because a coordinate whose weights are all zero changes no pre-activation, and the threshold ranges are only widened by extra coordinates. That class is counted by Δ_{|K|}. Summing over K gives the formula. ∎
+
+**Instances (m = 4, width 3, unit weights; Spikes 302, 313, 317).**
+- Parity-gap tasks have capacity 1. The third neuron's gap is one missing pre-activation value. Two inert weights of the same sign overrun it, and opposite signs would need slack on both sides of the cut. The two slice neurons have zero margin on both sides, so they absorb nothing (Proposition 11′). Hence N_u = 384 + 96u, confirmed at u = 3 (672 for all 96 tasks).
+- Weight-2 tasks have capacity 2 (the two neurons that jointly emulate the weight 2 each carry one unit of slack): N_u = 7,488 + 1,968u + 192·C(u, 2), confirmed at u = 3 (13,968 for all 64 tasks).
+- Non-absorbing tasks have capacity 0: N_u = N₀ (Theorem 3's phenomenon at width 3).
+
+The capacity bounds for the two absorbing classes are argued above and confirmed exhaustively for u ≤ 3; a written proof of the weight-2 bound is open.
+
+**What it says (leap L6).** A task's *gauge capacity*, the number of irrelevant weights it lets a minimal network carry for free, is a well-defined integer. It is read off as the degree of the task's count in u. It separates tasks that every size measure puts together: all three classes above have w* = 3.
+
 ## Reading
 
 - **Formulas** (P458): the count is polynomial in u, with degree s − 1 − L(f). Complexity is the *degree* deficit.

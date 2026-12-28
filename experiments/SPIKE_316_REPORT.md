@@ -1,6 +1,6 @@
 # Spike 316: does Theorem 12's slack-budget law extend to three inputs, and where does it fail? (leaps L2, L6)
 
-**Date:** 2026-12-28 · **Status:** pre-registered (no counted run yet) · **Follows:** Spike 314 (P495, Theorem 12), Spike 313 (P497).
+**Date:** 2026-12-28 · **Status:** answered (HELD, BROKEN, HELD) · **Follows:** Spike 314 (P495, Theorem 12), Spike 313 (P497).
 
 ## Question
 
@@ -46,4 +46,26 @@ Exactly 1 class (H316.1) or 1–2 cells (H316.2) differing is NEITHER.
 
 ## Results
 
-(none yet)
+Run 2026-12-28 (`experiments/results/spike316.json`).
+
+| f | W = 2, u = 4 (counted) | W = 3, u = 0…4 (counted) | excess over the no-compensation formula |
+|---|---|---|---|
+| 6 | 10,592 | 34,032 · 93,664 · 210,864 · 414,816 · 740,848 | 0 · 17,616 · 59,136 · 138,384 · 272,256 |
+| 22 | 1,904 | 6,048 · 15,680 · 33,920 · 64,800 · 113,120 | 0 · 0 · 0 · 0 · 0 |
+| 24 | 2,336 | 10,968 · 25,688 · 51,800 · 93,912 · 157,400 | 0 · 0 · 0 · 0 · 0 |
+| 25 | 2,288 | 9,768 · 22,552 · 45,192 · 81,912 · 137,704 | 0 · 176 · 352 · 528 · 704 |
+| 27 | 4,896 | 21,136 · 50,064 · 100,368 · 180,496 · 300,432 | 0 · 5,760 · 15,744 · 30,720 · 51,456 |
+| 30 | 272 | 2,880 · 4,480 · 6,400 · 8,640 · 11,200 | 0 · 0 · 0 · 0 · 0 |
+| 60 | 3,600 | 10,816 · 28,224 · 61,504 · 118,336 · 207,936 | 0 · 0 · 0 · 0 · 0 |
+
+| ID | Verdict | Measured |
+|---|---|---|
+| H316.1 | **HELD** | all 7 classes equal the quadratic extrapolation at W = 2, u = 4 |
+| H316.2 | **BROKEN** | f = 22, 24, 30, 60 exact at W = 3 (20/20 cells); f = 25 exceeds the formula by exactly 176·u (4 cells differ) |
+| H316.3 | **HELD** | f = 6 and 27 equal the formula at u = 0 and exceed it at every u = 1…4 |
+
+**Reading.**
+- *Degree law.* At W = 2 every 2-unit class is a polynomial of degree ≤ 2 = 2(W − 1) in u, out of sample.
+- *The no-compensation formula is exact for four of the seven classes* at both W = 2 and W = 3, now 35 counted cells with no adjustable constant. That makes Theorem 12's mechanism general, not special to XOR.
+- *Compensation depends on resolution, so H316.2's premise is refuted.* f = 25 has no compensation at W = 2 but gains it at W = 3, with an excess of exactly 176 per inert input (linear: capacity-1 compensation). f = 6 and f = 27 compensate at both resolutions, and their W = 3 excess grows faster than linearly.
+- So there is a second, resolution-dependent channel through which inert weights enter: one unit's inert shift can be absorbed because the other unit masks the rows it disturbs. Which classes have it depends on W, and the channel can switch on as resolution grows.
