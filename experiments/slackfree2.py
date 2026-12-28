@@ -47,16 +47,31 @@ def count_all(m, W, u, fs):
             pa, na = r1 - off, off - r0; pb, nb = c1 - off, off - c0
             val = interval_count(u, W, pa, na) * interval_count(u, W, pb, nb)
             memo[key] = val; return val
-        st = {frozenset([(0, 0)]): 1}
-        for _ in range(u):
-            nxt = defaultdict(int)
-            for Sset, c in st.items():
-                for v in vs:
-                    add = [(p[0] + v[0], p[1] + v[1]) for p in Sset]
-                    if all(abs(q[0]) <= off and abs(q[1]) <= off and Rm[q[0] + off, q[1] + off] for q in add):
-                        nxt[Sset.union(add)] += c
-            st = nxt
-        memo[key] = sum(st.values()); return memo[key]
+        # multiset enumeration: the set of subset sums depends only on the multiset of non-zero vectors, and valid
+        # multisets are closed under removal, so a pruned DFS over multisets suffices; each valid multiset with
+        # counts c contributes u! / (prod c_v! * (u - |c|)!) ordered sequences.
+        from math import factorial
+        nz = [v for v in vs if v != (0, 0)]
+        total = 0
+        def inA(q):
+            return abs(q[0]) <= off and abs(q[1]) <= off and Rm[q[0] + off, q[1] + off]
+        def dfs(start, Sset, used, denom):
+            nonlocal total
+            total += factorial(u) // (denom * factorial(u - used))
+            if used == u:
+                return
+            for k in range(start, len(nz)):
+                v = nz[k]
+                add = {(p[0] + v[0], p[1] + v[1]) for p in Sset}
+                if all(inA(q) for q in add):
+                    # count of v in the multiset so far (needed for the multinomial denominator)
+                    cnt = mult.get(v, 0) + 1
+                    mult[v] = cnt
+                    dfs(k, Sset | add, used + 1, denom * cnt)
+                    mult[v] = cnt - 1
+        mult = {}
+        dfs(0, frozenset([(0, 0)]), 0, 1)
+        memo[key] = total; return total
     out = {}
     oks = {}
     for g in gm:

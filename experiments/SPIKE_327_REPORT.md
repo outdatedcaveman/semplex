@@ -32,6 +32,7 @@ Constants: Q₂, Q₁, Q₀ (9 coefficients) are fitted on u = 0…8 and must th
 ## Setup
 
 - **Counts for u = 6…10.** These are beyond the direct counters (n ≤ 7), so they come from `experiments/slackfree2.py`. It is the Spike 326 formula (P507, exact by Theorem 15 and confirmed 9/9 out of sample), with a closed-form fast path for box-shaped regions. Before registration it reproduced the frozen counts at u = 3 and 5 for f = 0, 1, 3, 6, 8, 15.
+- **Method speed-up before any verdict (recorded).** The set-based dynamic programme in `slackfree2.py` took over 20 minutes for the non-box regions at u = 8. It was replaced by an equivalent pruned enumeration over multisets of non-zero inert vectors, weighted by multinomials. Before use, the new version reproduced u = 3 and 5 (frozen counts) and u = 6 and 7 (the old version's output) exactly for all 16 functions.
 - **Script.** `python -m experiments.spike327 run` / `analyse` → `experiments/results/spike327.json`.
 
 ## Hypotheses and kill criteria
