@@ -1,0 +1,37 @@
+{
+ "classes": {
+  "slice_gap": {
+   "n": 96,
+   "distinct_N2": [
+    576
+   ],
+   "triples": [
+    [
+     384,
+     480,
+     576
+    ]
+   ]
+  },
+  "weight2": {
+   "n": 64,
+   "distinct_N2": [
+    11616
+   ],
+   "triples": [
+    [
+     7488,
+     9456,
+     11616
+    ]
+   ]
+  }
+ },
+ "new_absorbers": [],
+ "n_new_absorbers": 0,
+ "verdicts": {
+  "H313.1": "HELD",
+  "H313.2": "HELD",
+  "H313.3": "NEITHER"
+ }
+}

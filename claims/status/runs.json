@@ -2668,5 +2668,15 @@
   "learned": "Slopes are underpowered (per-cell errors up to 0.66). Post hoc, the Laplace levels equal the uniform levels shifted by about log(density ratio at 0) per needed unit (0.80 and 1.77 vs 0.84 and 1.68 predicted): a density rescales the factorial law, while an atom changes its form.",
   "moved": "S2: PARTIAL → PARTIAL (atom-vs-density dichotomy consistent but not decided (P496))",
   "claims": "P496"
+ },
+ {
+  "spike": "313",
+  "date": "2026-12-28",
+  "commit": "(this commit)",
+  "question": "Does the two-class absorption law hold at u = 2, and is gauge capacity 1 (linear growth) (leaps L3, L6)?",
+  "overall": "HELD (2), NEITHER (1)",
+  "learned": "The two-class law holds out of sample. Gauge capacity depends on the mechanism: the parity gap gives capacity exactly 1 (N_u = 384 + 96u); weight emulation grows quadratically (second difference 192, post hoc capacity 2).",
+  "moved": "S2: PARTIAL → PARTIAL (two-class absorption law confirmed out of sample; capacity per mechanism (P497))",
+  "claims": "P497"
  }
 ]

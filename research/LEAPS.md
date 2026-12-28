@@ -62,7 +62,8 @@ The codimension laws (Theorems 1–10, `research/CODIMENSION_THEOREM.md`, `resea
 **Status (27 Dec), Spike 311 (P493).**
 - *Partly refuted.* Every slice-with-gap task absorbs (96/96, H311.2 HELD), but these are not all the absorbers: 64 of 160 lie outside (H311.1 BROKEN).
 - *Post hoc:* the 64 are exactly the threshold functions needing a weight of 2, which unit-weight networks emulate with three neurons.
-- So the inert spectrum sees two arithmetic mechanisms that w* cannot distinguish: a parity gap on a slice, and weight emulation. Held-out test at u = 2: Spike 313.
+- So the inert spectrum sees two arithmetic mechanisms that w* cannot distinguish: a parity gap on a slice, and weight emulation.
+- *Held out (Spike 313, P497):* at u = 2 the same 160 tasks, and no others, absorb, with one count per class. **L6's gauge capacity depends on the mechanism:** the parity gap has capacity exactly 1 (N_u = 384 + 96u, linear), while weight emulation grows quadratically (second difference 192).
 
 ---
 

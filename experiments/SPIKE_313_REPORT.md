@@ -1,6 +1,6 @@
 # Spike 313: the two-class absorption law and gauge capacity at u = 2 (leaps L3 + L6)
 
-**Date:** 2026-12-27 · **Status:** pre-registered (no run yet) · **Follows:** Spike 311 (H311.1 BROKEN, H311.2 HELD), Spike 302 (P483).
+**Date:** 2026-12-27 · **Status:** answered (HELD, HELD, NEITHER) · **Follows:** Spike 311 (H311.1 BROKEN, H311.2 HELD), Spike 302 (P483).
 
 ## Question
 
@@ -28,4 +28,22 @@ Between the bounds is NEITHER. For H313.3, an excess over the linear value that 
 
 ## Results
 
-(none yet)
+Run 2026-12-28 (`experiments/results/spike313.json`; frozen counter, m = 4, u = 2).
+
+| class | n | N₀ | N₁ | N₂ | linear 2N₁ − N₀ | multiplicative N₁²/N₀ |
+|---|---|---|---|---|---|---|
+| slice-with-gap | 96 | 384 | 480 | **576** | 576 | 600 |
+| weight-2 threshold | 64 | 7,488 | 9,456 | **11,616** | 11,424 | 11,941 |
+
+| ID | Verdict | Measured |
+|---|---|---|
+| H313.1 | **HELD** | no three-neuron task outside the 160 changes at u = 2 (0 new absorbers among 39,392) |
+| H313.2 | **HELD** | one N₂ value per class (576; 11,616) |
+| H313.3 | **NEITHER** | slice-with-gap is exactly linear (capacity 1); weight-2 is 192 above linear and 325 below multiplicative |
+
+**Reading.**
+- The two-class absorption law, found post hoc in Spike 311, holds on unseen data: the same 160 tasks, and no others, absorb at u = 2, with one count per class.
+- The gauge capacity differs by mechanism:
+  - The parity gap is a single missing value, and the irrelevant inputs share it: N_u = 384 + 96u exactly, i.e. capacity 1.
+  - Weight emulation grows faster. Its second difference is 192, so N_u looks quadratic in u (capacity 2), plausibly because the two duplicated neurons that emulate the weight 2 each carry one unit of slack. That is a post-hoc reading.
+- The capacity is an arithmetic invariant of the mechanism, not of w*. It is the analogue, at width 3, of Theorem 12's degree = slack budget.

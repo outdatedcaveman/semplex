@@ -6134,5 +6134,29 @@
   "verdict": "NEITHER",
   "measured": "16/18 cells agree (0.89)",
   "bar": ">= 0.9 held; <= 0.7 broken"
+ },
+ {
+  "key": "313:H313.1",
+  "spike": "313",
+  "id": "H313.1",
+  "verdict": "HELD",
+  "measured": "0 new absorbers at u = 2",
+  "bar": "none held; >= 10 broken"
+ },
+ {
+  "key": "313:H313.2",
+  "spike": "313",
+  "id": "H313.2",
+  "verdict": "HELD",
+  "measured": "one N2 per class (576; 11616)",
+  "bar": "one value per class held; >= 3 broken"
+ },
+ {
+  "key": "313:H313.3",
+  "spike": "313",
+  "id": "H313.3",
+  "verdict": "NEITHER",
+  "measured": "slice-gap exactly linear (576); weight-2 11616 vs linear 11424, multiplicative 11941",
+  "bar": "all linear held; >= multiplicative or < linear broken"
  }
 ]

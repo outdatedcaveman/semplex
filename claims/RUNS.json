@@ -10366,6 +10366,45 @@
    "claims": [
     "P496"
    ]
+  },
+  {
+   "spike": "313",
+   "date": "2026-12-28",
+   "commit": "(this commit)",
+   "question": "Does the two-class absorption law hold at u = 2, and is gauge capacity 1 (linear growth) (leaps L3, L6)?",
+   "overall": "HELD (2), NEITHER (1)",
+   "verdicts": [
+    {
+     "id": "H313.1",
+     "verdict": "HELD",
+     "measured": "0 new absorbers at u = 2",
+     "bar": "none held; >= 10 broken"
+    },
+    {
+     "id": "H313.2",
+     "verdict": "HELD",
+     "measured": "one N2 per class (576; 11616)",
+     "bar": "one value per class held; >= 3 broken"
+    },
+    {
+     "id": "H313.3",
+     "verdict": "NEITHER",
+     "measured": "slice-gap exactly linear (576); weight-2 11616 vs linear 11424, multiplicative 11941",
+     "bar": "all linear held; >= multiplicative or < linear broken"
+    }
+   ],
+   "learned": "The two-class law holds out of sample. Gauge capacity depends on the mechanism: the parity gap gives capacity exactly 1 (N_u = 384 + 96u); weight emulation grows quadratically (second difference 192, post hoc capacity 2).",
+   "gaps_moved": [
+    {
+     "gap": "S2",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "two-class absorption law confirmed out of sample; capacity per mechanism (P497)"
+    }
+   ],
+   "claims": [
+    "P497"
+   ]
   }
  ]
 }
