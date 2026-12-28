@@ -2808,5 +2808,15 @@
   "learned": "Grid counts are exact exponential polynomials: constants 9^u(75004 + 49344u + 8108u^2), AND-type 3^u(168u+608)+16u+16, literals 3^u(168u+600)+16u+8. Theorem 6's rate becomes an exact law.",
   "moved": "S2: PARTIAL → PARTIAL (exact exponential-polynomial law (P510))",
   "claims": "P510"
+ },
+ {
+  "spike": "329",
+  "date": "2026-12-28",
+  "commit": "(this commit)",
+  "question": "Does the exact exponential-polynomial law hold for all one-unit functions at m = 3?",
+  "overall": "HELD (2)",
+  "learned": "At m = 3 every one-unit function follows 3^u(504u + b) + 16u + d exactly; slopes are common to all one-unit functions and the task enters only through the constants.",
+  "moved": "S2: PARTIAL → PARTIAL (exponential-polynomial law at m = 3 (P511))",
+  "claims": "P511"
  }
 ]

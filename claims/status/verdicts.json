@@ -6422,5 +6422,21 @@
   "verdict": "HELD",
   "measured": "XOR/XNOR = 16 for u <= 10",
   "bar": "all 16 held"
+ },
+ {
+  "key": "329:H329.1",
+  "spike": "329",
+  "id": "H329.1",
+  "verdict": "HELD",
+  "measured": "54/54 direct u=4 counts equal predictions from u<=3",
+  "bar": "all equal held"
+ },
+ {
+  "key": "329:H329.2",
+  "spike": "329",
+  "id": "H329.2",
+  "verdict": "HELD",
+  "measured": "8/8 cells at u=5,6",
+  "bar": "all equal held"
  }
 ]

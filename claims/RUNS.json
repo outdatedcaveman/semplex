@@ -10876,6 +10876,39 @@
    "claims": [
     "P510"
    ]
+  },
+  {
+   "spike": "329",
+   "date": "2026-12-28",
+   "commit": "(this commit)",
+   "question": "Does the exact exponential-polynomial law hold for all one-unit functions at m = 3?",
+   "overall": "HELD (2)",
+   "verdicts": [
+    {
+     "id": "H329.1",
+     "verdict": "HELD",
+     "measured": "54/54 direct u=4 counts equal predictions from u<=3",
+     "bar": "all equal held"
+    },
+    {
+     "id": "H329.2",
+     "verdict": "HELD",
+     "measured": "8/8 cells at u=5,6",
+     "bar": "all equal held"
+    }
+   ],
+   "learned": "At m = 3 every one-unit function follows 3^u(504u + b) + 16u + d exactly; slopes are common to all one-unit functions and the task enters only through the constants.",
+   "gaps_moved": [
+    {
+     "gap": "S2",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "exponential-polynomial law at m = 3 (P511)"
+    }
+   ],
+   "claims": [
+    "P511"
+   ]
   }
  ]
 }

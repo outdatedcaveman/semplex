@@ -1,6 +1,6 @@
 # Spike 329: does the exact exponential-polynomial law hold at three inputs? (Theorem 6 made exact, generality)
 
-**Date:** 2026-12-28 · **Status:** pre-registered (predictions committed; no new count yet) · **Follows:** Spike 327 (P510).
+**Date:** 2026-12-28 · **Status:** answered (HELD ×2) · **Follows:** Spike 327 (P510).
 
 ## Question
 
@@ -36,4 +36,11 @@ Consistency check, built into the law: a function of m inputs that ignores one i
 
 ## Results
 
-(none yet)
+Run 2026-12-28 (`experiments/results/spike329.json`, raw `spike329_raw.json`).
+
+| ID | Verdict | Measured |
+|---|---|---|
+| H329.1 | **HELD** | 54/54 direct u = 4 counts equal the predictions |
+| H329.2 | **HELD** | 8/8 representative cells at u = 5, 6 equal the predictions |
+
+**Reading.** At three inputs every one-unit function follows N_u = 3^u(504u + b) + 16u + d exactly, with four classes that differ only in (b, d). These are 3-input AND type (2384, 184), 2-input AND type (2328, 32), literal (2304, 24) and majority type (2288, −8). The slope coefficients 504 and 16 are common to all one-unit functions at m = 3, as 168 and 16 are at m = 2. So the leading part (free unit × needed unit) depends only on m and W, and the task enters only through the constants.
