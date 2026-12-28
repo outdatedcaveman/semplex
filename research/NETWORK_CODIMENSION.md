@@ -498,6 +498,24 @@ Inert coordinate i contributes a vector v_i = (β_{1i}, …, β_{wi}) ∈ [−W,
 
 **Algorithm.** N_u(f) can be computed in time independent of 2^u. Group units by their *table trajectory* s ↦ T(s), build each A(c) once, and count Φ_A by a dynamic programme over the set of attained subset sums (`experiments/spike321.py`). It reproduces every counted [2,1] cell tried before registration: XOR at W = 2; m = 3 at W = 2, u ≤ 4; and the compensating classes f = 6, 25, 27 at W = 3, u ≤ 4.
 
+## Proposition 16 (capacity is a cube dimension; the shapes behind capacities 1 and 2)
+
+**Definition.** A *Hilbert cube* of dimension k anchored at 0 is a set {Σ_{i∈S} v_i : S ⊆ {1…k}} with non-zero generators v_i. By Theorem 15, the capacity of a slack region is
+
+  κ(A) = the largest k such that A contains a k-dimensional Hilbert cube anchored at 0 with generators in [−W, W]^w,
+
+and the capacity of a task is the largest κ(A(c)) over its configurations.
+
+**The shapes (m = 4, width 3, unit weights; from the exhaustive enumeration of Spike 323, f = 383, 12659 for weight-2 and f = 2450, 33377 for parity gap).**
+- Parity-gap tasks: every configuration's slack region is a single point or a segment {0, e}. Of the 384 configurations, 96 have e ∈ {−1,0,1}³, a one-dimensional cube, so κ = 1. This is the "one missing pre-activation value".
+- Weight-2 tasks: of the 7,488 configurations, 3,072 regions are points, 4,320 are segments, and 96 are **parallelograms** {0, a, b, a + b}. For f = 383, a = (0, 1, 0) and b = (1, 0, −1).
+  - The generator b moves two units in opposite directions at once. These are the two neurons that jointly emulate the weight 2, and they can trade one unit of threshold between them without changing the output. That is a two-unit gauge direction.
+  - The generator a is an independent one-unit slack.
+  - The parallelogram is a two-dimensional cube, so κ = 2. No three non-zero vectors fit, since any three drawn from {a, b, a + b} have a subset sum outside the region.
+- Counts check: F₁ = 1,680·1 + 96·3 = 1,968, where the 1,680 are the segments whose endpoint is a valid unit-weight vector; F₂ = 96·2 = 192, the ordered pairs (a, b) and (b, a).
+
+**Reading.** Capacity 2 comes from a correlated, two-unit gauge move. That is a qualitatively different source of hidden capacity from a single unit's slack, and only networks that split one large weight across several units have it. The computation fixes the shapes for all 160 absorbers. Explaining from first principles which tasks have which shapes is open.
+
 ## Reading
 
 - **Formulas** (P458): the count is polynomial in u, with degree s − 1 − L(f). Complexity is the *degree* deficit.
