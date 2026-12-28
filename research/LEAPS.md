@@ -119,3 +119,18 @@ A second channel, *compensation by masked flips*, appears in 2-unit networks at 
 2. L2's crossover next: a precise number, u* ∝ resolution, from counters we already have.
 3. L3 and L4 from existing data plus one sampler run each.
 4. L5 and L6 after that.
+
+---
+
+## Synthesis (28 Dec): the slack-region picture
+
+The tested leaps converge on one object. For a network configuration c that computes f, the **slack region** A(c) is the set of threshold shifts under which c still computes f. Irrelevant inputs enter only as shifts, so (Theorem 15, P503):
+
+  N_u(f) = Σ_c #{inert vectors whose subset sums all stay inside A(c)}.
+
+Each leap is a property of these regions:
+- **L2, the razor's class.** Bounded regions on a grid give a polynomial razor whose degree is the capacity. A region containing a line (a free unit) gives an exponential razor (Theorem 6). Continuous weights with a density give a factorial razor through zonotope volumes (Theorem 7); a peaked density only rescales it (P501, P502). An atom at zero makes it exponential (P491, Proposition 13).
+- **L3 / L6, the inert spectrum and gauge capacity.** Capacity κ is the largest number of non-zero inert vectors that fit in a region, and it equals the degree of N_u (Proposition 14, P499). Box regions give Theorem 12's product formula. Non-box regions are compensation by masked flips (P498).
+- **L4, phase transitions.** Under the uniform measure, regions with more needed units pay factorially more, so the minimal mechanism takes over quickly as u grows (P492).
+
+The slack-region algorithm computes N_u in time independent of 2^u. It predicted 28 unseen counts exactly (Spike 321).

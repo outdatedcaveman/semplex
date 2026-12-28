@@ -572,3 +572,8 @@ Tests of the leap conjectures in `research/LEAPS.md`:
 - **Learning (P500).** GD keeps more inert weight on absorbing tasks. This is confounded for the weight-2 class (one live unit in real-weight networks) and partly survives for the parity-gap class.
 - **Lean.** The no-compensation lemma and the unit slack budget behind Theorem 12 are machine-checked (`proofs/lean/NoCompensation.lean`).
 - **Atom versus density, decided (P501).** With both priors estimated on the same draws, a Laplace prior gains a constant 0.80 nats per needed unit per irrelevant input over the uniform prior: 95% of log ρ_L(0)/ρ_U(0), with no growth in u. A peaked density rescales the factorial razor; only an atom at zero changes its class (P491).
+
+## Round 3: the slack-region theorem, 28 December (P502–P503)
+
+- **Theorem 15 (P503).** For grid networks whose units are all needed, N_u(f) is a sum over relevant configurations of subset-sum counts of their slack regions (the threshold shifts that keep f computed). Newton positivity, degree = capacity, the box product formula (Theorem 12) and compensation (non-box points) all follow. The 2^u-independent algorithm predicted 28/28 unseen counts at W = 4 exactly.
+- **A near-atom density is still factorial (P502).** Laplace β = 0.1 (density at 0 ten times the uniform's) gains a constant 1.91 / 4.26 nats per input, with no log-u growth.
