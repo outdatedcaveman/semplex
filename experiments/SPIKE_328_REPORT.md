@@ -1,6 +1,6 @@
 # Spike 328: is the retained inert weight hidden by cancellation across units? (leap L3 mechanism, after Codex P745)
 
-**Date:** 2026-12-28 · **Status:** pre-registered (no counted run yet) · **Follows:** Spike 325 (P506, margin mechanism refuted); Codex's semplex lane P742/P745 (the exact cost of *hiding* a parity sign in a tanh readout), now readable through Egon.
+**Date:** 2026-12-28 · **Status:** answered (HELD ×2) · **Follows:** Spike 325 (P506, margin mechanism refuted); Codex's semplex lane P742/P745 (the exact cost of *hiding* a parity sign in a tanh readout), now readable through Egon.
 
 ## Question
 
@@ -25,4 +25,18 @@ Otherwise NEITHER.
 
 ## Results
 
-(none yet)
+Run 2026-12-28 (`experiments/results/spike328.json`, raw `spike328_runs.json`), 576 converged runs.
+
+| ID | Verdict | Measured |
+|---|---|---|
+| H328.1 | **HELD** | median C: parity gap 0.620, matched 0.823, ratio 0.75 (bar ≤ 0.90) |
+| H328.2 | **HELD** | Spearman(inert ratio, −C) = 0.38 (bar ≥ 0.2) |
+
+**Robustness (post hoc, not verdicts).**
+- A task-level permutation (per-task mean C, 5,000 shuffles) gives ratio 0.79, p = 0.0002.
+- By live width: 0.65 at width 2 (201 vs 126 runs), 0.93 at width 3, 0.98 at width 4. The effect is concentrated in two-unit solutions.
+
+**Reading.**
+- The mechanism of the parity-gap learning effect is **cross-unit cancellation**. On parity-gap tasks, gradient descent finds two-unit solutions whose inert weights largely cancel in the output, so they are hidden from the loss. The more a run cancels, the more inert weight it keeps.
+- This is the smooth counterpart of the threshold model's correlated, multi-unit slack directions (Proposition 16's two-unit gauge parallelogram, and masked flips). It also matches Codex's result (P745) that hiding a component in a tanh readout has a computable cost. That result was found only because the peer-visibility fix made Codex's lane readable.
+- The margin hypothesis of Spike 325 failed because the effect is joint across units, not a property of single units.

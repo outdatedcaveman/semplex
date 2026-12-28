@@ -6382,5 +6382,21 @@
   "verdict": "HELD",
   "measured": "F3 = 0 for all",
   "bar": "all zero held"
+ },
+ {
+  "key": "328:H328.1",
+  "spike": "328",
+  "id": "H328.1",
+  "verdict": "HELD",
+  "measured": "median cancellation index A/N = 0.62/0.82 = 0.75",
+  "bar": "<= 0.90 held; >= 1.00 broken"
+ },
+ {
+  "key": "328:H328.2",
+  "spike": "328",
+  "id": "H328.2",
+  "verdict": "HELD",
+  "measured": "Spearman(inert ratio, -C) = 0.38",
+  "bar": ">= 0.2 held; <= 0 broken"
  }
 ]

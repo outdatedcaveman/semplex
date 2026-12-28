@@ -10804,6 +10804,39 @@
    "claims": [
     "P508"
    ]
+  },
+  {
+   "spike": "328",
+   "date": "2026-12-28",
+   "commit": "(this commit)",
+   "question": "Is the parity-gap learning effect explained by cross-unit cancellation of inert weights (after Codex P745)?",
+   "overall": "HELD (2)",
+   "verdicts": [
+    {
+     "id": "H328.1",
+     "verdict": "HELD",
+     "measured": "median cancellation index A/N = 0.62/0.82 = 0.75",
+     "bar": "<= 0.90 held; >= 1.00 broken"
+    },
+    {
+     "id": "H328.2",
+     "verdict": "HELD",
+     "measured": "Spearman(inert ratio, -C) = 0.38",
+     "bar": ">= 0.2 held; <= 0 broken"
+    }
+   ],
+   "learned": "GD keeps inert weight on parity-gap tasks where it is hidden from the output by cancellation across (mostly two) units: the smooth counterpart of multi-unit slack directions. Found via Codex's lane, now readable through Egon.",
+   "gaps_moved": [
+    {
+     "gap": "A9",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "mechanism of the inert-spectrum learning effect identified (P509)"
+    }
+   ],
+   "claims": [
+    "P509"
+   ]
   }
  ]
 }

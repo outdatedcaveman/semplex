@@ -1,0 +1,11 @@
+{
+ "n_runs": 576,
+ "median_cancel_A": 0.6196898385189543,
+ "median_cancel_N": 0.8230267809756395,
+ "ratio_A_over_N": 0.75294006567363,
+ "spearman_ratio_vs_cancellation": 0.37934550272524054,
+ "verdicts": {
+  "H328.1": "HELD",
+  "H328.2": "HELD"
+ }
+}

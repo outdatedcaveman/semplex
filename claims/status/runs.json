@@ -2788,5 +2788,15 @@
   "learned": "Complete computer-assisted classification of the width-3 inert spectrum for every u: constancy for all tasks except exactly two classes with closed-form linear and quadratic counts.",
   "moved": "S2: PARTIAL → PARTIAL (width-3 inert spectrum fully classified (P508))",
   "claims": "P508"
+ },
+ {
+  "spike": "328",
+  "date": "2026-12-28",
+  "commit": "(this commit)",
+  "question": "Is the parity-gap learning effect explained by cross-unit cancellation of inert weights (after Codex P745)?",
+  "overall": "HELD (2)",
+  "learned": "GD keeps inert weight on parity-gap tasks where it is hidden from the output by cancellation across (mostly two) units: the smooth counterpart of multi-unit slack directions. Found via Codex's lane, now readable through Egon.",
+  "moved": "A9: PARTIAL → PARTIAL (mechanism of the inert-spectrum learning effect identified (P509))",
+  "claims": "P509"
  }
 ]
