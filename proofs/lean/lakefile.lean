@@ -111,3 +111,5 @@ lean_lib NetworkWalk where
 lean_lib NetworkTheorem4 where
 lean_lib XorReadOnce where
 lean_lib Freezing where
+
+lean_lib NoCompensation where

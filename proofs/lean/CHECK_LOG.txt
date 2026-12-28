@@ -64,3 +64,9 @@
 == Freezing.lean update (2026-12-27): freezing lemma from support sizes (split + pigeonhole) ==
 'Freeze.freezing_from_support' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Freeze.designated' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== NoCompensation.lean (2026-12-28, core only, omega): no-compensation lemma and unit slack of Theorem 12 ==
+'NoComp.and_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoComp.or_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoComp.or_unit_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoComp.slack_budget' depends on axioms: [propext, Quot.sound]
