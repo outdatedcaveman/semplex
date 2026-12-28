@@ -1,6 +1,6 @@
 # Spike 320: a near-atom density (Laplace β = 0.1): rescaling with a 1/β deficit, or an atom-like switch? (leaps L2, L5)
 
-**Date:** 2026-12-28 · **Status:** pre-registered (no counted run yet) · **Follows:** Spike 318 (P501).
+**Date:** 2026-12-28 · **Status:** answered (HELD ×3) · **Follows:** Spike 318 (P501).
 
 ## Question
 
@@ -28,4 +28,21 @@ Spike 318 found that a Laplace(β = 0.5) prior gains a constant Δ ≈ w*·log(�
 
 ## Results
 
-(none yet)
+Run 2026-12-28 (`experiments/results/spike320.json`), 36 cells.
+
+| task | predicted Δ | mean Δ (u = 9…16) | paired s.e. | slope on ln u | density bound w*·2.303 |
+|---|---|---|---|---|---|
+| AND | 2.13 | **1.91** | 0.04 | +0.07 | 2.30 |
+| XOR | 4.21 | **4.26** | 0.03 | +0.68 | 4.61 |
+
+| ID | Verdict | Measured |
+|---|---|---|
+| H320.1 | **HELD** | 1.91 in [1.85, 2.35]; 4.26 in [3.70, 4.65] |
+| H320.2 | **HELD** | slopes +0.07 and +0.68 (bars 0.6 and 1.2) |
+| H320.3 | **HELD** | s.e. 0.04 and 0.03 |
+
+**Reading.**
+- A near-atom density (ρ(0) ten times the uniform's) still behaves as a rescaled factorial razor: a constant gain per input, below the density bound, with no log-u growth.
+- The 1/β deficit model predicted XOR almost exactly (4.21 against 4.26). For AND the deficit is larger than predicted (0.39 against 0.17), so the first-order model of E[l₁] underestimates the single-unit case at sharp β.
+- Single AND increments scatter widely (1.05 to 2.83); the telescoped mean is precise.
+- Together with Spike 318: the razor's form changes only with a true atom.

@@ -10555,6 +10555,45 @@
    "claims": [
     "P501"
    ]
+  },
+  {
+   "spike": "320",
+   "date": "2026-12-28",
+   "commit": "(this commit)",
+   "question": "Does a near-atom Laplace prior (beta = 0.1) still only rescale the factorial razor, with a 1/beta deficit?",
+   "overall": "HELD (3)",
+   "verdicts": [
+    {
+     "id": "H320.1",
+     "verdict": "HELD",
+     "measured": "mean Delta AND 1.91, XOR 4.26 (pred 2.13, 4.21)",
+     "bar": "AND in [1.85,2.35], XOR in [3.70,4.65] held"
+    },
+    {
+     "id": "H320.2",
+     "verdict": "HELD",
+     "measured": "slopes +0.07, +0.68",
+     "bar": "AND <= 0.6, XOR <= 1.2 held"
+    },
+    {
+     "id": "H320.3",
+     "verdict": "HELD",
+     "measured": "s.e. 0.04, 0.03",
+     "bar": "<= 0.10 / 0.20 held"
+    }
+   ],
+   "learned": "Even a density ten times the uniform's at zero gives a constant per-input gain below the density bound and no log-u growth: only a true atom changes the razor's form. The 1/beta deficit model predicts XOR exactly and underpredicts the AND deficit.",
+   "gaps_moved": [
+    {
+     "gap": "S2",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "near-atom density stays factorial (P502)"
+    }
+   ],
+   "claims": [
+    "P502"
+   ]
   }
  ]
 }

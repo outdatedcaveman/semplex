@@ -2718,5 +2718,15 @@
   "learned": "A peaked density prior gains a constant 0.80 nats per needed unit per input (95-96% of log density ratio 0.839), with no growth in u: it rescales the factorial razor. Only an atom at zero changes the razor's form. Resolves Spike 315.",
   "moved": "S2: PARTIAL → PARTIAL (atom-vs-density dichotomy decided (P501))",
   "claims": "P501"
+ },
+ {
+  "spike": "320",
+  "date": "2026-12-28",
+  "commit": "(this commit)",
+  "question": "Does a near-atom Laplace prior (beta = 0.1) still only rescale the factorial razor, with a 1/beta deficit?",
+  "overall": "HELD (3)",
+  "learned": "Even a density ten times the uniform's at zero gives a constant per-input gain below the density bound and no log-u growth: only a true atom changes the razor's form. The 1/beta deficit model predicts XOR exactly and underpredicts the AND deficit.",
+  "moved": "S2: PARTIAL → PARTIAL (near-atom density stays factorial (P502))",
+  "claims": "P502"
  }
 ]

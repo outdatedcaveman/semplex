@@ -6246,5 +6246,29 @@
   "verdict": "HELD",
   "measured": "paired s.e. 0.038, 0.010",
   "bar": "<= 0.10 and 0.20 held"
+ },
+ {
+  "key": "320:H320.1",
+  "spike": "320",
+  "id": "H320.1",
+  "verdict": "HELD",
+  "measured": "mean Delta AND 1.91, XOR 4.26 (pred 2.13, 4.21)",
+  "bar": "AND in [1.85,2.35], XOR in [3.70,4.65] held"
+ },
+ {
+  "key": "320:H320.2",
+  "spike": "320",
+  "id": "H320.2",
+  "verdict": "HELD",
+  "measured": "slopes +0.07, +0.68",
+  "bar": "AND <= 0.6, XOR <= 1.2 held"
+ },
+ {
+  "key": "320:H320.3",
+  "spike": "320",
+  "id": "H320.3",
+  "verdict": "HELD",
+  "measured": "s.e. 0.04, 0.03",
+  "bar": "<= 0.10 / 0.20 held"
  }
 ]
