@@ -6398,5 +6398,29 @@
   "verdict": "HELD",
   "measured": "Spearman(inert ratio, -C) = 0.38",
   "bar": ">= 0.2 held; <= 0 broken"
+ },
+ {
+  "key": "327:H327.1",
+  "spike": "327",
+  "id": "H327.1",
+  "verdict": "HELD",
+  "measured": "60/60 one-unit cells at u = 6..10 equal predictions from u <= 3",
+  "bar": "all equal held"
+ },
+ {
+  "key": "327:H327.2",
+  "spike": "327",
+  "id": "H327.2",
+  "verdict": "HELD",
+  "measured": "constants: fit on u <= 8 predicts u = 9, 10 exactly",
+  "bar": "exact held"
+ },
+ {
+  "key": "327:H327.3",
+  "spike": "327",
+  "id": "H327.3",
+  "verdict": "HELD",
+  "measured": "XOR/XNOR = 16 for u <= 10",
+  "bar": "all 16 held"
  }
 ]

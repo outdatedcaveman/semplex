@@ -24,16 +24,16 @@
   "claims": 19
  },
  {
+  "class": "Conjecture",
+  "claims": 6
+ },
+ {
   "class": "Kernel-checked",
   "claims": 6
  },
  {
   "class": "Computed",
   "claims": 6
- },
- {
-  "class": "Conjecture",
-  "claims": 5
  },
  {
   "class": "Method note",

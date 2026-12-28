@@ -1,6 +1,6 @@
 # Spike 327: an exact exponential-polynomial law for grid counts (Theorem 6 made exact)
 
-**Date:** 2026-12-28 · **Status:** pre-registered (predictions committed; no new count yet) · **Follows:** Spike 326 (P507), Theorem 6.
+**Date:** 2026-12-28 · **Status:** answered (HELD ×3) · **Follows:** Spike 326 (P507), Theorem 6.
 
 ## Question
 
@@ -45,4 +45,20 @@ Constants: Q₂, Q₁, Q₀ (9 coefficients) are fitted on u = 0…8 and must th
 
 ## Results
 
-(none yet)
+Run 2026-12-28 (`experiments/results/spike327.json`, raw `spike327_raw.json`).
+
+| ID | Verdict | Measured |
+|---|---|---|
+| H327.1 | **HELD** | all 60 cells (12 functions × u = 6…10) equal the predictions made from u ≤ 3 |
+| H327.2 | **HELD** | the constants' fit on u = 0…8 predicts u = 9 and 10 exactly |
+| H327.3 | **HELD** | XOR, XNOR: 16 at every u ≤ 10 |
+
+**The exact laws (m = 2, W = 1, all u ≤ 10):**
+- constants: N_u = 9^u·(75,004 + 49,344u + 8,108u²); the 3^u and polynomial parts vanish;
+- AND-type: N_u = 3^u·(168u + 608) + 16u + 16;
+- literals: N_u = 3^u·(168u + 600) + 16u + 8;
+- XOR, XNOR: N_u = 16.
+
+**Reading.**
+- The counts are exponential polynomials, Σ_j 3^{ju}·P_j(u), with j running up to the number of free units w − w*. This turns Theorem 6's exponential rate into an exact law with explicit polynomial corrections.
+- The two-free-unit (constant) case has *no* lower-order terms. Its count is (free-unit configurations)² times gate multiplicities, and the free units' threshold ranges supply the quadratic.

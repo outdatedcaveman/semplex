@@ -10837,6 +10837,45 @@
    "claims": [
     "P509"
    ]
+  },
+  {
+   "spike": "327",
+   "date": "2026-12-28",
+   "commit": "(this commit)",
+   "question": "Are grid counts exact exponential polynomials sum_j 3^{ju} P_j(u) (Theorem 6 made exact)?",
+   "overall": "HELD (3)",
+   "verdicts": [
+    {
+     "id": "H327.1",
+     "verdict": "HELD",
+     "measured": "60/60 one-unit cells at u = 6..10 equal predictions from u <= 3",
+     "bar": "all equal held"
+    },
+    {
+     "id": "H327.2",
+     "verdict": "HELD",
+     "measured": "constants: fit on u <= 8 predicts u = 9, 10 exactly",
+     "bar": "exact held"
+    },
+    {
+     "id": "H327.3",
+     "verdict": "HELD",
+     "measured": "XOR/XNOR = 16 for u <= 10",
+     "bar": "all 16 held"
+    }
+   ],
+   "learned": "Grid counts are exact exponential polynomials: constants 9^u(75004 + 49344u + 8108u^2), AND-type 3^u(168u+608)+16u+16, literals 3^u(168u+600)+16u+8. Theorem 6's rate becomes an exact law.",
+   "gaps_moved": [
+    {
+     "gap": "S2",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "exact exponential-polynomial law (P510)"
+    }
+   ],
+   "claims": [
+    "P510"
+   ]
   }
  ]
 }

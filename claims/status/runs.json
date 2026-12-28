@@ -2798,5 +2798,15 @@
   "learned": "GD keeps inert weight on parity-gap tasks where it is hidden from the output by cancellation across (mostly two) units: the smooth counterpart of multi-unit slack directions. Found via Codex's lane, now readable through Egon.",
   "moved": "A9: PARTIAL → PARTIAL (mechanism of the inert-spectrum learning effect identified (P509))",
   "claims": "P509"
+ },
+ {
+  "spike": "327",
+  "date": "2026-12-28",
+  "commit": "(this commit)",
+  "question": "Are grid counts exact exponential polynomials sum_j 3^{ju} P_j(u) (Theorem 6 made exact)?",
+  "overall": "HELD (3)",
+  "learned": "Grid counts are exact exponential polynomials: constants 9^u(75004 + 49344u + 8108u^2), AND-type 3^u(168u+608)+16u+16, literals 3^u(168u+600)+16u+8. Theorem 6's rate becomes an exact law.",
+  "moved": "S2: PARTIAL → PARTIAL (exact exponential-polynomial law (P510))",
+  "claims": "P510"
  }
 ]

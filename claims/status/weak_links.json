@@ -13,21 +13,27 @@
  },
  {
   "claim": "P475",
-  "notes": 10,
+  "notes": 11,
   "status": "PROVED (paper proof)",
   "statement": "Theorem 7 (continuous-weight codimension law): for [w,1] threshold networks with real weights drawn uniformly from a box"
  },
  {
   "claim": "P460",
-  "notes": 6,
+  "notes": 7,
   "status": "PROVED (paper proof) + exhaustively checked",
   "statement": "Exact type-A part of the leading coefficient: for non-constant f and s ≥ L(f) + 2, the number of canonical top-degree An"
  },
  {
   "claim": "P461",
-  "notes": 6,
+  "notes": 7,
   "status": "PROVED (paper proof; τ by proof sketch) + exhaustively verified",
   "statement": "Exact leading coefficient of And/Or program counts: for non-constant f and s ≥ L + 2 (j = s−1−L, t = s−L), a_j(s, f) = 4"
+ },
+ {
+  "claim": "P494",
+  "notes": 7,
+  "status": "HELD (H312.1–2)",
+  "statement": "Weight resolution extends the inert headroom of needed units. XOR in [2,1] threshold networks: N_u/N_{u−1} at u = 1, 2, "
  },
  {
   "claim": "P462",
@@ -36,15 +42,9 @@
   "statement": "In the ∧/⊕ formula basis, the codimension bound fails below the threshold: inert variables buy negation through y ⊕ ¬y ≡"
  },
  {
-  "claim": "P494",
+  "claim": "P483",
   "notes": 6,
-  "status": "HELD (H312.1–2)",
-  "statement": "Weight resolution extends the inert headroom of needed units. XOR in [2,1] threshold networks: N_u/N_{u−1} at u = 1, 2, "
- },
- {
-  "claim": "P186",
-  "notes": 5,
-  "status": "EXPLORATORY (the registered cluster-based closure test H57.1 is BROKEN; the probe analysis was run after the verdicts)",
-  "statement": "The minimal automaton is present in trained recurrent nets as an exact closed coarse-graining, not as clusters: a linear"
+  "status": "REFUTED (conjecture); exhaustive, with an explicit witness",
+  "statement": "Refuted: \"needed neurons absorb no inert weights\" (exact constancy of N_u) at width 3. At m = 4, 160 of 39,552 tasks nee"
  }
 ]
