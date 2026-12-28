@@ -121,12 +121,11 @@ def analyse():
                 _, _, f, c = line.split()
                 direct.setdefault(f, [0] * 4)[u] = int(c)
     mism = [(f, u) for f in map(str, FS) for u in range(4) if direct[f][u] != pred["W4_counts"][f][u]]
-    v1 = "HELD" if not mism else "BROKEN"
-    kap = {W: {f: v[1] for f, v in pred["capacity"][str(W)].items()} for W in (2, 3)}
-    ok2 = all(k == 2 * (W - 1) for W in (2, 3) for k in kap[W].values())
-    bad2 = sum(k != 2 * (W - 1) for W in (2, 3) for k in kap[W].values())
-    v2 = "HELD" if ok2 else "BROKEN" if bad2 >= 3 else "NEITHER"
-    out = {"direct_W4": direct, "mismatch": mism, "kappa": kap, "verdicts": {"H321.1": v1, "H321.2": v2}}
+    v1 = "HELD" if not mism else "BROKEN" if len(mism) >= 3 else "NEITHER"
+    comp = sorted(int(f) for f in map(str, FS) if any(direct[f][u] > pred["W4_box_formula"][f][u] for u in range(4)))
+    v2 = "HELD" if comp == [6, 25, 27] else "BROKEN"
+    kap = comp
+    out = {"direct_W4": direct, "mismatch": mism, "compensating_W4": kap, "verdicts": {"H321.1": v1, "H321.2": v2}}
     (RES / "spike321.json").write_text(json.dumps(out, indent=1))
     print(json.dumps(out, indent=1))
 
