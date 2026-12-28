@@ -1,0 +1,35 @@
+# Spike 323: a computer-assisted proof that gauge capacity holds for every u (Theorem 15 at width 3)
+
+**Date:** 2026-12-28 · **Status:** pre-registered (no counted run yet) · **Follows:** Spike 317 (P499), Theorem 15 (slack regions).
+
+## Question
+
+Spike 317 confirmed the capacity law at u = 3. Proposition 14's capacity bounds were argued only for the parity gap and are unproved for weight emulation. Theorem 15 turns the bound into a finite computation. For each task f:
+1. enumerate every relevant configuration c that computes f: three unit trajectories plus an output gate (units constant on the slice y = 0 are impossible when w* = 3);
+2. build its slack region A(c) ⊂ ℤ³;
+3. compute the full-support counts F_k until they vanish.
+
+Then N_u(f) = Σ_k C(u, k) F_k holds for **all** u, not only the counted ones.
+
+## Setup
+
+- **Code.** `experiments/spike323.py`: trajectories over threshold shifts in [−6, 6] (beyond which every unit is constant), output gates as in `spike292_w3.c`, and the F_k dynamic programme up to k = 5.
+- **Tasks.** All 96 parity-gap tasks, all 64 weight-2 tasks, and 408 non-absorbing three-neuron tasks: the 8 of Spike 317 plus 400 drawn with seed 323.
+- **Disclosure.** Two development runs before registration: f = 2450 (parity gap) gave F = (384, 96, 0, …); f = 383 (weight-2) gave F = (7,488, 1,968, 192, 0, …).
+- **Script.** `python -m experiments.spike323 run` / `analyse` → `experiments/results/spike323.json`.
+
+## Predictions and kill criteria
+
+| ID | Prediction | Held if | Broken if |
+|---|---|---|---|
+| H323.1 | Parity gap: F = (384, 96, 0, …), κ = 1, so N_u = 384 + 96u for all u | all 96 tasks | ≥ 5 differ |
+| H323.2 | Weight-2: F = (7,488, 1,968, 192, 0, …), κ = 2, so N_u = 7,488 + 1,968u + 192·C(u, 2) for all u | all 64 tasks | ≥ 5 differ |
+| H323.3 | Non-absorbing: κ = 0 and F₀ = N₀ (Spike 302), so N_u = N₀ for all u | all 408 tasks | ≥ 5 differ |
+
+Between 1 and 4 exceptions is NEITHER.
+
+**What a verdict means.** If held, the capacity law at width 3 is *proved* for these 568 tasks and every u. The proof is computer-assisted: it relies on the correctness of the enumeration, which is cross-checked by F₀ = N₀ and by the counted u ≤ 3 values.
+
+## Results
+
+(none yet)
