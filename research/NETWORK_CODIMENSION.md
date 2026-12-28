@@ -516,6 +516,55 @@ and the capacity of a task is the largest κ(A(c)) over its configurations.
 
 **Reading.** Capacity 2 comes from a correlated, two-unit gauge move. That is a qualitatively different source of hidden capacity from a single unit's slack, and only networks that split one large weight across several units have it. The computation fixes the shapes for all 160 absorbers. Explaining from first principles which tasks have which shapes is open.
 
+## Theorem 17 (proved on paper for one needed unit; tested in Spike 336): the razor-tail theorem
+
+Theorems 7 and 13 use priors of bounded support. A threshold unit is invariant under rescaling its incoming weights and threshold by s > 0, so with an unbounded prior the active weights can grow and make room for the inert ones. The cost of irrelevant inputs is then set by the prior's tail, not only by its density at 0.
+
+**Setting.**
+- One threshold unit h = 1[θ·(x, 1) + v·y ≥ 0] must compute a non-constant f: {0,1}^m → {0,1} for every y ∈ {0,1}^u.
+- θ ∈ ℝ^{m+1} are the active parameters (weights and bias); v ∈ ℝ^u are the inert weights.
+- θ_j are i.i.d. with density p_a; v_i are i.i.d. symmetric with a bounded density p_v, continuous and positive at 0, with E|v| < ∞.
+- For θ in the cone C_f of parameters computing f, let μ₊(θ) = min_{f(x)=1} θ·(x,1) and μ₋(θ) = min_{f(x)=0} (−θ·(x,1)). Both are positively homogeneous of degree 1.
+- The unit is correct for all y iff Σ v_i⁻ ≤ μ₊ and Σ v_i⁺ < μ₋. Hence
+
+  P_u = E[ 1_{C_f}(θ) · G_u(μ₋(θ), μ₊(θ)) ],  G_u(A, B) = P(Σ v_i⁺ ≤ A, Σ v_i⁻ ≤ B).
+
+**Small-ball bounds.** vol{v ∈ ℝ^u : Σ v⁺ ≤ A, Σ v⁻ ≤ B} = Σ_k C(u,k) A^k B^{u−k}/(k!(u−k)!) = (1/u!) Σ_k C(u,k)² A^k B^{u−k}. Since C(u,k) ≤ C(u,k)² ≤ 2^u C(u,k), this volume lies between (A + B)^u/u! and (2(A + B))^u/u!. Hence G_u ≤ (2‖p_v‖_∞(A+B))^u/u!. For A + B = o(u/log u), most of that volume lies in a cube [−δ, δ]^u for any fixed δ (the coordinates of a uniform point of the region are spacings of order (A+B)/u), so G_u ≥ ((p_v(0) − ε)(A+B))^u/u! · e^{−o(u)}. Also G_u(A, B) ≥ 1 − 2u E|v|/min(A, B) (Markov), so G_u ≥ ½ once min(A, B) ≥ 4u E|v|.
+
+**Theorem 17.** Write s = ‖θ‖. Then, as u → ∞:
+1. *Bounded support* (p_a supported in [−R, R]): −log P_u = u log u + O(u).
+2. *Light tails*, log p_a(x) = −c|x|^β (1 + o(1)) with β > 1: **−log P_u = (1 − 1/β)·u log u + O(u).** The Gaussian prior (β = 2) pays half the bounded-support razor.
+3. *Exponential tails* (β = 1, e.g. Laplace): −log P_u = Θ(u). The razor is exponential, as with an atom at zero, without any atom.
+4. *Stretched tails* (0 < β < 1): −log P_u = Θ(u^β).
+5. *Polynomial tails* (p_a(x) ≍ |x|^{−1−α}): −log P_u = Θ(log u).
+
+*Proof.*
+- *Upper bounds.*
+  - μ₋ + μ₊ ≤ L s with L = 2√(m+1), so P_u ≤ E[min(1, (C s)^u/u!)] with C = 2L‖p_v‖_∞.
+  - Case 1: s ≤ R√(m+1), so P_u ≤ (C')^u/u!.
+  - Cases 2–4: split at s = εu. For s ≤ εu, (Cεu)^u/u! ≤ (Ceε)^u, which is e^{−Ω(u)} for small ε. For s > εu, P(s > εu) ≤ e^{−c'(εu)^β}.
+    - In case 2 the sharper bound is the Laplace integral: sup_r [−c r^β + u log(C r)] − log u! is attained at r^β = u/(cβ), giving −(1 − 1/β) u log u + O(u).
+    - In cases 3 and 4 the two pieces give Ω(u) and Ω(u^β).
+  - Case 5: the same split gives P_u ≤ e^{−Ω(u)} + P(s > εu) = e^{−Ω(u)} + O((εu)^{−α}), so −log P_u ≥ α log u − O(1).
+- *Lower bounds.*
+  - Fix an open subcone K ⊂ C_f, bounded away from its boundary, on which μ₋, μ₊ ≥ κ s.
+  - *Case 2:* restrict to θ ∈ K with s ∈ [r, 2r], r = (u/(cβ))^{1/β}. This has probability e^{−c(2r)^β(1+o(1)) + O(log r)} = e^{−O(u)}. There r ≪ u/log u, so G_u ≥ ((p_v(0) − ε)·2κr)^u/u!·e^{−o(u)}. Multiplying gives −(1 − 1/β) u log u − O(u).
+  - *Case 1:* the same with s of order 1.
+  - *Cases 3–5:* take s ∈ [Ku, 2Ku] with K ≥ 4E|v|/κ, so G_u ≥ ½. The prior cost of that shell is e^{−O(u)}, e^{−O(u^β)}, or u^{−O(1)}. ∎
+
+*Constants.* In case 5 the constant is the number of coordinates of θ that must be large together. For f = AND at m = 2 all three must be, so −log P_u ≈ 3α log u. With E|v| < ∞ the shell is s ≈ u.
+
+**Corollary 17a (networks without compensation).** In a [w, 1] network whose needed units have box slack regions (Theorem 15: no masked flips), each needed unit has its own scale. The bounds multiply: the cost is w*·(1 − 1/β)·u log u + O(u) in case 2, and likewise w*× the other rates.
+
+**Conjecture 17b.** The same holds for every f with w* needed units. The upper bound needs Theorem 7's freezing argument with the unit scales left free, which is not done.
+
+**What it changes.**
+- *P501 and P502* ("a density, however peaked, only rescales the factorial razor") are correct for the truncated Laplace priors they measured. The general reading in Proposition 13 ("A Laplace prior … should behave like Theorem 7") holds only for bounded support. Untruncated Laplace gives an exponential razor (case 3).
+- The atom-versus-density dichotomy is the bounded-support slice of a classification by tail: bounded, light (β > 1), exponential, stretched, polynomial.
+- For random-feature or Bayesian readings of networks with Gaussian initialisation, the relevant exponent is ½ per needed unit, not 1.
+
+**Mechanism and prior art.** For a scale-invariant unit only the direction θ/‖θ‖ matters. The prior's effect is its angular projection ∫ s^{d−1} p(sω) ds. For an i.i.d. heavy-tailed prior, large vectors point along a few coordinates; this is asymptotic independence in extreme-value theory, where the spectral measure sits on the axes (Meyer & Wintenberger, arXiv:1907.00686). So irrelevant inputs are cheap. The light-tailed rate (1 − 1/β) is a Laplace-integral trade-off between the scale's tail and the small-ball volume, of order (A+B)^u/u! up to e^{O(u)}. We did not find it in the Bayesian-sparsity literature we read (Castillo et al. 2012, 2015), whose priors act on coordinates, not on scale-invariant units.
+
 ## Reading
 
 - **Formulas** (P458): the count is polynomial in u, with degree s − 1 − L(f). Complexity is the *degree* deficit.

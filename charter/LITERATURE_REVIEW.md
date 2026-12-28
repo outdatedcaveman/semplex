@@ -1070,3 +1070,39 @@ What was read: arXiv abstracts; the full blog pages; the Nature/Crossref abstrac
     - **The freezing mechanism of Theorem 6 is theirs.** Littlewood–Offord forces threshold gates to constants under random assignments; we apply it to the inert inputs, with the relevant inputs as the "window".
     - Their goal is circuit lower bounds. Ours is the exact counting rate log_{2W+1} N_u/u → w − w*. The application and the continuous (zonotope + Brunn) version, Theorem 7, are not in it.
     - Theorem 6 and P471 must credit Kane–Williams for the technique.
+
+### Sources read on 2026-12-28 (novelty check for a write-up of the razor results; `research/NETWORK_CODIMENSION.md` Theorem 17, `research/PAPER_DRAFT.md`)
+
+- **Castillo, Schmidt-Hieber & van der Vaart, "Bayesian linear regression with sparse priors", Ann. Statist. 43 (2015), arXiv:1403.0735.**
+  - Read: the full text as fetched (arXiv). In particular Section 3, "The LASSO is not fully Bayesian", and its Theorem 7.
+  - Claims: priors that mix a point mass at zero with a continuous slab contract at the optimal rate. The full posterior of the Laplace (LASSO) prior does not. Verbatim: "the full posterior distribution corresponding to the LASSO prior does not contract at the same speed as its mode". With λ of order √(2 log n) it "puts no mass on balls of radius of the order √n/(log n)^{1/2}". Their explanation is that λ must be large to shrink coefficients to zero, but moderate to model the nonzero ones.
+  - What it changes here:
+    - **Our atom-versus-density razor (P491, P501, P502) is the same phenomenon in a new setting, not a new phenomenon.** A density prior's small-ball mass near a sparse truth is what separates it from a spike-and-slab prior. Our "factorial razor" for a bounded density is the small-ball probability of an ℓ¹ ball under a product density: vol{Σ|v_i| ≤ s} = 2^u s^u/u!.
+    - So a write-up must not claim the dichotomy as new.
+    - What is not in this paper: exact counts for threshold networks (Theorems 12 and 15, capacity = degree, the grid laws), and the role of the scale symmetry, which makes the razor depend on the prior's tail (Theorem 17).
+- **Castillo & van der Vaart, "Needles and Straw in a Haystack: Posterior concentration for possibly sparse sequences", Ann. Statist. 40 (2012), 2069–2101, arXiv:1211.1197.**
+  - Read: abstract only.
+  - Claims: a two-stage prior (choose the set of nonzero means, then their values) in the normal-means model. They identify prior combinations that recover both the dimension and the optimal contraction rate. Some priors, for example Gaussian priors on the nonzero coefficients, contract suboptimally.
+  - What it changes here: it is the standard reference for "complexity priors" on the support. Our spike-and-slab count q^u (Proposition 13) is the prior-mass side of the same construction. Cite it as background, not as overlap with the network counts.
+- **Scherlis & Belrose (EleutherAI), "Estimating the Probability of Sampling a Trained Neural Network at Random", arXiv:2501.18812.**
+  - Read: the full text as fetched. In particular §1, §3 ("The volume hypothesis") and Appendix A.3.
+  - Claims: they estimate the Gaussian- or uniform-prior "local volume" of the parameter region whose behaviour matches an anchor network, and read −log volume as information content. Verbatim: the "volume hypothesis" is "that neural net training produces good generalization primarily because the architecture gives simple functions more volume in parameter space". The strong version, that "Neural net training samples from the Bayesian posterior", they "think … is likely false for real-world neural networks".
+  - What it changes here:
+    - It is the closest empirical programme: volumes as complexity. Our results are exact volumes and counts for the Boolean case. They show that the volume a function gets depends on the prior's tail through the scale symmetry, which bears directly on their choice between a Gaussian and a uniform measure.
+    - The Gaussian/uniform choice is not innocuous. Theorem 17 predicts a factor 2 between them in the irrelevant-input cost of a threshold unit.
+- **Meyer & Wintenberger, "Detection of extremal directions via Euclidean projections" (arXiv:1907.00686), with the Nguyen–Samorodnitsky and Embrechts et al. notes found by the same search.**
+  - Read: §2.3 Remark 2 and §3.4 of the HTML version (first 100,000 characters). Search-result summaries only for the others.
+  - Claims: verbatim, "A standard example of sparsity is the one where the spectral measure only puts mass on the axis". For independent regularly varying components with a common tail index, the spectral measure sits on the coordinate axes (asymptotic independence).
+  - What it changes here:
+    - This is the known mechanism behind the heavy-tailed half of Theorem 17. For a scale-invariant unit only the direction of the parameter vector matters. Under an i.i.d. heavy-tailed prior, large vectors point along a few coordinates, so irrelevant inputs are cheap.
+    - Theorem 17 quantifies this for threshold units: Θ(log u) for polynomial tails and Θ(u^β) for exp(−|x|^β) with β < 1. It also gives the light-tailed side, (1 − 1/β)·u log u for β > 1, which is not an extreme-value statement.
+- **Searched, not read beyond abstracts (alphaXiv discovery, 2026-12-28):** 2612.19464 (counting threshold functions through 11 variables), 2602.17493 (learning with Boolean threshold functions), 2410.17191 (functional dimension), 2306.06179 (hidden symmetries of ReLU networks), 2608.30741 (functional degeneracy), 2410.14461 (propensity for density).
+  - None of the abstracts counts parameter volume as a function of the number of irrelevant inputs, or relates that count to the prior's tail.
+  - This is a search result, not a proof of novelty.
+
+**Novelty assessment (2026-12-28, honest).**
+- *Known in spirit:* point masses versus densities in Bayesian sparsity; volume as simplicity bias (Valle-Pérez et al., Mingard et al., EleutherAI); and Littlewood–Offord freezing (Kane–Williams, credited in Theorem 6).
+- *Plausibly new, not found in what we read:*
+  1. Exact counting laws for grid threshold networks with u inert inputs: Theorem 12, the slack-region Theorem 15, capacity = degree (Propositions 14 and 16), and the exponential-polynomial laws.
+  2. The razor-tail theorem (Theorem 17). For scale-invariant units, the irrelevant-input cost is set by the prior's tail: u log u for bounded support, (1 − 1/β)·u log u for exp(−|x|^β) with β > 1, Θ(u) for β = 1, Θ(u^β) for β < 1, and Θ(log u) for polynomial tails. It makes earlier statements here precise (P501, P502 used truncated priors).
+- The learning-side results (P509, P517) are small, tanh-only effects and are not a headline.
