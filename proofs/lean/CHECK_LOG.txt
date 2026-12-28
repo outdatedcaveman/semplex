@@ -82,3 +82,8 @@
 'DualCube.dual_cube' depends on axioms: [propext, Quot.sound]
 'DualCube.sdot_le_l1' depends on axioms: [propext, Quot.sound]
 'DualCube.sdot_signs' depends on axioms: [propext, Quot.sound]
+
+== OuterBox.lean (2026-12-28, core only, omega): outer-box step of Theorem 23 ==
+'OuterBox.const_on' depends on axioms: [propext, Quot.sound]
+'OuterBox.const_off' depends on axioms: [propext, Quot.sound]
+'OuterBox.window' depends on axioms: [propext, Quot.sound]

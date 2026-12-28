@@ -115,3 +115,4 @@ lean_lib Freezing where
 lean_lib NoCompensation where
 lean_lib BoxReduction where
 lean_lib DualCube where
+lean_lib OuterBox where

@@ -115,6 +115,81 @@ One elementwise gate s ⊙ x in front of a ReLU MLP is a depth-2 diagonal factor
 - gates cut the weight on irrelevant inputs and improve accuracy;
 - extra dense layers do not.
 
+## Proof of Theorem 18 (one needed unit, general p and β)
+
+**Setting and assumptions.**
+- Active parameters θ ∈ ℝ^d (d = m + 1), i.i.d. with density p_a. Inert weights v ∈ ℝ^u, i.i.d. with a symmetric density p_v.
+- The unit is accepted iff θ ∈ C_f (an open cone) and ‖v‖_p ≤ M(θ). Here M is continuous and positively 1-homogeneous on C_f, with 0 < M(θ) ≤ L‖θ‖.
+- (V) p_v ≤ B_v, p_v is continuous at 0 with p_v(0) > 0, and E|v|^p < ∞.
+- (A∞) p_a has bounded support and is bounded below on a neighbourhood of some θ₀ ∈ C_f.
+- (Aβ) log p_a(x) = −c|x|^β(1 + o(1)) as |x| → ∞, and p_a is bounded.
+- (Apoly) c₁|x|^{−1−α} ≤ p_a(x) ≤ c₂|x|^{−1−α} for |x| ≥ 1.
+
+Write G_u(A) = P(‖v‖_p ≤ A) and V_p = 2Γ(1 + 1/p).
+
+**Lemma 1 (small ball).**
+- Upper bound, for all A: G_u(A) ≤ (B_v V_p A)^u / Γ(1 + u/p).
+- Lower bound: if A·u^{−1/p}·(log u)^{1/p} → 0, then G_u(A) ≥ ((p_v(0) − ε) V_p A)^u / Γ(1 + u/p) · (1 − o(1)) for every ε > 0.
+
+*Proof.*
+- vol B_p^u(A) = (V_p A)^u/Γ(1 + u/p), and the density of v is at most B_v^u.
+- For the lower bound, write a uniform point of B_p^u(A) as A·U^{1/u}·g/‖g‖_p, with g_i i.i.d. ∝ e^{−|t|^p} and U uniform. (The density of g depends on ‖g‖_p only, so g/‖g‖_p is independent of ‖g‖_p.)
+- Then max_i|g_i| ≤ (2 log u)^{1/p} and ‖g‖_p ≥ (u/(2p))^{1/p} with probability 1 − o(1).
+- So all coordinates are at most A(4p log u/u)^{1/p} → 0, which lies in [−δ, δ], where p_v ≥ p_v(0) − ε. ∎
+
+**Lemma 2 (law of large numbers).** G_u(A) ≥ 1 − u·E|v|^p/A^p, which is ≥ ½ once A ≥ (2uE|v|^p)^{1/p} (Markov's inequality on Σ|v_i|^p).
+
+**Lemma 3 (Gamma growth).** log Γ(1 + u/p) = (u/p) log u − (u/p)(1 + log p) + O(log u).
+
+**Proof of the five cases.**
+- Write θ = sω with ω ∈ S^{d−1}. Then P_u = ∫_{C_f ∩ S^{d−1}} dω ∫₀^∞ s^{d−1} p_a^{⊗d}(sω) G_u(s M(ω)) ds.
+- Fix a compact set K ⊂ C_f ∩ S^{d−1} of positive measure with M ≥ κ > 0 on K. Lower bounds restrict to ω ∈ K. Upper bounds use M(ω) ≤ L.
+
+1. *(A∞), bounded support.*
+   - Upper: s ≤ S, so P_u ≤ (B_v V_p L S)^u/Γ(1 + u/p), and Lemma 3 gives −log P_u ≥ (u/p) log u − O(u).
+   - Lower: restrict to the neighbourhood of θ₀ where p_a ≥ ρ; there M ≥ κ. Lemma 1 with A = κ fixed gives −log P_u ≤ (u/p) log u + O(u).
+2. *(Aβ), β > p.*
+   - Upper: P(‖θ‖ > s) ≤ e^{−c's^β}. By Lemma 1, P_u ≤ E[min(1, (Cs)^u/Γ(1+u/p))] ≤ Σ_k e^{−c'(k−1)^β}(Ck)^u/Γ(1+u/p) + e^{−u}.
+   - The sum is dominated by k^β ≍ u/β, which gives log P_u ≤ (u/β) log u − (u/p) log u + O(u).
+   - Lower: restrict to ω ∈ K and s ∈ [r, 2r] with r = (u/(βc‖ω‖_β^β))^{1/β}. The shell has prior mass e^{−O(u)}·r^{O(1)}.
+   - Since β > p, r = o(u^{1/p}/(log u)^{1/p}), so Lemma 1 applies with A = κr: log G_u ≥ u log r − (u/p) log u − O(u) = (u/β − u/p) log u − O(u).
+3. *(Aβ), β = p, and 4. β < p.*
+   - Upper: split at s₀ = εu^{1/p}.
+     - Below s₀, Lemma 1 and Lemma 3 give G_u ≤ (C ε (pe)^{1/p})^u ≤ e^{−u} for small ε.
+     - Above s₀, P(‖θ‖ > s₀) ≤ e^{−c'ε^β u^{β/p}}.
+     - So −log P_u ≥ min(u, c''u^{β/p}).
+   - Lower: restrict to ω ∈ K and s ∈ [Ku^{1/p}, 2Ku^{1/p}] with K ≥ (2E|v|^p)^{1/p}/κ. Lemma 2 gives G_u ≥ ½, and the shell has prior mass ≥ e^{−C u^{β/p}}.
+   - So −log P_u = Θ(u^{β/p}); this is Θ(u) when β = p.
+5. *(Apoly).*
+   - Upper: as in 3–4, P_u ≤ e^{−u} + P(‖θ‖ > εu^{1/p}) ≤ e^{−u} + C(εu^{1/p})^{−α}.
+   - Lower: the same shell has prior mass ≥ c·(u^{1/p})^{−dα}, because each of the d coordinates is large with polynomial probability.
+   - So (α/p) log u − O(1) ≤ −log P_u ≤ (dα/p) log u + O(1). ∎
+
+*Constants.*
+- In case 2 the O(u) term involves c, β, p, p_v(0), κ and the geometry of C_f.
+- In case 5 the constant is (number of coordinates that must be large together)·α/p. For AND that is 3α/p: 3 ln 2 per doubling of u at p = 1, (3/2) ln 2 at p = 2, and ln 2 and (3/4) ln 2 at p = 3 and 4 when α = 1. Spikes 336, 339 and 343 measured 2.13, 1.054, 0.699 and 0.521, against 2.08, 1.040, 0.693 and 0.520.
+
+## Theorem 23 (several needed units, compensation included)
+
+**Setting.**
+- A [w, 1] threshold network with w = w*(f): every unit is needed, so no network with fewer non-constant units computes f.
+- Hidden units are i.i.d. across units: active parameters θ_j as in Theorem 18, inert weight rows v_j ∈ ℝ^u. Output parameters come from any prior, independent of the hidden units.
+- The irrelevant inputs range over a symmetric convex set Y (Theorem 18′).
+
+**Claim.** −log P_u(f) = w*·R_{p,β}(u)·(1 + o(1)) in the light-tail case 2, i.e. w*(1/p − 1/β)·u log u + O(u). In the other cases it is Θ of the one-unit rate, R_{p,β}(u) being the one-unit rate of Theorem 18. Masked flips, i.e. non-box slack regions, change only the O(u) term (respectively the constant).
+
+*Proof.*
+- By the real-weight form of Theorem 15, the network computes f on every slice iff the shift vector S(y) = (v₁·y, …, v_w·y) lies in A(c) for every y ∈ Y. Here A(c) is the slack region of the relevant configuration c.
+- *Outer box.* If |S_j| > ‖θ_j‖₁, unit j is constant on the relevant inputs, and the network would compute f with w − 1 non-constant units, contradicting w = w*. Hence A(c) ⊂ Π_j [−‖θ_j‖₁, ‖θ_j‖₁], and the event implies ‖v_j‖_{Y°} ≤ ‖θ_j‖₁ for every j.
+- *Inner box.* If every unit keeps its table, the output is unchanged. So Π_j (−m_j(θ_j), m_j(θ_j)) ⊂ A(c), where m_j is unit j's margin, and ‖v_j‖_{Y°} < m_j for all j implies the event.
+- Both sandwich events are products over units of one-unit events with 1-homogeneous acceptance functions (‖θ_j‖₁ and m_j). The units are independent. Theorem 18 applies to each factor, and both factors have the same leading rate. The output gate and the configuration contribute a u-independent positive factor. ∎
+
+*Remark.*
+- On integer grids the shape of A(c) matters at leading order: the parallelogram slack regions of the weight-2 tasks raise the polynomial degree, which is the gauge capacity (Proposition 16).
+- In the continuum the shape only enters the e^{O(u)} factor. Compensation is a finite-resolution phenomenon of the razor, not a continuum one.
+
+*Open (Conjecture 23b).* Width w > w*, with free units. The lower bound is immediate: free units can carry any inert weight. The upper bound needs a freezing lemma for unbounded weights, showing that every network computing f has at least w* units with bounded relative inert mass. Theorem 7's zonotope lemma uses a bound on the entries.
+
 ## What would refute it
 
 - Spike 339 (p = 2, probable correctness): the coefficients ½, ¼ and 0 for uniform, β = 4 and Gaussian priors; Θ(u^{1/2}) for Laplace; Θ(log u) for Cauchy.
