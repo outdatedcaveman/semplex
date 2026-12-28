@@ -591,3 +591,21 @@ Tests of the leap conjectures in `research/LEAPS.md`:
 - **Generality and limits of the learning mechanism (P511–P513).** The exponential-polynomial law holds for all 54 one-unit functions at m = 3 (P511). The parity-gap learning effect is general and is much stronger in ReLU networks (7.1×). Its mechanism, however, depends on the activation. **Refuted:** "cancellation is the general mechanism" (it holds in tanh, including at u = 4, but not in ReLU) and "unit-level gating explains ReLU" (no correlation). The ReLU mechanism is open.
 - **Correction (P514, P517).** The ReLU "7.1× more inert weight" (P512) was an artefact of the per-unit ratio statistic: in ReLU networks parity-gap tasks keep *less* inert weight (0.63×). The tanh effect is real when measured in norms: 2.31× per task, 1.81× within live-width strata. Retention of inert weight on parity-gap tasks is a property of saturating (tanh) networks, not of networks in general.
 - **The exponential-polynomial law at W = 2 (P515, P516).** The first assumed form (quadratic polynomial part) was refuted. The correct form, 5^u·(integer quadratic) + (cubic), predicted u = 9 exactly.
+
+## Round 8: the prior's tail sets the razor, 28 December (P518–P520)
+
+- **Novelty check.** The atom-versus-density razor is the Bayesian-sparsity phenomenon (Castillo et al. 2012, 2015) in a new setting, not a new phenomenon. The bounded-density factorial rate is an ℓ¹ small-ball volume (`charter/LITERATURE_REVIEW.md`, 2026-12-28).
+- **Theorem 17 (razor-tail, paper proof for one needed unit).** Threshold units are scale invariant, so with an unbounded prior the active weights can grow and make room for the inert ones. −log P_u is:
+  - u log u for bounded support;
+  - (1 − 1/β)·u log u for tails exp(−|x|^β) with β > 1;
+  - Θ(u) for Laplace;
+  - Θ(u^β) for β < 1;
+  - Θ(log u) for polynomial tails.
+- **Confirmed (P518).** By exact quadrature to u = 128:
+  - an untruncated Laplace prior has an exponential razor (L/u → 1.53) with no atom at zero;
+  - a Cauchy prior has a logarithmic razor (+2.13 per doubling, against 3 ln 2 predicted);
+  - the coefficients are ordered by tail.
+- **Correction (P520).** P501/P502's "a density only rescales the factorial razor" holds only for bounded support. The atom/density dichotomy is the bounded-support slice of the tail classification.
+- **Not confirmed as registered (P518, H336.1–3 BROKEN).** The light-tailed coefficients 1, 0.75, 0.5 were missed by 0.13–0.18. The registered statistic does not cancel a log u term. A post-hoc fit gives 0.997, 0.746, 0.489, which goes to an out-of-sample test (Spike 338).
+- **Real data (P519).** A Cauchy-prior Bayesian perceptron keeps 5% of its weight on 300 noise features (Gauss 88%, cube 90%) and loses half as much accuracy. The Gauss/cube contrast is within noise.
+- **Lean.** The box-reduction lemma (extreme subset sums are Σv⁺ and −Σv⁻) is checked in core Lean (`proofs/lean/BoxReduction.lean`).

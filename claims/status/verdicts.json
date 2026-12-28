@@ -6518,5 +6518,77 @@
   "verdict": "HELD",
   "measured": "stratified inert-norm ratio 1.81",
   "bar": ">= 1.10 held; <= 1.00 broken"
+ },
+ {
+  "key": "336:H336.1",
+  "spike": "336",
+  "id": "H336.1",
+  "verdict": "BROKEN",
+  "measured": "c_eff(64-128) = 0.819 (uniform)",
+  "bar": "within 0.10 of 1"
+ },
+ {
+  "key": "336:H336.2",
+  "spike": "336",
+  "id": "H336.2",
+  "verdict": "BROKEN",
+  "measured": "c_eff(64-128) = 0.607 (gen. normal beta 4)",
+  "bar": "within 0.10 of 0.75"
+ },
+ {
+  "key": "336:H336.3",
+  "spike": "336",
+  "id": "H336.3",
+  "verdict": "BROKEN",
+  "measured": "c_eff(64-128) = 0.370 (Gaussian)",
+  "bar": "within 0.10 of 0.5"
+ },
+ {
+  "key": "336:H336.4",
+  "spike": "336",
+  "id": "H336.4",
+  "verdict": "HELD",
+  "measured": "c_eff = -0.051; L/u 1.56 -> 1.53 (Laplace)",
+  "bar": "|c_eff| <= 0.10 and L/u not growing"
+ },
+ {
+  "key": "336:H336.5",
+  "spike": "336",
+  "id": "H336.5",
+  "verdict": "HELD",
+  "measured": "L(128) - L(64) = 2.13 (Cauchy)",
+  "bar": "1 <= dL <= 4 and c_eff <= 0.05"
+ },
+ {
+  "key": "336:H336.6",
+  "spike": "336",
+  "id": "H336.6",
+  "verdict": "HELD",
+  "measured": "0.819 > 0.607 > 0.370 > -0.051",
+  "bar": "strict ordering"
+ },
+ {
+  "key": "337:H337.1",
+  "spike": "337",
+  "id": "H337.1",
+  "verdict": "HELD",
+  "measured": "Cauchy - Gauss = +0.034 (6/6); Gauss - cube = +0.003 (3/6)",
+  "bar": "both mean differences > 0"
+ },
+ {
+  "key": "337:H337.2",
+  "spike": "337",
+  "id": "H337.2",
+  "verdict": "HELD",
+  "measured": "drops 0.082 > 0.079 > 0.042",
+  "bar": "cube > Gauss > Cauchy"
+ },
+ {
+  "key": "337:H337.3",
+  "spike": "337",
+  "id": "H337.3",
+  "verdict": "HELD",
+  "measured": "noise share 0.896 > 0.880 > 0.052",
+  "bar": "cube > Gauss > Cauchy"
  }
 ]

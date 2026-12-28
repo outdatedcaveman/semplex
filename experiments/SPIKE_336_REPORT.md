@@ -1,6 +1,6 @@
 # Spike 336: does the prior's tail set the irrelevant-input razor (Theorem 17)?
 
-**Date:** 2026-12-28 · **Status:** pre-registered · **Follows:** Spikes 309, 318, 320 (P491, P501, P502); Theorem 17 in `research/NETWORK_CODIMENSION.md`.
+**Date:** 2026-12-28 · **Status:** answered (H336.1–3 BROKEN; H336.4–6 HELD) · **Follows:** Spikes 309, 318, 320 (P491, P501, P502); Theorem 17 in `research/NETWORK_CODIMENSION.md`.
 
 ## Question
 
@@ -49,3 +49,30 @@ Every earlier razor measurement used priors of bounded support: uniform on [−1
 | H336.6 | tail ordering | c_eff(64→128): uniform > β4 > Gaussian > Laplace | |
 
 If H336.2–H336.5 are held, P501's general reading ("sparsity-promoting densities such as the Laplace/L1 prior stay on the factorial side") is restricted to bounded support by a correction claim. The atom-versus-density dichotomy becomes the bounded-support slice of the tail classification.
+
+## Results
+
+Run 2026-12-28 (`experiments/results/spike336.json`). L = −log P_u:
+
+| prior | u = 8 | 16 | 32 | 64 | 128 |
+|---|---|---|---|---|---|
+| uniform | 22.43 | 46.68 | 104.16 | 239.01 | 550.72 |
+| gen. normal β = 4 | 22.22 | 44.88 | 97.02 | 216.32 | 486.49 |
+| Gaussian | 18.45 | 35.41 | 73.64 | 159.72 | 352.30 |
+| Laplace | 16.51 | 28.43 | 52.30 | 100.03 | 195.49 |
+| Cauchy | 12.36 | 14.85 | 17.13 | 19.31 | 21.44 |
+
+| ID | Verdict | Measured c_eff (16→32, 32→64, 64→128) | Criterion |
+|---|---|---|---|
+| H336.1 uniform | **BROKEN** | 0.487, 0.692, 0.819 | within 0.10 of 1 |
+| H336.2 β = 4 | **BROKEN** | 0.328, 0.502, 0.607 | within 0.10 of 0.75 |
+| H336.3 Gaussian | **BROKEN** | 0.127, 0.280, 0.370 | within 0.10 of 0.5 |
+| H336.4 Laplace | **HELD** | −0.206, −0.103, −0.051; L/u = 1.56 → 1.53 | \|c_eff\| ≤ 0.10, L/u not growing |
+| H336.5 Cauchy | **HELD** | L(128) − L(64) = 2.13 (prediction ≈ 3 ln 2 = 2.08) | 1 ≤ ΔL ≤ 4 and c_eff ≤ 0.05 |
+| H336.6 ordering | **HELD** | 0.819 > 0.607 > 0.370 > −0.051 | strict |
+
+**Reading.**
+- The heavy-tailed half of Theorem 17 holds as registered. An untruncated Laplace prior has an exponential razor (L/u → about 1.5 nats), with no atom at zero. A Cauchy prior has a logarithmic razor, adding about 3 ln 2 per doubling as three large active coordinates predict. This restricts P501/P502 ("a density only rescales the factorial razor") to bounded support.
+- The light-tailed coefficients were not confirmed by the registered statistic. All three c_eff values rise monotonically toward their predictions, but they remain 0.13–0.18 below at u = 64→128.
+- The statistic cancels the O(u) term but not a b·log u term, which biases it by −b(ln u − ln 2)/(2u ln 2). That is a design error in this spike, not a property of the data.
+- *Post hoc (not a verdict):* fitting L = c·u log u + a·u + b·log u + d exactly on u = 16…128 gives c = 0.997, 0.746, 0.489, 0.000 for uniform, β = 4, Gaussian and Laplace, with b = 3.2, 2.2, 1.8, 0.0. Adding √u and using u = 8…128 gives 1.023, 0.767, 0.515, 0.006. Because this was chosen after seeing the data, it is tested out of sample in Spike 338 (u = 256, forecasts committed first).

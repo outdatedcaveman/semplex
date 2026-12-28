@@ -11095,6 +11095,103 @@
    "claims": [
     "P517"
    ]
+  },
+  {
+   "spike": "336",
+   "date": "2026-12-28",
+   "commit": "(this commit)",
+   "question": "Does the prior's tail set the irrelevant-input razor of a threshold unit (Theorem 17)?",
+   "overall": "HELD (3), BROKEN (3)",
+   "verdicts": [
+    {
+     "id": "H336.1",
+     "verdict": "BROKEN",
+     "measured": "c_eff(64-128) = 0.819 (uniform)",
+     "bar": "within 0.10 of 1"
+    },
+    {
+     "id": "H336.2",
+     "verdict": "BROKEN",
+     "measured": "c_eff(64-128) = 0.607 (gen. normal beta 4)",
+     "bar": "within 0.10 of 0.75"
+    },
+    {
+     "id": "H336.3",
+     "verdict": "BROKEN",
+     "measured": "c_eff(64-128) = 0.370 (Gaussian)",
+     "bar": "within 0.10 of 0.5"
+    },
+    {
+     "id": "H336.4",
+     "verdict": "HELD",
+     "measured": "c_eff = -0.051; L/u 1.56 -> 1.53 (Laplace)",
+     "bar": "|c_eff| <= 0.10 and L/u not growing"
+    },
+    {
+     "id": "H336.5",
+     "verdict": "HELD",
+     "measured": "L(128) - L(64) = 2.13 (Cauchy)",
+     "bar": "1 <= dL <= 4 and c_eff <= 0.05"
+    },
+    {
+     "id": "H336.6",
+     "verdict": "HELD",
+     "measured": "0.819 > 0.607 > 0.370 > -0.051",
+     "bar": "strict ordering"
+    }
+   ],
+   "learned": "Heavy tails confirmed: untruncated Laplace gives an exponential razor without an atom, Cauchy a logarithmic one. Light-tailed coefficients missed by a statistic that ignores a b log u term; a post-hoc fit gives c = 0.997, 0.746, 0.489 (tested in Spike 338).",
+   "gaps_moved": [
+    {
+     "gap": "S2",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "razor-tail theorem: heavy-tailed half confirmed; P501/P502 restricted to bounded support (P518, P520)"
+    }
+   ],
+   "claims": [
+    "P518",
+    "P520"
+   ]
+  },
+  {
+   "spike": "337",
+   "date": "2026-12-28",
+   "commit": "(this commit)",
+   "question": "Does the razor-tail mechanism predict Bayesian generalisation on real data with noise features?",
+   "overall": "HELD (3)",
+   "verdicts": [
+    {
+     "id": "H337.1",
+     "verdict": "HELD",
+     "measured": "Cauchy - Gauss = +0.034 (6/6); Gauss - cube = +0.003 (3/6)",
+     "bar": "both mean differences > 0"
+    },
+    {
+     "id": "H337.2",
+     "verdict": "HELD",
+     "measured": "drops 0.082 > 0.079 > 0.042",
+     "bar": "cube > Gauss > Cauchy"
+    },
+    {
+     "id": "H337.3",
+     "verdict": "HELD",
+     "measured": "noise share 0.896 > 0.880 > 0.052",
+     "bar": "cube > Gauss > Cauchy"
+    }
+   ],
+   "learned": "Heavy-tailed priors let a scale-invariant Bayesian perceptron ignore 300 noise features (5% of weight on noise); the Gauss/cube contrast is within split noise.",
+   "gaps_moved": [
+    {
+     "gap": "S2",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "first real-data consequence of the counting theory (P519)"
+    }
+   ],
+   "claims": [
+    "P519"
+   ]
   }
  ]
 }

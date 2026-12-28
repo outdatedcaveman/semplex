@@ -1,0 +1,99 @@
+# The cost of irrelevant inputs in threshold networks: exact counts and the prior's tail
+
+*Draft, 2026-12-28. Target: COLT or JMLR. Status: working draft built from `research/NETWORK_CODIMENSION.md`; every claim cites its register row (P-numbers in `claims/REGISTER.md`) or a spike.*
+
+## Abstract
+
+We study how much prior mass a one-hidden-layer threshold network gives to a Boolean function f of m inputs when the network also receives u irrelevant inputs. This is the "volume" that simplicity-bias and volume-hypothesis accounts of generalisation appeal to, computed exactly.
+
+On integer weight grids:
+- the count of networks computing f is a sum, over relevant configurations, of subset-sum counts of a *slack region* (Theorem 15);
+- the count is a polynomial in u whose degree is an integer invariant, the task's *gauge capacity*, equal to the dimension of the largest Hilbert cube in a slack region (Propositions 14 and 16);
+- for XOR at every grid size we give the count in closed form (Theorem 12).
+
+With real weights, the cost of irrelevant inputs is set by the tail of the weight prior, because threshold units are scale invariant (Theorem 17). For a needed unit, −log P_u is:
+- u log u for priors of bounded support;
+- (1 − 1/β)·u log u for tails exp(−|x|^β) with β > 1 (half of that for a Gaussian);
+- Θ(u) for Laplace tails;
+- Θ(u^β) for β < 1;
+- Θ(log u) for polynomial tails.
+
+The known contrast between point-mass and density priors is the bounded-support slice of this classification. Exact quadrature confirms the coefficients (Spike 336). On a real dataset with up to 300 noise features, a Bayesian perceptron under a Cauchy prior keeps about 5% of its weight on noise, against 88–90% under Gaussian or bounded priors, and loses half as much accuracy (Spike 337).
+
+## 1. Introduction
+
+Why do over-parameterised networks prefer simple functions? One family of answers is about volume: the architecture gives simple functions more parameter volume, and training samples roughly in proportion to volume. Examples are Valle-Pérez et al. (arXiv:1805.08522), and the volume hypothesis of Chiang et al. and the Bayesian-sampler view of Mingard et al., both as summarised by Scherlis & Belrose (arXiv:2501.18812), who estimate such volumes directly. These accounts estimate volumes numerically, or bound them by Kolmogorov complexity. We compute them exactly in the simplest setting where the question is sharp: how fast does the volume of a function fall as irrelevant inputs are added?
+
+**Contributions.**
+1. *Exact grid laws.* The slack-region theorem (Theorem 15) reduces every count to subset-sum counts. Corollaries: Newton positivity, degree = gauge capacity, the closed XOR count N_u = 16·S_W(u)² (Theorem 12), and a complete classification of the 39,552 width-3 tasks at m = 4 (P508).
+2. *The razor-tail theorem* (Theorem 17). For scale-invariant units, the leading cost of irrelevant inputs is determined by the prior's tail. It gives exact coefficients for light tails and the regime for heavy tails.
+3. *Tests.* Pre-registered numerical tests of the laws: 19 exact grid counts, 6 of them predicted before counting; importance-sampled continuous rates; exact quadrature of the tail coefficients. One real-data consequence.
+
+**What is not new.** Point masses versus densities is a known distinction in Bayesian sparsity (Castillo & van der Vaart 2012; Castillo, Schmidt-Hieber & van der Vaart 2015, whose Theorem 7 shows the LASSO posterior contracts suboptimally). Our factorial rate for bounded densities is the small-ball volume of an ℓ¹ ball. The freezing step of Theorem 7 is the random-restriction lemma of Kane & Williams (STOC 2016). The lower-bound construction is that of Buzaglo et al. (arXiv:2402.06323). That heavy-tailed i.i.d. vectors point along the axes is asymptotic independence in extreme-value theory.
+
+## 2. Setting
+
+- A [w, 1] threshold network has hidden units h_j = 1[α_j·x + β_j·y ≥ t_j] and output 1[v·h ≥ t₀].
+- x ∈ {0,1}^m are the relevant inputs; y ∈ {0,1}^u are inert (irrelevant) inputs.
+- The network *computes f* if its output equals f(x) for every (x, y).
+- On a grid, N_u(f) counts integer networks with weights in [−W, W]. With real weights, P_u(f) is the prior probability under i.i.d. weights.
+- w*(f) is the least number of non-constant hidden units of a network computing f.
+
+## 3. Exact laws on weight grids
+
+**Theorem 15 (slack regions).** For a relevant configuration c, let A(c) ⊂ ℤ^w be the set of pre-activation shifts that keep f computed. A network computes f on every inert slice iff all 2^u subset sums of its inert weight vectors lie in A(c). Hence N_u(f) = Σ_c Φ_{A(c)}(u). When A(c) is a box, Φ factorises into per-unit counts C_{p,n}(u). The box-reduction step is machine-checked (`proofs/lean/BoxReduction.lean`, Lean 4 core).
+
+**Theorem 12 (XOR).** N_u(W) = 16·S_W(u)², where S_W(u) = Σ_{a₁,a₂ ≤ W} Σ_{p+n = min(a)−1} C_{p,n}(u) is a polynomial of degree W − 1. It reproduces 13 counted cells and predicted 6 more before counting (Spike 314). The no-compensation step is machine-checked (`proofs/lean/NoCompensation.lean`).
+
+**Capacity (Propositions 14 and 16).** N_u(f) = Σ_k C(u,k) F_k(f) with F_k ≥ 0, and its degree is the largest dimension of a Hilbert cube anchored at 0 inside a slack region. At m = 4 and width 3, every task is classified (P508):
+- 39,392 have capacity 0;
+- 96 parity-gap tasks have capacity 1, with N_u = 384 + 96u;
+- 64 weight-2 tasks have capacity 2, with N_u = 7,488 + 1,968u + 192·C(u,2). Here the second dimension is a two-unit gauge direction b = (1, 0, −1).
+
+**Fixed W, general m.** At W = 1 the counts are exponential-polynomial, 3^u·(linear in u) plus a linear term, with four classes at m = 3 (P510, P511). At W = 2 they are 5^u·(quadratic) plus a cubic, predicted at u = 9 before counting (Spike 334, P516).
+
+## 4. Real weights: the razor and the prior's tail
+
+**Theorem 7 (bounded priors).** log P_u(f) = −w*(f)·u log u + O(u). Upper bound: zonotope freezing plus Brunn's theorem. Lower bound: margins.
+
+**Proposition 13 (atom at zero).** With a spike-and-slab inert prior of atom q, log P_u = w*·u log q + O(√u).
+
+**Theorem 17 (razor-tail).** For one needed unit, with active parameters i.i.d. from p_a and inert weights i.i.d. with a bounded density positive at 0 and a finite mean:
+
+| tail of p_a | −log P_u |
+|---|---|
+| bounded support | u log u + O(u) |
+| exp(−c\|x\|^β), β > 1 | (1 − 1/β)·u log u + O(u) |
+| exp(−c\|x\|), Laplace | Θ(u) |
+| exp(−c\|x\|^β), β < 1 | Θ(u^β) |
+| \|x\|^{−1−α} | Θ(log u) |
+
+*Proof idea.* P_u = E[G_u(μ₋(θ), μ₊(θ))], where μ± are degree-1 homogeneous margins. The small-ball volume of {Σv⁺ ≤ A, Σv⁻ ≤ B} lies between (A+B)^u/u! and (2(A+B))^u/u!. The light-tail rate is a Laplace-integral trade-off between the scale's tail exp(−s^β) and s^u/u!, optimised at s ≍ u^{1/β}. Heavy tails let the scale reach s ≍ u, where the inert weights fit at constant probability.
+
+Corollary 17a: without masked flips, each needed unit has its own scale, so the coefficient is w*·(1 − 1/β), and likewise for the other tails. Conjecture 17b states the same for all f.
+
+**Consequences.**
+- "Densities give a factorial razor, atoms an exponential one" (P501, P502) holds only for bounded support. An untruncated Laplace prior already gives an exponential razor, and a Gaussian gives half the factorial one.
+- For volume-based accounts of generalisation, the choice between a Gaussian and a uniform measure is not cosmetic: it halves the cost of irrelevant inputs per needed unit.
+
+## 5. Experiments
+
+- **Grid counts** (Spikes 290–334): 19 exact XOR cells; full width-3 classification; exponential-polynomial laws predicted out of sample.
+- **Continuous rates** (Spikes 300, 301): importance-sampled slopes −0.94 ± 0.23 (AND, w* = 1) and −2.08 ± 0.35 (XOR, w* = 2), against −1 and −2.
+- **Atom against density** (Spikes 309, 318, 320): an atom changes the form of the razor; a truncated density only rescales it.
+- **Tail coefficients** (Spike 336): exact quadrature for a single AND unit with five active-weight tails, u = 8 … 128. *Results to be inserted from `experiments/SPIKE_336_REPORT.md`.*
+- **Real data** (Spike 337): breast-cancer, 60 training points, u ∈ {0, 30, 100, 300} noise features; posteriors from exact Gibbs sampling.
+  - At u = 300 the test accuracy is 0.923 (Cauchy), 0.890 (Gauss) and 0.887 (cube).
+  - The noise share of ‖θ‖² is 0.05, 0.88 and 0.90.
+  - The Gauss–cube contrast is within split-to-split noise.
+
+## 6. Limitations and open problems
+
+- Theorem 17 is proved for one needed unit and for networks without masked flips. The general upper bound (Conjecture 17b) needs freezing with free unit scales.
+- The real-data test supports only the heavy-tail end. The factor 2 between Gaussian and bounded priors is not resolved there.
+- Learning dynamics are a separate question. Gradient training is not Bayesian sampling (Scherlis & Belrose, Appendix A.3). Our training-side observations (P509, P517) are small, tanh-only effects and are not claimed here.
+- Grid laws for general W and m: the degree pattern of the exponential-polynomial law beyond W = 2 is open. So are a human proof of the weight-2 capacity bound and the width-4 capacities.
+
+## References (read; see `charter/LITERATURE_REVIEW.md` §5)
+
+Buzaglo et al. arXiv:2402.06323 · Castillo & van der Vaart, Ann. Statist. 2012 (arXiv:1211.1197) · Castillo, Schmidt-Hieber & van der Vaart, Ann. Statist. 2015 (arXiv:1403.0735) · Erdős 1945 (Littlewood–Offord) · Gardner 2002 (Brunn–Minkowski) · Kane & Williams, STOC 2016 (arXiv:1511.07860) · Meyer & Wintenberger arXiv:1907.00686 · Scherlis & Belrose arXiv:2501.18812 · Valle-Pérez et al. arXiv:1805.08522.
