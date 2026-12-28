@@ -6358,5 +6358,29 @@
   "verdict": "HELD",
   "measured": "9/9 exact at m=3, W=1, u=4",
   "bar": "all equal held; any differs broken"
+ },
+ {
+  "key": "324:H324.1",
+  "spike": "324",
+  "id": "H324.1",
+  "verdict": "HELD",
+  "measured": "39552/39552 reproduce N0, N1, N2",
+  "bar": "all held; any fails broken"
+ },
+ {
+  "key": "324:H324.2",
+  "spike": "324",
+  "id": "H324.2",
+  "verdict": "HELD",
+  "measured": "kappa: 0 x39392, 1 x96 (parity gap), 2 x64 (weight-2)",
+  "bar": "exactly the 160 absorbers positive held"
+ },
+ {
+  "key": "324:H324.3",
+  "spike": "324",
+  "id": "H324.3",
+  "verdict": "HELD",
+  "measured": "F3 = 0 for all",
+  "bar": "all zero held"
  }
 ]

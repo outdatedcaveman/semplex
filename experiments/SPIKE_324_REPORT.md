@@ -1,6 +1,6 @@
 # Spike 324: the capacity law for all 39,552 three-neuron tasks, for every u (computer-assisted, C port)
 
-**Date:** 2026-12-28 · **Status:** pre-registered (no counted run yet) · **Follows:** Spike 323 (P505), Theorem 15.
+**Date:** 2026-12-28 · **Status:** answered (HELD ×3) · **Follows:** Spike 323 (P505), Theorem 15.
 
 ## Question
 
@@ -25,4 +25,17 @@ Spike 323 proved the capacity law (via slack regions) for 568 of the 39,552 four
 
 ## Results
 
-(none yet)
+Run 2026-12-28 (`experiments/results/spike324.json`, raw `spike324_raw.txt`), 4 parallel shards, all 39,552 tasks.
+
+| ID | Verdict | Measured |
+|---|---|---|
+| H324.1 | **HELD** | 39,552/39,552 tasks reproduce the counted N₀, N₁ and N₂ exactly |
+| H324.2 | **HELD** | κ = 0 for 39,392 tasks, κ = 1 for exactly the 96 parity-gap tasks, κ = 2 for exactly the 64 weight-2 tasks |
+| H324.3 | **HELD** | F₃ = 0 for every task |
+
+**Reading.** This is a complete, computer-assisted classification of the inert spectrum at width 3 (m = 4, unit weights), valid for every u:
+- 39,392 tasks have N_u = N₀ for all u, so Theorem 3's exact constancy holds for all of them;
+- 96 have N_u = 384 + 96u;
+- 64 have N_u = 7,488 + 1,968u + 192·C(u, 2).
+
+The refutation of exact constancy at width 3 (P483) is confined to exactly these two classes, and their counts are known in closed form.

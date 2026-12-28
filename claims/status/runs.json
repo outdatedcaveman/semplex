@@ -2778,5 +2778,15 @@
   "learned": "Theorem 15 extends to free units and unbounded regions, covering the exponential regime (constant and threshold tasks) as well as the polynomial one.",
   "moved": "S2: PARTIAL → PARTIAL (slack-region theorem covers free units (P507))",
   "claims": "P507"
+ },
+ {
+  "spike": "324",
+  "date": "2026-12-28",
+  "commit": "(this commit)",
+  "question": "Does a slack-region enumeration classify the capacity of all 39,552 width-3 tasks for every u?",
+  "overall": "HELD (3)",
+  "learned": "Complete computer-assisted classification of the width-3 inert spectrum for every u: constancy for all tasks except exactly two classes with closed-form linear and quadratic counts.",
+  "moved": "S2: PARTIAL → PARTIAL (width-3 inert spectrum fully classified (P508))",
+  "claims": "P508"
  }
 ]

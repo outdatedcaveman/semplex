@@ -1,0 +1,21 @@
+{
+ "n_tasks": 39552,
+ "n_missing": 0,
+ "fail_counted": [],
+ "n_fail_counted": 0,
+ "kappa_hist": {
+  "0": 39392,
+  "1": 96,
+  "2": 64,
+  "3": 0,
+  "4": 0
+ },
+ "fail_kappa": [],
+ "n_fail_kappa": 0,
+ "n_F3_pos": 0,
+ "verdicts": {
+  "H324.1": "HELD",
+  "H324.2": "HELD",
+  "H324.3": "HELD"
+ }
+}

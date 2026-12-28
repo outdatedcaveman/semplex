@@ -10765,6 +10765,45 @@
    "claims": [
     "P507"
    ]
+  },
+  {
+   "spike": "324",
+   "date": "2026-12-28",
+   "commit": "(this commit)",
+   "question": "Does a slack-region enumeration classify the capacity of all 39,552 width-3 tasks for every u?",
+   "overall": "HELD (3)",
+   "verdicts": [
+    {
+     "id": "H324.1",
+     "verdict": "HELD",
+     "measured": "39552/39552 reproduce N0, N1, N2",
+     "bar": "all held; any fails broken"
+    },
+    {
+     "id": "H324.2",
+     "verdict": "HELD",
+     "measured": "kappa: 0 x39392, 1 x96 (parity gap), 2 x64 (weight-2)",
+     "bar": "exactly the 160 absorbers positive held"
+    },
+    {
+     "id": "H324.3",
+     "verdict": "HELD",
+     "measured": "F3 = 0 for all",
+     "bar": "all zero held"
+    }
+   ],
+   "learned": "Complete computer-assisted classification of the width-3 inert spectrum for every u: constancy for all tasks except exactly two classes with closed-form linear and quadratic counts.",
+   "gaps_moved": [
+    {
+     "gap": "S2",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "width-3 inert spectrum fully classified (P508)"
+    }
+   ],
+   "claims": [
+    "P508"
+   ]
   }
  ]
 }
