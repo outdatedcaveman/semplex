@@ -50,4 +50,4 @@ Run 2026-12-28 (`experiments/results/spike321.json`). The direct count took 15 s
 - The compensating set is stable from W = 3 to W = 4. f = 25's channel, which opened at W = 3, stays open.
 - Because the algorithm's cost does not depend on 2^u, Theorem 15 gives exact counts at sizes that direct enumeration cannot reach. For example, at W = 3 (computed to u = 9; a consequence, not a verdict):
 - six of the seven classes have degree exactly 4 = 2(W − 1), compensating ones included (F₄ > 0, F₅ = 0), so compensation adds networks without raising the capacity here;
-- f = 30 has degree 2 (F = 2,880, 1,600, 320, 0, …), because in all of its decompositions one unit has no slack.
+- f = 30 has degree 2 (F = 2,880, 1,600, 320, 0, …), consistent with one unit having no slack in every decomposition (not yet checked).
