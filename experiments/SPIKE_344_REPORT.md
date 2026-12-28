@@ -1,6 +1,6 @@
 # Spike 344: the razor law for two needed units (XOR)
 
-**Date:** 2026-12-28 · **Status:** pre-registered · **Follows:** Spikes 336, 338 (one unit); Corollary 17a, Conjecture 17b, Theorem 12.
+**Date:** 2026-12-28 · **Status:** answered (HELD ×5) · **Follows:** Spikes 336, 338 (one unit); Corollary 17a, Conjecture 17b, Theorem 12.
 
 ## Question
 
@@ -42,3 +42,28 @@ Here P_AND = P_NAND, P_OR = P_NOR, and every one-point table equals P_ONEPT, by 
 | H344.6 | every table has the one-unit coefficient | all 12 (prior, table) c within 0.03 of 1 − 1/β |
 
 Each hypothesis is broken otherwise. (H344.1, the factorisation, was settled by the check above before registration, so it is not a verdict.)
+
+## Results
+
+Run 2026-12-28 (`experiments/results/spike344.json`). −log P_net(u) for XOR from the exact formula:
+
+| prior | u = 32 | 64 | 128 | 256 |
+|---|---|---|---|---|
+| uniform | 190.05 | 441.36 | 1027.96 | 2373.81 |
+| gennorm4 | 177.41 | 399.60 | 907.09 | 2051.56 |
+| gauss | 129.33 | 283.16 | 631.25 | 1411.39 |
+| laplace | 87.26 | 166.12 | 323.83 | 639.26 |
+
+| ID | Verdict | Measured | Predicted |
+|---|---|---|---|
+| H344.2 | **HELD** | c_XOR = 1.9986 | 2 |
+| H344.3 | **HELD** | c_XOR = 1.4968 | 1.5 |
+| H344.4 | **HELD** | c_XOR = 0.9817 | 1 |
+| H344.5 | **HELD** | c_XOR = 0.0000 | 0 |
+| H344.6 | **HELD** | per-table c: uniform 0.9992, 0.9993, 0.9993; exp(−x⁴) 0.7488, 0.7484, 0.7484; Gaussian 0.4930, 0.4909, 0.4909; Laplace -0.0000, 0.0000, 0.0000 | 1 − 1/β |
+
+**Reading.**
+- With two needed units, the razor coefficient is exactly the sum of the two units' coefficients, 2(1 − 1/β), in every regime tested, including the MDL line (Laplace).
+- With the exact factorisation (Theorem 22, checked against full-network Monte Carlo), this settles Conjecture 17b for XOR in [2,1] networks: the first multi-unit case of the razor law.
+- Every non-constant 2-input table (AND, OR, one-point) has the one-unit coefficient. The coefficient depends on the prior, not on which function the unit computes.
+- Networks whose slack regions are not boxes (masked flips, Theorem 15) remain open.

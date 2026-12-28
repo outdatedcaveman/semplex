@@ -2948,5 +2948,35 @@
   "learned": "Depth acts as a tail exponent: depth 2 on the MDL line, depth 3 u^(2/3), depth 4 u^(1/2); exponents match the predicted single-layer priors to 0.002, the depth-4 constant converges slowly.",
   "moved": "S2: PARTIAL → PARTIAL (depth-as-tail confirmed at the volume level (P525))",
   "claims": "P525"
+ },
+ {
+  "spike": "343",
+  "date": "2026-12-28",
+  "commit": "(this commit)",
+  "question": "Does the razor law hold at new slack exponents p = 3 and 4 (irrelevant inputs in l_q balls, dual norm)?",
+  "overall": "HELD (8), BROKEN (1)",
+  "learned": "The dual-norm reading holds: coefficient 1/12 measured as 0.082, the MDL line moves to beta = 4 at p = 4, the Cauchy rate scales as 1/p; the u^(1/4) regime is not resolvable at u <= 256.",
+  "moved": "S2: PARTIAL → PARTIAL (razor law at p = 3, 4 (P526))",
+  "claims": "P526"
+ },
+ {
+  "spike": "345",
+  "date": "2026-12-28",
+  "commit": "(this commit)",
+  "question": "Do coordinate-wise input gates make trained MLPs ignore irrelevant inputs (and dense depth not)?",
+  "overall": "HELD (3)",
+  "learned": "One elementwise input gate turns a ReLU MLP trained with weight decay into an irrelevance-robust learner; two gates keep cancer accuracy at its noise-free value with 300 noise features; extra dense layers do nothing.",
+  "moved": "S2: PARTIAL → PARTIAL (practical consequence in trained nonlinear networks (P527))",
+  "claims": "P527"
+ },
+ {
+  "spike": "344",
+  "date": "2026-12-28",
+  "commit": "(this commit)",
+  "question": "Does the razor law hold for two needed units (XOR in [2,1] networks): coefficient 2(1 - 1/beta)?",
+  "overall": "HELD (5)",
+  "learned": "Two needed units pay exactly twice the one-unit razor (exact factorisation, real weights); the coefficient depends on the prior, not on the table.",
+  "moved": "S2: PARTIAL → PARTIAL (Conjecture 17b settled for XOR (P528))",
+  "claims": "P528"
  }
 ]

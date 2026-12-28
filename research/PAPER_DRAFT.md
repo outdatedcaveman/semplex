@@ -89,7 +89,7 @@ Theorem 17 is one row of a two-exponent law. Let p be the exponent of the slack 
 
 *Dual-norm reading (Theorem 18′).* If the irrelevant inputs range over a symmetric convex set Y, the slack body is its polar. For ℓ^q balls, p = q/(q − 1): the Boolean cube gives ℓ¹, the Euclidean ball gives ℓ², and one-hot inputs give ℓ^∞.
 
-*Several units (Theorem 22).* For XOR in [2,1] networks the prior mass factorises exactly into two single-unit masses (no compensation, real weights), so the razor coefficient doubles.
+*Several units (Theorem 22).* For XOR in [2,1] networks the prior mass factorises exactly into two single-unit masses (no compensation, real weights), so the razor coefficient doubles. Measured (Spike 344): 1.9986, 1.4968, 0.9817 and 0.000, against 2, 1.5, 1 and 0.
 
 *Evidence.*
 - p = 3 and 4, exact quadrature (Spike 343): c = 0.332, 0.082 (prediction 1/12), 0.2485 and −0.001, against ⅓, 1/12, ¼ and 0. Cauchy rates 0.699 and 0.521 per doubling against 0.693 and 0.520. One miss: u^{1/4} is unresolvable at u ≤ 256.

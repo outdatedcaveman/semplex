@@ -11531,6 +11531,57 @@
    "claims": [
     "P527"
    ]
+  },
+  {
+   "spike": "344",
+   "date": "2026-12-28",
+   "commit": "(this commit)",
+   "question": "Does the razor law hold for two needed units (XOR in [2,1] networks): coefficient 2(1 - 1/beta)?",
+   "overall": "HELD (5)",
+   "verdicts": [
+    {
+     "id": "H344.2",
+     "verdict": "HELD",
+     "measured": "c_XOR = 1.9986 (uniform)",
+     "bar": "|c - 2| <= 0.05"
+    },
+    {
+     "id": "H344.3",
+     "verdict": "HELD",
+     "measured": "c_XOR = 1.4968 (beta 4)",
+     "bar": "|c - 1.5| <= 0.05"
+    },
+    {
+     "id": "H344.4",
+     "verdict": "HELD",
+     "measured": "c_XOR = 0.9817 (Gaussian)",
+     "bar": "|c - 1| <= 0.05"
+    },
+    {
+     "id": "H344.5",
+     "verdict": "HELD",
+     "measured": "c_XOR = 0.0000 (Laplace)",
+     "bar": "|c| <= 0.05"
+    },
+    {
+     "id": "H344.6",
+     "verdict": "HELD",
+     "measured": "all 12 table coefficients within 0.01 of 1 - 1/beta",
+     "bar": "within 0.03"
+    }
+   ],
+   "learned": "Two needed units pay exactly twice the one-unit razor (exact factorisation, real weights); the coefficient depends on the prior, not on the table.",
+   "gaps_moved": [
+    {
+     "gap": "S2",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "Conjecture 17b settled for XOR (P528)"
+    }
+   ],
+   "claims": [
+    "P528"
+   ]
   }
  ]
 }

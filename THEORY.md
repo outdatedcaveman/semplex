@@ -636,5 +636,5 @@ Tests of the leap conjectures in `research/LEAPS.md`:
   - the MDL line moves to β = 4 at p = 4 (c = −0.001);
   - the Cauchy rate scales as 1/p (0.699 and 0.521 per doubling).
   - The miss: p = 4 with Laplace, where the predicted u^{1/4} cannot be resolved at u ≤ 256.
-- **Theorem 22 (exact XOR factorisation, real weights).** P_net = Σ_g P(g)·Σ P_T1·P_T2. It matches a full-network Monte Carlo at u = 0–3. It proves Conjecture 17b for XOR: twice the one-unit razor. The coefficients are tested in Spike 344.
+- **Theorem 22 (exact XOR factorisation, real weights).** P_net = Σ_g P(g)·Σ P_T1·P_T2. It matches a full-network Monte Carlo at u = 0–3. It proves Conjecture 17b for XOR: twice the one-unit razor. Confirmed (P528): XOR coefficients 1.9986, 1.4968, 0.9817, 0.000 against 2, 1.5, 1, 0, and every 2-input table has the one-unit coefficient.
 - **Gated MLPs (P527).** One elementwise input gate before a ReLU MLP trained with weight decay cuts the weight on 300 noise features from 0.78 to 0.48 (cancer) and from 0.67 to 0.24 (digits); two gates cut it to 0.16 and 0.016. Accuracy improves in 17–18 of 18 runs. An extra dense layer does nothing, as Proposition 21 predicts.

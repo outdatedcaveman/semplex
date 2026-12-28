@@ -107,7 +107,7 @@ exactly, for any prior that is i.i.d. across units.
 
 By Theorem 17 applied to each table, −log P_net(u) = 2(1 − 1/β)·u log u + O(u) for β > 1, and correspondingly in the other regimes (twice the one-unit rate, from the dominant pair). This proves Conjecture 17b for XOR, the first w* = 2 case.
 
-Checks: the formula matches a full-network Monte Carlo at u = 0–3 (Spike 344's pre-registration check, |z| ≤ 1.9). The coefficients are tested in Spike 344.
+Checks: the formula matches a full-network Monte Carlo at u = 0–3 (Spike 344's pre-registration check, |z| ≤ 1.9). The XOR coefficients measured in Spike 344 (P528) are 1.9986, 1.4968, 0.9817 and 0.000, against 2, 1.5, 1 and 0.
 
 ## Practical corollary (Spike 345)
 
