@@ -1,0 +1,28 @@
+{
+ "relu_u2": {
+  "n_runs": 576,
+  "median_cancel_A": 0.5213083207418431,
+  "median_cancel_N": 0.45317755175125457,
+  "ratio": 1.1503401232636186,
+  "converged": {
+   "A": 1.0,
+   "N": 1.0
+  },
+  "inert_ratio_A_over_N": 7.089424103010336
+ },
+ "tanh_u4": {
+  "n_runs": 576,
+  "median_cancel_A": 0.6334573375421182,
+  "median_cancel_N": 0.8019561505127999,
+  "ratio": 0.7898902416760101,
+  "converged": {
+   "A": 1.0,
+   "N": 1.0
+  },
+  "inert_ratio_A_over_N": 1.4527423112956663
+ },
+ "verdicts": {
+  "H330.1": "BROKEN",
+  "H330.2": "HELD"
+ }
+}

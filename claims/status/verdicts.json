@@ -6438,5 +6438,21 @@
   "verdict": "HELD",
   "measured": "8/8 cells at u=5,6",
   "bar": "all equal held"
+ },
+ {
+  "key": "330:H330.1",
+  "spike": "330",
+  "id": "H330.1",
+  "verdict": "BROKEN",
+  "measured": "ReLU u=2 cancellation ratio 1.15 (inert ratio 7.1x)",
+  "bar": "<= 0.90 held; >= 1.00 broken"
+ },
+ {
+  "key": "330:H330.2",
+  "spike": "330",
+  "id": "H330.2",
+  "verdict": "HELD",
+  "measured": "tanh u=4 cancellation ratio 0.79",
+  "bar": "<= 0.90 held"
  }
 ]

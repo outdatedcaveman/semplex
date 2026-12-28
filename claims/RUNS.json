@@ -10909,6 +10909,39 @@
    "claims": [
     "P511"
    ]
+  },
+  {
+   "spike": "330",
+   "date": "2026-12-28",
+   "commit": "(this commit)",
+   "question": "Does the cancellation mechanism generalise to ReLU networks and to u = 4?",
+   "overall": "BROKEN (1), HELD (1)",
+   "verdicts": [
+    {
+     "id": "H330.1",
+     "verdict": "BROKEN",
+     "measured": "ReLU u=2 cancellation ratio 1.15 (inert ratio 7.1x)",
+     "bar": "<= 0.90 held; >= 1.00 broken"
+    },
+    {
+     "id": "H330.2",
+     "verdict": "HELD",
+     "measured": "tanh u=4 cancellation ratio 0.79",
+     "bar": "<= 0.90 held"
+    }
+   ],
+   "learned": "The parity-gap learning effect is general (ReLU retains 7.1x more inert weight) but its mechanism depends on the activation: cancellation in tanh, something else in ReLU (gating is the candidate).",
+   "gaps_moved": [
+    {
+     "gap": "A9",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "mechanism activation-dependent (P512)"
+    }
+   ],
+   "claims": [
+    "P512"
+   ]
   }
  ]
 }

@@ -2818,5 +2818,15 @@
   "learned": "At m = 3 every one-unit function follows 3^u(504u + b) + 16u + d exactly; slopes are common to all one-unit functions and the task enters only through the constants.",
   "moved": "S2: PARTIAL → PARTIAL (exponential-polynomial law at m = 3 (P511))",
   "claims": "P511"
+ },
+ {
+  "spike": "330",
+  "date": "2026-12-28",
+  "commit": "(this commit)",
+  "question": "Does the cancellation mechanism generalise to ReLU networks and to u = 4?",
+  "overall": "BROKEN (1), HELD (1)",
+  "learned": "The parity-gap learning effect is general (ReLU retains 7.1x more inert weight) but its mechanism depends on the activation: cancellation in tanh, something else in ReLU (gating is the candidate).",
+  "moved": "A9: PARTIAL → PARTIAL (mechanism activation-dependent (P512))",
+  "claims": "P512"
  }
 ]
