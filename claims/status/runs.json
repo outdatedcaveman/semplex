@@ -2838,5 +2838,25 @@
   "learned": "Unit-level gating does not explain the ReLU effect; the mechanism of the 7.1x ReLU retention remains open (cancellation and gating both fail as general explanations).",
   "moved": "A9: PARTIAL → PARTIAL (ReLU mechanism still open (P513))",
   "claims": "P513"
+ },
+ {
+  "spike": "332",
+  "date": "2026-12-28",
+  "commit": "(this commit)",
+  "question": "Is ReLU's 7x effect in the inert weights or the relevant weights, and is it slice gating?",
+  "overall": "BROKEN (2)",
+  "learned": "The ReLU 7.1x was an artefact of the per-unit ratio statistic (units with tiny relevant norms); parity-gap tasks have smaller inert norms. The tanh results use the same statistic and must be re-checked.",
+  "moved": "A9: PARTIAL → PARTIAL (ReLU effect retracted as ratio artefact (P514))",
+  "claims": "P514"
+ },
+ {
+  "spike": "333",
+  "date": "2026-12-28",
+  "commit": "(this commit)",
+  "question": "Does the W = 2 one-unit law have the form 5^u quadratic + quadratic?",
+  "overall": "BROKEN (1)",
+  "learned": "The polynomial part at W = 2 is cubic, not quadratic: post hoc 5^u(quadratic) + cubic fits u <= 7 and passes at u = 8; out-of-sample test in Spike 334.",
+  "moved": "S2: PARTIAL → PARTIAL (W = 2 form corrected (P515))",
+  "claims": "P515"
  }
 ]

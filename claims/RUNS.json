@@ -10975,6 +10975,66 @@
    "claims": [
     "P513"
    ]
+  },
+  {
+   "spike": "332",
+   "date": "2026-12-28",
+   "commit": "(this commit)",
+   "question": "Is ReLU's 7x effect in the inert weights or the relevant weights, and is it slice gating?",
+   "overall": "BROKEN (2)",
+   "verdicts": [
+    {
+     "id": "H332.1",
+     "verdict": "BROKEN",
+     "measured": "median per-task inert norm A/N = 0.63 (relevant 1.10)",
+     "bar": ">= 1.5 held; <= 1.0 broken"
+    },
+    {
+     "id": "H332.2",
+     "verdict": "BROKEN",
+     "measured": "Spearman(ratio, slice inactivity) = -0.03",
+     "bar": ">= 0.2 held; <= 0 broken"
+    }
+   ],
+   "learned": "The ReLU 7.1x was an artefact of the per-unit ratio statistic (units with tiny relevant norms); parity-gap tasks have smaller inert norms. The tanh results use the same statistic and must be re-checked.",
+   "gaps_moved": [
+    {
+     "gap": "A9",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "ReLU effect retracted as ratio artefact (P514)"
+    }
+   ],
+   "claims": [
+    "P514"
+   ]
+  },
+  {
+   "spike": "333",
+   "date": "2026-12-28",
+   "commit": "(this commit)",
+   "question": "Does the W = 2 one-unit law have the form 5^u quadratic + quadratic?",
+   "overall": "BROKEN (1)",
+   "verdicts": [
+    {
+     "id": "H333.1",
+     "verdict": "BROKEN",
+     "measured": "6/6 cells at u = 6..8 differ",
+     "bar": "all equal held"
+    }
+   ],
+   "learned": "The polynomial part at W = 2 is cubic, not quadratic: post hoc 5^u(quadratic) + cubic fits u <= 7 and passes at u = 8; out-of-sample test in Spike 334.",
+   "gaps_moved": [
+    {
+     "gap": "S2",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "W = 2 form corrected (P515)"
+    }
+   ],
+   "claims": [
+    "P515"
+   ]
   }
  ]
 }

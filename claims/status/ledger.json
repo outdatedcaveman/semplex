@@ -1,7 +1,7 @@
 [
  {
   "metric": "Claims",
-  "value": 481
+  "value": 483
  },
  {
   "metric": "Ledger problems",
@@ -13,6 +13,6 @@
  },
  {
   "metric": "Frozen spike files",
-  "value": 1218
+  "value": 1221
  }
 ]

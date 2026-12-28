@@ -6470,5 +6470,29 @@
   "verdict": "HELD",
   "measured": "top-unit inactivity A/N = 1.109",
   "bar": ">= 1.10 held; <= 1.00 broken"
+ },
+ {
+  "key": "332:H332.1",
+  "spike": "332",
+  "id": "H332.1",
+  "verdict": "BROKEN",
+  "measured": "median per-task inert norm A/N = 0.63 (relevant 1.10)",
+  "bar": ">= 1.5 held; <= 1.0 broken"
+ },
+ {
+  "key": "332:H332.2",
+  "spike": "332",
+  "id": "H332.2",
+  "verdict": "BROKEN",
+  "measured": "Spearman(ratio, slice inactivity) = -0.03",
+  "bar": ">= 0.2 held; <= 0 broken"
+ },
+ {
+  "key": "333:H333.1",
+  "spike": "333",
+  "id": "H333.1",
+  "verdict": "BROKEN",
+  "measured": "6/6 cells at u = 6..8 differ",
+  "bar": "all equal held"
  }
 ]

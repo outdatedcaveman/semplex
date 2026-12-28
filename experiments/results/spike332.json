@@ -1,0 +1,10 @@
+{
+ "median_inert_norm_A_over_N": 0.6331425468888996,
+ "median_relevant_norm_A_over_N": 1.0958526007213865,
+ "spearman_ratio_slice_inactive_A": -0.029101898753025643,
+ "n_units_A": 1106,
+ "verdicts": {
+  "H332.1": "BROKEN",
+  "H332.2": "BROKEN"
+ }
+}
