@@ -63,6 +63,7 @@ The codimension laws (Theorems 1–10, `research/CODIMENSION_THEOREM.md`, `resea
 - *Partly refuted.* Every slice-with-gap task absorbs (96/96, H311.2 HELD), but these are not all the absorbers: 64 of 160 lie outside (H311.1 BROKEN).
 - *Post hoc:* the 64 are exactly the threshold functions needing a weight of 2, which unit-weight networks emulate with three neurons.
 - So the inert spectrum sees two arithmetic mechanisms that w* cannot distinguish: a parity gap on a slice, and weight emulation.
+- *Learnability (Spike 319, P500):* GD keeps about 2× more inert weight on absorbing tasks (p = 5 × 10⁻¹²). For the weight-2 class this is a live-width confound; part of the effect survives for the parity-gap class (1.70× and 1.20× at equal live width). Weak support.
 - *Held out (Spike 313, P497):* at u = 2 the same 160 tasks, and no others, absorb, with one count per class. **L6's gauge capacity depends on the mechanism:** the parity gap has capacity exactly 1 (N_u = 384 + 96u, linear), while weight emulation grows quadratically (second difference 192).
 
 ---
@@ -100,6 +101,15 @@ The codimension laws (Theorems 1–10, `research/CODIMENSION_THEOREM.md`, `resea
 **Prediction.** The maximal inert support carried by a needed neuron grows with width at fixed m (0 at width 2 by Theorem 3, > 0 at width 3 by Spike 302), with a formula in terms of lattice slices of the task's minimal circuits.
 
 **Test.** For each width-3 absorbing task, compute the maximal inert support over minimal networks, and extend to width 4.
+
+**Status (28 Dec): HELD as an exact law (Spikes 313, 317; Proposition 14, P499).** Gauge capacity is an integer per mechanism, and it equals the degree of the task's count in u:
+- parity gap: capacity 1, N_u = 384 + 96u;
+- weight emulation: capacity 2, N_u = 7,488 + 1,968u + 192·C(u, 2);
+- non-absorbing tasks: capacity 0.
+
+All 160 absorbers were predicted at u = 3 before counting.
+
+A second channel, *compensation by masked flips*, appears in 2-unit networks at m = 3 (Spike 316, P498): one unit flips a row the partner already masks. It depends on resolution; for f = 25 it opens only at W = 3, adding exactly 176 networks per inert input.
 
 ---
 

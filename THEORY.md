@@ -564,3 +564,10 @@ Tests of the leap conjectures in `research/LEAPS.md`:
 - **Exact grid law (P495, Theorem 12).** On a weight grid [−W, W], the XOR count is N_u = 16·S_W(u)², with S_W a slack-budget polynomial of degree W − 1. For needed units the grid razor is polynomial with degree equal to the weight budget, and its continuum limit is Theorem 7's ℓ₁-volume law. Six counts were predicted before counting and all matched.
 - **Phase transition in the volume measure, not in SGD (P492, P490).** The uniform measure's share of minimal AND mechanisms rises from 0.870 to 0.999 over u = 0…6. Gradient descent's minimal-width rate stays near 60%. **Refuted: L1, "irrelevant inputs push gradient descent toward the minimal circuit".**
 - **Refuted: "the inert-absorbing three-neuron tasks are exactly the slice-with-gap tasks" (P493).** Slice-with-gap is sufficient (96/96) but misses 64 absorbers. Post hoc, these are the weight-2 threshold functions that unit-weight networks emulate with three neurons; the held-out test is Spike 313.
+
+## Leap tests, round 2: capacity and compensation, 28 December (P498–P500)
+
+- **Gauge capacity is the degree of the count (P499, Proposition 14).** If every network for f carries at most c non-zero inert weights, then N_u(f) = Σ_{k ≤ c} C(u, k)·Δ_k. At width 3, the parity gap has capacity 1 and weight emulation capacity 2; both were predicted exactly for all 160 absorbers at u = 3.
+- **The slack-budget law at three inputs (P498).** At W = 2 the counts of 2-unit networks are polynomials of degree ≤ 2(W − 1) in u, confirmed out of sample. The no-compensation product formula is exact for four of seven function classes. **Refuted as a general law:** three classes have compensation by masked flips, and in one of them (f = 25) the channel opens only at W = 3.
+- **Learning (P500).** GD keeps more inert weight on absorbing tasks. This is confounded for the weight-2 class (one live unit in real-weight networks) and partly survives for the parity-gap class.
+- **Lean.** The no-compensation lemma and the unit slack budget behind Theorem 12 are machine-checked (`proofs/lean/NoCompensation.lean`).
