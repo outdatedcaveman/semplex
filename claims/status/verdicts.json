@@ -6454,5 +6454,21 @@
   "verdict": "HELD",
   "measured": "tanh u=4 cancellation ratio 0.79",
   "bar": "<= 0.90 held"
+ },
+ {
+  "key": "331:H331.1",
+  "spike": "331",
+  "id": "H331.1",
+  "verdict": "BROKEN",
+  "measured": "Spearman(unit inert ratio, inactivity) = -0.004",
+  "bar": ">= 0.2 held; <= 0 broken"
+ },
+ {
+  "key": "331:H331.2",
+  "spike": "331",
+  "id": "H331.2",
+  "verdict": "HELD",
+  "measured": "top-unit inactivity A/N = 1.109",
+  "bar": ">= 1.10 held; <= 1.00 broken"
  }
 ]

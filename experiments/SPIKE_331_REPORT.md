@@ -1,6 +1,6 @@
 # Spike 331: is ReLU's retention of inert weight on parity-gap tasks explained by gating?
 
-**Date:** 2026-12-28 · **Status:** pre-registered (no counted run yet) · **Follows:** Spike 330 (P512).
+**Date:** 2026-12-28 · **Status:** answered (BROKEN, HELD) · **Follows:** Spike 330 (P512).
 
 ## Question
 
@@ -23,4 +23,15 @@ Otherwise NEITHER.
 
 ## Results
 
-(none yet)
+Run 2026-12-28 (`experiments/results/spike331.json`, raw `spike331_runs.json`), 2,269 live units.
+
+| ID | Verdict | Measured |
+|---|---|---|
+| H331.1 | **BROKEN** | Spearman(unit inert ratio, inactivity) = −0.004 |
+| H331.2 | **HELD** (barely) | highest-ratio unit's inactivity A / N = 0.531 / 0.479 = 1.109 (bar 1.10) |
+
+**Reading.**
+- Gating does not explain which ReLU units keep inert weight: across units there is no relation at all.
+- On parity-gap tasks, the unit carrying the most inert weight is somewhat more often inactive, but only just at the bar.
+- The ReLU mechanism behind the 7.1× retention remains unidentified. Cancellation (Spike 330) and unit-level gating (here) both fail as general explanations.
+- The remaining candidates are structural: dead-on-the-slice units (inactive exactly on the parity-gap slice), or the order in which units are recruited.

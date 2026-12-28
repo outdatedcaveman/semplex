@@ -10942,6 +10942,39 @@
    "claims": [
     "P512"
    ]
+  },
+  {
+   "spike": "331",
+   "date": "2026-12-28",
+   "commit": "(this commit)",
+   "question": "Is ReLU's retention of inert weight on parity-gap tasks explained by gating?",
+   "overall": "BROKEN (1), HELD (1)",
+   "verdicts": [
+    {
+     "id": "H331.1",
+     "verdict": "BROKEN",
+     "measured": "Spearman(unit inert ratio, inactivity) = -0.004",
+     "bar": ">= 0.2 held; <= 0 broken"
+    },
+    {
+     "id": "H331.2",
+     "verdict": "HELD",
+     "measured": "top-unit inactivity A/N = 1.109",
+     "bar": ">= 1.10 held; <= 1.00 broken"
+    }
+   ],
+   "learned": "Unit-level gating does not explain the ReLU effect; the mechanism of the 7.1x ReLU retention remains open (cancellation and gating both fail as general explanations).",
+   "gaps_moved": [
+    {
+     "gap": "A9",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "ReLU mechanism still open (P513)"
+    }
+   ],
+   "claims": [
+    "P513"
+   ]
   }
  ]
 }

@@ -1,0 +1,11 @@
+{
+ "n_units": 2269,
+ "spearman_ratio_inactive": -0.003952428606694203,
+ "median_top_inactive_A": 0.53125,
+ "median_top_inactive_N": 0.4791666666666667,
+ "ratio": 1.108695652173913,
+ "verdicts": {
+  "H331.1": "BROKEN",
+  "H331.2": "HELD"
+ }
+}
