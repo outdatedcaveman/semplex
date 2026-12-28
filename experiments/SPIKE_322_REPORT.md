@@ -1,6 +1,6 @@
 # Spike 322: the parity-gap effect on learning, with real-weight width and live width controlled (leap L3)
 
-**Date:** 2026-12-28 · **Status:** pre-registered (no counted run yet) · **Follows:** Spike 319 (P500; confounded for the weight-2 class).
+**Date:** 2026-12-28 · **Status:** answered (HELD ×2) · **Follows:** Spike 319 (P500; confounded for the weight-2 class).
 
 ## Question
 
@@ -26,4 +26,23 @@ Otherwise NEITHER.
 
 ## Results
 
-(none yet)
+Run 2026-12-28 (`experiments/results/spike322.json`; raw `spike322_u2.json`, `spike322_u4.json`). All 1,152 runs converged.
+
+| u | stratified ratio (parity gap / matched) | permutation p | mean live width A / N |
+|---|---|---|---|
+| 2 | **1.32** | 0.0055 | 2.33 / 2.64 |
+| 4 | **1.27** | 0.0065 | 2.34 / 2.65 |
+
+| ID | Verdict | Measured |
+|---|---|---|
+| H322.1 | **HELD** | 1.32 ≥ 1.15, p = 0.0055 < 0.01 |
+| H322.2 | **HELD** | 1.27 ≥ 1.10 |
+
+**Reading.**
+- With popcount, real-weight width and live width all controlled, gradient descent keeps about 30% more weight on irrelevant inputs for parity-gap tasks, at both u = 2 and u = 4.
+- The threshold model's inert spectrum, an arithmetic property invisible to every size measure, predicts a measurable difference in what smooth networks learn. That is L3's learnability claim, now with the Spike 319 confound removed.
+
+**Caveats.**
+- The permutation shuffles runs, not tasks. With 3 seeds per task the runs are not independent, so the p-values are somewhat optimistic.
+- Parity-gap tasks still end with fewer live units on average (2.33 against 2.64). Stratification controls for this, but strata with fewer than 5 runs per group are dropped.
+- One architecture and one learning rate.

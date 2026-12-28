@@ -10627,6 +10627,39 @@
    "claims": [
     "P503"
    ]
+  },
+  {
+   "spike": "322",
+   "date": "2026-12-28",
+   "commit": "(this commit)",
+   "question": "Does the parity-gap learning effect survive when popcount, real-weight width and live width are controlled (leap L3)?",
+   "overall": "HELD (2)",
+   "verdicts": [
+    {
+     "id": "H322.1",
+     "verdict": "HELD",
+     "measured": "stratified ratio 1.32, p = 0.0055 (u = 2)",
+     "bar": ">= 1.15 and p < 0.01 held; <= 1.00 broken"
+    },
+    {
+     "id": "H322.2",
+     "verdict": "HELD",
+     "measured": "stratified ratio 1.27 (u = 4)",
+     "bar": ">= 1.10 held; <= 1.00 broken"
+    }
+   ],
+   "learned": "With confounds controlled, GD keeps about 30% more inert weight on parity-gap tasks at u = 2 and 4: the threshold-model inert spectrum predicts a difference in smooth-network learning that size measures cannot see. Run-level permutation makes p somewhat optimistic.",
+   "gaps_moved": [
+    {
+     "gap": "A9",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "inert spectrum predicts learning with confounds controlled (P504)"
+    }
+   ],
+   "claims": [
+    "P504"
+   ]
   }
  ]
 }

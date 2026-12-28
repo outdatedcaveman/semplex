@@ -2738,5 +2738,15 @@
   "learned": "Grid network counts are subset-sum counts of slack regions (Theorem 15), confirmed on a never-counted weight range with no fitted constant; compensation (non-box regions) is stable in W once open.",
   "moved": "S2: PARTIAL → PARTIAL (slack-region theorem confirmed out of sample (P503))",
   "claims": "P503"
+ },
+ {
+  "spike": "322",
+  "date": "2026-12-28",
+  "commit": "(this commit)",
+  "question": "Does the parity-gap learning effect survive when popcount, real-weight width and live width are controlled (leap L3)?",
+  "overall": "HELD (2)",
+  "learned": "With confounds controlled, GD keeps about 30% more inert weight on parity-gap tasks at u = 2 and 4: the threshold-model inert spectrum predicts a difference in smooth-network learning that size measures cannot see. Run-level permutation makes p somewhat optimistic.",
+  "moved": "A9: PARTIAL → PARTIAL (inert spectrum predicts learning with confounds controlled (P504))",
+  "claims": "P504"
  }
 ]

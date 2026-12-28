@@ -6286,5 +6286,21 @@
   "verdict": "HELD",
   "measured": "compensating set at W=4 = {6, 25, 27}",
   "bar": "exactly {6,25,27} held"
+ },
+ {
+  "key": "322:H322.1",
+  "spike": "322",
+  "id": "H322.1",
+  "verdict": "HELD",
+  "measured": "stratified ratio 1.32, p = 0.0055 (u = 2)",
+  "bar": ">= 1.15 and p < 0.01 held; <= 1.00 broken"
+ },
+ {
+  "key": "322:H322.2",
+  "spike": "322",
+  "id": "H322.2",
+  "verdict": "HELD",
+  "measured": "stratified ratio 1.27 (u = 4)",
+  "bar": ">= 1.10 held; <= 1.00 broken"
  }
 ]
