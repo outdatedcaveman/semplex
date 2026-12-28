@@ -11243,6 +11243,135 @@
    "claims": [
     "P521"
    ]
+  },
+  {
+   "spike": "339",
+   "date": "2026-12-28",
+   "commit": "(this commit)",
+   "question": "Does the razor law hold at p = 2 (probable correctness: CLT slack)?",
+   "overall": "HELD (5)",
+   "verdicts": [
+    {
+     "id": "H339.1",
+     "verdict": "HELD",
+     "measured": "c = 0.4986 (uniform)",
+     "bar": "|c - 0.5| <= 0.03"
+    },
+    {
+     "id": "H339.2",
+     "verdict": "HELD",
+     "measured": "c = 0.2488 (beta 4)",
+     "bar": "|c - 0.25| <= 0.03"
+    },
+    {
+     "id": "H339.3",
+     "verdict": "HELD",
+     "measured": "c = -0.0007 (Gaussian)",
+     "bar": "|c| <= 0.03"
+    },
+    {
+     "id": "H339.4",
+     "verdict": "HELD",
+     "measured": "gamma = 0.485 (Laplace)",
+     "bar": "0.4 <= gamma <= 0.6, L/u falling"
+    },
+    {
+     "id": "H339.5",
+     "verdict": "HELD",
+     "measured": "L(256) - L(128) = 1.054 (Cauchy)",
+     "bar": "0.5 <= dL <= 2.0"
+    }
+   ],
+   "learned": "Probable correctness lowers every light-tailed razor coefficient by exactly 1/2 and puts the Gaussian prior on the MDL line; the two-exponent law holds at ten (p, beta) points.",
+   "gaps_moved": [
+    {
+     "gap": "S2",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "two-exponent razor law confirmed at p = 2 (P522)"
+    }
+   ],
+   "claims": [
+    "P522"
+   ]
+  },
+  {
+   "spike": "341",
+   "date": "2026-12-28",
+   "commit": "(this commit)",
+   "question": "Does depth act as a tail exponent on real data (Bayesian deep diagonal perceptrons)?",
+   "overall": "HELD (3)",
+   "verdicts": [
+    {
+     "id": "H341.1",
+     "verdict": "HELD",
+     "measured": "noise share 0.879 > 0.772 > 0.473",
+     "bar": "L1 > L2 > L3"
+    },
+    {
+     "id": "H341.2",
+     "verdict": "HELD",
+     "measured": "accuracy 0.896 < 0.918 < 0.930 (L3 > L1 in 6/6)",
+     "bar": "L3 > L2 > L1"
+    },
+    {
+     "id": "H341.3",
+     "verdict": "HELD",
+     "measured": "drops 0.072 > 0.051 > 0.035",
+     "bar": "L1 > L2 > L3"
+    }
+   ],
+   "learned": "Products of Gaussian factors make the posterior ignore noise features; depth 3 beats a single-layer Cauchy prior.",
+   "gaps_moved": [
+    {
+     "gap": "S2",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "depth-as-tail confirmed on real data (P523)"
+    }
+   ],
+   "claims": [
+    "P523"
+   ]
+  },
+  {
+   "spike": "342",
+   "date": "2026-12-28",
+   "commit": "(this commit)",
+   "question": "Training front: does gradient descent follow the razor law's depth pattern, with no effect for dense layers?",
+   "overall": "HELD (3)",
+   "verdicts": [
+    {
+     "id": "H342.1",
+     "verdict": "HELD",
+     "measured": "noise share 0.878 > 0.814 > 0.717",
+     "bar": "depth1 > diag2 > diag3"
+    },
+    {
+     "id": "H342.2",
+     "verdict": "HELD",
+     "measured": "accuracy 0.725 > 0.700 > 0.679",
+     "bar": "diag3 > diag2 > depth1"
+    },
+    {
+     "id": "H342.3",
+     "verdict": "HELD",
+     "measured": "dense - depth1: share +0.005, acc +0.002",
+     "bar": "within 0.05 and 0.01"
+    }
+   ],
+   "learned": "GD reproduces the volume pattern: diagonal depth sparsifies, dense depth does nothing (rotation invariance). Caveat: without weight decay GD keeps the initialisation outside the data span.",
+   "gaps_moved": [
+    {
+     "gap": "S2",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "training dynamics agree with the volume razor (P524)"
+    }
+   ],
+   "claims": [
+    "P524"
+   ]
   }
  ]
 }

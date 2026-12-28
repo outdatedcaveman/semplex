@@ -610,3 +610,16 @@ Tests of the leap conjectures in `research/LEAPS.md`:
 - **Confirmed out of sample (P521, Spike 338).** With c fixed at 1, ¾, ½ and 0, the forecasts of −log P_256 were within 0.04–0.29 nats; a free fit on u = 32…256 gives 0.999, 0.748, 0.494, −0.001. Every regime of Theorem 17 is confirmed for one needed unit. The multi-unit case (Conjecture 17b) is open.
 - **Real data (P519).** A Cauchy-prior Bayesian perceptron keeps 5% of its weight on 300 noise features (Gauss 88%, cube 90%) and loses half as much accuracy. The Gauss/cube contrast is within noise.
 - **Lean.** The box-reduction lemma (extreme subset sums are Σv⁺ and −Σv⁻) is checked in core Lean (`proofs/lean/BoxReduction.lean`).
+
+## Round 9: the razor law, 28 December (P522–P525)
+
+- **Theorem 18 (two-exponent razor law; `research/RAZOR_LAW.md`).** For a scale-invariant unit, the cost of u irrelevant inputs depends only on the slack exponent p (exact correctness: ℓ¹, p = 1; probable correctness: ℓ², p = 2) and the prior's tail exponent β:
+  - (1/p − 1/β)·u log u for β > p;
+  - Θ(u) for β = p;
+  - Θ(u^{β/p}) for β < p;
+  - Θ(log u) for polynomial tails.
+- **MDL is the critical line β = p** of a phase diagram, not a universal law: factorial above it, stretched below it.
+- **Confirmed at p = 2 (P522).** Coefficients 0.4986, 0.2488, −0.0007 against ½, ¼, 0; Laplace γ = 0.485 against ½; Cauchy 1.054 per doubling against 1.040. Probable correctness lowers every coefficient by exactly ½.
+- **Depth is a tail exponent (Proposition 19).** A product of L Gaussian factors has tail exp(−(L/2)|x|^{2/L}). On real data (P523), Bayesian perceptrons with depth-L diagonal weights keep 88%, 77% and 47% of their weight on 300 noise features (L = 1, 2, 3), with accuracy 0.896, 0.918, 0.930.
+- **Independence, not tails (Propositions 20 and 21).** Rotation-invariant priors all give the Gaussian razor. A dense Gaussian layer is rotation invariant, so dense depth gives no razor change; only multiplicative structure tied to the input coordinates does.
+- **Training front (P524).** Gradient descent shows the same pattern: diagonal depth lowers the noise share from 0.878 to 0.814 to 0.717, while dense depth 2 gives 0.883. This is consistent with known implicit-bias results (Gunasekar et al. 2018). Caveat: without weight decay, gradient descent keeps its initialisation outside the data span.

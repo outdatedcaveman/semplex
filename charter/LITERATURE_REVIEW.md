@@ -1106,3 +1106,30 @@ What was read: arXiv abstracts; the full blog pages; the Nature/Crossref abstrac
   1. Exact counting laws for grid threshold networks with u inert inputs: Theorem 12, the slack-region Theorem 15, capacity = degree (Propositions 14 and 16), and the exponential-polynomial laws.
   2. The razor-tail theorem (Theorem 17). For scale-invariant units, the irrelevant-input cost is set by the prior's tail: u log u for bounded support, (1 − 1/β)·u log u for exp(−|x|^β) with β > 1, Θ(u) for β = 1, Θ(u^β) for β < 1, and Θ(log u) for polynomial tails. It makes earlier statements here precise (P501, P502 used truncated priors).
 - The learning-side results (P509, P517) are small, tanh-only effects and are not a headline.
+
+### Sources read on 2026-12-28, second batch (razor law; `research/RAZOR_LAW.md`)
+
+- **Hoff, "Lasso, fractional norm and structured sparse estimation using a Hadamard product parametrization", arXiv:1611.00040.**
+  - Read: abstract.
+  - Verbatim: "a subclass of $L_q$ penalties with $q\leq 1$ can be expressed as sums of $L_2$ penalties", using "a multiplicative reparametrization".
+  - What it changes here: it is the optimisation-side counterpart of Proposition 19 (a product of L Gaussian factors behaves like tail exponent 2/L). Our statement is about prior volume and the razor exponent, not penalised estimation.
+- **Gunasekar, Lee, Soudry & Srebro, "Implicit Bias of Gradient Descent on Linear Convolutional Networks", arXiv:1806.00468.**
+  - Read: abstract.
+  - Verbatim: for linear fully connected networks, gradient descent "converges to the hard margin linear support vector machine solution, regardless of depth". For depth-L linear convolutional networks the limit is "related to the $\ell_{2/L}$ bridge penalty in the frequency domain".
+  - What it changes here: Propositions 19 and 21 (depth sparsifies only along a privileged basis) are the prior-volume counterpart. Spike 342's training result is consistent with it and is not new as a statement about gradient descent.
+- **Woodworth et al., "Kernel and Rich Regimes in Overparametrized Models", arXiv:2002.09277.**
+  - Read: abstract.
+  - Verbatim: "the scale of the initialization controls the transition between the "kernel" (aka lazy) and "rich" (aka active) regimes", analysed for "a family of simple depth-$D$ models".
+  - What it changes here: Spike 342 uses unit-scale initialisation, between the regimes. Its caveat (the initialisation persists outside the data span) is this paper's kernel-regime concern.
+- **Barthe, Guédon, Mendelson & Naor, "A probabilistic approach to the geometry of the ℓ_p^n-ball", arXiv:math/0503650.**
+  - Read: abstract.
+  - The authors "propose realizations in terms of independent random variables" of distributions on B_p^n.
+  - What it changes here: background for Proposition 20, which we prove directly (an i.i.d. e^{−|t|^β} density depends only on ‖θ‖_β).
+
+**Novelty assessment for the razor law.**
+- The ingredients are known: ℓ_q penalties from products (Hoff), depth-dependent implicit bias (Gunasekar et al.), cone measures of ℓ_p balls, small-ball probabilities.
+- What we did not find:
+  - the two-exponent law for prior volume, with the slack exponent p set by the notion of correctness;
+  - MDL as its critical line β = p;
+  - the exact razor exponents under depth;
+  - numerical confirmation at ten (p, β) points.

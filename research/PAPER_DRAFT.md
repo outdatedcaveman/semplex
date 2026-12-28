@@ -1,4 +1,4 @@
-# The cost of irrelevant inputs in threshold networks: exact counts and the prior's tail
+# The razor law: how the geometry of correctness and the tail of the prior set the cost of irrelevant inputs
 
 *Draft, 2026-12-28. Target: COLT or JMLR. Status: working draft built from `research/NETWORK_CODIMENSION.md`; every claim cites its register row (P-numbers in `claims/REGISTER.md`) or a spike.*
 
@@ -75,6 +75,23 @@ Corollary 17a: without masked flips, each needed unit has its own scale, so the 
 **Consequences.**
 - "Densities give a factorial razor, atoms an exponential one" (P501, P502) holds only for bounded support. An untruncated Laplace prior already gives an exponential razor, and a Gaussian gives half the factorial one.
 - For volume-based accounts of generalisation, the choice between a Gaussian and a uniform measure is not cosmetic: it halves the cost of irrelevant inputs per needed unit.
+
+## 4b. The razor law (Theorem 18) and depth (Propositions 19–21)
+
+Theorem 17 is one row of a two-exponent law. Let p be the exponent of the slack body, decided by what "computing f" means: ℓ¹ for exact correctness on all Boolean inputs, ℓ² for correctness with high probability over random inputs. Let β be the tail exponent of the prior. Then
+
+  −log P_u ≍ (1/p − 1/β)·u log u (β > p),  u (β = p),  u^{β/p} (β < p),  log u (polynomial tails).
+
+- The description-length razor is the critical line β = p.
+- Because P_u is the share of the prior's level-set body (an ℓ^β ball for i.i.d. generalised-normal weights) that lies inside the function's cone, the coefficient 1/p − 1/β is a difference of volume exponents (Proposition 20).
+- Depth acts on β. A product of L factors with tail exponent β has tail exponent β/L, so Gaussian depth L behaves like β = 2/L (Proposition 19).
+- Only along a privileged basis: dense Gaussian layers are rotation invariant and leave the razor at its depth-1 value (Proposition 21). This matches the implicit bias of gradient descent: the hard-margin SVM "regardless of depth" for fully connected networks, and ℓ_{2/L}-type bridges for convolutional ones (Gunasekar et al., arXiv:1806.00468).
+
+*Evidence.*
+- p = 2, exact quadrature (Spike 339): c = 0.4986, 0.2488, −0.0007 against ½, ¼, 0; Laplace γ = 0.485 against ½; Cauchy +1.054 per doubling against 1.040.
+- Depth, exact quadrature (Spike 340): see `experiments/SPIKE_340_REPORT.md`.
+- Real data, Bayesian (Spike 341): depth-3 diagonal Gaussian perceptrons keep 47% of their weight on 300 noise features (depth 1: 88%), with accuracy 0.930 against 0.896.
+- Gradient descent (Spike 342): diagonal depth lowers the noise share from 0.878 to 0.814 to 0.717; dense depth 2 gives 0.883.
 
 ## 5. Experiments
 
