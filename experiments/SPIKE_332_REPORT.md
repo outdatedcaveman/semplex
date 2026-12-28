@@ -1,6 +1,6 @@
 # Spike 332: is ReLU's 7× effect in the inert weights or in the relevant weights, and is it slice gating?
 
-**Date:** 2026-12-28 · **Status:** pre-registered (no counted run yet) · **Follows:** Spikes 330, 331 (P512, P513).
+**Date:** 2026-12-28 · **Status:** answered (BROKEN ×2) · **Follows:** Spikes 330, 331 (P512, P513).
 
 ## Question
 
@@ -23,4 +23,15 @@ Otherwise NEITHER. The relevant-norm ratio is reported descriptively.
 
 ## Results
 
-(none yet)
+Run 2026-12-28 (`experiments/results/spike332.json`, raw `spike332_runs.json`).
+
+| ID | Verdict | Measured |
+|---|---|---|
+| H332.1 | **BROKEN** | median per-task inert norm A / N = 0.63 (relevant norm A / N = 1.10) |
+| H332.2 | **BROKEN** | Spearman(unit ratio, slice inactivity) = -0.029 |
+
+**Reading. This corrects P512.**
+- In ReLU networks, parity-gap tasks have *smaller* inert weights than matched tasks (0.63×), with slightly larger relevant weights.
+- The "7.1× more inert weight" of Spike 330 is therefore an artefact of the per-unit ratio statistic. The ratio is dominated by live units with tiny relevant norms, whose inert/relevant ratios are huge and heavy-tailed.
+- There is no ReLU retention effect to explain, so slice gating has nothing to explain either.
+- **This puts the same statistic in the tanh results under suspicion:** P500, P504, P509 and P512's tanh cell. Those are tested in Spike 335 with norms instead of ratios.

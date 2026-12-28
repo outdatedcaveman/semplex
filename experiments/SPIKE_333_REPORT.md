@@ -1,6 +1,6 @@
 # Spike 333: the exponential-polynomial law at W = 2, and where the W = 1 slope comes from
 
-**Date:** 2026-12-28 · **Status:** pre-registered (predictions committed; no new count yet) · **Follows:** Spikes 327, 329 (P510, P511).
+**Date:** 2026-12-28 · **Status:** answered (BROKEN) · **Follows:** Spikes 327, 329 (P510, P511).
 
 ## Question
 
@@ -41,4 +41,28 @@ The non-integer coefficients are allowed: binomial-type polynomials need not hav
 
 ## Results
 
-(none yet)
+Run 2026-12-28 (`experiments/results/spike333.json`, raw `spike333_raw.json`).
+
+| f | u | predicted | counted |
+|---|---|---|---|
+| 1 | 6 | 2,274,116,256 | 2,273,915,552 |
+| 1 | 7 | 14,135,312,752 | 14,131,499,376 |
+| 1 | 8 | 86,013,262,528 | 85,969,107,648 |
+| 3 | 6 | 2,263,485,008 | 2,263,284,304 |
+| 3 | 7 | 14,075,929,712 | 14,072,116,336 |
+| 3 | 8 | 85,685,127,472 | 85,640,972,592 |
+
+| ID | Verdict | Measured |
+|---|---|---|
+| H333.1 | **BROKEN** | all 6 cells differ (e.g. u = 6: predicted 2,274,116,256, counted 2,273,915,552) |
+
+**The assumed form 5^u·(quadratic) + (quadratic) is wrong at W = 2.**
+
+*Post-hoc exploration (not a verdict).* I fitted three candidate forms on u = 0…7 and checked them at u = 8. Only one fits, with a zero residual at u = 8 for both functions:
+
+  N_u = 5^u·(14,000 + 10,400u + 1,920u²) + 400 + (3,664/3)u + 1,248u² + (1,568/3)u³  (f = 1),
+  N_u = 5^u·(13,800 + 10,320u + 1,920u²) + 200 + (2,656/3)u + 1,136u² + (1,568/3)u³  (f = 3).
+
+- The exponential part is an integer quadratic, 80·(175 + 130u + 24u²) for f = 1.
+- The polynomial part is **cubic**, not quadratic. One degree more than assumed comes from configurations where the second unit is not free but its threshold still ranges over a u-dependent interval.
+- The form was chosen among three after seeing the data, so it is tested out of sample in Spike 334: predicted N₉ = 513,906,743,504 (f = 1) and 512,109,856,208 (f = 3).
