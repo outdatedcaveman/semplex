@@ -56,3 +56,6 @@ open PFT
 #print axioms ville_anytime_valid_bound
 #print axioms lr_step_isSupermartingale
 #print axioms sequential_lr_ville_bound
+#print axioms lrProcess_isSupermartingale
+#print axioms multi_round_lr_ville_bound
+#print axioms twoRoundLrWitness_valid

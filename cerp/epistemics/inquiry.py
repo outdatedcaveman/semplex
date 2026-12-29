@@ -145,15 +145,22 @@ def inquire(interface, candidates, *, queries=DEFAULT_QUERIES, n_initial=1500, n
 
         # 3a. adequacy of each survivor's PREDICTION on fresh data -- the only
         # ground for ELIMINATION.
+        n_tr = sum(sum(c.values()) for c in train.values())
         for m in alive:
             if adequacy_mode == "evalue":
-                d_log_e, _ = prequential_log_evalue(batch, preds[m.name], alpha0=evalue_alpha0, rng=rng)
+                # Finite-sample Laplace guard on the F_{t-1}-fitted plug-in null (vanishes as n_tr -> inf).
+                raw_pred = preds[m.name]
+                k_cells = max(len(raw_pred), 1)
+                eps = 0.5
+                null_pred = {c: (n_tr * p + eps) / (n_tr + k_cells * eps) for c, p in raw_pred.items()}
+                d_log_e, _ = prequential_log_evalue(batch, null_pred, alpha0=evalue_alpha0, rng=rng)
                 cum_log_e[m.name] = cum_log_e.get(m.name, 0.0) + d_log_e
                 cur_log_e = cum_log_e[m.name]
                 data = {"n": n_batch, "delta_log_e": round(d_log_e, 3), "cum_log_e": round(cur_log_e, 3),
-                        "threshold_log_e": round(log_e_thresh, 3)}
+                        "threshold_log_e": round(log_e_thresh, 3), "n_train": n_tr}
                 proto = (f"Prequential Dirichlet-Laplace LR e-process (alpha0={evalue_alpha0}); "
-                         f"anytime-valid Ville bound (Theory.sequential_lr_ville_bound), "
+                         f"anytime-valid Ville bound (Theory.multi_round_lr_ville_bound / "
+                         f"Theory.sequential_lr_ville_bound), "
                          f"reject iff log(E_t) >= log(k/alpha)={log_e_thresh:.2f}")
                 if cur_log_e >= log_e_thresh:
                     c = L.empirical(f"{m.name} is NOT adequate under {fmt_do(best)}", protocol=proto,

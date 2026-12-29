@@ -65,6 +65,35 @@ def test_inquire_evalue_mode_eliminates_wrong_and_keeps_true():
     assert O1_LATENT_CAUSAL.name in rep["survivors"]
     assert O3_LATENT_CONFOUNDED.name not in rep["survivors"]
     assert O2_INDEPENDENT.name not in rep["survivors"]
-    # Verify ledger explicitly cites the Lean theorem
+    # Verify ledger explicitly cites the Lean theorems
     adeq = [c for c in rep["ledger"].claims.values() if c.category == "adequacy"]
-    assert adeq and any("Theory.sequential_lr_ville_bound" in str(c.evidence) for c in adeq)
+    assert adeq and any(
+        "Theory.multi_round_lr_ville_bound" in str(c.evidence)
+        or "Theory.sequential_lr_ville_bound" in str(c.evidence)
+        for c in adeq
+    )
+
+
+def test_inquire_evalue_multiseed_calibration_and_power():
+    """Verify small/moderate-sample calibration (Type I <= 0.10) and power (O3 rejected)."""
+    n_seeds = 15
+    fp_o1 = 0
+    fn_o3 = 0
+    for s in range(n_seeds):
+        rep = inquire(
+            Interface("latent_causal", ALL_ACTIONS[:3], seed=2000 + s),
+            CANDIDATES,
+            seed=2000 + s,
+            n_initial=120,
+            n_batch=120,
+            max_rounds=5,
+            alpha=0.05,
+            adequacy_mode="evalue",
+            evalue_alpha0=1.0,
+        )
+        if O1_LATENT_CAUSAL.name not in rep["survivors"]:
+            fp_o1 += 1
+        if O3_LATENT_CONFOUNDED.name in rep["survivors"]:
+            fn_o3 += 1
+    assert fp_o1 / n_seeds <= 0.10, f"Type I too high: {fp_o1}/{n_seeds}"
+    assert fn_o3 == 0, f"Failed to reject misspecified O3: {fn_o3}/{n_seeds}"

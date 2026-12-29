@@ -1655,6 +1655,126 @@ theorem sequential_lr_ville_bound (K M d w : Nat) (bs : List (Nat × Nat × Prob
   ville_anytime_valid_bound K M d (ProbTree.step w (lrStepToBranches bs)) s
     (lr_step_isSupermartingale M w bs hnull halt hw hchildren)
 
+/-- Multi-round adaptive likelihood-ratio e-process tree.
+    Each internal node stores current integer wealth `w` and a list of outcome
+    branches `(p_i, q_i, child_i)` where `p_i` is the null mass numerator and
+    `q_i` is the strictly predictable prequential alternative mass numerator. -/
+inductive LrProcess : Type where
+  | leaf (w : Nat) : LrProcess
+  | step (w : Nat) (bs : List (Nat × Nat × LrProcess)) : LrProcess
+
+def LrProcess.wealth : LrProcess → Nat
+  | .leaf w => w
+  | .step w _ => w
+
+mutual
+  def LrProcess.toProbTree : LrProcess → ProbTree
+    | .leaf w => ProbTree.leaf w
+    | .step w bs => ProbTree.step w (lrProcessListToBranches bs)
+
+  def lrProcessListToBranches : List (Nat × Nat × LrProcess) → List (Nat × ProbTree)
+    | [] => []
+    | (p, _, c) :: xs => (p, c.toProbTree) :: lrProcessListToBranches xs
+end
+
+theorem lrProcess_toProbTree_wealth (t : LrProcess) :
+    t.toProbTree.wealth = t.wealth := by
+  cases t <;> simp [LrProcess.toProbTree, LrProcess.wealth, ProbTree.wealth]
+
+def lrProcNullSum : List (Nat × Nat × LrProcess) → Nat
+  | [] => 0
+  | (p, _, _) :: xs => p + lrProcNullSum xs
+
+def lrProcAltSum : List (Nat × Nat × LrProcess) → Nat
+  | [] => 0
+  | (_, q, _) :: xs => q + lrProcAltSum xs
+
+def LrProcWealthValid (w : Nat) : List (Nat × Nat × LrProcess) → Prop
+  | [] => True
+  | (p, q, c) :: xs => p * c.wealth ≤ q * w ∧ LrProcWealthValid w xs
+
+mutual
+  def IsValidLrProcess (M : Nat) : LrProcess → Prop
+    | .leaf _ => True
+    | .step w bs =>
+        lrProcNullSum bs = M ∧
+        lrProcAltSum bs ≤ M ∧
+        LrProcWealthValid w bs ∧
+        IsValidLrProcessList M bs
+
+  def IsValidLrProcessList (M : Nat) : List (Nat × Nat × LrProcess) → Prop
+    | [] => True
+    | (_, _, c) :: xs => IsValidLrProcess M c ∧ IsValidLrProcessList M xs
+end
+
+theorem lrProcessListToBranches_sum (bs : List (Nat × Nat × LrProcess)) :
+    branchSum (lrProcessListToBranches bs) = lrProcNullSum bs := by
+  induction bs with
+  | nil => simp [lrProcessListToBranches, branchSum, lrProcNullSum]
+  | cons x xs ih =>
+      rcases x with ⟨p, q, c⟩
+      simp [lrProcessListToBranches, branchSum, lrProcNullSum, ih]
+
+theorem lrProcessList_weightedWealth_le_altSum (w : Nat) (bs : List (Nat × Nat × LrProcess))
+    (hw : LrProcWealthValid w bs) :
+    branchWeightedWealth (lrProcessListToBranches bs) ≤ lrProcAltSum bs * w := by
+  induction bs with
+  | nil => simp [lrProcessListToBranches, branchWeightedWealth, lrProcAltSum]
+  | cons x xs ih =>
+      rcases x with ⟨p, q, c⟩
+      rcases hw with ⟨hc, hxs⟩
+      have hrest := ih hxs
+      simp only [lrProcessListToBranches, branchWeightedWealth, lrProcAltSum,
+        lrProcess_toProbTree_wealth, Nat.add_mul]
+      omega
+
+mutual
+  theorem lrProcess_isSupermartingale (M : Nat) (t : LrProcess)
+      (hv : IsValidLrProcess M t) : IsSupermartingale M t.toProbTree := by
+    cases t with
+    | leaf w => simp [LrProcess.toProbTree, IsSupermartingale]
+    | step w bs =>
+        rcases hv with ⟨hnull, halt, hw, hchildren⟩
+        refine ⟨(lrProcessListToBranches_sum bs).trans hnull, ?_,
+                lrProcessList_isSupermartingale M bs hchildren⟩
+        exact Nat.le_trans (lrProcessList_weightedWealth_le_altSum w bs hw)
+          (Nat.mul_le_mul_right w halt)
+
+  theorem lrProcessList_isSupermartingale (M : Nat) (bs : List (Nat × Nat × LrProcess))
+      (hv : IsValidLrProcessList M bs) : IsSupermartingaleList M (lrProcessListToBranches bs) := by
+    cases bs with
+    | nil => simp [lrProcessListToBranches, IsSupermartingaleList]
+    | cons x xs =>
+        rcases x with ⟨p, q, c⟩
+        rcases hv with ⟨hc, hxs⟩
+        exact ⟨lrProcess_isSupermartingale M c hc, lrProcessList_isSupermartingale M xs hxs⟩
+end
+
+/-- Multi-Round Inductive Adaptive LR Ville Maximal Inequality:
+    For ANY finite-depth valid prequential LR e-process `t` (with null sum `M`,
+    alternative sum `≤ M`, and `p_i * w_next ≤ q_i * w` at every node), ANY
+    horizon `d`, and ANY adaptive optional-stopping policy `s`,
+      `K * normHitMass K M d (applyStop t.toProbTree s) ≤ t.wealth * M ^ d`. -/
+theorem multi_round_lr_ville_bound (K M d : Nat) (t : LrProcess) (s : StopPolicy)
+    (hv : IsValidLrProcess M t) :
+    K * normHitMass K M d (applyStop t.toProbTree s) ≤ t.wealth * M ^ d := by
+  have h := ville_anytime_valid_bound K M d t.toProbTree s (lrProcess_isSupermartingale M t hv)
+  simpa [lrProcess_toProbTree_wealth] using h
+
+/-- Concrete non-vacuous 2-round adaptive LR e-process witness (`w = 1`, `M = 10`).
+    Round 1 splits `(p, q) = (5, 8)` (wealth `1 → 1`, `5*1 ≤ 8*1`) and `(5, 2)`
+    (wealth `1 → 0`, `5*0 ≤ 2*1`). Round 2 on the surviving branch splits
+    `(2, 6)` (wealth `1 → 3`, `2*3 ≤ 6*1`) and `(8, 4)` (wealth `1 → 0`, `8*0 ≤ 4*1`). -/
+def twoRoundLrWitness : LrProcess :=
+  .step 1 [
+    (5, 8, .step 1 [(2, 6, .leaf 3), (8, 4, .leaf 0)]),
+    (5, 2, .leaf 0)
+  ]
+
+theorem twoRoundLrWitness_valid : IsValidLrProcess 10 twoRoundLrWitness := by
+  simp [twoRoundLrWitness, IsValidLrProcess, IsValidLrProcessList,
+    lrProcNullSum, lrProcAltSum, LrProcWealthValid, LrProcess.wealth]
+
 end SemiosisAndVille
 
 end PFT
