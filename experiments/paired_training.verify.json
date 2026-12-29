@@ -1,0 +1,299 @@
+{
+  "version": 1,
+  "claim": "Three seeds per loss meet the matched-prediction, drift and median timing targets. The finite line experiment separates contexts.",
+  "assumptions": "Same rows and seeds. Squared Gram loss. Fixed symmetric nonnegative block weights. CPU float64.",
+  "limitations": "Two related small tasks on one data split. Timing depends on hardware and load. Only finite checks for lifting.",
+  "reproduce": "Run python paired_training.py, python paired_masks.py and python paired_lifts.py from experiments, then compare thresholds. Timings vary.",
+  "checks": [
+    {
+      "id": "t6-median_speedup",
+      "phase": "hypothesis",
+      "method": "Paired median whole training loop wall ratio",
+      "needs": [],
+      "file": "paired_training.json",
+      "sha256": "42773a2d784ba069470d8a29aa949c4d50ccecbc531a4a530e90cbd471cd7cbd",
+      "path": [
+        "check",
+        "median_speedup"
+      ],
+      "op": "gt",
+      "expected": 2.0
+    },
+    {
+      "id": "t6-max_loss_error",
+      "phase": "deduction",
+      "method": "Dense versus regrouped loss over every step",
+      "needs": [],
+      "file": "paired_training.json",
+      "sha256": "42773a2d784ba069470d8a29aa949c4d50ccecbc531a4a530e90cbd471cd7cbd",
+      "path": [
+        "check",
+        "max_loss_error"
+      ],
+      "op": "lt",
+      "expected": 1e-08
+    },
+    {
+      "id": "t6-mask_error",
+      "phase": "counterexample",
+      "method": "Observed failure of one global comparison with masks",
+      "needs": [],
+      "file": "paired_training.json",
+      "sha256": "42773a2d784ba069470d8a29aa949c4d50ccecbc531a4a530e90cbd471cd7cbd",
+      "path": [
+        "check",
+        "mask_error"
+      ],
+      "op": "gt",
+      "expected": 0.0
+    },
+    {
+      "id": "t6-shuffle_loss",
+      "phase": "counterexample",
+      "method": "Changing row registration is detectable",
+      "needs": [],
+      "file": "paired_training.json",
+      "sha256": "42773a2d784ba069470d8a29aa949c4d50ccecbc531a4a530e90cbd471cd7cbd",
+      "path": [
+        "check",
+        "shuffle_loss"
+      ],
+      "op": "gt",
+      "expected": 0.0
+    },
+    {
+      "id": "t6-oracle_error",
+      "phase": "independent",
+      "method": "Finite differences of direct scalar loss",
+      "needs": [],
+      "file": "paired_training.json",
+      "sha256": "42773a2d784ba069470d8a29aa949c4d50ccecbc531a4a530e90cbd471cd7cbd",
+      "path": [
+        "check",
+        "oracle_error"
+      ],
+      "op": "lt",
+      "expected": 1e-08
+    },
+    {
+      "id": "t6-max_error",
+      "phase": "boundary",
+      "method": "Compare rectangular, empty or rank deficient test cases",
+      "needs": [],
+      "file": "paired_training.json",
+      "sha256": "42773a2d784ba069470d8a29aa949c4d50ccecbc531a4a530e90cbd471cd7cbd",
+      "path": [
+        "check",
+        "max_error"
+      ],
+      "op": "lt",
+      "expected": 1e-10
+    },
+    {
+      "id": "t6-mismatches",
+      "phase": "regression",
+      "method": "Compare predictions after fitting training centroids",
+      "needs": [],
+      "file": "paired_training.json",
+      "sha256": "42773a2d784ba069470d8a29aa949c4d50ccecbc531a4a530e90cbd471cd7cbd",
+      "path": [
+        "check",
+        "mismatches"
+      ],
+      "op": "eq",
+      "expected": 0
+    },
+    {
+      "id": "t6-max_drift",
+      "phase": "regression",
+      "method": "Compare final parameters for every paired seed",
+      "needs": [],
+      "file": "paired_training.json",
+      "sha256": "42773a2d784ba069470d8a29aa949c4d50ccecbc531a4a530e90cbd471cd7cbd",
+      "path": [
+        "check",
+        "max_drift"
+      ],
+      "op": "lt",
+      "expected": 1e-08
+    },
+    {
+      "id": "t16-median_speedup",
+      "phase": "hypothesis",
+      "method": "Paired median whole training loop wall ratio",
+      "needs": [],
+      "file": "paired_masks.json",
+      "sha256": "88ce63a5c7e27ca93c5c1813ca38aa9ee51f5c52f6092e92e22354f0e44a6be0",
+      "path": [
+        "check",
+        "median_speedup"
+      ],
+      "op": "gt",
+      "expected": 2.0
+    },
+    {
+      "id": "t16-max_loss_error",
+      "phase": "deduction",
+      "method": "Dense versus regrouped loss over every step",
+      "needs": [],
+      "file": "paired_masks.json",
+      "sha256": "88ce63a5c7e27ca93c5c1813ca38aa9ee51f5c52f6092e92e22354f0e44a6be0",
+      "path": [
+        "check",
+        "max_loss_error"
+      ],
+      "op": "lt",
+      "expected": 1e-08
+    },
+    {
+      "id": "t16-mask_error",
+      "phase": "counterexample",
+      "method": "Observed failure of one global comparison with masks",
+      "needs": [],
+      "file": "paired_masks.json",
+      "sha256": "88ce63a5c7e27ca93c5c1813ca38aa9ee51f5c52f6092e92e22354f0e44a6be0",
+      "path": [
+        "check",
+        "mask_error"
+      ],
+      "op": "gt",
+      "expected": 0.0
+    },
+    {
+      "id": "t16-shuffle_loss",
+      "phase": "counterexample",
+      "method": "Changing row registration is detectable",
+      "needs": [],
+      "file": "paired_masks.json",
+      "sha256": "88ce63a5c7e27ca93c5c1813ca38aa9ee51f5c52f6092e92e22354f0e44a6be0",
+      "path": [
+        "check",
+        "shuffle_loss"
+      ],
+      "op": "gt",
+      "expected": 0.0
+    },
+    {
+      "id": "t16-oracle_error",
+      "phase": "independent",
+      "method": "Finite differences of direct scalar loss",
+      "needs": [],
+      "file": "paired_masks.json",
+      "sha256": "88ce63a5c7e27ca93c5c1813ca38aa9ee51f5c52f6092e92e22354f0e44a6be0",
+      "path": [
+        "check",
+        "oracle_error"
+      ],
+      "op": "lt",
+      "expected": 1e-08
+    },
+    {
+      "id": "t16-max_error",
+      "phase": "boundary",
+      "method": "Compare rectangular, empty or rank deficient test cases",
+      "needs": [],
+      "file": "paired_masks.json",
+      "sha256": "88ce63a5c7e27ca93c5c1813ca38aa9ee51f5c52f6092e92e22354f0e44a6be0",
+      "path": [
+        "check",
+        "max_error"
+      ],
+      "op": "lt",
+      "expected": 1e-10
+    },
+    {
+      "id": "t16-mismatches",
+      "phase": "regression",
+      "method": "Compare predictions after fitting training centroids",
+      "needs": [],
+      "file": "paired_masks.json",
+      "sha256": "88ce63a5c7e27ca93c5c1813ca38aa9ee51f5c52f6092e92e22354f0e44a6be0",
+      "path": [
+        "check",
+        "mismatches"
+      ],
+      "op": "eq",
+      "expected": 0
+    },
+    {
+      "id": "t16-max_drift",
+      "phase": "regression",
+      "method": "Compare final parameters for every paired seed",
+      "needs": [],
+      "file": "paired_masks.json",
+      "sha256": "88ce63a5c7e27ca93c5c1813ca38aa9ee51f5c52f6092e92e22354f0e44a6be0",
+      "path": [
+        "check",
+        "max_drift"
+      ],
+      "op": "lt",
+      "expected": 1e-08
+    },
+    {
+      "id": "t6-gain",
+      "phase": "hypothesis",
+      "method": "Mean accuracy gain from initialization on full objective",
+      "needs": [],
+      "file": "paired_training.json",
+      "sha256": "42773a2d784ba069470d8a29aa949c4d50ccecbc531a4a530e90cbd471cd7cbd",
+      "path": [
+        "check",
+        "gain"
+      ],
+      "op": "gt",
+      "expected": 0.02
+    },
+    {
+      "id": "t19-ordered_cases",
+      "phase": "boundary",
+      "method": "Exact enumeration with fixed features and even slopes",
+      "needs": [],
+      "file": "paired_lifts.json",
+      "sha256": "1a087e0de60ef0b942975836ea7bb24a0f3950ae503a57bdf76fd94dfa66a167",
+      "path": [
+        "ordered_cases"
+      ],
+      "op": "eq",
+      "expected": 1680
+    },
+    {
+      "id": "t19-coarse_count",
+      "phase": "boundary",
+      "method": "Exact enumeration with fixed features and even slopes",
+      "needs": [],
+      "file": "paired_lifts.json",
+      "sha256": "1a087e0de60ef0b942975836ea7bb24a0f3950ae503a57bdf76fd94dfa66a167",
+      "path": [
+        "coarse_count"
+      ],
+      "op": "eq",
+      "expected": 1
+    },
+    {
+      "id": "t19-refined_count",
+      "phase": "boundary",
+      "method": "Exact enumeration with fixed features and even slopes",
+      "needs": [],
+      "file": "paired_lifts.json",
+      "sha256": "1a087e0de60ef0b942975836ea7bb24a0f3950ae503a57bdf76fd94dfa66a167",
+      "path": [
+        "refined_count"
+      ],
+      "op": "eq",
+      "expected": 2
+    },
+    {
+      "id": "t19-images",
+      "phase": "independent",
+      "method": "Direct enumeration of submodules and dense gradient",
+      "needs": [],
+      "file": "paired_lifts.json",
+      "sha256": "1a087e0de60ef0b942975836ea7bb24a0f3950ae503a57bdf76fd94dfa66a167",
+      "path": [
+        "max_error"
+      ],
+      "op": "lt",
+      "expected": 1e-10
+    }
+  ]
+}
