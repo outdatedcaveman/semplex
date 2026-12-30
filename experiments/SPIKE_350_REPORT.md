@@ -1,6 +1,6 @@
 # Spike 350: is the essential-variable razor present in every training regime?
 
-**Date:** 2026-12-30 · **Status:** pre-registered (this commit, before any analysis) · **Follows:** Spike 348 (P529: beyond cost and kernel, nets avoid completions with more essential variables, at θ_nv ≈ 3 nats per variable); Spikes 214 (P344, laziness) and 215 (P345, width).
+**Date:** 2026-12-30 · **Status:** answered (NEITHER ×1, HELD ×2) · **Follows:** Spike 348 (P529: beyond cost and kernel, nets avoid completions with more essential variables, at θ_nv ≈ 3 nats per variable); Spikes 214 (P344, laziness) and 215 (P345, width).
 
 ## Question
 
@@ -40,4 +40,34 @@ Outcomes between the bounds are NEITHER.
 
 ## Results
 
-(to be filled after the analysis)
+Analysed on 2026-12-30, from the commit pre-registering this report (39b64b2). Results file: `experiments/results/spike350.json`.
+
+| regime | gain V − M4 (nats/run) | β | κ | θ_nv |
+|---|---|---|---|---|
+| α = 1 | 0.0436 | 1.83 | 1.17 | 2.32 |
+| α = 3 | 0.0080 | 1.74 | 1.53 | 1.09 |
+| α = 10 | 0.0054 | 1.43 | 1.57 | 0.98 |
+| α = 30 | 0.0044 | 1.47 | 1.53 | 0.83 |
+| width = 4 | 0.0724 | 1.65 | 0.73 | 2.66 |
+| width = 16 | 0.0507 | 1.72 | 0.98 | 2.49 |
+| width = 32 | 0.0423 | 1.75 | 1.18 | 2.30 |
+
+**Verdicts:**
+
+| ID | Verdict | Measured | Criterion |
+|---|---|---|---|
+| H350.1 | **NEITHER** | gain ≥ 0.02 at α = 1 and at every width (0.042–0.072). At α = 3, 10, 30 it is 0.0080, 0.0054, 0.0044: one regime ≤ 0.005 | held: all ≥ 0.02; broken: ≥ 2 regimes ≤ 0.005 |
+| H350.2 | **HELD** | ρ(α, θ_nv) = -1.00; θ_nv 2.32 → 1.09 → 0.98 → 0.83 | ≤ −0.8 |
+| H350.3 | **HELD** | max/min θ_nv over widths = 1.158 | ≤ 1.25 |
+
+## What this means
+
+- **The essential-variable razor is a rich-regime term.**
+  - In the rich regime (α = 1, every width) it adds 0.04–0.07 nats/run, with θ_nv ≈ 2.3–2.7 nats per variable. This reproduces Spike 348's ~3 on independent training runs.
+  - Under laziness its weight falls monotonically, and from α = 3 on its held-out gain is below 0.01 nats/run.
+  - What remains of it is absorbed by the kernel term: κ rises from 1.17 to 1.53 as α grows.
+  - This is the pattern Spike 214 found for the cost term. Cost and razor are both features of feature learning, and the lazy kernel carries little of either.
+- **H350.1 is NEITHER, not HELD.** The term is not present in every regime: it is present in the rich ones. The registered claim, "in every regime", was too strong.
+- **Width.** θ_nv is stable within 16 % (2.67, 2.49, 2.30). It drifts slightly downward as κ rises (0.73 → 1.18), consistent with wider nets being lazier at fixed initialisation scale.
+- **Consequence for the unified law.** The law's third term belongs with β, not with κ: P(f) ∝ exp(−β·C − θ_nv·nv − κ·K), where β and θ_nv both shrink under laziness.
+

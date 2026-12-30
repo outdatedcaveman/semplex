@@ -11723,6 +11723,45 @@
    "claims": [
     "P531"
    ]
+  },
+  {
+   "spike": "350",
+   "date": "2026-12-30",
+   "commit": "39b64b2 (pre-registration); results in the following commit",
+   "question": "Is the essential-variable razor term present in every training regime (laziness, width), and does laziness weaken it?",
+   "overall": "NEITHER (1), HELD (2)",
+   "verdicts": [
+    {
+     "id": "H350.1",
+     "verdict": "NEITHER",
+     "measured": "gain 0.044 (alpha 1), 0.008, 0.0054, 0.0044 (alpha 3,10,30), 0.072/0.051/0.042 (widths)",
+     "bar": "held all >= 0.02; broken >= 2 regimes <= 0.005"
+    },
+    {
+     "id": "H350.2",
+     "verdict": "HELD",
+     "measured": "rho(alpha, theta_nv) = -1.0 (2.32 -> 0.83)",
+     "bar": "<= -0.8"
+    },
+    {
+     "id": "H350.3",
+     "verdict": "HELD",
+     "measured": "width theta_nv ratio 1.158",
+     "bar": "<= 1.25"
+    }
+   ],
+   "learned": "The essential-variable razor is a feature-learning term like the cost term: present in the rich regime at 2.3-2.7 nats per variable, width-stable, and fading under laziness while the kernel term grows.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "third term located in the rich regime (P532)"
+    }
+   ],
+   "claims": [
+    "P532"
+   ]
   }
  ]
 }

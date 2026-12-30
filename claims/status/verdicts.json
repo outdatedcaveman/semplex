@@ -6990,5 +6990,29 @@
   "verdict": "HELD",
   "measured": "|gate1 - grouplasso| = 0.0080",
   "bar": "<= 0.02"
+ },
+ {
+  "key": "350:H350.1",
+  "spike": "350",
+  "id": "H350.1",
+  "verdict": "NEITHER",
+  "measured": "gain 0.044 (alpha 1), 0.008, 0.0054, 0.0044 (alpha 3,10,30), 0.072/0.051/0.042 (widths)",
+  "bar": "held all >= 0.02; broken >= 2 regimes <= 0.005"
+ },
+ {
+  "key": "350:H350.2",
+  "spike": "350",
+  "id": "H350.2",
+  "verdict": "HELD",
+  "measured": "rho(alpha, theta_nv) = -1.0 (2.32 -> 0.83)",
+  "bar": "<= -0.8"
+ },
+ {
+  "key": "350:H350.3",
+  "spike": "350",
+  "id": "H350.3",
+  "verdict": "HELD",
+  "measured": "width theta_nv ratio 1.158",
+  "bar": "<= 1.25"
  }
 ]

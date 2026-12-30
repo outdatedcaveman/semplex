@@ -3008,5 +3008,15 @@
   "learned": "Two input gates (depth-3 diagonal factorisation) beat group lasso on every dataset by 0.047 on average, as the razor law predicts from the heavier effective tail; one gate equals group lasso; dense depth is inert. Against L1-logistic it is a tie (0.0014).",
   "moved": "S2: PARTIAL → PARTIAL (depth prediction confirmed in trained nets at scale against baselines (P531))",
   "claims": "P531"
+ },
+ {
+  "spike": "350",
+  "date": "2026-12-30",
+  "commit": "39b64b2 (pre-registration); results in the following commit",
+  "question": "Is the essential-variable razor term present in every training regime (laziness, width), and does laziness weaken it?",
+  "overall": "NEITHER (1), HELD (2)",
+  "learned": "The essential-variable razor is a feature-learning term like the cost term: present in the rich regime at 2.3-2.7 nats per variable, width-stable, and fading under laziness while the kernel term grows.",
+  "moved": "U1: PARTIAL → PARTIAL (third term located in the rich regime (P532))",
+  "claims": "P532"
  }
 ]
