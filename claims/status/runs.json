@@ -3098,5 +3098,15 @@
   "learned": "The razor is an implicit bias of CE training that grows after fitting; plain GD gives a stronger razor than Adam.",
   "moved": "U1: PARTIAL → PARTIAL (razor located in post-fit implicit bias (P543))",
   "claims": "P543"
+ },
+ {
+  "spike": "358",
+  "date": "2026-12-30",
+  "commit": "6130f5f (pre-registration); results in the following commit",
+  "question": "After nets fit, do later changes of their completion move toward fewer essential variables?",
+  "overall": "HELD (3)",
+  "learned": "Post-fit drift under GD changes 47% of completions and removes essential variables 81:1, while slightly raising circuit cost: the variable razor and the cost term have different origins.",
+  "moved": "U1: PARTIAL → PARTIAL (mechanism of the post-fit razor observed at the level of individual nets (P544))",
+  "claims": "P544"
  }
 ]

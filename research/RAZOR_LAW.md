@@ -259,6 +259,10 @@ Earlier numerical evidence (`research/checks/conj24b_check.py`):
 **Conjecture 24c (asymmetric boxes, numerical).** C_{p,n}(u) ≥ V(p + ½, n + ½) for all u, p, n.
 - No violation in 17,496 exact cells, with p ≠ n included (`research/checks/conj24b_check.py`).
 - For p ≠ n the count is a polynomial in two variables, and the one-variable zero argument does not apply.
+- *Attempted 2026-12-30: induction on u through the last coordinate.* The recursion is C_{p,n}(u) = Σ_{t=0}^{p} C_{p−t,n}(u−1) + Σ_{t=1}^{n} C_{p,n−t}(u−1), against V(P,N;u) = ∫₀^P V(P−t,N;u−1)dt + ∫₀^N V(P,N−t;u−1)dt.
+  - Monotonicity bounds each discrete sum below by an integral. The positive side covers [0, p+½], but the negative side covers only [0, n−½].
+  - The shortfall, a strip of width 1 near N worth about V(P,N), is not covered by the midpoint excess of about ½·(V(P,N) − V(0,N)).
+  - So the naive induction fails by a boundary term.
 - *Checked 2026-12-30:* for fixed n, the zeros of p ↦ C_{p,n}(u) do **not** lie on a line. At u = 8 and n = 20 their real parts span −1012 to −1.09. So a proof needs another route, for example a termwise comparison or log-concavity in (p, n). The coefficient formula C_{p,n}(u) = Σ_j (−1)^j C(u,j)·C(p+u−j, u)·C(n+u−j, u), from the generating function, holds and is checked exactly for u, p, n ≤ 8.
 
 **Consequence for Spike 314.** The XOR cell counts are sums of products of C_{p,n}(u) with p + n = min(a) − 1. Terms with p = n are covered by Theorem 24b; the rest by Conjecture 24c.

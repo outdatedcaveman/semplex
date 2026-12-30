@@ -7230,5 +7230,29 @@
   "verdict": "HELD",
   "measured": "Adam 3000 theta_nv = 2.17",
   "bar": "within 0.6 of 2.29"
+ },
+ {
+  "key": "358:H358.1",
+  "spike": "358",
+  "id": "H358.1",
+  "verdict": "HELD",
+  "measured": "0.47 of nets change after first fit",
+  "bar": ">= 0.05"
+ },
+ {
+  "key": "358:H358.2",
+  "spike": "358",
+  "id": "H358.2",
+  "verdict": "HELD",
+  "measured": "nv down 81, up 1",
+  "bar": "down >= 2 up and >= 20"
+ },
+ {
+  "key": "358:H358.3",
+  "spike": "358",
+  "id": "H358.3",
+  "verdict": "HELD",
+  "measured": "mean nv 3.951 -> 3.909",
+  "bar": "drop > 0.02"
  }
 ]

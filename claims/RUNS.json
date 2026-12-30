@@ -12092,6 +12092,45 @@
    "claims": [
     "P543"
    ]
+  },
+  {
+   "spike": "358",
+   "date": "2026-12-30",
+   "commit": "6130f5f (pre-registration); results in the following commit",
+   "question": "After nets fit, do later changes of their completion move toward fewer essential variables?",
+   "overall": "HELD (3)",
+   "verdicts": [
+    {
+     "id": "H358.1",
+     "verdict": "HELD",
+     "measured": "0.47 of nets change after first fit",
+     "bar": ">= 0.05"
+    },
+    {
+     "id": "H358.2",
+     "verdict": "HELD",
+     "measured": "nv down 81, up 1",
+     "bar": "down >= 2 up and >= 20"
+    },
+    {
+     "id": "H358.3",
+     "verdict": "HELD",
+     "measured": "mean nv 3.951 -> 3.909",
+     "bar": "drop > 0.02"
+    }
+   ],
+   "learned": "Post-fit drift under GD changes 47% of completions and removes essential variables 81:1, while slightly raising circuit cost: the variable razor and the cost term have different origins.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "mechanism of the post-fit razor observed at the level of individual nets (P544)"
+    }
+   ],
+   "claims": [
+    "P544"
+   ]
   }
  ]
 }
