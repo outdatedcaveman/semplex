@@ -59,3 +59,9 @@ Run on 2026-12-30, from the commit pre-registering this report (5e69f52). Fit ra
   - That is the opposite of the lazy-regime expectation, in which wider nets approach the kernel. Here the output scale is fixed at 0.5, not scaled by 1/√width, so wider nets are *less* lazy (larger initial output variance).
 - **Best description at each width:** TV, at −1.66 to −1.70 nats/run.
 
+
+## Correction (2026-12-30, after the verdicts; verdicts unchanged)
+
+The reading above says wider nets at fixed output scale 0.5 are "*less* lazy (larger initial output variance)". **That is backwards.** With a fixed per-unit output scale, the initial output variance grows ∝ width. That makes wider nets *lazier*, which is the Chizat–Bach output-scale effect.
+
+Since laziness lowers θ_nv (Spike 350, P532), the growth of θ_nv with width found here cannot be a laziness effect. If anything, it is a width effect that overcomes the extra laziness. Spike 359 separates the two by normalising the output scale (0.5·√(8/width)).
