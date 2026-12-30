@@ -260,7 +260,7 @@ Earlier numerical evidence (`research/checks/conj24b_check.py`):
 - a lower bound with no violation in 17,496 cells;
 - an excess constant tending to 1/48.
 
-**Conjecture 24c (asymmetric boxes, numerical).** C_{p,n}(u) ≥ V(p + ½, n + ½) for all u, p, n.
+**Conjecture 24c (asymmetric boxes; now Theorem 24c, below).** C_{p,n}(u) ≥ V(p + ½, n + ½) for all u, p, n.
 - *Reformulation (audit, 2026-12-30).* {v : Σv⁺ ≤ p, Σv⁻ ≤ n} = pΔ + n(−Δ), the Minkowski sum of the dilated standard simplex Δ = conv(0, e_1, …, e_u) and its reflection (take a = v⁺, b = v⁻). So C_{p,n}(u) is the bivariate (mixed) Ehrhart polynomial of the pair (Δ, −Δ), and V(P, N) = Σ_k C(u,k)² P^k N^{u−k}/u! is its mixed-volume expansion. The literature to search before attacking 24c: mixed Ehrhart polynomials (McMullen), lattice points in Minkowski sums of simplices (Postnikov 2009, §11), and Minkowski sums of cross polytopes (arXiv:2608.16037). Not yet read.
 - No violation in 17,496 exact cells, with p ≠ n included (`research/checks/conj24b_check.py`).
 - For p ≠ n the count is a polynomial in two variables, and the one-variable zero argument does not apply.
@@ -270,7 +270,57 @@ Earlier numerical evidence (`research/checks/conj24b_check.py`):
   - So the naive induction fails by a boundary term.
 - *Checked 2026-12-30:* for fixed n, the zeros of p ↦ C_{p,n}(u) do **not** lie on a line. At u = 8 and n = 20 their real parts span −1012 to −1.09. So a proof needs another route, for example a termwise comparison or log-concavity in (p, n). The coefficient formula C_{p,n}(u) = Σ_j (−1)^j C(u,j)·C(p+u−j, u)·C(n+u−j, u), from the generating function, holds and is checked exactly for u, p, n ≤ 8.
 
-**Consequence for Spike 314.** The XOR cell counts are sums of products of C_{p,n}(u) with p + n = min(a) − 1. Terms with p = n are covered by Theorem 24b; the rest by Conjecture 24c.
+## Theorem 24c (asymmetric box slack bodies; proved 2026-12-30, supersedes Conjecture 24c)
+
+Write G_u(a, b) = C_{a−½, b−½}(u), so that V(P, N) is the top-degree part of G_u at (P, N). Let K_u(P, N) be its degree-(u−2) part.
+
+**Theorem 24c.** For all integers u ≥ 1 and p, n ≥ 0, with P = p + ½ and N = n + ½,
+
+  V(P, N) ≤ C_{p,n}(u) ≤ V(P, N) · exp( K_u(P, N) / V(P, N) ).
+
+Here V and K satisfy
+- u² V_u = (2u−1)(P+N) V_{u−1} − (P−N)² V_{u−2}, with V₀ = 1, V₁ = P + N;
+- u² K_u = (2u−1)(P+N) K_{u−1} − (P−N)² K_{u−2} + (u−1)² V_{u−2}, with K₀ = K₁ = 0.
+
+On the diagonal P = N, K_u/V_u equals Theorem 24b's exponent.
+
+*Proof.*
+1. **Recurrence.** u²·G_u = (2u−1)(a+b)·G_{u−1} + ((u−1)² − (a−b)²)·G_{u−2}, with G₀ = 1 and G₁ = a + b.
+   - Multiplication by p and by n acts on the generating function Σ C_{p,n}(u) X^p Y^n = B^u/A^{u+1} (A = (1−X)(1−Y), B = 1 − XY) as θ_X = X∂_X and θ_Y = Y∂_Y.
+   - Dividing by B^{u−2}/A^{u+1} turns the recurrence into a rational identity in (X, Y, u), verified symbolically.
+   - On the diagonal it is the recurrence of Higashitani–Kummer–Michałek 2017, Example 3.5.
+2. **Parity.** G_u(−a, −b) = (−1)^u G_u(a, b).
+   - This follows from bivariate Popoviciu reciprocity, Σ_{p,n≥1} F(−p, −n) X^p Y^n = R(1/X, 1/Y) for polynomial F with generating function R.
+   - Here R(1/X, 1/Y) = (−1)^u·XY·R(X, Y), so C_{−p−1, −n−1} = (−1)^u C_{p,n}. It also follows from the recurrence.
+3. **Zeros on rays.** Fix a ray (a, b) = t(α, β) with α, β > 0, and put h_u(s) = i^{−u}·G_u(isα, isβ). By parity h_u is a real polynomial of degree u with leading coefficient V(α, β) > 0, and
+
+     u²·h_u(s) = (2u−1)(α+β)·s·h_{u−1}(s) − ((u−1)² + (α−β)²s²)·h_{u−2}(s).
+
+   The last coefficient is strictly positive for every real s when u ≥ 2. The interlacing induction of HKM17 (Lemma 2.5 there; Favard-type) therefore applies:
+   - if h_{u−1} and h_{u−2} are real-rooted and strictly interlace, h_u takes alternating signs at the u−1 zeros of h_{u−1};
+   - it has the right signs beyond the extreme zeros;
+   - so h_u has u real simple zeros interlaced by those of h_{u−1}.
+   The base case is h₀ = 1, h₁ = (α+β)s. Hence every zero of t ↦ G_u(tα, tβ) lies on Re t = 0.
+4. **Bounds.** Since the coefficients are real and the zeros are ±iy_j (plus 0 when u is odd), G_u(tα, tβ) = V(α,β)·t^{u mod 2}·∏_j (t² + y_j²).
+   - At t = 1 each factor is ≥ 1, which gives G_u(α, β) ≥ V(α, β).
+   - 1 + y² ≤ e^{y²} gives G_u(α, β) ≤ V·exp(Σ_j y_j²), and Σ_j y_j² = K_u(α, β)/V(α, β) is the t^{u−2} coefficient over the leading one.
+   - Take (α, β) = (p + ½, n + ½). ∎
+
+*Checks* (`research/checks/theorem24c_check.py`):
+- the recurrence holds symbolically in u (generating-function identity);
+- the recurrence and parity hold for the exact polynomials, u ≤ 10;
+- both bounds hold in exact rational arithmetic in all 28,830 cells u ≤ 30, p, n ≤ 30, with no violation;
+- the ray zeros lie on Re t = 0 for sampled rays, u ≤ 24;
+- the diagonal exponent equals Theorem 24b's.
+
+*Prior-art search (AGENTS rule 9), 2026-12-30.* Mouseion full-text "Ehrhart polynomial roots Minkowski sum simplex negative simplex bivariate" returned Postnikov 2009 §6 and Stanley EC1 index entries, none on these roots. alphaXiv returned mixed Ehrhart polynomials and Minkowski sums of cross polytopes (arXiv:2608.16037; grepped, no root results). No result on the zeros of the bivariate count of pΔ + n(−Δ) was found.
+- The method is HKM17's interlacing argument. The new step is a three-term coefficient that depends on s but stays positive.
+- The diagonal case is HKM17's theorem.
+- Novelty is claimed only for the two-parameter statement, as far as these searches reach.
+
+*What it settles.* Conjecture 24c is proved. Every per-unit box count of Theorem 15 equals its continuum volume at the half-shifted margins, up to the factor exp(K/V). This holds for all u and asymmetric (p, n). The bound is weak when u ≫ min(P, N): K/V reaches 2141 at u = 30, p = 0, n = 30.
+
+**Consequence for Spike 314.** The XOR cell counts are sums of products of C_{p,n}(u) with p + n = min(a) − 1. Terms with p = n are covered by Theorem 24b, and all terms by Theorem 24c.
 
 ## What would refute it
 

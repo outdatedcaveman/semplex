@@ -807,9 +807,10 @@
     "P539",
     "P542",
     "P546",
-    "P548"
+    "P548",
+    "P551"
    ],
-   "missing": "Machine checks of Theorems 7 and 10 (Brunn; formula restrictions). Theorem 8 numerically unconfirmed: needs a variance-reduced ReLU estimator (per-cell error about 0.1). Two-gadget AND/XOR regime (m >= 4). Novelty audit 2026-12-30 (P548): the zero steps of Theorems 24/24b are prior art (cross polytope, type-A root polytope); Conjecture 24c is the mixed Ehrhart polynomial of (Δ, −Δ) and its literature (McMullen, Postnikov §11) is unread.",
+   "missing": "Machine checks of Theorems 7 and 10 (Brunn; formula restrictions). Theorem 8 numerically unconfirmed: needs a variance-reduced ReLU estimator (per-cell error about 0.1). Two-gadget AND/XOR regime (m >= 4). Novelty audit 2026-12-30 (P548): the zero steps of Theorems 24/24b are prior art (cross polytope, type-A root polytope); Conjecture 24c is now Theorem 24c (P551), proved by a two-parameter three-term recurrence and interlacing on rays.",
    "closes_when": "A pre-registered CF4, CF7 or CF8 prediction that is not implied by known results holds.",
    "next": "Razor law for a compensating task (non-box slack regions); larger u for u^(1/4); gated networks at scale and against feature-selection baselines; a proof of Theorem 18 in full generality."
   },

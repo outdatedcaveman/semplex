@@ -85,6 +85,7 @@ Ranking = leverage (what it would settle) × feasibility (cost here) × novelty.
 - **Question.** Is the bivariate count C_{p,n}(u) in (p, n) a real-stable polynomial, or does it have a half-plane property after the shift p, n ↦ p + ½, n + ½?
 - **Why it matters.** Real stability (Borcea–Brändén) would give the asymmetric lower bound by a two-variable version of the Theorem 24 argument.
 - **First step.** Numerically test stability: no zeros with both Im p > 0 and Im n > 0, for u ≤ 8.
+- **Done 2026-12-30: Theorem 24c (P551).** Real stability fails (the diagonal has non-real zeros), but the shifted count has no zeros with Re p, Re n > −½ for u ≤ 8. It also obeys a two-parameter three-term recurrence, so on every ray its zeros lie on the imaginary axis. This proves the asymmetric half-shift bounds (`research/RAZOR_LAW.md`).
 
 ### D. Posterior sampling at depth 3
 
