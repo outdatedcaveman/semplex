@@ -1196,3 +1196,29 @@ What was read: arXiv abstracts; the full blog pages; the Nature/Crossref abstrac
   - Verbatim: the polynomials "are orthogonal on (−∞,∞), and with ℜa>0, ℜb>0 are defined as follows", with weight w(x) = |Γ(a+ix)Γ(b+ix)|² (18.19.3). The hypergeometric form is p_n(x; a, b, ā, b̄) = i^n (a+ā)_n (a+b̄)_n / n! · ₃F₂(−n, n+2ℜ(a+b)−1, a+ix; a+ā, a+b̄; 1) (18.20.9).
   - What it changes here: at a = b = ½, the symmetric box count C_{M,M}(u) is this polynomial at M = −½ − ix. That proves its zeros lie on Re M = −½ and turns Conjecture 24b(ii)–(iii) into Theorem 24b.
   - The Euler and Pfaff ₂F₁ transformations used in the proof are standard; they are not re-read here (DLMF 15.8.1).
+
+### Sources read on 2026-12-30, fourth batch (owner batch of 53 works; triage in `research/references/2026-12-30b/TRIAGE.md`)
+
+- **Policy.** Rule-22 reads; annotations are in `research/references/2026-12-30b/`.
+- **Routing.** 33 arXiv and 5 non-arXiv works in logic, set theory and foundations were triaged from their abstracts and routed to Synesism.
+- **Blocked.** Eight sources sit behind login or anti-bot walls.
+
+- **Weng, "Beating Neural Nets with Code" (github.com/Trinkle23897/beating-neural-nets).**
+  - Read: the article in full, plus the unitree material and parts of the appendix. `verify.py` recount checked here.
+  - Claims: coding agents iterate on policy source code ("Heuristic Learning"). The ImageNet program reaches 66.0 % top-1 with Fisher vectors and ridge, without networks. There is a CIFAR-100 size–accuracy curve of programs from 758 B to 79.9 MB. A 365-byte pen-spinning policy catches and spins a pen in 89.2 % of drops.
+  - What it changes here: program length is a competing simplicity measure. Proposal A in `research/NEXT_DIRECTIONS.md` tests a code prior against the network prior (P536) on the exact atlas.
+- **Tegmark, "Defining the mathematical family tree with a minimal programming language", arXiv:2611.31775.**
+  - Read: main text and Appendix A.1–A.3.
+  - Claims: MLISP is a 9-command Turing-complete language with short arithmetic programs (minus = `jibjbfid`). Structures are presentations up to isomorphism; clones are their compositional closures. There is a 4-level observer hierarchy.
+  - What it changes here: it supplies a fixed tiny language for defining K(f) in Proposal A.
+- **Luo & Xu, "Self-Reference and Relative Incompleteness", arXiv:2611.32095.**
+  - Read: all 20 pp.
+  - Verbatim: "A background is incomplete relative to a target question if two realizations compatible with that background give opposite answers."
+  - What it changes here:
+    - Prop. 2.2 is the version-space statement behind the completion spikes, so simplicity bias is the resolver h on fibres of the observation map.
+    - Theorem 4.6, on sufficient observations, suggests Proposal E (indispensable inputs).
+    - The paper's citation of an ETH refutation [OA26] is not verified here.
+- **Dong, Jamnik & Liò, "Non-Zero Radius", arXiv:2610.39559.**
+  - Read: all 5 pp.
+  - Claims: sphere-valued neurons, and syllogistic reasoning by constructing configurations without training.
+  - What it changes here: unit geometry as a dictionary choice (Proposal F, low priority).
