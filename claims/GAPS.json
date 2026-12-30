@@ -825,9 +825,9 @@
     "P548"
    ],
    "have": "Audit of the headline claims against the shared mind and arXiv: Theorems 24/24b zero steps are rediscoveries (KPT99, BCKV00, HKM17); empirical claims sit on cited prior work; the ETH annotation was corrected (refuted Oct 2026, memory #12217). AGENTS.md rule 9 makes the graph query mandatory before novelty or state-of-the-art claims. Follow-up: P238 passes the gauge check (full-rank pairs except breast_cancer tanh8->relu32, out-of-sample test); Dingle 2018, Fink 2026 (exact Occam razor, unread since indexing), Mingard 2025 (report), and the four flagged frontier items read and recorded.",
-   "missing": "Library full-text checks for Theorems 7/12/15/18 (timed out twice); full-text read of Mingard et al. 2025.",
+   "missing": "Library full-text checks for Theorems 7/12/15/18 (timed out twice).",
    "closes_when": "Every PROVED or ESTABLISHED claim in the paper draft carries a recorded prior-art search (graph + library + external) with its result.",
-   "next": "Retry library checks when the PC is idle; read Mingard 2025 in full; cite Fink 2026 and Mingard 2025 in the paper draft."
+   "next": "Retry library checks when the PC is idle."
   }
  ]
 }

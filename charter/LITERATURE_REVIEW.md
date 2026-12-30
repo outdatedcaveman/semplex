@@ -1262,7 +1262,8 @@ What was read: arXiv abstracts; the full blog pages; the Nature/Crossref abstrac
     - Its "complexity" is Hamming-weight entropy, so its razor is about output balance, not about inert inputs. Our u log u razor (Theorem 7) concerns irrelevant inputs at fixed function and is not implied by it.
     - Its depth monotonicity (TP2) is a candidate tool for our depth = tail result (Proposition 19).
 - **Mingard, Rees, Valle-Pérez & Louis, "Deep neural networks have an inbuilt Occam's razor", Nat. Commun. 16:220 (2025), arXiv:2304.06670.**
-  - Read: alphaXiv's structured report only, not the full text. To be read in full.
+  - Read: alphaXiv's structured report, then the arXiv full text pp. 1–5 (main argument, the P_B ≈ P_SGD passage, Eq. 3).
+  - Verbatim: "to first order, P_B(f|S) ≈ P_SGD(f|S) … even if, for example, hyperparameter tuning can lead to 2nd-order deviations between the two methods".
   - Claims:
     - on n = 7 Boolean functions, P(f) ∝ 2^{−K(f)} at initialisation;
     - P_SGD(f|S) ≈ P_B(f|S);
@@ -1270,7 +1271,7 @@ What was read: arXiv abstracts; the full blog pages; the Nature/Crossref abstrac
     - a flat P(K) for well-generalising nets.
   - What it changes here:
     - P536/P537 restate the P_SGD ≈ P_B line on an exact atlas. That part is prior art, now cited.
-    - What we add is measured departures from it: a tempering exponent T, an essential-variable razor beyond the prior (P537, P545), and its post-fit origin (P543, P544, P550).
+    - What we add is a measurement of the "2nd-order deviations" they set aside: a tempering exponent T, an essential-variable razor beyond the prior (P537, P545), and its post-fit origin (P543, P544, P550).
 - **Dravid et al., "Scaling Laws for Rosetta Neurons" (blog, 2026).**
   - Read: the blog via a web summary, plus the stated claims.
   - Claims: the matched-neuron count grows as N^α with α ≈ 0.5–0.7 (mutual nearest neighbours by Pearson correlation), with a Θ(N^{1/β}) theory.

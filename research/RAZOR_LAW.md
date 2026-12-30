@@ -322,6 +322,17 @@ On the diagonal P = N, K_u/V_u equals Theorem 24b's exponent.
 
 **Consequence for Spike 314.** The XOR cell counts are sums of products of C_{p,n}(u) with p + n = min(a) − 1. Terms with p = n are covered by Theorem 24b, and all terms by Theorem 24c.
 
+**Corollary 24d (XOR cells; checked 2026-12-30).** Let Q_W(u) = 4·Σ_{a₁,a₂ ≤ W} Σ_{p+n = min(a₁,a₂)−1} C_{p,n}(u). This is √N_u for XOR in [2,1] networks: H314.4 holds on all six counted cells. Applying Theorem 24c termwise,
+
+  4·Σ V(p+½, n+½; u) ≤ Q_W(u) ≤ 4·Σ V·exp(K/V).
+
+So the continuum count, with every threshold slack shifted by ½, is a lower bound on the exact XOR count for all W and u.
+- **Check** (`research/checks/corollary24d_xor_check.py`): no violation of either bound for W ∈ {1, 2, 3, 4, 8, 16, 32, 64} and u ∈ {0, 1, 2, 4, 8, 16}. The formula reproduces all six counted cells of Spike 314.
+- **The ratio Q/lower bound goes to 1 when u³ ≪ W².** It is 1.0024 at W = 64, u = 4; 1.015 at W = 64, u = 8; and 2.5 at W = 2, u = 4. This is the u ~ W^{2/3} crossover of Theorem 24, now for a two-unit task.
+- **Caveat.** The upper bound is weak once u ≫ min(p, n), because terms with p = 0 or n = 0 have large K/V.
+- **Lean.** The recurrence identity behind Theorem 24c is proved symbolically for general u (sympy). A Lean check needs a built Mathlib, which this container lacks (the toolchain is v4.12.0, with no `.lake` cache), so it is deferred.
+
+
 ## What would refute it
 
 - Spike 339 (p = 2, probable correctness): the coefficients ½, ¼ and 0 for uniform, β = 4 and Gaussian priors; Θ(u^{1/2}) for Laplace; Θ(log u) for Cauchy.

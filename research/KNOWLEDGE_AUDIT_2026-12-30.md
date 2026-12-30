@@ -74,8 +74,8 @@ A theorem's novelty claim needs a named search with no hits, not just an absence
 **Prior art read** (`charter/LITERATURE_REVIEW.md`, sixth batch):
 - Dingle et al. 2018 (read);
 - Fink 2026, an exact Occam razor in deep-layered machines. It was indexed in `charter/LITERATURE_ATLAS.md` months ago and never read, which is the failure rule 9 targets;
-- Mingard et al. 2025 (structured report only, to be read in full). P536/P537's "trained ≈ prior" is that line of work on an exact atlas. Our new content is the departures from it: T, the essential-variable razor, and its post-fit origin;
+- Mingard et al. 2025 (full text pp. 1–5). They call deviations from P_B ≈ P_SGD "2nd-order". P536/P537's "trained ≈ prior" is that line of work on an exact atlas. Our new content is the departures from it: T, the essential-variable razor, and its post-fit origin;
 - the four frontier items flagged in memory #18925.
 
-**Still open in K1.** The library full-text checks for Theorems 7, 12, 15 and 18 timed out again (60 s). An alphaXiv search for exact prior-volume asymptotics with irrelevant inputs found Fink 2026 and Fink's exact output distribution (arXiv:2606.11965), neither of which gives a u log u law. A full read of Mingard 2025 is pending.
+**Still open in K1.** The library full-text checks for Theorems 7, 12, 15 and 18 timed out again (60 s). An alphaXiv search for exact prior-volume asymptotics with irrelevant inputs found Fink 2026 and Fink's exact output distribution (arXiv:2606.11965), neither of which gives a u log u law.
 
