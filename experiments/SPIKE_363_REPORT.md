@@ -1,6 +1,6 @@
 # Spike 363: how post-fit drift removes a variable
 
-**Date:** 2026-12-30 · **Status:** pre-registered · **Follows:** Spike 358 (P544). After a net first fits, later changes to its completion remove essential variables 81:1. This is Proposal B of `research/NEXT_DIRECTIONS.md`.
+**Date:** 2026-12-30 · **Status:** answered (HELD ×3) · **Follows:** Spike 358 (P544). After a net first fits, later changes to its completion remove essential variables 81:1. This is Proposal B of `research/NEXT_DIRECTIONS.md`.
 
 **Prior art (AGENTS rule 9).** Under cross-entropy, gradient descent on separable data converges in direction to a max-margin solution (Soudry et al. 2018; Lyu & Li 2020, for homogeneous nets). For an input the data does not need, the max-margin direction puts relatively less weight on it, so a relative decay is the expected mechanism. This spike measures whether that relative decay actually happens at the moments variables drop, on the exact atlas. It does not claim a new mechanism.
 
@@ -36,4 +36,28 @@ Outcomes between the bounds are NEITHER. If H363.1 is broken, the drops are by c
 
 ## Results
 
-(to be filled after the run)
+Run on 2026-12-30 from the pre-registration commit (acd742f). Results: `experiments/results/spike363.json`, raw trajectories in `experiments/results/spike363_raw.npz`. The rerun reproduces Spike 358's training exactly (same seed; all 2000 nets fit by step 1600).
+
+- **Events.** 85 variable drops between consecutive fitted checkpoints (Spike 358 counted 81 down versus 1 up from first fit to end).
+  - Most fall early: 71 of 85 between steps 25 and 200.
+- **Share change Δ (log share per checkpoint interval).**
+  - Dropped inputs: median −0.103.
+  - Kept inputs in the same events: median +0.012.
+  - Baseline, inputs already inert in unchanged fitted intervals: median −0.077 (n = 1423).
+
+| ID | Verdict | Measured | Criterion |
+|---|---|---|---|
+| H363.1 | **HELD** | dropped inputs' share falls in 94.1 % of events | ≥ 70 % |
+| H363.2 | **HELD** | median (Δ_dropped − Δ_kept) = −0.123 | ≤ −0.05 |
+| H363.3 | **HELD** | Spearman ρ(margin log-growth, share loss) = 0.558 | ≥ 0.2 |
+
+## What this means
+
+- **Post-fit variable drops happen by relative decay, not cancellation.** At the interval where a completion stops depending on an input, that input's path-norm share falls in 94 % of cases, while the inputs that stay essential hold their share.
+- **The decay is general, and the drop is a threshold crossing.** Inputs that are already inert keep losing share at nearly the same rate (−0.08 per interval) even when the function does not change. So the drift is a continuous, function-independent shrinking of unsupported weight mass. A completion changes when that shrinking pushes an input's effect below the sign threshold on some unseen cell.
+- **It tracks margin growth (ρ = 0.56).** This is the signature expected from directional convergence to a max-margin solution under cross-entropy (Soudry et al. 2018; Lyu & Li 2020). P544's post-fit razor is that known implicit bias, measured here at the level of single completions on the exact atlas.
+- **Toward θ_nv(t).** A share loss of about 0.08–0.10 nats per doubling of steps corresponds to share ∝ t^{−0.12…−0.14} for unsupported inputs. With a fixed sign threshold, the fraction of completions that have dropped an input should then grow roughly logarithmically in t. That is consistent with β's logarithmic annealing (Spike 224, P354). It is a candidate law, not a tested one.
+- **Limitations.**
+  - One recipe (plain GD, tanh, width 8, n = 4).
+  - Path-norm share is one choice of measure.
+  - Events concentrate early (steps 25–200), so the late-time rate is poorly sampled.

@@ -3148,5 +3148,15 @@
   "learned": "A threshold primitive closes 72% of the formula prior's gap to the network prior (-2.17 vs -1.81 vs -3.08 nats/run); sharing helps less (-2.66). Code priors approach the learner's prior when their primitives match its units; the network prior still wins.",
   "moved": "U1: PARTIAL → PARTIAL (Proposal A closed: code-prior basis dependence measured (P549))",
   "claims": "P549"
+ },
+ {
+  "spike": "363",
+  "date": "2026-12-30",
+  "commit": "acd742f (pre-registration); results in the following commit",
+  "question": "When post-fit drift removes an essential variable, does the input's weight mass decay relative to supported inputs, or do its weights cancel?",
+  "overall": "HELD (3)",
+  "learned": "Post-fit variable drops are threshold crossings of a general relative decay of unsupported weight mass that tracks margin growth (the known max-margin implicit bias), not cancellation. Candidate law: unsupported share ∝ t^-0.13.",
+  "moved": "U1: PARTIAL → PARTIAL (mechanism of the post-fit razor identified as relative decay (P550))",
+  "claims": "P550"
  }
 ]

@@ -7350,5 +7350,29 @@
   "verdict": "NEITHER",
   "measured": "max (TV+code) - TV = +0.012",
   "bar": "held >= 0.02; broken <= 0.005"
+ },
+ {
+  "key": "363:H363.1",
+  "spike": "363",
+  "id": "H363.1",
+  "verdict": "HELD",
+  "measured": "dropped inputs' share falls in 94.1% of 85 events",
+  "bar": ">= 70%"
+ },
+ {
+  "key": "363:H363.2",
+  "spike": "363",
+  "id": "H363.2",
+  "verdict": "HELD",
+  "measured": "median (dropped - kept) Δlog share = -0.123",
+  "bar": "<= -0.05"
+ },
+ {
+  "key": "363:H363.3",
+  "spike": "363",
+  "id": "H363.3",
+  "verdict": "HELD",
+  "measured": "Spearman(margin log-growth, share loss) = 0.558",
+  "bar": ">= 0.2"
  }
 ]

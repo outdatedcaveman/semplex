@@ -12287,6 +12287,45 @@
    "claims": [
     "P549"
    ]
+  },
+  {
+   "spike": "363",
+   "date": "2026-12-30",
+   "commit": "acd742f (pre-registration); results in the following commit",
+   "question": "When post-fit drift removes an essential variable, does the input's weight mass decay relative to supported inputs, or do its weights cancel?",
+   "overall": "HELD (3)",
+   "verdicts": [
+    {
+     "id": "H363.1",
+     "verdict": "HELD",
+     "measured": "dropped inputs' share falls in 94.1% of 85 events",
+     "bar": ">= 70%"
+    },
+    {
+     "id": "H363.2",
+     "verdict": "HELD",
+     "measured": "median (dropped - kept) Δlog share = -0.123",
+     "bar": "<= -0.05"
+    },
+    {
+     "id": "H363.3",
+     "verdict": "HELD",
+     "measured": "Spearman(margin log-growth, share loss) = 0.558",
+     "bar": ">= 0.2"
+    }
+   ],
+   "learned": "Post-fit variable drops are threshold crossings of a general relative decay of unsupported weight mass that tracks margin growth (the known max-margin implicit bias), not cancellation. Candidate law: unsupported share ∝ t^-0.13.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "mechanism of the post-fit razor identified as relative decay (P550)"
+    }
+   ],
+   "claims": [
+    "P550"
+   ]
   }
  ]
 }

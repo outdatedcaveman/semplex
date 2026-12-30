@@ -78,6 +78,7 @@ Ranking = leverage (what it would settle) × feasibility (cost here) × novelty.
 - **Measurement.** Train as in Spike 358, recording per-unit first-layer weights. For each net, track the norm of the weights on inputs that a completion stops depending on.
 - **Prediction (P544 mechanism).** The 81:1 nv-down moves coincide with those weights decaying relative to the data-supported ones. The rate should scale with the CE margin growth on the seen inputs.
 - **Output.** A candidate formula for θ(t) from the margin dynamics.
+- **Done: Spike 363 (P550), HELD ×3.** Drops are relative decay (94 %), tracking margin growth (ρ 0.56); candidate law share ∝ t^(−0.13), to be tested.
 
 ### C. Real stability of the box counts
 
