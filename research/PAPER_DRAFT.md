@@ -43,7 +43,7 @@ Why do over-parameterised networks prefer simple functions? One family of answer
 
 **Theorem 15 (slack regions).** For a relevant configuration c, let A(c) ⊂ ℤ^w be the set of pre-activation shifts that keep f computed. A network computes f on every inert slice iff all 2^u subset sums of its inert weight vectors lie in A(c). Hence N_u(f) = Σ_c Φ_{A(c)}(u). When A(c) is a box, Φ factorises into per-unit counts C_{p,n}(u). The box-reduction step is machine-checked (`proofs/lean/BoxReduction.lean`, Lean 4 core).
 
-**Theorem 12 (XOR).** N_u(W) = 16·S_W(u)², where S_W(u) = Σ_{a₁,a₂ ≤ W} Σ_{p+n = min(a)−1} C_{p,n}(u) is a polynomial of degree W − 1. It reproduces 13 counted cells and predicted 6 more before counting (Spike 314). The no-compensation step is machine-checked (`proofs/lean/NoCompensation.lean`).
+**Theorem 12 (XOR).** N_u(W) = 16·S_W(u)², where S_W(u) = Σ_{a₁,a₂ ≤ W} Σ_{p+n = min(a)−1} C_{p,n}(u) is a polynomial of degree W − 1. It reproduces 13 counted cells and predicted 6 more before counting (Spike 314). The no-compensation step is machine-checked for two representative gate/literal configurations: an AND gate with OR- and NAND-type literals, and an OR gate with one-point literals (`proofs/lean/NoCompensation.lean`). The remaining configurations rest on the paper proof (statement audit, `proofs/lean/STATEMENT_AUDIT.md`).
 
 **Capacity (Propositions 14 and 16).** N_u(f) = Σ_k C(u,k) F_k(f) with F_k ≥ 0, and its degree is the largest dimension of a Hilbert cube anchored at 0 inside a slack region. At m = 4 and width 3, every task is classified (P508):
 - 39,392 have capacity 0;
