@@ -1,6 +1,6 @@
 # Spike 347: gated MLPs at scale against feature-selection baselines
 
-**Date:** 2026-12-28 · **Status:** pre-registered · **Follows:** Spike 345 (P527); Propositions 19 and 21 in `research/RAZOR_LAW.md`.
+**Date:** 2026-12-28 · **Status:** answered (HELD ×5) · **Follows:** Spike 345 (P527); Propositions 19 and 21 in `research/RAZOR_LAW.md`.
 
 ## Question
 
@@ -33,3 +33,47 @@ Spike 345 found that input gates make trained MLPs ignore 300 noise features on 
 | H347.3 | dense depth does nothing | \|avg acc(dense2) − avg acc(dense)\| ≤ 0.02 | |
 | H347.4 | depth beyond group lasso (the razor law's prediction) | avg acc gate2 > grouplasso | |
 | H347.5 | gate1 ≈ its convex equivalent | \|avg acc(gate1) − avg acc(grouplasso)\| ≤ 0.02 | |
+
+## Results
+
+- **Run.** 2026-12-30, from the registered code (e136635 + the API fix e902ded). A first launch was killed by a container restart before any results file was written. This rerun used the same code with Python warnings silenced. Results file: `experiments/results/spike347.json`.
+- **Data.** Mean test accuracy at u = 1000 over 4 splits:
+
+| dataset | dense | dense2 | gate1 | gate2 | grouplasso | l1logit | forest |
+|---|---|---|---|---|---|---|---|
+| cancer | 0.903 | 0.905 | 0.929 | 0.946 | 0.945 | 0.946 | 0.939 |
+| digits | 0.901 | 0.910 | 0.949 | 0.965 | 0.955 | 0.957 | 0.938 |
+| wine | 0.758 | 0.780 | 0.854 | 0.964 | 0.867 | 0.958 | 0.735 |
+| synth | 0.669 | 0.664 | 0.742 | 0.818 | 0.738 | 0.826 | 0.729 |
+| **average** | **0.808** | **0.815** | **0.868** | **0.923** | **0.876** | **0.922** | **0.835** |
+
+- **u = 0 averages:**
+
+  | dense | dense2 | gate1 | gate2 | grouplasso | l1logit | forest |
+  |---|---|---|---|---|---|---|
+  | 0.938 | 0.937 | 0.932 | 0.927 | 0.935 | 0.937 | 0.932 |
+
+**Verdicts:**
+
+| ID | Verdict | Measured | Criterion |
+|---|---|---|---|
+| H347.1 | **HELD** | gate2 > dense on all 4 datasets (+0.04 to +0.21) | all 4 |
+| H347.2 | **HELD** (narrowly) | gate2 0.9232 against L1-logistic 0.9218 and forest 0.8353 | ≥ both |
+| H347.3 | **HELD** | \|dense2 − dense\| = 0.0069 | ≤ 0.02 |
+| H347.4 | **HELD** | gate2 − grouplasso = +0.0469 | > 0 |
+| H347.5 | **HELD** | \|gate1 − grouplasso\| = 0.0080 | ≤ 0.02 |
+
+## What this means
+
+- **The razor law's distinctive prediction holds at scale.**
+  - One gate is group lasso: the two are within 0.008.
+  - Two gates, a depth-3 diagonal factorisation with a heavier effective tail, beat group lasso by 0.047 averaged over the datasets, and on every dataset (by 0.0005 to 0.098).
+  - Dense depth does nothing (0.007).
+  - This is the prior-volume reading of Propositions 19 and 21 carried to trained nets with 1000 noise features.
+- **Against standard baselines, gate2 ties L1-logistic.**
+  - The margin, 0.0014, is far below the split-to-split noise with 4 splits. It loses on synth (0.818 against 0.826) and cancer (0.9456 against 0.9462).
+  - It clearly beats random forest (0.835) and the dense MLP (0.808).
+  - H347.2 is HELD by its pre-registered letter. The honest reading is "matches L1-logistic, not better".
+- **Cost at u = 0.** gate2 is 0.011 below dense when there is no noise (0.927 against 0.938). Its heavier-tailed bias costs a little on dense-signal tasks, as Spike 345 already showed on digits.
+- **Caveats.** Only 4 splits and 1 initialisation, reduced after the timing check. Small tabular datasets only.
+

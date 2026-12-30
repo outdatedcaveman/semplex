@@ -2998,5 +2998,15 @@
   "learned": "Both earlier misses were finite-u effects: at u = 2^20 every exponent matches Theorem 18/Proposition 19, and depth-L products match their effective densities to leading constant (ratio gap ~u^(-1/2)).",
   "moved": "S2: PARTIAL → PARTIAL (the razor law's two open misses closed numerically (P530))",
   "claims": "P530"
+ },
+ {
+  "spike": "347",
+  "date": "2026-12-30",
+  "commit": "e136635/e902ded (pre-registration and API fix); results in the following commit",
+  "question": "At scale (4 datasets, 1000 noise features), do depth-2 input gates beat group lasso (razor law's depth prediction) and match standard feature-selection baselines?",
+  "overall": "HELD (5)",
+  "learned": "Two input gates (depth-3 diagonal factorisation) beat group lasso on every dataset by 0.047 on average, as the razor law predicts from the heavier effective tail; one gate equals group lasso; dense depth is inert. Against L1-logistic it is a tie (0.0014).",
+  "moved": "S2: PARTIAL → PARTIAL (depth prediction confirmed in trained nets at scale against baselines (P531))",
+  "claims": "P531"
  }
 ]

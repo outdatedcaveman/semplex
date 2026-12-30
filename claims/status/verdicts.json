@@ -6950,5 +6950,45 @@
   "verdict": "HELD",
   "measured": "ratio3(2^20) = 1.0004, monotone",
   "bar": "|ratio - 1| <= 0.03, monotone"
+ },
+ {
+  "key": "347:H347.1",
+  "spike": "347",
+  "id": "H347.1",
+  "verdict": "HELD",
+  "measured": "gate2 > dense on all 4 datasets",
+  "bar": "all 4"
+ },
+ {
+  "key": "347:H347.2",
+  "spike": "347",
+  "id": "H347.2",
+  "verdict": "HELD",
+  "measured": "gate2 0.9232 vs l1logit 0.9218, forest 0.8353",
+  "bar": ">= both"
+ },
+ {
+  "key": "347:H347.3",
+  "spike": "347",
+  "id": "H347.3",
+  "verdict": "HELD",
+  "measured": "|dense2 - dense| = 0.0069",
+  "bar": "<= 0.02"
+ },
+ {
+  "key": "347:H347.4",
+  "spike": "347",
+  "id": "H347.4",
+  "verdict": "HELD",
+  "measured": "gate2 - grouplasso = +0.0469",
+  "bar": "> 0"
+ },
+ {
+  "key": "347:H347.5",
+  "spike": "347",
+  "id": "H347.5",
+  "verdict": "HELD",
+  "measured": "|gate1 - grouplasso| = 0.0080",
+  "bar": "<= 0.02"
  }
 ]
