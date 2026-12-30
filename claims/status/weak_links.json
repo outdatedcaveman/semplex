@@ -7,7 +7,7 @@
  },
  {
   "claim": "P475",
-  "notes": 13,
+  "notes": 14,
   "status": "PROVED (paper proof)",
   "statement": "Theorem 7 (continuous-weight codimension law): for [w,1] threshold networks with real weights drawn uniformly from a box"
  },

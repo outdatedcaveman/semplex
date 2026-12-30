@@ -227,29 +227,40 @@ The lower end (2M+1)^u/u! is exactly vol B₁^u(M + ½), the volume of the ℓ¹
 - *Not covered.* The box slack bodies of Theorem 15 (pos v ≤ p, neg v ≤ n) and multi-unit cells (Spike 314) are not covered. Their counts are sums of products of the same kind; whether their Ehrhart zeros are also confined to a line is open.
 - *Status of proposal (b).* Done for the ℓ¹ body, by a different route from the one proposed: orthogonal polynomials instead of Barroero–Widmer. The o-minimal counting gives only O(W^{d−1}) error terms with dimension-dependent constants, which cannot see the u³/M² crossover.
 
-## Conjecture 24b (box slack bodies; numerically supported, not proved)
+## Theorem 24b (symmetric box slack body; exact) and Conjecture 24c (asymmetric boxes)
 
 Let C_{p,n}(u) = #{v ∈ ℤ^u : Σv⁺ ≤ p, Σv⁻ ≤ n}. These are the per-unit counts of Theorem 15. Their continuum counterpart is V(P, N) = vol{v ∈ ℝ^u : Σv⁺ ≤ P, Σv⁻ ≤ N} = (1/u!)·Σ_k C(u,k)²·P^k·N^{u−k}.
 
-- **(i) Half-shift lower bound.** C_{p,n}(u) ≥ V(p + ½, n + ½) for all u, p, n.
-- **(ii) Zeros on a line.** For p = n = M, all zeros of the polynomial M ↦ C_{M,M}(u) lie on Re M = −½.
-- **(iii) Second moment.** The zeros −½ ± iy_j satisfy Σ y_j² = u(u−1)(u²−u+1)/(12(2u−1)).
-
-Given (ii) and (iii), the proof of Theorem 24 applies unchanged, word for word:
+**Theorem 24b.** For all integers u ≥ 1 and M ≥ 0,
 
   V(M+½, M+½) ≤ C_{M,M}(u) ≤ V(M+½, M+½) · exp( u(u−1)(u²−u+1) / (6(2u−1)(2M+1)²) ).
 
-As u → ∞ the exponent is ≈ u³/(48M²). That is a quarter of the ℓ¹ constant (u³/(12M²)), with the same crossover u ~ M^{2/3}.
+As u → ∞ the exponent is ≈ u³/(48M²). That is a quarter of the ℓ¹ constant, with the same crossover u ~ M^{2/3}.
 
-**Evidence** (`research/checks/conj24b_check.py`):
-- (i) has no violation in 17,496 exact rational cells: u ≤ 24, 0 ≤ p, n ≤ 24, plus p, n ∈ {64, 200}.
-- (ii) holds to 10⁻⁵⁹ for every u ≤ 16.
-- (iii) was interpolated from u ≤ 6 and confirmed exactly for u ≤ 12.
-- The measured log excess divided by u³/M² tends to 0.0199 at u = 32, against the predicted 1/48 ≈ 0.0208.
+*Proof.*
+1. **Generating function.** Per coordinate, Σ_{p,n} X^p Y^n counts v_i by its positive or negative part. So Σ_{p,n} C_{p,n}(u) X^p Y^n = (1 + X/(1−X) + Y/(1−Y))^u / ((1−X)(1−Y)) = (1−XY)^u / ((1−X)(1−Y))^{u+1}.
+2. **The diagonal.** The diagonal p = n = M gives C_{M,M}(u) = Σ_j (−1)^j C(u,j) C(M+u−j, u)². So Σ_M C_{M,M}(u) x^M = (1−x)^u·₂F₁(u+1, u+1; 1; x). By Euler's transformation this equals h(x)/(1−x)^{u+1}, with h(x) = Σ_k C(u,k)² x^k.
+3. **The ₃F₂ form.** Σ_M x^M Σ_k C(u,k)C(u+k,k)C(M,k) = (1−x)^{−1}·₂F₁(−u, u+1; 1; −x/(1−x)). By Pfaff's transformation this is also h(x)/(1−x)^{u+1}. Hence C_{M,M}(u) = Σ_k C(u,k)C(u+k,k)C(M,k) = ₃F₂(−u, u+1, −M; 1, 1; 1).
+4. **Zeros on the line Re M = −½.** By DLMF 18.20.9, with a = b = ½: C_{M,M}(u) at M = −½ − ix equals i^{−u}/u!·p_u(x; ½, ½, ½, ½), a continuous Hahn polynomial. These are orthogonal on ℝ with the positive weight |Γ(½ + ix)|⁴ (DLMF 18.19.3). So their zeros x_j are real and simple, and C_{M,M}(u) = lead·∏_j (z − iy_j) with z = M + ½ and the real y_j in ± pairs.
+5. **The bounds.** Exactly as in Theorem 24: lead·z^u ≤ C_{M,M}(u) ≤ lead·z^u·exp(Σ y_j²/(2z²)), and lead·z^u = V(M+½, M+½).
+6. **The second moment.** Expanding the k = u, u−1, u−2 terms with Stirling numbers gives Σ y_j² = u(u−1)(u²−u+1)/(12(2u−1)). The ratios used are a_{u−1}/a_u = u/2 and a_{u−2}/a_u = C(u,2)(u−1)/(2(2u−1)), where a_k = C(u,k)C(u+k,k). ∎
 
-**Proof route not yet found.** The ℓ¹ proof used the Meixner–Pollaczek family. C_{M,M}(u) = Σ_{a,b} u!/(a!b!(u−a−b)!)·C(M,a)·C(M,b) is not obviously a single hypergeometric orthogonal family. A Rodriguez-Villegas-type criterion (the Ehrhart series numerator having unimodular roots) is the natural candidate; it is not read here and not used.
+*Checks* (`research/checks/theorem24b_check.py`):
+- both count identities hold exactly for u, M ≤ 30;
+- the continuous Hahn identity holds to 10⁻³³;
+- the second-moment formula holds symbolically for general u;
+- the generating-function identity holds to order 40 for u ≤ 12.
 
-**Consequence for Spike 314.** The XOR cell counts are sums of products of C_{p,n}(u). With (i), every term is bounded below by its continuum volume at the half-shifted margins. So the grid–continuum relation of the XOR law follows termwise.
+Earlier numerical evidence (`research/checks/conj24b_check.py`):
+- zeros on the line for u ≤ 16;
+- a lower bound with no violation in 17,496 cells;
+- an excess constant tending to 1/48.
+
+**Conjecture 24c (asymmetric boxes, numerical).** C_{p,n}(u) ≥ V(p + ½, n + ½) for all u, p, n.
+- No violation in 17,496 exact cells, with p ≠ n included (`research/checks/conj24b_check.py`).
+- For p ≠ n the count is a polynomial in two variables, and the one-variable zero argument does not apply.
+
+**Consequence for Spike 314.** The XOR cell counts are sums of products of C_{p,n}(u) with p + n = min(a) − 1. Terms with p = n are covered by Theorem 24b; the rest by Conjecture 24c.
 
 ## What would refute it
 
