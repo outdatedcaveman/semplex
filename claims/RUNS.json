@@ -12203,6 +12203,45 @@
    "claims": [
     "P546"
    ]
+  },
+  {
+   "spike": "361",
+   "date": "2026-12-30",
+   "commit": "285ccca (pre-registration); results in the following commit",
+   "question": "Does a program-length (code) prior explain trained nets' completions as well as the network prior?",
+   "overall": "HELD (1), BROKEN (2)",
+   "verdicts": [
+    {
+     "id": "H361.1",
+     "verdict": "HELD",
+     "measured": "network - code plug-in = +1.275",
+     "bar": ">= 0.05"
+    },
+    {
+     "id": "H361.2",
+     "verdict": "BROKEN",
+     "measured": "code - uniform = -0.309",
+     "bar": "held >= 0.3; broken <= 0"
+    },
+    {
+     "id": "H361.3",
+     "verdict": "BROKEN",
+     "measured": "(TV+code) - TV = +0.0016",
+     "bar": "held >= 0.02; broken <= 0.005"
+    }
+   ],
+   "learned": "The network prior beats an exact Solomonoff-style formula prior by 1.28 nats/run; the code prior is worse than uniform plug-in, informative only when tempered, and adds nothing beyond the network-prior law.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "program-length prior ruled out as nets' simplicity measure at n = 4 (P547)"
+    }
+   ],
+   "claims": [
+    "P547"
+   ]
   }
  ]
 }

@@ -57,7 +57,7 @@ Ranking = leverage (what it would settle) × feasibility (cost here) × novelty.
 | **G** | **n = 5 by sampling** | generality | whether the prior × razor decomposition holds beyond n = 4, without exact costs, using nv and sampled priors | medium–high | P536–P545 |
 | **H** | **Lean: Q-Bounds-Sym** (ROADMAP) | formal / tooling | the B₄-symmetry reduction of the `parity4 ≥ 5` enumeration barrier | medium | ROADMAP Q-Bounds-Sym |
 
-### A. Code prior vs network prior (top priority; front switch)
+### A. Code prior vs network prior (top priority; front switch) — first test done: Spike 361 (P547). The network prior wins by 1.28 nats/run; the formula code prior adds nothing. Remaining: MLISP-style and threshold-gate languages.
 
 - **Language.** Two fixed tiny languages, giving two measures:
   - **(a) And/Or/Not formulas** over x₁…x₄ and constants, with K(f) = the minimal formula size. Exact formula sizes are partly in the Copy-Frobenius programme.

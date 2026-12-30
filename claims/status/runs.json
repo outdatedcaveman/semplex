@@ -3128,5 +3128,15 @@
   "learned": "Depth 3 under weight decay is trapped at the origin (decay beats the |w|^2 data gradient), not slow; longer training changes nothing. The volume prediction concerns the posterior, not this point estimate.",
   "moved": "S2: PARTIAL → PARTIAL (depth-3 shortfall explained as an origin trap (P546))",
   "claims": "P546"
+ },
+ {
+  "spike": "361",
+  "date": "2026-12-30",
+  "commit": "285ccca (pre-registration); results in the following commit",
+  "question": "Does a program-length (code) prior explain trained nets' completions as well as the network prior?",
+  "overall": "HELD (1), BROKEN (2)",
+  "learned": "The network prior beats an exact Solomonoff-style formula prior by 1.28 nats/run; the code prior is worse than uniform plug-in, informative only when tempered, and adds nothing beyond the network-prior law.",
+  "moved": "U1: PARTIAL → PARTIAL (program-length prior ruled out as nets' simplicity measure at n = 4 (P547))",
+  "claims": "P547"
  }
 ]

@@ -7294,5 +7294,29 @@
   "verdict": "BROKEN",
   "measured": "gain -0.0013",
   "bar": "broken <= 0"
+ },
+ {
+  "key": "361:H361.1",
+  "spike": "361",
+  "id": "H361.1",
+  "verdict": "HELD",
+  "measured": "network - code plug-in = +1.275",
+  "bar": ">= 0.05"
+ },
+ {
+  "key": "361:H361.2",
+  "spike": "361",
+  "id": "H361.2",
+  "verdict": "BROKEN",
+  "measured": "code - uniform = -0.309",
+  "bar": "held >= 0.3; broken <= 0"
+ },
+ {
+  "key": "361:H361.3",
+  "spike": "361",
+  "id": "H361.3",
+  "verdict": "BROKEN",
+  "measured": "(TV+code) - TV = +0.0016",
+  "bar": "held >= 0.02; broken <= 0.005"
  }
 ]

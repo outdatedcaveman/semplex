@@ -1,6 +1,6 @@
 # Spike 361: code prior vs network prior
 
-**Date:** 2026-12-30 · **Status:** pre-registered (this commit, before any run) · **Follows:** Spike 352 (P536: the network's initialisation prior predicts trained completions best, −1.806 nats/run) and Spike 353 (P537); Proposal A of `research/NEXT_DIRECTIONS.md`, prompted by Weng's "Beating Neural Nets with Code" and Tegmark's MLISP (arXiv:2611.31775).
+**Date:** 2026-12-30 · **Status:** answered (HELD ×1, BROKEN ×2) · **Follows:** Spike 352 (P536: the network's initialisation prior predicts trained completions best, −1.806 nats/run) and Spike 353 (P537); Proposal A of `research/NEXT_DIRECTIONS.md`, prompted by Weng's "Beating Neural Nets with Code" and Tegmark's MLISP (arXiv:2611.31775).
 
 **Front switch** (AGENTS rule 6). Spikes 352–358 measured the network prior and the dynamics. This spike asks whether a *description-length* prior, a prior over programs, explains the same completions.
 
@@ -43,4 +43,40 @@ Outcomes between the bounds are NEITHER.
 
 ## Results
 
-(to be filled after the run)
+Run on 2026-12-30, from the commit pre-registering this report (285ccca). Results file: `experiments/results/spike361.json`; the code priors (q = 0.5, 0.45, 0.6) are in `experiments/results/spike361_code_prior.npy`.
+
+**Plug-in log-likelihood per net run (nats), nothing fitted:**
+
+| network prior | code prior q = 0.5 | q = 0.45 | q = 0.6 | uniform |
+|---|---|---|---|---|
+| **-1.806** | -3.081 | -2.944 | -3.404 | -2.773 |
+
+**Held-out log-likelihood (fitted):**
+
+| tempered network prior | tempered code prior | TV (P537) | TV + log P_code |
+|---|---|---|---|
+| -1.760 | -2.290 | -1.660 | -1.659 |
+
+corr(log P_code, −C) over completions = 0.283, so the validity condition is met.
+
+**Verdicts:**
+
+| ID | Verdict | Measured | Criterion |
+|---|---|---|---|
+| H361.1 | **HELD** | network − code = **+1.275** | ≥ 0.05 |
+| H361.2 | **BROKEN** | code − uniform = -0.309 | broken: ≤ 0 |
+| H361.3 | **BROKEN** | (TV + code) − TV = +0.0016 | broken: ≤ 0.005 |
+
+## What this means
+
+- **Trained nets' simplicity is weight volume, not formula length.** The network's own prior predicts their completions 1.28 nats/run better than a Solomonoff-style prior over And/Or/Not formulas.
+- **The code prior is wrong in shape, not empty.**
+  - Used as is, it is worse than uniform. It concentrates on completions that short formulas compute but nets do not choose.
+  - Tempered (one fitted exponent), it reaches −2.29, as good as the fitted cost-only law (Spike 210: −2.33). So it carries simplicity information, though its correlation with threshold cost is low (0.28).
+  - That information is already contained in the network-prior law: it adds +0.002 nats/run.
+- **For the description-length view (Weng; Tegmark).** On this exact atlas, the learner's inductive bias is not the shortest-program bias of a natural formula language. Programs and networks are different dictionaries, and the network's own dictionary wins.
+  - This does not contradict code beating nets on tasks (Weng). That concerns what can be expressed and searched, not what a trained net prefers.
+- **Limitations.**
+  - One grammar, And/Or/Not over 4 leaves, with three q values. An MLISP-style language or threshold-gate formulas could behave differently.
+  - n = 4, one learner family.
+
