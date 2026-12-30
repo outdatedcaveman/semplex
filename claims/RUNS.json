@@ -12326,6 +12326,49 @@
    "claims": [
     "P550"
    ]
+  },
+  {
+   "spike": "364",
+   "date": "2026-12-30",
+   "commit": "66c11f6 (pre-registration); results in 499197b",
+   "question": "Is unsupported weight share a power law in training time, and do GD, Adam and AdamW differ in its exponent?",
+   "overall": "NEITHER (4): pre-registered gate failed (134-138 qualifying nets < 300)",
+   "verdicts": [
+    {
+     "id": "H364.1",
+     "verdict": "NEITHER",
+     "measured": "gate failed; descriptive gamma_GD = 0.090 (R2 0.99)",
+     "bar": "held gamma_GD in [0.08, 0.20]; broken < 0.04 or > 0.30"
+    },
+    {
+     "id": "H364.2",
+     "verdict": "NEITHER",
+     "measured": "gate failed; descriptive gamma_Adam = 0.169 > gamma_GD",
+     "bar": "held gamma_Adam <= gamma_GD - 0.03; broken >= gamma_GD"
+    },
+    {
+     "id": "H364.3",
+     "verdict": "NEITHER",
+     "measured": "gate failed; descriptive gamma_AdamW = 0.300",
+     "bar": "held >= gamma_Adam + 0.05; broken <= gamma_Adam"
+    },
+    {
+     "id": "H364.4",
+     "verdict": "NEITHER",
+     "measured": "gate failed; drop fraction from step 400 only 0.95% by 25600",
+     "bar": "held slope > 0 and R2 >= 0.8; broken slope <= 0"
+    }
+   ],
+   "learned": "Most Spike 139 completions use all four variables, so 10 seeds give too few nets with an unsupported input. Below the gate, unsupported share decays as a clean power of t under all three optimizers. Spike 365 repeats the design with 4x nets and unchanged hypotheses.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "power-law test underpowered; rerun as Spike 365"
+    }
+   ],
+   "claims": []
   }
  ]
 }

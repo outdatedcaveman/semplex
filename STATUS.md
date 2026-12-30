@@ -27,7 +27,7 @@ Progress counts a closed gap as 1 and a partial one as ½. It measures the gap l
 | **B2** Care-set compilation at scale | HIGH | PARTIAL | A stated convention for the weight bound in future spikes (use 16 or a certificate). Certified minimality at cost ≥ 5. | Every reported minimum cost carries a weight-independent certificate or its weight bound; cost-5 certificates at n = 8. | Convention adopted from Spike 48 on; cost 5 unscheduled |
 | **F1** Interpretability: extract and certify what a trained sequence model computes | HIGH | PARTIAL | Transformers and pretrained LMs; automata beyond 8 states; a comparison with L*-style extraction (Weiss et al. 2018). | Certified extraction succeeds on a transformer and on one pretrained LM's in-context automaton, against a published extraction baseline. | Find the transformer's own dictionary: measure what its cheap description is (e.g. attention-pattern or counting features) before trying to read an automaton out of it. |
 | **F2** Training: use the theory to make models generalise better or to select them without labels | HIGH | PARTIAL | A real-data task (required by the closing criterion); sequential acquisition. | A theory-derived step (distillation, regulariser or label-free selector) beats the standard alternative on held-out accuracy in a pre-registered test, including one real-data task. | Donors from a larger, related task family; dissect diabetes (the one positive case). |
-| **K1** Knowledge-graph-first novelty checks (research/KNOWLEDGE_AUDIT_2026-12-30.md) | HIGH | PARTIAL | Library full-text checks for Theorems 7/12/15/18 (timed out twice); full-text read of Mingard et al. 2025. | Every PROVED or ESTABLISHED claim in the paper draft carries a recorded prior-art search (graph + library + external) with its result. | Retry library checks when the PC is idle; read Mingard 2025 in full; cite Fink 2026 and Mingard 2025 in the paper draft. |
+| **K1** Knowledge-graph-first novelty checks (research/KNOWLEDGE_AUDIT_2026-12-30.md) | HIGH | PARTIAL | Library full-text checks for Theorems 7/12/15/18 (timed out twice). | Every PROVED or ESTABLISHED claim in the paper draft carries a recorded prior-art search (graph + library + external) with its result. | Retry library checks when the PC is idle. |
 | **S2** Copy-Frobenius programme: program counts as point counts, complexity as codimension (research/COPY_FROBENIUS_PROGRAMME.md) | HIGH | PARTIAL | Machine checks of Theorems 7 and 10 (Brunn; formula restrictions). Theorem 8 numerically unconfirmed: needs a variance-reduced ReLU estimator (per-cell error about 0.1). Two-gadget AND/XOR regime (m >= 4). Novelty audit 2026-12-30 (P548): the zero steps of Theorems 24/24b are prior art (cross polytope, type-A root polytope); Conjecture 24c is now Theorem 24c (P551), proved by a two-parameter three-term recurrence and interlacing on rays. | A pre-registered CF4, CF7 or CF8 prediction that is not implied by known results holds. | Razor law for a compensating task (non-box slack regions); larger u for u^(1/4); gated networks at scale and against feature-selection baselines; a proof of Theorem 18 in full generality. |
 | **U1** Unified selection law: one Gibbs law over the learner's own dictionary (research/UNIFIED_THEORY.md) | HIGH | PARTIAL | Why the code length per unit path norm is about 3.3 nats (three candidate derivations refuted: recruitment P345, init measure P352, margin P353); the law at n ≥ 6 for GD/ReLU; GRU path-norm analogue; real data. A cost that fits transformers as well as path norm fits MLPs (multiscale smoother). A scale-free representation cost for layer-normed transformers. | Pre-registered: one (β, κ) per regime predicts completions prospectively in a second architecture family (GRU states) and at n ≥ 6, with β moving with training time and α as predicted. | Test the candidate law (unsupported share ∝ t^-0.13; drops grow ~log t) against β annealing (P354) and derive θ_nv(t) from it; Adam and weight-decay versions. Measure inert-input weight norms through training and derive θ_nv(t) from CE gradient-flow implicit bias; Derive the feature-learning razor (about 2.9 nats per essential variable on top of the tempered prior) from training dynamics; test the prior + razor decomposition on Spike 214/215 runs and at n = 5; Derive θ_nv from prior volume and test it at n = 5; test whether it falls under heavier-tailed priors; Balance energy-defined families by function kind at n = 16; test alignment on real data; extend the ReLU soft extension past beta 4. |
 | **A10** Identifiability of mechanisms | MEDIUM | PARTIAL | Whether training's choice among orbits follows the Curie law on the full census, and uniqueness up to symmetry proved in Lean for cost-1 functions. | Pre-registered: orbit chosen by training predicted from orbit size on the census; Lean uniqueness for cost 1. | Spike 47 found less collapse for one-orbit targets (exploratory; confounded by the number of candidate circuits) |
@@ -100,6 +100,21 @@ Progress counts a closed gap as 1 and a partial one as ½. It measures the gap l
 | **K1** Knowledge-graph-first novelty checks (research/KNOWLEDGE_AUDIT_2026-12-30.md) | E2 | PARTIAL | Audit of the headline claims against the shared mind and arXiv: Theorems 24/24b zero steps are rediscoveries (KPT99, BCKV00, HKM17); empirical claims sit on cited prior work; the ETH annotation was corrected (refuted Oct 2026, memory #12217). AGENTS.md rule 9 makes the graph query mandatory before novelty or state-of-the-art claims. Follow-up: P238 passes the gauge check (full-rank pairs except breast_cancer tanh8->relu32, out-of-sample test); Dingle 2018, Fink 2026 (exact Occam razor, unread since indexing), Mingard 2025 (report), and the four flagged frontier items read and recorded. | P548 |
 
 ## 4. Run reports, newest first
+
+### Spike 364: Is unsupported weight share a power law in training time, and do GD, Adam and AdamW differ in its exponent?
+
+2026-12-30 · commit `66c11f6 (pre-registration); results in 499197b` · overall **NEITHER (4): pre-registered gate failed (134-138 qualifying nets < 300)** · report `experiments/SPIKE_364_REPORT.md` · claims none
+
+| Hypothesis | Verdict | Measured | Criterion |
+|---|---|---|---|
+| H364.1 | **NEITHER** | gate failed; descriptive gamma_GD = 0.090 (R2 0.99) | held gamma_GD in [0.08, 0.20]; broken < 0.04 or > 0.30 |
+| H364.2 | **NEITHER** | gate failed; descriptive gamma_Adam = 0.169 > gamma_GD | held gamma_Adam <= gamma_GD - 0.03; broken >= gamma_GD |
+| H364.3 | **NEITHER** | gate failed; descriptive gamma_AdamW = 0.300 | held >= gamma_Adam + 0.05; broken <= gamma_Adam |
+| H364.4 | **NEITHER** | gate failed; drop fraction from step 400 only 0.95% by 25600 | held slope > 0 and R2 >= 0.8; broken slope <= 0 |
+
+**Learned.** Most Spike 139 completions use all four variables, so 10 seeds give too few nets with an unsupported input. Below the gate, unsupported share decays as a clean power of t under all three optimizers. Spike 365 repeats the design with 4x nets and unchanged hypotheses.
+
+- Gap U1: PARTIAL → PARTIAL. power-law test underpowered; rerun as Spike 365.
 
 ### Spike 363: When post-fit drift removes an essential variable, does the input's weight mass decay relative to supported inputs, or do its weights cancel?
 
@@ -4564,16 +4579,16 @@ Progress counts a closed gap as 1 and a partial one as ½. It measures the gap l
 
 ## 6. Ledger health
 
-- Claims: 519. Other: 193; Empirical: 151; Refuted: 61; Proved in Lean: 45; Proved on paper: 26; Exploratory: 19; Conjecture: 7; Kernel-checked: 6; Computed: 6; Method note: 5.
-- Problems: 0. Claims stated stronger than their support: 79.
-- Frozen spike files (rule 2): 1298.
+- Claims: 520. Other: 193; Empirical: 151; Refuted: 61; Proved in Lean: 45; Proved on paper: 27; Exploratory: 19; Conjecture: 7; Kernel-checked: 6; Computed: 6; Method note: 5.
+- Problems: 0. Claims stated stronger than their support: 80.
+- Frozen spike files (rule 2): 1303.
 
 Weakest links (fixing one lifts every note that rests on it):
 
 | Claim | Notes resting on it | Its status | Statement |
 |---|---|---|---|
 | P069 | 21 | PROVED (paper proof) + PARTLY MECHANIZED (P160) + EMPIRICALLY-CONFIRMED (H14.1) | Theorem 15: under task-symmetric initialization and equivariant training, circuit probability is constant on task-symmet |
-| P475 | 15 | PROVED (paper proof) | Theorem 7 (continuous-weight codimension law): for [w,1] threshold networks with real weights drawn uniformly from a box |
+| P475 | 16 | PROVED (paper proof) | Theorem 7 (continuous-weight codimension law): for [w,1] threshold networks with real weights drawn uniformly from a box |
 | P127 | 11 | EXPLORATORY (post hoc) | Feature learning moves nets from the NTK toward the Occam completion: 91% agreement with Occam vs 81–83% with the NTK; w |
 | P460 | 7 | PROVED (paper proof) + exhaustively checked | Exact type-A part of the leading coefficient: for non-constant f and s ≥ L(f) + 2, the number of canonical top-degree An |
 | P461 | 7 | PROVED (paper proof; τ by proof sketch) + exhaustively verified | Exact leading coefficient of And/Or program counts: for non-constant f and s ≥ L + 2 (j = s−1−L, t = s−L), a_j(s, f) = 4 |

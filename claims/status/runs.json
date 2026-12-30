@@ -3158,5 +3158,15 @@
   "learned": "Post-fit variable drops are threshold crossings of a general relative decay of unsupported weight mass that tracks margin growth (the known max-margin implicit bias), not cancellation. Candidate law: unsupported share ∝ t^-0.13.",
   "moved": "U1: PARTIAL → PARTIAL (mechanism of the post-fit razor identified as relative decay (P550))",
   "claims": "P550"
+ },
+ {
+  "spike": "364",
+  "date": "2026-12-30",
+  "commit": "66c11f6 (pre-registration); results in 499197b",
+  "question": "Is unsupported weight share a power law in training time, and do GD, Adam and AdamW differ in its exponent?",
+  "overall": "NEITHER (4): pre-registered gate failed (134-138 qualifying nets < 300)",
+  "learned": "Most Spike 139 completions use all four variables, so 10 seeds give too few nets with an unsupported input. Below the gate, unsupported share decays as a clean power of t under all three optimizers. Spike 365 repeats the design with 4x nets and unchanged hypotheses.",
+  "moved": "U1: PARTIAL → PARTIAL (power-law test underpowered; rerun as Spike 365)",
+  "claims": ""
  }
 ]

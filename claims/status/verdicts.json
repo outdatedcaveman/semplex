@@ -7374,5 +7374,37 @@
   "verdict": "HELD",
   "measured": "Spearman(margin log-growth, share loss) = 0.558",
   "bar": ">= 0.2"
+ },
+ {
+  "key": "364:H364.1",
+  "spike": "364",
+  "id": "H364.1",
+  "verdict": "NEITHER",
+  "measured": "gate failed; descriptive gamma_GD = 0.090 (R2 0.99)",
+  "bar": "held gamma_GD in [0.08, 0.20]; broken < 0.04 or > 0.30"
+ },
+ {
+  "key": "364:H364.2",
+  "spike": "364",
+  "id": "H364.2",
+  "verdict": "NEITHER",
+  "measured": "gate failed; descriptive gamma_Adam = 0.169 > gamma_GD",
+  "bar": "held gamma_Adam <= gamma_GD - 0.03; broken >= gamma_GD"
+ },
+ {
+  "key": "364:H364.3",
+  "spike": "364",
+  "id": "H364.3",
+  "verdict": "NEITHER",
+  "measured": "gate failed; descriptive gamma_AdamW = 0.300",
+  "bar": "held >= gamma_Adam + 0.05; broken <= gamma_Adam"
+ },
+ {
+  "key": "364:H364.4",
+  "spike": "364",
+  "id": "H364.4",
+  "verdict": "NEITHER",
+  "measured": "gate failed; drop fraction from step 400 only 0.95% by 25600",
+  "bar": "held slope > 0 and R2 >= 0.8; broken slope <= 0"
  }
 ]
