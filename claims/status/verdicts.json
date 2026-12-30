@@ -7094,5 +7094,37 @@
   "verdict": "BROKEN",
   "measured": "theta_nv ratio 0.257",
   "bar": "held [2/3, 1.5]; broken < 0.5"
+ },
+ {
+  "key": "351:H351.1",
+  "spike": "351",
+  "id": "H351.1",
+  "verdict": "BROKEN",
+  "measured": "acc diag2 0.921 > diag3 0.857 > depth1 0.798 (depth 3 underfits)",
+  "bar": "diag3 > diag2 > depth1 on accuracy and share"
+ },
+ {
+  "key": "351:H351.2",
+  "spike": "351",
+  "id": "H351.2",
+  "verdict": "HELD",
+  "measured": "diag2 wd gain +0.349",
+  "bar": ">= 0.05"
+ },
+ {
+  "key": "351:H351.3",
+  "spike": "351",
+  "id": "H351.3",
+  "verdict": "HELD",
+  "measured": "RDZ share > CE for all three models (depth 3 by 0.0004)",
+  "bar": "all three"
+ },
+ {
+  "key": "351:H351.4",
+  "spike": "351",
+  "id": "H351.4",
+  "verdict": "BROKEN",
+  "measured": "diag3 0.857 vs L1-logistic 0.922",
+  "bar": "held >= L1 - 0.01; broken < L1 - 0.03"
  }
 ]

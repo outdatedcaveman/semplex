@@ -3048,5 +3048,15 @@
   "learned": "Training tempers the prior (T 1.34-1.42) and adds its own razor (~0.9 per cost unit, ~2.9 per essential variable); the kernel term is already in the prior. Best description so far: -1.660 nats/run.",
   "moved": "U1: PARTIAL → PARTIAL (unified law decomposed into prior factor + feature-learning razor (P537))",
   "claims": "P537"
+ },
+ {
+  "spike": "351",
+  "date": "2026-12-30",
+  "commit": "49d0aad (pre-registration); results in the following commit",
+  "question": "At scale (4 datasets, 1000 noise features), does weight decay plus diagonal depth reproduce the razor's depth ordering and match L1-logistic, and does an RDZ-style dead-zone loss weaken the razor?",
+  "overall": "HELD (2), BROKEN (2)",
+  "learned": "Weight decay is what makes diagonal depth sparsify at scale; depth 2 + wd matches L1-logistic, depth 3 over-sparsifies at the same lambda (underfits). Dead-zone losses weaken the razor, replicating P533.",
+  "moved": "S2: PARTIAL → PARTIAL (weight-decay depth effect at scale; optimum depth at fixed lambda (P538))",
+  "claims": "P538"
  }
 ]

@@ -1,6 +1,6 @@
 # Spike 351: the weight-decay depth effect at scale, and an RDZ-style dead-zone loss
 
-**Date:** 2026-12-30 · **Status:** pre-registered (this commit, before any run) · **Follows:** Spike 349 (P533: a margin-capped loss weakens the razor; weight decay is the large effect) and Spike 347 (P531: gated MLPs at scale; L1-logistic 0.922); Anselmi, arXiv:2611.38168 (the RDZ loss).
+**Date:** 2026-12-30 · **Status:** answered (HELD ×2, BROKEN ×2) · **Follows:** Spike 349 (P533: a margin-capped loss weakens the razor; weight decay is the large effect) and Spike 347 (P531: gated MLPs at scale; L1-logistic 0.922); Anselmi, arXiv:2611.38168 (the RDZ loss).
 
 ## Question
 
@@ -38,4 +38,39 @@ Outcomes between the bounds are NEITHER.
 
 ## Results
 
-(to be filled after the run)
+Run on 2026-12-30, from the commit pre-registering this report (49d0aad). Results file: `experiments/results/spike351.json`.
+
+Dataset-averaged results at u = 1000, over 4 splits × 4 datasets:
+
+| model | loss | λ | test accuracy | noise share | train accuracy |
+|---|---|---|---|---|---|
+| depth1 | ce | 0 | 0.560 | 0.966 | 1.000 |
+| depth1 | ce | 0.01 | 0.798 | 0.750 | 1.000 |
+| depth1 | rdz | 0.01 | 0.796 | 0.767 | 1.000 |
+| diag2 | ce | 0 | 0.572 | 0.944 | 1.000 |
+| diag2 | ce | 0.01 | 0.921 | 0.081 | 0.999 |
+| diag2 | rdz | 0.01 | 0.913 | 0.121 | 1.000 |
+| diag3 | ce | 0 | 0.584 | 0.893 | 1.000 |
+| diag3 | ce | 0.01 | 0.857 | 0.110 | 0.947 |
+| diag3 | rdz | 0.01 | 0.850 | 0.111 | 0.947 |
+
+**Verdicts:**
+
+| ID | Verdict | Measured | Criterion |
+|---|---|---|---|
+| H351.1 | **BROKEN** | accuracy diag2 0.921 > diag3 0.857 > depth1 0.798; share diag2 0.081 < diag3 0.110 < depth1 0.750 | diag3 > diag2 > depth1 on both |
+| H351.2 | **HELD** | diag2: 0.921 − 0.572 = **+0.349** | ≥ 0.05 |
+| H351.3 | **HELD** (narrowly at depth 3) | share RDZ > CE: depth1 0.767 > 0.750; diag2 0.121 > 0.081; diag3 0.1107 > 0.1103 | all three |
+| H351.4 | **BROKEN** | diag3 0.857 against L1-logistic 0.922 | broken: < L1 − 0.03 |
+
+## What this means
+
+- **Weight decay plus diagonal depth is the whole story at scale.**
+  - Without weight decay, every depth is near chance with 1000 noise features (0.56–0.58).
+  - With λ = 10⁻², diagonal depth 2 reaches 0.921, the same as Spike 347's tuned L1-logistic (0.922) and its two-gate MLP (0.923). That comparison is post hoc.
+  - Its noise share is 0.08, against 0.75 for depth 1 with the same λ.
+- **Depth 3 does not beat depth 2 at this λ (H351.1 BROKEN).** Depth 3 underfits: training accuracy is 0.96 on cancer and digits, 0.98 on wine and 0.89 on synth, against 1.00 for depth 1 and depth 2.
+  - Post-hoc reading: a depth-3 factorisation is a heavier-tailed prior (β_eff = ⅔, Proposition 19), so at a fixed λ it is more sparsifying and starts deleting weak true features.
+  - So the depth ordering of Spikes 341/342 needs λ tuned per depth. With one shared λ there is an optimum depth. Not registered; a λ sweep is the follow-up.
+- **The dead-zone loss weakens the razor, as P533's mechanism predicts.** The effect is clear at depths 1 and 2 (+0.017, +0.040 noise share) and nil at depth 3. It also costs 0.002–0.007 accuracy. This replicates Spike 349's hinge result with a loss in the RDZ spirit, on four datasets.
+

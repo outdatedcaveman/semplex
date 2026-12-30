@@ -11885,6 +11885,51 @@
    "claims": [
     "P537"
    ]
+  },
+  {
+   "spike": "351",
+   "date": "2026-12-30",
+   "commit": "49d0aad (pre-registration); results in the following commit",
+   "question": "At scale (4 datasets, 1000 noise features), does weight decay plus diagonal depth reproduce the razor's depth ordering and match L1-logistic, and does an RDZ-style dead-zone loss weaken the razor?",
+   "overall": "HELD (2), BROKEN (2)",
+   "verdicts": [
+    {
+     "id": "H351.1",
+     "verdict": "BROKEN",
+     "measured": "acc diag2 0.921 > diag3 0.857 > depth1 0.798 (depth 3 underfits)",
+     "bar": "diag3 > diag2 > depth1 on accuracy and share"
+    },
+    {
+     "id": "H351.2",
+     "verdict": "HELD",
+     "measured": "diag2 wd gain +0.349",
+     "bar": ">= 0.05"
+    },
+    {
+     "id": "H351.3",
+     "verdict": "HELD",
+     "measured": "RDZ share > CE for all three models (depth 3 by 0.0004)",
+     "bar": "all three"
+    },
+    {
+     "id": "H351.4",
+     "verdict": "BROKEN",
+     "measured": "diag3 0.857 vs L1-logistic 0.922",
+     "bar": "held >= L1 - 0.01; broken < L1 - 0.03"
+    }
+   ],
+   "learned": "Weight decay is what makes diagonal depth sparsify at scale; depth 2 + wd matches L1-logistic, depth 3 over-sparsifies at the same lambda (underfits). Dead-zone losses weaken the razor, replicating P533.",
+   "gaps_moved": [
+    {
+     "gap": "S2",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "weight-decay depth effect at scale; optimum depth at fixed lambda (P538)"
+    }
+   ],
+   "claims": [
+    "P538"
+   ]
   }
  ]
 }
