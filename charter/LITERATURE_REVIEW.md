@@ -1188,6 +1188,7 @@ What was read: arXiv abstracts; the full blog pages; the Nature/Crossref abstrac
   - Verbatim: the polynomials "are orthogonal on (−∞,∞)" with weight w^{(λ)}(x;ϕ) = |Γ(λ+ix)|² e^{(2ϕ−π)x}, for "λ>0, 0<ϕ<π" (18.19.8). The hypergeometric form is P_n^{(λ)}(x;ϕ) = ((2λ)_n/n!)·e^{inϕ}·₂F₁(−n, λ+ix; 2λ; 1−e^{−2iϕ}) (18.20.10).
   - What it changes here: at λ = ½ and ϕ = π/2 the lattice-point count of the ℓ¹ ball is L_u(−½ − ix) = i^{−u} P_u^{(1/2)}(x; π/2). Its zeros therefore lie on Re M = −½, which gives Theorem 24's two-sided bounds.
   - The "zeros on the line ½" property of the cross-polytope's Ehrhart polynomial is classical; it is attributed in the literature to Bump–Choi–Kurlberg–Vaaler and Rodriguez-Villegas. We did not read those papers and do not rely on them: the proof goes through DLMF.
+  - *Audit note (later on 2026-12-30).* Located and read in Higashitani–Kummer–Michałek 2017 (below): the result is Kirschenhofer–Pethö–Tichy 1999 and Bump–Choi–Kurlberg–Vaaler 2000. Theorem 24's zero step is a rediscovery.
 
 ### Sources read on 2026-12-30, third batch (Theorem 24b)
 
@@ -1217,8 +1218,28 @@ What was read: arXiv abstracts; the full blog pages; the Nature/Crossref abstrac
   - What it changes here:
     - Prop. 2.2 is the version-space statement behind the completion spikes, so simplicity bias is the resolver h on fibres of the observation map.
     - Theorem 4.6, on sufficient observations, suggests Proposal E (indispensable inputs).
-    - The paper's citation of an ETH refutation [OA26] is not verified here.
+    - The paper's citation of an ETH refutation [OA26] is correct: ETH was refuted in October 2026 with a Lean-checked 2^{o(n)} 3-SAT algorithm, recorded in Egon's mind on 2026-11-01 (memory #12217). An earlier version of this line called it unverified; that was a failure to query the knowledge graph first (`research/KNOWLEDGE_AUDIT_2026-12-30.md`).
 - **Dong, Jamnik & Liò, "Non-Zero Radius", arXiv:2610.39559.**
   - Read: all 5 pp.
   - Claims: sphere-valued neurons, and syllogistic reasoning by constructing configurations without training.
   - What it changes here: unit geometry as a dictionary choice (Proposal F, low priority).
+
+### Sources read on 2026-12-30, fifth batch (novelty audit of Theorems 24 and 24b; `research/KNOWLEDGE_AUDIT_2026-12-30.md`)
+
+- **Higashitani, Kummer & Michałek, "Interlacing Ehrhart polynomials of reflexive polytopes", Selecta Math. 23 (2017) 2977–2998, arXiv:1612.07538.**
+  - Read: §1, §3 (Examples 3.3–3.6, Remark 3.7, Corollary 3.8, Remark 3.9), and the reference list.
+  - Verbatim: "One of the first positive results was the case of the complete (1, n)-bipartite graphs (trees) proved independently by Kirschenhofer, Pethö and Tichy [KPT99, Thm. 3.4] and by Bump, Choi, Kurlberg and Vaaler [BCKV00, Thm. 4, Thm. 6]." Example 3.3: the Ehrhart polynomial of the cross polytope, Σ_k C(d,k)C(m+d−k,d), "has all roots on R" (R = {Re z = −½}). Example 3.5: the classical root polytope of type A has Ehrhart polynomial Σ_k C(d,k)² C(m+d−k,d), and "HAd has all roots on R".
+  - What it changes here:
+    - Theorem 24's count L_u(M) is the Ehrhart polynomial of the cross polytope; its zero location is KPT99/BCKV00.
+    - Theorem 24b's count C_{M,M}(u) is the Ehrhart polynomial of the type-A root polytope: {Σv⁺ ≤ 1, Σv⁻ ≤ 1} = conv(±e_i, e_i − e_j), unimodular to A_u, and the formulas agree exactly for u ≤ 14, M ≤ 19 (checked here). Its zero location is HKM17 Example 3.5 (by a three-term recurrence, i.e. an orthogonal polynomial sequence, the same mechanism as our DLMF route).
+    - So the zero steps of both theorems are rediscoveries. What is ours is the identification with inert-weight slack bodies and the explicit two-sided bounds with the second-moment exponent and the u ~ M^{2/3} crossover.
+- **Higashitani & Yamada, "The distribution of roots of Ehrhart polynomials for the dual of root polytopes of type C", arXiv:2105.11677.**
+  - Read: all 10 pp.
+  - Verbatim: the Ehrhart polynomial of A_d "is calculated by Bacher, Harpe, and Venkov [2, Theorem 3]"; HKM "proved that both A_d and A_d* have the property that all the roots of the Ehrhart polynomial have their real parts equal to −1/2, i.e., those are CL-polytopes."
+  - What it changes here: confirms the attribution above; the term "CL-polytope" (Hegedüs–Higashitani–Kasprzyk 2019) is the search key for this literature.
+- **Not read, attributed via HKM17:** Kirschenhofer–Pethö–Tichy 1999; Bump–Choi–Kurlberg–Vaaler 2000 ("A local Riemann hypothesis"); Bacher–de la Harpe–Venkov 1997; Rodriguez-Villegas 2002.
+- **Li, "Same-State Pairs Make One JEPA Proof of the Platonic Representation Hypothesis Vacuous", arXiv:2611.16182.** (Flagged TRIAL for semplex by the frontier evaluation of 2026-12-23, memory #18925; not ingested until this audit.)
+  - Read: all 14 pp.
+  - Verbatim: "an agreement number computed through a fitted rotation certifies an aligning rotation, not the uniqueness assumption on which the theorem rests." Proposition 1: with same-state pairs and d_z − 1 ≥ 2k, two global minimizers can have best-rotation squared residual 2k.
+  - What it changes here: semplex's Plato's Key results (Spikes 110–115, P238) must be checked for which alignment statistic they used and whether two orthogonal minimizers could pass it. The paper's resource–gauge ledger (paired rank-k samples for O(k), anchors or component semantics for permutations) is the template for a non-vacuous alignment claim.
+

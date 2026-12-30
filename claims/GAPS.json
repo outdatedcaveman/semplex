@@ -804,11 +804,27 @@
     "P538",
     "P539",
     "P542",
-    "P546"
+    "P546",
+    "P548"
    ],
-   "missing": "Machine checks of Theorems 7 and 10 (Brunn; formula restrictions). Theorem 8 numerically unconfirmed: needs a variance-reduced ReLU estimator (per-cell error about 0.1). Two-gadget AND/XOR regime (m >= 4).",
+   "missing": "Machine checks of Theorems 7 and 10 (Brunn; formula restrictions). Theorem 8 numerically unconfirmed: needs a variance-reduced ReLU estimator (per-cell error about 0.1). Two-gadget AND/XOR regime (m >= 4). Novelty audit 2026-12-30 (P548): the zero steps of Theorems 24/24b are prior art (cross polytope, type-A root polytope); Conjecture 24c is the mixed Ehrhart polynomial of (Δ, −Δ) and its literature (McMullen, Postnikov §11) is unread.",
    "closes_when": "A pre-registered CF4, CF7 or CF8 prediction that is not implied by known results holds.",
    "next": "Razor law for a compensating task (non-box slack regions); larger u for u^(1/4); gated networks at scale and against feature-selection baselines; a proof of Theorem 18 in full generality."
+  },
+  {
+   "id": "K1",
+   "pillar": "Method",
+   "serves": "E2",
+   "title": "Knowledge-graph-first novelty checks (research/KNOWLEDGE_AUDIT_2026-12-30.md)",
+   "status": "PARTIAL",
+   "leverage": "HIGH",
+   "claims": [
+    "P548"
+   ],
+   "have": "Audit of the headline claims against the shared mind and arXiv: Theorems 24/24b zero steps are rediscoveries (KPT99, BCKV00, HKM17); empirical claims sit on cited prior work; the ETH annotation was corrected (refuted Oct 2026, memory #12217). AGENTS.md rule 9 makes the graph query mandatory before novelty or state-of-the-art claims.",
+   "missing": "Library full-text checks (timed out during the audit) for Theorems 7, 12, 15, 18, 18'; Dingle et al. 2018 not yet read or cited; the frontier items flagged TRIAL for semplex in memory #18925 (2611.16182 read; 2612.32776, Rosetta scaling, 2612.30467, 2611.27149 unread); P238's alignment statistic not yet checked against the gauge objection of 2611.16182.",
+   "closes_when": "Every PROVED or ESTABLISHED claim in the paper draft carries a recorded prior-art search (graph + library + external) with its result.",
+   "next": "Rerun the four timed-out library searches; read Dingle et al. 2018 and the mixed-Ehrhart literature; check P238's alignment measure for rotation-gauge passing."
   }
  ]
 }

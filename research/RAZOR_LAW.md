@@ -198,6 +198,8 @@ Let L_u(M) = #{v ∈ ℤ^u : ‖v‖₁ ≤ M}. This counts the integer inert-we
 
 The lower end (2M+1)^u/u! is exactly vol B₁^u(M + ½), the volume of the ℓ¹ ball of radius M + ½. So **the grid count is the continuum volume at the half-integer-shifted margin**, up to a factor between 1 and exp(u³/(3(2M+1)²)).
 
+*Prior art (knowledge audit, 2026-12-30; `research/KNOWLEDGE_AUDIT_2026-12-30.md`).* L_u(M) is the Ehrhart polynomial of the cross polytope. That its zeros lie on Re M = −½ (step 2 below) is a known theorem: Kirschenhofer–Pethö–Tichy 1999 (via Meixner polynomials) and Bump–Choi–Kurlberg–Vaaler 2000, restated with an interlacing proof in Higashitani–Kummer–Michałek 2017, Example 3.3. Step 2 is a rediscovery. What is new here is the use: the identification of L_u(M) with the inert-weight slack count, and the explicit two-sided bound with the second-moment exponent (steps 3–4) and the u ~ M^{2/3} crossover.
+
 *Proof.*
 1. **Hypergeometric form.** Write L_u(M) = Σ_k 2^k C(u,k) C(M,k) = ₂F₁(−u, −M; 1; 2): split v by its support size k and the signs on the support, then count the compositions of at most M.
 2. **Zeros on the line Re M = −½.**
@@ -237,6 +239,8 @@ Let C_{p,n}(u) = #{v ∈ ℤ^u : Σv⁺ ≤ p, Σv⁻ ≤ n}. These are the per-
 
 As u → ∞ the exponent is ≈ u³/(48M²). That is a quarter of the ℓ¹ constant, with the same crossover u ~ M^{2/3}.
 
+*Prior art (knowledge audit, 2026-12-30).* {v : Σv⁺ ≤ 1, Σv⁻ ≤ 1} = conv(±e_i, e_i − e_j) is unimodularly equivalent to the classical root polytope of type A (the symmetric edge polytope of the complete graph), so C_{M,M}(u) is its Ehrhart polynomial Σ_k C(u,k)² C(M+u−k, u) (Bacher–de la Harpe–Venkov 1997; agreement checked exactly for u ≤ 14, M ≤ 19). That its zeros lie on Re M = −½ (step 4 below) is Higashitani–Kummer–Michałek 2017, Example 3.5 (Selecta Math. 23). Step 4 is a rediscovery. What is new is the slack-body identification and the bound of steps 5–6.
+
 *Proof.*
 1. **Generating function.** Per coordinate, Σ_{p,n} X^p Y^n counts v_i by its positive or negative part. So Σ_{p,n} C_{p,n}(u) X^p Y^n = (1 + X/(1−X) + Y/(1−Y))^u / ((1−X)(1−Y)) = (1−XY)^u / ((1−X)(1−Y))^{u+1}.
 2. **The diagonal.** The diagonal p = n = M gives C_{M,M}(u) = Σ_j (−1)^j C(u,j) C(M+u−j, u)². So Σ_M C_{M,M}(u) x^M = (1−x)^u·₂F₁(u+1, u+1; 1; x). By Euler's transformation this equals h(x)/(1−x)^{u+1}, with h(x) = Σ_k C(u,k)² x^k.
@@ -257,6 +261,7 @@ Earlier numerical evidence (`research/checks/conj24b_check.py`):
 - an excess constant tending to 1/48.
 
 **Conjecture 24c (asymmetric boxes, numerical).** C_{p,n}(u) ≥ V(p + ½, n + ½) for all u, p, n.
+- *Reformulation (audit, 2026-12-30).* {v : Σv⁺ ≤ p, Σv⁻ ≤ n} = pΔ + n(−Δ), the Minkowski sum of the dilated standard simplex Δ = conv(0, e_1, …, e_u) and its reflection (take a = v⁺, b = v⁻). So C_{p,n}(u) is the bivariate (mixed) Ehrhart polynomial of the pair (Δ, −Δ), and V(P, N) = Σ_k C(u,k)² P^k N^{u−k}/u! is its mixed-volume expansion. The literature to search before attacking 24c: mixed Ehrhart polynomials (McMullen), lattice points in Minkowski sums of simplices (Postnikov 2009, §11), and Minkowski sums of cross polytopes (arXiv:2608.16037). Not yet read.
 - No violation in 17,496 exact cells, with p ≠ n included (`research/checks/conj24b_check.py`).
 - For p ≠ n the count is a polynomial in two variables, and the one-variable zero argument does not apply.
 - *Attempted 2026-12-30: induction on u through the last coordinate.* The recursion is C_{p,n}(u) = Σ_{t=0}^{p} C_{p−t,n}(u−1) + Σ_{t=1}^{n} C_{p,n−t}(u−1), against V(P,N;u) = ∫₀^P V(P−t,N;u−1)dt + ∫₀^N V(P,N−t;u−1)dt.

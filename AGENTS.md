@@ -13,6 +13,8 @@ semplex studies why learning works and which mechanisms training builds, on an e
 7. **Read before you cite.** Literature goes into `charter/LITERATURE_REVIEW.md` §5 with what was read and what it changes here.
 8. **Report every run on the status board.** After a spike's verdicts: append its entry to `claims/RUNS.json` (verdicts with measured value and criterion, what was learned, which gaps moved), update `claims/GAPS.json` (state, what is missing, next action; add gaps a finding opens), then run `python -m cerp.status`. `STATUS.md` is generated: never edit it by hand. `python -m cerp.status --check` must pass. Then refresh the dashboard's data from `claims/status/*.json` and give the user the run report from `STATUS.md` §4 together with the gaps that moved.
 
+9. **Query the knowledge graph before claiming novelty or the state of the art.** Before writing that a result is new, open, first, unverified, or the current state of the art, query the shared mind and knowledge graph and the library's full texts; if they are unreachable, search the literature externally and say so. Record the queries in the note. A novelty claim needs a named search with no hits (`research/KNOWLEDGE_AUDIT_2026-12-30.md`: two theorems re-proved known Ehrhart zero results, and an ETH refutation already in the graph was called unverified).
+
 ## Running
 
 - Fixed run command (OpenResearch-compatible): `python -m experiments.orx_run`. It executes the node named in the committed `experiments/orx_node.json`.

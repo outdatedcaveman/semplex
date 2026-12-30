@@ -66,6 +66,8 @@ The lower end is the volume of the ℓ¹ ball of radius M + ½. The proof identi
 
   V(M+½, M+½) ≤ C_{M,M}(u) ≤ V(M+½, M+½) · exp(u(u−1)(u²−u+1)/(6(2u−1)(2M+1)²)).
 
+*Prior art.* The two counts are Ehrhart polynomials of the cross polytope and of the type-A root polytope. Their zeros lying on Re M = −½ is known (Kirschenhofer–Pethö–Tichy 1999; Bump–Choi–Kurlberg–Vaaler 2000; Higashitani–Kummer–Michałek 2017, Examples 3.3 and 3.5). Our contribution is the identification with inert-weight slack bodies and the explicit two-sided bounds that follow from it.
+
 Integer-weight slack counts therefore equal continuum slack volumes at the half-shifted margin, iff u³ ≪ M². The crossover between the grid regime and the continuum regime is at u ~ W^{2/3}. The asymmetric boxes (p ≠ n) are open (Conjecture 24c; no violation in 17,496 exact cells).
 
 ## 4. Real weights: the razor and the prior's tail
