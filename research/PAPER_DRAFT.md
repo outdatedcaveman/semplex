@@ -52,6 +52,22 @@ Why do over-parameterised networks prefer simple functions? One family of answer
 
 **Fixed W, general m.** At W = 1 the counts are exponential-polynomial, 3^u·(linear in u) plus a linear term, with four classes at m = 3 (P510, P511). At W = 2 they are 5^u·(quadratic) plus a cubic, predicted at u = 9 before counting (Spike 334, P516).
 
+## 3b. From grids to real weights (Theorems 24 and 24b)
+
+The grid laws of §3 and the real-weight razor of §4 look different: polynomial in u at a fixed width, against u log u. They are the two orders of one double limit.
+
+**Theorem 24 (ℓ¹ slack body).** For all u ≥ 1 and M ≥ 0,
+
+  (2M+1)^u/u! ≤ #{v ∈ ℤ^u : ‖v‖₁ ≤ M} ≤ (2M+1)^u/u! · exp(u(u−1)(2u−1)/(6(2M+1)²)).
+
+The lower end is the volume of the ℓ¹ ball of radius M + ½. The proof identifies the count with a Meixner–Pollaczek polynomial (DLMF 18.20.10), whose zeros lie on Re M = −½.
+
+**Theorem 24b (symmetric box slack body).** The per-unit count C_{M,M}(u) of Theorem 15 equals ₃F₂(−u, u+1, −M; 1, 1; 1), a continuous Hahn polynomial (DLMF 18.20.9). So
+
+  V(M+½, M+½) ≤ C_{M,M}(u) ≤ V(M+½, M+½) · exp(u(u−1)(u²−u+1)/(6(2u−1)(2M+1)²)).
+
+Integer-weight slack counts therefore equal continuum slack volumes at the half-shifted margin, iff u³ ≪ M². The crossover between the grid regime and the continuum regime is at u ~ W^{2/3}. The asymmetric boxes (p ≠ n) are open (Conjecture 24c; no violation in 17,496 exact cells).
+
 ## 4. Real weights: the razor and the prior's tail
 
 **Theorem 7 (bounded priors).** log P_u(f) = −w*(f)·u log u + O(u). Upper bound: zonotope freezing plus Brunn's theorem. Lower bound: margins.
@@ -117,6 +133,18 @@ Theorem 17 is one row of a two-exponent law. Let p be the exponent of the slack 
   - At u = 300 the test accuracy is 0.923 (Cauchy), 0.890 (Gauss) and 0.887 (cube).
   - The noise share of ‖θ‖² is 0.05, 0.88 and 0.90.
   - The Gauss–cube contrast is within split-to-split noise.
+
+### 5b. What training adds to the prior (n = 4, exact atlas)
+
+- **The prior predicts best.** The network family's own prior, the initialisation distribution sampled 2·10⁷ times, predicts trained completions with nothing fitted. It scores −1.81 nats/run, better than any fitted simplicity law (P536).
+- **Training adds a razor.** Trained completions follow P_trained ∝ P_prior^T · exp(−β·C − θ·nv):
+  - T ≈ 1.2–1.5;
+  - β ≈ 1 nat per unit of threshold cost;
+  - θ ≈ 2–4 nats per essential variable.
+  - The kernel term of earlier fits lies entirely inside the prior. This holds at widths 4–32 (P537, P541).
+- **Where the razor comes from.** It is not weight decay: 80 % of it is present at wd = 0 (P540). It builds up during training, more strongly under plain GD than Adam (P543).
+- **Individual nets drift.** After fitting, 47 % of nets keep changing their unseen outputs. Changes that alter the number of essential variables remove one, 81 times to 1, while threshold cost drifts slightly up (P544). The essential-variable razor is a post-fit implicit bias; the cost term is set at fitting.
+- **Two refuted predictions.** Margin-capped and dead-zone losses weaken the razor rather than strengthen it (P533, P538).
 
 ## 6. Limitations and open problems
 
