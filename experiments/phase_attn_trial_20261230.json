@@ -1,0 +1,165 @@
+{
+  "trial_date": "2026-12-30",
+  "repo": "jacksonjp0311-gif/phase-attn",
+  "geometry_note": "Qwen/Qwen3-0.6B per-layer KV geometry (4 sample layers, 8 KV heads, hd=128, seq_len=512, bfloat16, rope_theta=1e6)",
+  "python_pytest": {
+    "command": "pytest -v tests/test_phase_attn.py",
+    "passed": 10,
+    "failed": 0,
+    "duration_s": 220.6,
+    "upstream_sha256_receipts_valid": "6/6"
+  },
+  "gtx1650_wgpu_receipt": {
+    "path": "experiments/phase_attn_gtx1650_wgpu_receipt.json",
+    "sha256": "443f9ce2acf1daef41e6802d15d7aef63e29bb133b4b9e12859a8ed8b2ddfb06",
+    "adapter": "NVIDIA GeForce GTX 1650 (4096 MiB, Turing sm_75, Vulkan)",
+    "flash_v2_32k_speedup_x": 2.21,
+    "flash_v2_128k_speedup_x": 4.26,
+    "flash_v2_vram_reduction_x": 9.85,
+    "flash_v2_128k_cos": 0.93353
+  },
+  "real_weight_qwen3_0_6b_gauge_stats": [
+    {
+      "run": "bf16_366tok_2026-12-30",
+      "model": "Qwen/Qwen3-0.6B",
+      "dtype": "bfloat16",
+      "archive_tokens": 366,
+      "num_layers": 28,
+      "head_dim": 128,
+      "bands": {
+        "high_freq": {
+          "pair_range": [
+            0,
+            15
+          ],
+          "post_rope_variance": 2.9171,
+          "pre_rope_gauge_variance": 0.9572,
+          "variance_reduction_x": 3.0476,
+          "range_reduction_x": 1.7459,
+          "carrier_energy_pct": 64.34
+        },
+        "mid_freq": {
+          "pair_range": [
+            16,
+            47
+          ],
+          "post_rope_variance": 1.8433,
+          "pre_rope_gauge_variance": 1.3823,
+          "variance_reduction_x": 1.3335,
+          "range_reduction_x": 1.1395,
+          "carrier_energy_pct": 64.62
+        },
+        "low_freq": {
+          "pair_range": [
+            48,
+            63
+          ],
+          "post_rope_variance": 13.2792,
+          "pre_rope_gauge_variance": 13.2789,
+          "variance_reduction_x": 1.0,
+          "range_reduction_x": 1.0001,
+          "carrier_energy_pct": 72.8
+        }
+      }
+    },
+    {
+      "run": "prior_744tok_fp32_2026-12-30",
+      "model": "Qwen/Qwen3-0.6B",
+      "dtype": "float32",
+      "note": "Earlier pre-cancellation capture from same Qwen/Qwen3-0.6B weights",
+      "bands": {
+        "high_freq": {
+          "pair_range": [
+            0,
+            15
+          ],
+          "post_rope_variance": 2.9443,
+          "pre_rope_gauge_variance": 0.9381,
+          "variance_reduction_x": 3.14,
+          "range_reduction_x": 1.76,
+          "carrier_energy_pct": 65.27
+        },
+        "mid_freq": {
+          "pair_range": [
+            16,
+            47
+          ],
+          "post_rope_variance": 2.1634,
+          "pre_rope_gauge_variance": 1.3908,
+          "variance_reduction_x": 1.56,
+          "carrier_energy_pct": 66.12
+        },
+        "low_freq": {
+          "pair_range": [
+            48,
+            63
+          ],
+          "carrier_energy_pct": 70.88
+        }
+      }
+    }
+  ],
+  "synthetic_qwen3_geometry_cache_roundtrip": [
+    {
+      "preset": "phase-2bit",
+      "pack_ms": 11102.48,
+      "unpack_ms": 296.43,
+      "raw_bf16_bytes": 8388608,
+      "mean_k_cosine_sim": 0.99196,
+      "mean_v_cosine_sim": 0.95198,
+      "memory": {
+        "preset": "phase-2bit",
+        "key_codebook": "vq4d_256",
+        "value_codebook": "vq4d_256",
+        "seq_len": 512,
+        "num_layers": 4,
+        "physical_bytes": 1422848,
+        "bf16_bytes": 8388608,
+        "compression_ratio": 5.896,
+        "effective_physical_bpe": 2.7139,
+        "nominal_payload_bpe": 2.0
+      }
+    },
+    {
+      "preset": "phase-1.5bit-asym",
+      "pack_ms": 4679.18,
+      "unpack_ms": 271.33,
+      "raw_bf16_bytes": 8388608,
+      "mean_k_cosine_sim": 0.99196,
+      "mean_v_cosine_sim": 0.83626,
+      "memory": {
+        "preset": "phase-1.5bit-asym",
+        "key_codebook": "vq4d_256",
+        "value_codebook": "e8_256",
+        "seq_len": 512,
+        "num_layers": 4,
+        "physical_bytes": 1170944,
+        "bf16_bytes": 8388608,
+        "compression_ratio": 7.164,
+        "effective_physical_bpe": 2.2334,
+        "nominal_payload_bpe": 1.5
+      }
+    },
+    {
+      "preset": "phase-1bit-e8",
+      "pack_ms": 2112.42,
+      "unpack_ms": 185.98,
+      "raw_bf16_bytes": 8388608,
+      "mean_k_cosine_sim": 0.97402,
+      "mean_v_cosine_sim": 0.83626,
+      "memory": {
+        "preset": "phase-1bit-e8",
+        "key_codebook": "e8_256",
+        "value_codebook": "e8_256",
+        "seq_len": 512,
+        "num_layers": 4,
+        "physical_bytes": 919040,
+        "bf16_bytes": 8388608,
+        "compression_ratio": 9.128,
+        "effective_physical_bpe": 1.7529,
+        "nominal_payload_bpe": 1.0
+      }
+    }
+  ],
+  "end_to_end_cpu_needle_recall_status": "DEFERRED_TO_COLAB_L4_OR_CUDA: torch 2.15.0+cpu Qwen/Qwen3-0.6B reached 2286.5 MB PM with only 123.7 MB WS (95% paged out) at 0.02 GB free RAM on this 8 GB host; cleanly stopped at 300s after capturing real-weight Pre-RoPE gauge stats."
+}
