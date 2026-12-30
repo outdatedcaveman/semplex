@@ -2,7 +2,7 @@
 
 *2026-12-28. Leap note building on Theorem 17 (`research/NETWORK_CODIMENSION.md`). Status: paper proof sketch for one needed unit.*
 
-*Tests: the p = 2 law HELD ×5 (Spike 339, P522). Depth as a tail exponent HELD ×3 and BROKEN ×1, the depth-4 constant converging slowly (Spike 340, P525). Real data HELD ×3 (Spike 341, P523). Gradient descent HELD ×3, including the dense null (Spike 342, P524).*
+*Tests: the p = 2 law HELD ×5 (Spike 339, P522). Depth as a tail exponent HELD ×3 and BROKEN ×1, the depth-4 constant converging slowly (Spike 340, P525); at u up to 2^20 the depth-3 and depth-4 constants and the p = 4 Laplace exponent all converge (Spike 346, HELD ×5, P530). Real data HELD ×3 (Spike 341, P523). Gradient descent HELD ×3, including the dense null (Spike 342, P524).*
 
 ## The claim in one line
 

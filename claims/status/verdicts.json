@@ -6910,5 +6910,45 @@
   "verdict": "HELD",
   "measured": "ll(V) - ll(M4) = 0.097 nats/run",
   "bar": ">= 0.02"
+ },
+ {
+  "key": "346:H346.1",
+  "spike": "346",
+  "id": "H346.1",
+  "verdict": "HELD",
+  "measured": "gamma(p4_laplace) = 0.2505",
+  "bar": "[0.18, 0.32]"
+ },
+ {
+  "key": "346:H346.2",
+  "spike": "346",
+  "id": "H346.2",
+  "verdict": "HELD",
+  "measured": "gamma(prod4) = 0.5000, gamma(match4) = 0.5000",
+  "bar": "[0.45, 0.55]"
+ },
+ {
+  "key": "346:H346.3",
+  "spike": "346",
+  "id": "H346.3",
+  "verdict": "HELD",
+  "measured": "gamma(prod3) = 0.6695, gamma(match3) = 0.6695",
+  "bar": "[0.60, 0.73]"
+ },
+ {
+  "key": "346:H346.4",
+  "spike": "346",
+  "id": "H346.4",
+  "verdict": "HELD",
+  "measured": "ratio4(2^20) = 1.0037, monotone",
+  "bar": "|ratio - 1| <= 0.05, monotone"
+ },
+ {
+  "key": "346:H346.5",
+  "spike": "346",
+  "id": "H346.5",
+  "verdict": "HELD",
+  "measured": "ratio3(2^20) = 1.0004, monotone",
+  "bar": "|ratio - 1| <= 0.03, monotone"
  }
 ]

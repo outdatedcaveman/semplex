@@ -11621,6 +11621,57 @@
    "claims": [
     "P529"
    ]
+  },
+  {
+   "spike": "346",
+   "date": "2026-12-30",
+   "commit": "651e02f (pre-registration with checks); results in the following commit",
+   "question": "Were the razor law's two earlier misses (p = 4 Laplace exponent; depth-4 constant) finite-u effects? Exact quadrature to u = 2^20.",
+   "overall": "HELD (5)",
+   "verdicts": [
+    {
+     "id": "H346.1",
+     "verdict": "HELD",
+     "measured": "gamma(p4_laplace) = 0.2505",
+     "bar": "[0.18, 0.32]"
+    },
+    {
+     "id": "H346.2",
+     "verdict": "HELD",
+     "measured": "gamma(prod4) = 0.5000, gamma(match4) = 0.5000",
+     "bar": "[0.45, 0.55]"
+    },
+    {
+     "id": "H346.3",
+     "verdict": "HELD",
+     "measured": "gamma(prod3) = 0.6695, gamma(match3) = 0.6695",
+     "bar": "[0.60, 0.73]"
+    },
+    {
+     "id": "H346.4",
+     "verdict": "HELD",
+     "measured": "ratio4(2^20) = 1.0037, monotone",
+     "bar": "|ratio - 1| <= 0.05, monotone"
+    },
+    {
+     "id": "H346.5",
+     "verdict": "HELD",
+     "measured": "ratio3(2^20) = 1.0004, monotone",
+     "bar": "|ratio - 1| <= 0.03, monotone"
+    }
+   ],
+   "learned": "Both earlier misses were finite-u effects: at u = 2^20 every exponent matches Theorem 18/Proposition 19, and depth-L products match their effective densities to leading constant (ratio gap ~u^(-1/2)).",
+   "gaps_moved": [
+    {
+     "gap": "S2",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "the razor law's two open misses closed numerically (P530)"
+    }
+   ],
+   "claims": [
+    "P530"
+   ]
   }
  ]
 }

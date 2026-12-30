@@ -2988,5 +2988,15 @@
   "learned": "Trained nets' simplicity is threshold cost, not F2 degree: the Groebner normal form gets 10.5% of runs against 88.3% for the min-cost set. Beyond cost and kernel, nets avoid extra essential variables at about 3 nats each, the learner-side face of the razor law.",
   "moved": "U1: PARTIAL → PARTIAL (a third term (essential variables, +0.097 nats/run) joins the unified law; F2-algebraic dictionary ruled out (P529))",
   "claims": "P529"
+ },
+ {
+  "spike": "346",
+  "date": "2026-12-30",
+  "commit": "651e02f (pre-registration with checks); results in the following commit",
+  "question": "Were the razor law's two earlier misses (p = 4 Laplace exponent; depth-4 constant) finite-u effects? Exact quadrature to u = 2^20.",
+  "overall": "HELD (5)",
+  "learned": "Both earlier misses were finite-u effects: at u = 2^20 every exponent matches Theorem 18/Proposition 19, and depth-L products match their effective densities to leading constant (ratio gap ~u^(-1/2)).",
+  "moved": "S2: PARTIAL → PARTIAL (the razor law's two open misses closed numerically (P530))",
+  "claims": "P530"
  }
 ]
