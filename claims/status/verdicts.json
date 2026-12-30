@@ -6886,5 +6886,29 @@
   "verdict": "HELD",
   "measured": "all 12 table coefficients within 0.01 of 1 - 1/beta",
   "bar": "within 0.03"
+ },
+ {
+  "key": "348:H348.1",
+  "spike": "348",
+  "id": "H348.1",
+  "verdict": "HELD",
+  "measured": "ll(M2) - best F2 model = 0.421 nats/run",
+  "bar": ">= 0.05"
+ },
+ {
+  "key": "348:H348.2",
+  "spike": "348",
+  "id": "H348.2",
+  "verdict": "HELD",
+  "measured": "ll(B) - ll(M4) = 0.0195 nats/run",
+  "bar": "<= 0.02"
+ },
+ {
+  "key": "348:H348.3",
+  "spike": "348",
+  "id": "H348.3",
+  "verdict": "HELD",
+  "measured": "ll(V) - ll(M4) = 0.097 nats/run",
+  "bar": ">= 0.02"
  }
 ]

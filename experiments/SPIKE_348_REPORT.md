@@ -1,6 +1,6 @@
 # Spike 348: which simplicity do nets' completions follow, threshold cost or 𝔽₂-algebraic simplicity?
 
-**Date:** 2026-12-30 · **Status:** pre-registered (this commit, before any run) · **Follows:** Spike 210 (P340: completions follow exp(−β·cost − κ·kernel distance)); the 2026-12-30 reference round (arXiv:2612.05777, `research/references/2026-12-30/2612.05777.md`); proposal (d) in `research/RAZOR_LAW.md`.
+**Date:** 2026-12-30 · **Status:** answered (HELD ×3) · **Follows:** Spike 210 (P340: completions follow exp(−β·cost − κ·kernel distance)); the 2026-12-30 reference round (arXiv:2612.05777, `research/references/2026-12-30/2612.05777.md`); proposal (d) in `research/RAZOR_LAW.md`.
 
 **Basin switch** (AGENTS rule 6). Spikes 339–347 worked on the prior-volume razor law. This spike returns to the learner-bias front: which dictionary nets complete in.
 
@@ -67,4 +67,49 @@ Outcomes between the bounds are NEITHER. Also reported: the hit rates of the nor
 
 ## Results
 
-(to be filled after the run)
+Run on 2026-12-30, from the commit pre-registering this report (6dae989). Results file: `experiments/results/spike348.json`.
+
+**Held-out log-likelihood per net run (nats):**
+
+| M2 | M4 | Adeg | Anm | Anf | B | V |
+|---|---|---|---|---|---|---|
+| −2.329 | −2.182 | −2.752 | −2.750 | −2.761 | −2.162 | −2.084 |
+
+For reference, uniform over the 16 completions is −2.773.
+
+**Verdicts:**
+
+| ID | Verdict | Measured | Criterion |
+|---|---|---|---|
+| H348.1 | **HELD** | ll(M2) − best 𝔽₂ model = **0.421** | ≥ 0.05 |
+| H348.2 | **HELD** (narrowly) | ll(B) − ll(M4) = **0.0195** | ≤ 0.02 |
+| H348.3 | **HELD** | ll(V) − ll(M4) = **0.097** | ≥ 0.02 |
+
+**Hit rates.**
+- 88.3 % of net runs land on a minimum-cost completion.
+- 10.5 % land on the identity-order Gröbner normal form, which is a minimum-cost completion in 56 % of tasks.
+
+**Fitted weights.**
+- θ_nv = 3.50 and 2.91 nats per essential variable in the two fitting halves, on top of β_C ≈ 1.6–1.8 and κ ≈ 0.6.
+- The 𝔽₂ features alone carry about 0.02 nats/run: θ_deg ≈ 0.33–0.39 on its own, a weak preference for low degree.
+
+## What this means
+
+- **Nets' simplicity is not 𝔽₂-algebraic.**
+  - Each 𝔽₂ measure on its own is barely better than uniform (0.01–0.02 nats/run).
+  - Threshold cost beats them by 0.42 nats/run, although degree and cost are uncorrelated across completions (r = 0.013).
+  - The Gröbner normal form, the natural "simplest" completion of rule-extraction methods such as arXiv:2612.05777, is not what trained nets choose.
+- **The razor shows up in completions.**
+  - Beyond cost and kernel distance, nets prefer completions that depend on fewer inputs, by about 3 nats per essential variable.
+  - This is the largest single gain over Spike 210's two-term law recorded so far: +0.097 nats/run, against +0.147 for adding the kernel term.
+  - It is the learner-side counterpart of the razor law: each used input costs prior volume. The threshold-cost dictionary does not fully count that, since a cost-3 circuit can read 2, 3 or 4 inputs.
+- **Caveats.**
+  - The data are one learner family (Spike 139's tanh nets) at n = 4.
+  - H348.2 held by 0.0005 nats; a slightly different learner could tip it to NEITHER.
+  - nv and the kernel term are not orthogonal, but the held-out gain is measured with both in the model.
+
+## Next
+
+- Add −nv to the unified law and re-fit Spikes 211 and 214, where a dictionary-specific analogue exists.
+- Test whether θ_nv tracks the razor law's prediction under a change of init scale or of weight-decay prior: heavier tails should give a smaller θ_nv.
+

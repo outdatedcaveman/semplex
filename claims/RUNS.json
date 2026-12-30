@@ -11582,6 +11582,45 @@
    "claims": [
     "P528"
    ]
+  },
+  {
+   "spike": "348",
+   "date": "2026-12-30",
+   "commit": "6dae989 (pre-registration); results in the following commit",
+   "question": "Do nets' completions follow threshold-circuit cost or F2-algebraic simplicity (ANF degree, Groebner normal form), and do they pay a razor per essential variable?",
+   "overall": "HELD (3)",
+   "verdicts": [
+    {
+     "id": "H348.1",
+     "verdict": "HELD",
+     "measured": "ll(M2) - best F2 model = 0.421 nats/run",
+     "bar": ">= 0.05"
+    },
+    {
+     "id": "H348.2",
+     "verdict": "HELD",
+     "measured": "ll(B) - ll(M4) = 0.0195 nats/run",
+     "bar": "<= 0.02"
+    },
+    {
+     "id": "H348.3",
+     "verdict": "HELD",
+     "measured": "ll(V) - ll(M4) = 0.097 nats/run",
+     "bar": ">= 0.02"
+    }
+   ],
+   "learned": "Trained nets' simplicity is threshold cost, not F2 degree: the Groebner normal form gets 10.5% of runs against 88.3% for the min-cost set. Beyond cost and kernel, nets avoid extra essential variables at about 3 nats each, the learner-side face of the razor law.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "a third term (essential variables, +0.097 nats/run) joins the unified law; F2-algebraic dictionary ruled out (P529)"
+    }
+   ],
+   "claims": [
+    "P529"
+   ]
   }
  ]
 }

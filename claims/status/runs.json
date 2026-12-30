@@ -2978,5 +2978,15 @@
   "learned": "Two needed units pay exactly twice the one-unit razor (exact factorisation, real weights); the coefficient depends on the prior, not on the table.",
   "moved": "S2: PARTIAL → PARTIAL (Conjecture 17b settled for XOR (P528))",
   "claims": "P528"
+ },
+ {
+  "spike": "348",
+  "date": "2026-12-30",
+  "commit": "6dae989 (pre-registration); results in the following commit",
+  "question": "Do nets' completions follow threshold-circuit cost or F2-algebraic simplicity (ANF degree, Groebner normal form), and do they pay a razor per essential variable?",
+  "overall": "HELD (3)",
+  "learned": "Trained nets' simplicity is threshold cost, not F2 degree: the Groebner normal form gets 10.5% of runs against 88.3% for the min-cost set. Beyond cost and kernel, nets avoid extra essential variables at about 3 nats each, the learner-side face of the razor law.",
+  "moved": "U1: PARTIAL → PARTIAL (a third term (essential variables, +0.097 nats/run) joins the unified law; F2-algebraic dictionary ruled out (P529))",
+  "claims": "P529"
  }
 ]
