@@ -1,0 +1,19 @@
+{
+  "truth": 66,
+  "false": 190,
+  "joint_errors": 0,
+  "marginal_errors": 112,
+  "first": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ]
+  ],
+  "mutant_rejected": true,
+  "pairs": 256,
+  "domain_sha": "7ffbdc3ce043c98ffe852d9c4bf4ddf6b1775b13876942bd009d432b750dabe0"
+}

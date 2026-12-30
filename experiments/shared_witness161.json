@@ -1,0 +1,86 @@
+{
+  "rows": [
+    {
+      "labels": [
+        0,
+        0,
+        0
+      ],
+      "pairwise": true,
+      "common": 2,
+      "even": true
+    },
+    {
+      "labels": [
+        0,
+        0,
+        1
+      ],
+      "pairwise": true,
+      "common": 0,
+      "even": false
+    },
+    {
+      "labels": [
+        0,
+        1,
+        0
+      ],
+      "pairwise": true,
+      "common": 0,
+      "even": false
+    },
+    {
+      "labels": [
+        0,
+        1,
+        1
+      ],
+      "pairwise": true,
+      "common": 2,
+      "even": true
+    },
+    {
+      "labels": [
+        1,
+        0,
+        0
+      ],
+      "pairwise": true,
+      "common": 0,
+      "even": false
+    },
+    {
+      "labels": [
+        1,
+        0,
+        1
+      ],
+      "pairwise": true,
+      "common": 2,
+      "even": true
+    },
+    {
+      "labels": [
+        1,
+        1,
+        0
+      ],
+      "pairwise": true,
+      "common": 2,
+      "even": true
+    },
+    {
+      "labels": [
+        1,
+        1,
+        1
+      ],
+      "pairwise": true,
+      "common": 0,
+      "even": false
+    }
+  ],
+  "local_false_positives": 4,
+  "mutant_rejected": true
+}
