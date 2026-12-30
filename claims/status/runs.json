@@ -3028,5 +3028,15 @@
   "learned": "The capped-loss razor is refuted: CE's growing margin, not a scale cap, keeps irrelevant weight relatively small. Weight decay is the large effect (diag2+CE+wd: share 0.13, acc 0.93), so the depth effect with a real prior is large once the initialisation is forgotten.",
   "moved": "S2: PARTIAL → PARTIAL (proposal (a) refuted; weight decay depth effect measured (P533))",
   "claims": "P533"
+ },
+ {
+  "spike": "352",
+  "date": "2026-12-30",
+  "commit": "abf4419 (pre-registration); results in the following commit",
+  "question": "Is the essential-variable razor already in the prior (init distribution), and does prior volume predict trained completions?",
+  "overall": "HELD (1), NEITHER (1), BROKEN (1)",
+  "learned": "Prior volume, with nothing fitted, predicts trained completions 0.28 nats/run better than the best fitted simplicity law; but training sharpens the prior's simplicity weights about fivefold for essential variables (0.65 -> 3.14) and 1.7x for cost.",
+  "moved": "U1: PARTIAL → PARTIAL (prior volume is the best predictor; trained law is a sharpened prior (P536))",
+  "claims": "P536"
  }
 ]

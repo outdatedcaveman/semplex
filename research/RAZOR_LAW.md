@@ -227,6 +227,30 @@ The lower end (2M+1)^u/u! is exactly vol B₁^u(M + ½), the volume of the ℓ¹
 - *Not covered.* The box slack bodies of Theorem 15 (pos v ≤ p, neg v ≤ n) and multi-unit cells (Spike 314) are not covered. Their counts are sums of products of the same kind; whether their Ehrhart zeros are also confined to a line is open.
 - *Status of proposal (b).* Done for the ℓ¹ body, by a different route from the one proposed: orthogonal polynomials instead of Barroero–Widmer. The o-minimal counting gives only O(W^{d−1}) error terms with dimension-dependent constants, which cannot see the u³/M² crossover.
 
+## Conjecture 24b (box slack bodies; numerically supported, not proved)
+
+Let C_{p,n}(u) = #{v ∈ ℤ^u : Σv⁺ ≤ p, Σv⁻ ≤ n}. These are the per-unit counts of Theorem 15. Their continuum counterpart is V(P, N) = vol{v ∈ ℝ^u : Σv⁺ ≤ P, Σv⁻ ≤ N} = (1/u!)·Σ_k C(u,k)²·P^k·N^{u−k}.
+
+- **(i) Half-shift lower bound.** C_{p,n}(u) ≥ V(p + ½, n + ½) for all u, p, n.
+- **(ii) Zeros on a line.** For p = n = M, all zeros of the polynomial M ↦ C_{M,M}(u) lie on Re M = −½.
+- **(iii) Second moment.** The zeros −½ ± iy_j satisfy Σ y_j² = u(u−1)(u²−u+1)/(12(2u−1)).
+
+Given (ii) and (iii), the proof of Theorem 24 applies unchanged, word for word:
+
+  V(M+½, M+½) ≤ C_{M,M}(u) ≤ V(M+½, M+½) · exp( u(u−1)(u²−u+1) / (6(2u−1)(2M+1)²) ).
+
+As u → ∞ the exponent is ≈ u³/(48M²). That is a quarter of the ℓ¹ constant (u³/(12M²)), with the same crossover u ~ M^{2/3}.
+
+**Evidence** (`research/checks/conj24b_check.py`):
+- (i) has no violation in 17,496 exact rational cells: u ≤ 24, 0 ≤ p, n ≤ 24, plus p, n ∈ {64, 200}.
+- (ii) holds to 10⁻⁵⁹ for every u ≤ 16.
+- (iii) was interpolated from u ≤ 6 and confirmed exactly for u ≤ 12.
+- The measured log excess divided by u³/M² tends to 0.0199 at u = 32, against the predicted 1/48 ≈ 0.0208.
+
+**Proof route not yet found.** The ℓ¹ proof used the Meixner–Pollaczek family. C_{M,M}(u) = Σ_{a,b} u!/(a!b!(u−a−b)!)·C(M,a)·C(M,b) is not obviously a single hypergeometric orthogonal family. A Rodriguez-Villegas-type criterion (the Ehrhart series numerator having unimodular roots) is the natural candidate; it is not read here and not used.
+
+**Consequence for Spike 314.** The XOR cell counts are sums of products of C_{p,n}(u). With (i), every term is bounded below by its continuum volume at the half-shifted margins. So the grid–continuum relation of the XOR law follows termwise.
+
 ## What would refute it
 
 - Spike 339 (p = 2, probable correctness): the coefficients ½, ¼ and 0 for uniform, β = 4 and Gaussian priors; Θ(u^{1/2}) for Laplace; Θ(log u) for Cauchy.

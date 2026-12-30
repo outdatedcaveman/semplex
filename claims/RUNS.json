@@ -11807,6 +11807,45 @@
    "claims": [
     "P533"
    ]
+  },
+  {
+   "spike": "352",
+   "date": "2026-12-30",
+   "commit": "abf4419 (pre-registration); results in the following commit",
+   "question": "Is the essential-variable razor already in the prior (init distribution), and does prior volume predict trained completions?",
+   "overall": "HELD (1), NEITHER (1), BROKEN (1)",
+   "verdicts": [
+    {
+     "id": "H352.1",
+     "verdict": "NEITHER",
+     "measured": "theta_nv(prior) = 0.65, held-out gain 0.0056",
+     "bar": "held >0 and gain >= 0.02; broken <= 0"
+    },
+    {
+     "id": "H352.2",
+     "verdict": "BROKEN",
+     "measured": "ratio prior/trained = 0.208",
+     "bar": "held [2/3, 1.5]; broken <0.5 or >2"
+    },
+    {
+     "id": "H352.3",
+     "verdict": "HELD",
+     "measured": "plug-in prior ll -1.806 vs M2 -2.329",
+     "bar": ">= M2"
+    }
+   ],
+   "learned": "Prior volume, with nothing fitted, predicts trained completions 0.28 nats/run better than the best fitted simplicity law; but training sharpens the prior's simplicity weights about fivefold for essential variables (0.65 -> 3.14) and 1.7x for cost.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "prior volume is the best predictor; trained law is a sharpened prior (P536)"
+    }
+   ],
+   "claims": [
+    "P536"
+   ]
   }
  ]
 }

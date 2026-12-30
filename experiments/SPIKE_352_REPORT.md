@@ -1,6 +1,6 @@
 # Spike 352: is the essential-variable razor already in the prior?
 
-**Date:** 2026-12-30 · **Status:** pre-registered (this commit, before any run) · **Follows:** Spike 348 (P529: nets pay about 3 nats per extra essential variable) and Spike 350 (P532: a rich-regime term that fades under laziness); proposal "derive θ_nv from prior volume".
+**Date:** 2026-12-30 · **Status:** answered (HELD ×1, NEITHER ×1, BROKEN ×1) · **Follows:** Spike 348 (P529: nets pay about 3 nats per extra essential variable) and Spike 350 (P532: a rich-regime term that fades under laziness); proposal "derive θ_nv from prior volume".
 
 ## Question
 
@@ -32,4 +32,38 @@ Outcomes between the bounds are NEITHER.
 
 ## Results
 
-(to be filled after the run)
+Run on 2026-12-30, from the commit pre-registering this report (abf4419). 2·10⁷ prior samples cover 36,844 distinct functions. Results file: `experiments/results/spike352.json`; the prior counts are in `experiments/results/spike352_prior.npy`.
+
+| quantity | prior (init distribution) | trained nets (Spike 139) |
+|---|---|---|
+| β (cost) | 1.01 | 1.73 |
+| κ (kernel) | 0.57 | 0.63 |
+| θ_nv (essential variables) | 0.65 | 3.14 |
+
+**Held-out log-likelihood of the trained nets' completions (nats/run):**
+
+| uniform | M2 (cost) | M4 (cost + kernel) | V (+ essential variables) | plug-in prior posterior (no fitting) |
+|---|---|---|---|---|
+| -2.773 | -2.329 | -2.182 | -2.084 | **-1.806** |
+
+**Verdicts:**
+
+| ID | Verdict | Measured | Criterion |
+|---|---|---|---|
+| H352.1 | **NEITHER** | θ_nv(prior) = 0.65 > 0, but its held-out gain on prior pseudo-counts is 0.0056 | held: > 0 and gain ≥ 0.02; broken: ≤ 0 |
+| H352.2 | **BROKEN** | θ_nv(prior)/θ_nv(trained) = 0.208 | held: [⅔, 1.5]; broken: < 0.5 |
+| H352.3 | **HELD** | plug-in prior -1.806 against M2 -2.329 | ≥ M2 |
+
+## What this means
+
+- **Prior volume is the best predictor of trained completions measured in this series.**
+  - The plug-in prior posterior, with no parameter fitted to net data, beats every fitted log-linear law: by 0.28 nats/run over cost + kernel + essential variables, and by 0.52 over cost alone.
+  - So the 3-feature Gibbs law (P340, P529) is a coarse summary of the prior's volume landscape, not the whole of it.
+  - This is direct support for the volume hypothesis at n = 4: completions are chosen roughly in proportion to prior mass, as the razor law assumes.
+- **But training sharpens the razor about fivefold.**
+  - The prior's essential-variable term is only 0.65 nats per variable, against 3.14 after training; its cost term is 1.01 against 1.73.
+  - The prior has the right shape but the trained law is a tempered version of it, with temperature below 1 on the simplicity features.
+  - This matches Spike 211's finding that the cost share rises with training time, and Spike 350's finding that laziness (staying near the prior) shrinks θ_nv.
+- **Reading.** Trained completion ≈ prior posterior, raised to a power > 1 along the simplicity directions. The obvious next test, not registered here, is to fit a single tempering exponent T in P_trained ∝ P_prior^T and check whether one T explains both the β and the θ_nv sharpening.
+- **Caveats.** Add-one smoothing affects rare completions. A single architecture at n = 4. The pseudo-count scale (10 per task) affects H352.1's gain but not θ_nv.
+

@@ -7046,5 +7046,29 @@
   "verdict": "HELD",
   "measured": "lower-share loss (CE) has higher accuracy in both models",
   "bar": "both"
+ },
+ {
+  "key": "352:H352.1",
+  "spike": "352",
+  "id": "H352.1",
+  "verdict": "NEITHER",
+  "measured": "theta_nv(prior) = 0.65, held-out gain 0.0056",
+  "bar": "held >0 and gain >= 0.02; broken <= 0"
+ },
+ {
+  "key": "352:H352.2",
+  "spike": "352",
+  "id": "H352.2",
+  "verdict": "BROKEN",
+  "measured": "ratio prior/trained = 0.208",
+  "bar": "held [2/3, 1.5]; broken <0.5 or >2"
+ },
+ {
+  "key": "352:H352.3",
+  "spike": "352",
+  "id": "H352.3",
+  "verdict": "HELD",
+  "measured": "plug-in prior ll -1.806 vs M2 -2.329",
+  "bar": ">= M2"
  }
 ]
