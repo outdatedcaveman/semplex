@@ -13,7 +13,12 @@ This was prompted by the GRH-17M Lean autopsy (reference round 2026-12-30, `rese
 - **Procedure:** every module is compiled to `.olean` in a scratch copy. Then `lean4checker --fresh <Module>` re-checks every constant in a fresh kernel environment, Init included.
 - **Positive control:** lean4checker's own `AddFalse` test inserts a theorem `false : False` by modifying the environment directly. It compiles, and the replay rejects it: "(kernel) declaration type mismatch", exit code 1.
 
-*(Replay of all 112 modules in progress; results will be added here.)*
+- **Result: all 112 modules are accepted (exit code 0)** by `lean4checker --fresh`.
+  - The per-module exit codes are in `REPLAY_2026-12-30.tsv`.
+  - The sources were byte-identical to this directory at the time of the run (checked with `cmp`).
+  - The run was interrupted once, by a 2-hour job limit after 103 modules. The remaining 9 modules were then replayed separately.
+- **What this rules out.** It rules out environment-level tricks: declarations inserted without kernel checking, of the kind the GRH autopsy describes.
+- **What it does not establish.** It cannot show that a statement means what the prose says; §3 covers that.
 
 ## 3. Statements against prose (theorems cited in `research/PAPER_DRAFT.md`)
 
@@ -28,5 +33,5 @@ This was prompted by the GRH-17M Lean autopsy (reference round 2026-12-30, `rese
 ## Verdict
 
 - No frontend bypass.
-- Kernel replay: see §2.
+- Kernel replay: all 112 modules accepted.
 - One overstatement in the prose, now corrected (Theorem 12). Two statements are machine-checked only as integer instances of real-weight claims; this is now recorded, and none of them were described as covering the reals.
