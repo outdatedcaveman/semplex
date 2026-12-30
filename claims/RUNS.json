@@ -12053,6 +12053,45 @@
    "claims": [
     "P542"
    ]
+  },
+  {
+   "spike": "357",
+   "date": "2026-12-30",
+   "commit": "6f721d4 (pre-registration); results in the following commit",
+   "question": "Does the feature-learning razor build up with training time, and does it need Adam?",
+   "overall": "HELD (3)",
+   "verdicts": [
+    {
+     "id": "H357.1",
+     "verdict": "HELD",
+     "measured": "rho = 1.0; theta_nv 1.41, 1.55, 2.11, 2.17",
+     "bar": ">= 0.8"
+    },
+    {
+     "id": "H357.2",
+     "verdict": "HELD",
+     "measured": "GD 3000 theta_nv = 2.57",
+     "bar": ">= 1.5"
+    },
+    {
+     "id": "H357.3",
+     "verdict": "HELD",
+     "measured": "Adam 3000 theta_nv = 2.17",
+     "bar": "within 0.6 of 2.29"
+    }
+   ],
+   "learned": "The razor is an implicit bias of CE training that grows after fitting; plain GD gives a stronger razor than Adam.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "razor located in post-fit implicit bias (P543)"
+    }
+   ],
+   "claims": [
+    "P543"
+   ]
   }
  ]
 }

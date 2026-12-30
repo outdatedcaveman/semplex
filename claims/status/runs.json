@@ -3088,5 +3088,15 @@
   "learned": "Optimal weight decay falls with depth as Proposition 19 predicts, but depth 3 under GD never catches depth 2 (optimisation limit near the origin saddle).",
   "moved": "S2: PARTIAL → PARTIAL (lambda scaling confirmed; depth-3 GD limit found (P542))",
   "claims": "P542"
+ },
+ {
+  "spike": "357",
+  "date": "2026-12-30",
+  "commit": "6f721d4 (pre-registration); results in the following commit",
+  "question": "Does the feature-learning razor build up with training time, and does it need Adam?",
+  "overall": "HELD (3)",
+  "learned": "The razor is an implicit bias of CE training that grows after fitting; plain GD gives a stronger razor than Adam.",
+  "moved": "U1: PARTIAL → PARTIAL (razor located in post-fit implicit bias (P543))",
+  "claims": "P543"
  }
 ]
