@@ -3038,5 +3038,15 @@
   "learned": "Prior volume, with nothing fitted, predicts trained completions 0.28 nats/run better than the best fitted simplicity law; but training sharpens the prior's simplicity weights about fivefold for essential variables (0.65 -> 3.14) and 1.7x for cost.",
   "moved": "U1: PARTIAL → PARTIAL (prior volume is the best predictor; trained law is a sharpened prior (P536))",
   "claims": "P536"
+ },
+ {
+  "spike": "353",
+  "date": "2026-12-30",
+  "commit": "3845140 (pre-registration); results in the following commit",
+  "question": "Is the trained completion law a tempered prior P_prior^T?",
+  "overall": "HELD (1), BROKEN (2)",
+  "learned": "Training tempers the prior (T 1.34-1.42) and adds its own razor (~0.9 per cost unit, ~2.9 per essential variable); the kernel term is already in the prior. Best description so far: -1.660 nats/run.",
+  "moved": "U1: PARTIAL → PARTIAL (unified law decomposed into prior factor + feature-learning razor (P537))",
+  "claims": "P537"
  }
 ]

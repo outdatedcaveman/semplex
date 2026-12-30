@@ -11846,6 +11846,45 @@
    "claims": [
     "P536"
    ]
+  },
+  {
+   "spike": "353",
+   "date": "2026-12-30",
+   "commit": "3845140 (pre-registration); results in the following commit",
+   "question": "Is the trained completion law a tempered prior P_prior^T?",
+   "overall": "HELD (1), BROKEN (2)",
+   "verdicts": [
+    {
+     "id": "H353.1",
+     "verdict": "HELD",
+     "measured": "T = 1.419",
+     "bar": ">= 1.2"
+    },
+    {
+     "id": "H353.2",
+     "verdict": "BROKEN",
+     "measured": "ll(TV) - ll(T) = 0.0994",
+     "bar": "held <= 0.02 (with T - plugin >= 0.02); broken >= 0.05"
+    },
+    {
+     "id": "H353.3",
+     "verdict": "BROKEN",
+     "measured": "theta_nv ratio 0.257",
+     "bar": "held [2/3, 1.5]; broken < 0.5"
+    }
+   ],
+   "learned": "Training tempers the prior (T 1.34-1.42) and adds its own razor (~0.9 per cost unit, ~2.9 per essential variable); the kernel term is already in the prior. Best description so far: -1.660 nats/run.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "unified law decomposed into prior factor + feature-learning razor (P537)"
+    }
+   ],
+   "claims": [
+    "P537"
+   ]
   }
  ]
 }

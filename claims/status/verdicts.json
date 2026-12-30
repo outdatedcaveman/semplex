@@ -7070,5 +7070,29 @@
   "verdict": "HELD",
   "measured": "plug-in prior ll -1.806 vs M2 -2.329",
   "bar": ">= M2"
+ },
+ {
+  "key": "353:H353.1",
+  "spike": "353",
+  "id": "H353.1",
+  "verdict": "HELD",
+  "measured": "T = 1.419",
+  "bar": ">= 1.2"
+ },
+ {
+  "key": "353:H353.2",
+  "spike": "353",
+  "id": "H353.2",
+  "verdict": "BROKEN",
+  "measured": "ll(TV) - ll(T) = 0.0994",
+  "bar": "held <= 0.02 (with T - plugin >= 0.02); broken >= 0.05"
+ },
+ {
+  "key": "353:H353.3",
+  "spike": "353",
+  "id": "H353.3",
+  "verdict": "BROKEN",
+  "measured": "theta_nv ratio 0.257",
+  "bar": "held [2/3, 1.5]; broken < 0.5"
  }
 ]
