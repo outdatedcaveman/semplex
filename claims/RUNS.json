@@ -12369,6 +12369,51 @@
     }
    ],
    "claims": []
+  },
+  {
+   "spike": "365",
+   "date": "2026-12-30",
+   "commit": "499197b (pre-registration); results in the following commit",
+   "question": "Spike 364 with 4x nets: is unsupported weight share a power law in t, and how do GD, Adam and AdamW order?",
+   "overall": "HELD (3), BROKEN (1)",
+   "verdicts": [
+    {
+     "id": "H365.1",
+     "verdict": "HELD",
+     "measured": "gamma_GD = 0.089 (R2 0.993, 569 nets)",
+     "bar": "in [0.08, 0.20]"
+    },
+    {
+     "id": "H365.2",
+     "verdict": "BROKEN",
+     "measured": "gamma_Adam - gamma_GD = +0.074",
+     "bar": "held <= -0.03; broken >= 0"
+    },
+    {
+     "id": "H365.3",
+     "verdict": "HELD",
+     "measured": "gamma_AdamW - gamma_Adam = +0.118",
+     "bar": ">= 0.05"
+    },
+    {
+     "id": "H365.4",
+     "verdict": "HELD",
+     "measured": "drop slope +0.0023 per log t, R2 0.913",
+     "bar": "slope > 0, R2 >= 0.8"
+    }
+   ],
+   "learned": "Unsupported share decays as t^-gamma under all optimizers (0.089 GD, 0.163 Adam, 0.281 AdamW). Adam is faster, not slower, yet drops variables at the same late rate as GD: decay rate alone does not set the razor.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "power law established (P553); P543's Adam-vs-GD gap needs a new explanation"
+    }
+   ],
+   "claims": [
+    "P553"
+   ]
   }
  ]
 }

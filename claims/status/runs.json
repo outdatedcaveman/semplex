@@ -3168,5 +3168,15 @@
   "learned": "Most Spike 139 completions use all four variables, so 10 seeds give too few nets with an unsupported input. Below the gate, unsupported share decays as a clean power of t under all three optimizers. Spike 365 repeats the design with 4x nets and unchanged hypotheses.",
   "moved": "U1: PARTIAL → PARTIAL (power-law test underpowered; rerun as Spike 365)",
   "claims": ""
+ },
+ {
+  "spike": "365",
+  "date": "2026-12-30",
+  "commit": "499197b (pre-registration); results in the following commit",
+  "question": "Spike 364 with 4x nets: is unsupported weight share a power law in t, and how do GD, Adam and AdamW order?",
+  "overall": "HELD (3), BROKEN (1)",
+  "learned": "Unsupported share decays as t^-gamma under all optimizers (0.089 GD, 0.163 Adam, 0.281 AdamW). Adam is faster, not slower, yet drops variables at the same late rate as GD: decay rate alone does not set the razor.",
+  "moved": "U1: PARTIAL → PARTIAL (power law established (P553); P543's Adam-vs-GD gap needs a new explanation)",
+  "claims": "P553"
  }
 ]

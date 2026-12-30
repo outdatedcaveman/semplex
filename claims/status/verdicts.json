@@ -7406,5 +7406,37 @@
   "verdict": "NEITHER",
   "measured": "gate failed; drop fraction from step 400 only 0.95% by 25600",
   "bar": "held slope > 0 and R2 >= 0.8; broken slope <= 0"
+ },
+ {
+  "key": "365:H365.1",
+  "spike": "365",
+  "id": "H365.1",
+  "verdict": "HELD",
+  "measured": "gamma_GD = 0.089 (R2 0.993, 569 nets)",
+  "bar": "in [0.08, 0.20]"
+ },
+ {
+  "key": "365:H365.2",
+  "spike": "365",
+  "id": "H365.2",
+  "verdict": "BROKEN",
+  "measured": "gamma_Adam - gamma_GD = +0.074",
+  "bar": "held <= -0.03; broken >= 0"
+ },
+ {
+  "key": "365:H365.3",
+  "spike": "365",
+  "id": "H365.3",
+  "verdict": "HELD",
+  "measured": "gamma_AdamW - gamma_Adam = +0.118",
+  "bar": ">= 0.05"
+ },
+ {
+  "key": "365:H365.4",
+  "spike": "365",
+  "id": "H365.4",
+  "verdict": "HELD",
+  "measured": "drop slope +0.0023 per log t, R2 0.913",
+  "bar": "slope > 0, R2 >= 0.8"
  }
 ]
