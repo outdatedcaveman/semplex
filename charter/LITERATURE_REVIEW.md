@@ -1133,3 +1133,50 @@ What was read: arXiv abstracts; the full blog pages; the Nature/Crossref abstrac
   - MDL as its critical line β = p;
   - the exact razor exponents under depth;
   - numerical confirmation at ten (p, β) points.
+
+### Sources read on 2026-12-30 (owner batch of 77 works; triage in `research/references/2026-12-30/TRIAGE.md`)
+
+- **Policy.** Egon rule 22. Each semplex-relevant work was read entirely, appendices included, and annotated with page locations in `research/references/2026-12-30/<id>.md`.
+- **Out-of-scope works.** 48 arXiv and 8 non-arXiv works (logic, set theory, physics foundations) were triaged from their abstracts and routed to Synesism.
+- **Blocked.** Eleven sources sit behind anti-bot walls and were not retrieved.
+
+- **Anselmi, "Exact Solutions and Topological Phase Transitions to Boolean Logic in Minimal RNNs", arXiv:2611.38168.**
+  - Read: all 53 pp.
+  - Claims:
+    - Exact tanh-RNN solutions for d-bit addition (d = 2, 3, 4) form open sets.
+    - The RDZ loss (eq. 3.12, with thresholds θ₁ = 0.90, θ₂ = 0.98) stops pushing once outputs are saturated enough.
+    - "Algorithmic Occam's razor" (p. 39).
+  - What it changes here:
+    - It asserts the volume hypothesis without a measure; our razor law supplies the measure.
+    - Prediction to test: a scale-capped loss tightens the slack region on irrelevant inputs compared with cross-entropy (relates to P517).
+- **Grimm, "The Cost of Small Numbers: Naturalness, Arithmetic, and Tame Geometry", arXiv:2612.15655.**
+  - Read: all 62 pp.
+  - Claim: counts of "unnatural" small values via lattice points of bounded height in definable families (Barroero–Widmer, eq. 75, and its sharp refinement).
+  - What it changes here:
+    - A rigorous route from the integer-weight atlas (width W) to continuum prior volumes: N_u(W) ≈ W^dim·vol·(1 + O(u/W)). This is a theorem to attempt, then test against Spike 314.
+    - The log corrections (eq. 74) do not transfer.
+- **Weber et al., "Understanding the Logic Behind Observed Processes", arXiv:2612.05777.**
+  - Read: all 32 pp.
+  - Claims:
+    - Observed transitions define a set-based transition map Φ on the Boolean ring. It has the "Boole–Koopman" property, and is a ring endomorphism iff the relation is left-unique (Theorem 1).
+    - All non-contradicted rules form the principal vanishing ideal; exceptions are Gröbner remainders.
+  - What it changes here:
+    - The version space of a partially observed Boolean function is a coset of a vanishing ideal. The Gröbner normal form is one "simplest" completion (𝔽₂-degree), and the minimal threshold circuit is ours.
+    - Proposal: test which completion training picks.
+    - Caution: their Method 2 rule search is not pre-registered.
+- **Kjos-Hanssen, "Base dependence and lowness for KL randomness", arXiv:2611.39150.**
+  - Read: all 20 pp.
+  - Claim: a real that is KL-random in base 4 but not in base 2; Low(KLR) consists of the computable sets; Lean formalisation.
+  - What it changes here: nothing in canon. It is a basis-dependence analogy to Proposition 21, and an example of the practice of listing what is "not formalised".
+- **Li, "A finitely additive probability separating two modes of Bayesian convergence to the truth", arXiv:2612.23889.**
+  - Read: all 12 pp.
+  - Claim: under finite additivity, almost-sure and in-probability convergence to the truth come apart.
+  - What it changes here: nothing. Our priors are countably additive. Routed to Synesism.
+- **"Geometric Decomposition of Reasoning Logic in Latent Spaces", arXiv:2612.28819v2.**
+  - Read: near-complete, 30 pp.
+  - Claim: convergence to an ideal exit, spectral collapse and coding-rate theorems (3.1–3.3).
+  - What it changes here: outcome-only losses collapse representations, the same direction as the loss-cap point. Optional spectrum diagnostic.
+- **"GRH 17M Lean paradox and autopsy" (yuyoyth monograph, 52 pp).**
+  - Read: Chapter 5 audit in full; the rest is partial.
+  - Claim: a "proof" accepted through a frontend `.assign` bypass and reflexive inductives. A soundness fix in Lean v4.34.1 is claimed; we have not verified it.
+  - What it changes here: we audited `proofs/lean`. The forbidden constructs (native_decide, implemented_by, addDecl, `.assign`, unsafe, axiom, sorry, admit, extern) appear only in comments. Next: a lean4checker replay.

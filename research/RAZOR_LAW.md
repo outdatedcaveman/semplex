@@ -196,3 +196,26 @@ Write G_u(A) = P(‖v‖_p ≤ A) and V_p = 2Γ(1 + 1/p).
 - Spike 340 (depth): depth 2 on the MDL line, with the same linear rate as a Laplace prior; depth 3 and 4 stretched, matching exp(−(L/2)|x|^{2/L}) priors.
 - Spike 341 (real data): deeper diagonal factorisations put less weight on noise features and generalise better with many of them.
 - Spike 342 (training front): gradient descent on the same data shows the diagonal depth effect and no depth effect for dense layers.
+
+## Next round (from the 2026-12-30 references)
+
+These are proposals, not yet pre-registered. Each one becomes a spike report with numeric criteria before any run.
+
+- **(a) Loss as a razor knob.**
+  - Train the same planted-feature tasks as Spikes 341–342 with cross-entropy and with a margin-capped loss: hinge with margin m, or Anselmi's RDZ.
+  - Prediction from Theorem 18: capping the margin keeps weights at the scale where the slack region is narrow. The capped loss should then put less total weight on the u irrelevant inputs at equal training accuracy.
+  - Broken if the capped loss gives ≥ the CE weight on noise features at 3 or more of 4 values of u.
+- **(b) Grid–continuum bridge theorem.**
+  - Use Barroero–Widmer counting in definable families to prove N_u(W) = W^{d}·vol(slack region)·(1 + O(u/W)) for the integer-weight atlas.
+  - Check the error term against the exact counts of Spike 314.
+- **(c) Prior volume of exact RNN adders.**
+  - Compute, by the razorquad machinery, the Gaussian prior volume of Anselmi's open sets of exact solutions for d = 2, 3.
+  - Compare with the volume of the minimal threshold circuits for the same truth tables.
+- **(d) Which completion does training pick?**
+  - Hold out a quarter of the truth table, for n = 4–5.
+  - Compare an MLP's completion with: the Gröbner normal form (graded order), the atlas's minimal threshold circuit, and the fewest-variables interpolant.
+  - This separates 𝔽₂-degree simplicity from threshold-circuit simplicity.
+  - Kill criterion: the test is uninformative if the first two coincide on more than 90 % of tasks.
+- **(e) Lean hygiene.**
+  - lean4checker replay of every `proofs/lean` module.
+  - An audit of statements against prose for each theorem cited in the paper draft.
