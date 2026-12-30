@@ -1,6 +1,6 @@
 # Spike 346: the slowly converging razor regimes at very large u (up to 2^20)
 
-**Date:** 2026-12-30 · **Status:** pre-registered (hypotheses fixed; check pending, no run yet) · **Follows:** Spike 340 (H340.3 BROKEN: depth-4 ratio converging slowly) and Spike 343 (H343.8 BROKEN: p = 4 Laplace, γ = 0.389 against ¼); Theorem 18 and Proposition 19 in `research/RAZOR_LAW.md`.
+**Date:** 2026-12-30 · **Status:** pre-registered (check done; run started after this commit) · **Follows:** Spike 340 (H340.3 BROKEN: depth-4 ratio converging slowly) and Spike 343 (H343.8 BROKEN: p = 4 Laplace, γ = 0.389 against ¼); Theorem 18 and Proposition 19 in `research/RAZOR_LAW.md`.
 
 ## Question
 
@@ -32,7 +32,12 @@ If the blame is right, pushing u to 2^20 (4096 times further) should bring both 
   - Product-of-Gaussian log densities are tabulated by log-space convolution up to |x| = e^22.
 - **Checks before registration** (`check`, after the restart; the first check was killed by a container restart before printing):
 
-  *(The check is running. Its numbers will be added here before the run starts; the hypotheses below are fixed as of this commit.)*
+  - Refinement at u = 2^20: base grid (ntau 160, neta 48, 300+300+300 radial) against a doubled grid (320, 96, 600+600+600). Change in log P:
+    - p4_laplace: −3.5·10⁻¹⁰;
+    - p1_prod4: −4.6·10⁻⁶;
+    - p1_match3: −5.6·10⁻³.
+  - The largest of these is about 10⁻⁶ of L(2^20) for that case (L ~ u^{2/3}, order 10⁴). That is far below every tolerance in the hypotheses.
+  - The base grid is used for the run.
 
 ## Hypotheses
 
