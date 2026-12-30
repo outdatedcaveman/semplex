@@ -670,3 +670,6 @@ Tests of the leap conjectures in `research/LEAPS.md`:
 - **Decomposition across widths (P541, Spike 354).** It holds at widths 4–32. The kernel term lies inside the prior at every width. The feature-learning razor grows with width at fixed output scale (2.6 → 4.0).
 - **The razor is a post-fit implicit bias (P543, Spike 357).** It grows with training steps (1.4 → 2.2 under Adam) and is stronger under plain GD (2.6–2.7), still rising after the nets fit.
 - **Weight decay and depth (P542, Spike 355).** The optimal λ falls with depth (0.1, 0.03, 0.01), as Proposition 19 predicts. Tuned depth 3 still trails depth 2 under GD, an optimisation limit near the origin saddle.
+- **Post-fit drift (P544, Spike 358).** After fitting, 47 % of nets' completions keep changing under GD. Changes that alter the number of essential variables remove one, 81:1, while threshold cost drifts slightly up. The variable razor is a post-fit implicit bias; the cost term is set at fitting.
+- **Width (P545, Spike 359).** At fixed laziness the variable razor still grows with width (2.57 → 3.59); T, β and κ do not.
+- **Refuted: depth-3 slowness (P546, Spike 360).** 4× longer training leaves depth 3 unchanged. It is trapped at the origin by weight decay (for L ≥ 3, decay beats the |w|^{L−1} data gradient near 0). This corrects P542's reading.

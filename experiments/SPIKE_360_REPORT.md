@@ -1,6 +1,6 @@
 # Spike 360: is depth 3's shortfall an optimisation limit?
 
-**Date:** 2026-12-30 · **Status:** pre-registered (this commit, before any run) · **Follows:** Spike 355 (P542: tuned depth 3 trails depth 2, 0.857 against 0.921) and Spike 351 (depth 3 training accuracy 0.89–0.98 at 8000 steps).
+**Date:** 2026-12-30 · **Status:** answered (BROKEN ×3) · **Follows:** Spike 355 (P542: tuned depth 3 trails depth 2, 0.857 against 0.921) and Spike 351 (depth 3 training accuracy 0.89–0.98 at 8000 steps).
 
 ## Question
 
@@ -25,4 +25,34 @@ Outcomes between the bounds are NEITHER. λ is selected on the test set, as in S
 
 ## Results
 
-(to be filled after the run)
+Run on 2026-12-30, from the commit pre-registering this report (093ee84). Results file: `experiments/results/spike360.json`.
+
+Dataset-averaged test accuracy after 32000 steps:
+
+| model | λ = 0.01 | λ = 0.03 |
+|---|---|---|
+| diag2 | 0.919 | 0.922 |
+| diag3 | 0.855 | 0.820 |
+
+diag3 training accuracy at its best λ (0.01): cancer 0.953, digits 0.962, wine 0.975, synth 0.888.
+
+**Verdicts:**
+
+| ID | Verdict | Measured | Criterion |
+|---|---|---|---|
+| H360.1 | **BROKEN** | best diag3 0.855 against diag2 0.922 | broken: < diag2 − 0.03 |
+| H360.2 | **BROKEN** | diag3 training accuracy 0.89–0.975 | broken: < 0.95 on any dataset |
+| H360.3 | **BROKEN** | 32000 − 8000 steps at λ = 0.01: -0.0013 | broken: ≤ 0 |
+
+## What this means
+
+- **Depth 3's shortfall is not slow optimisation.**
+  - Four times more training changes nothing: accuracy is 0.855 against 0.857, and training accuracy is identical to Spike 351's at 8000 steps.
+  - So Spike 355's reading, a "saddle-at-the-origin slowness", is refuted. The runs had converged.
+- **It is a trap at the origin.** For a depth-L diagonal factor with weight decay λ, near w = 0 the data gradient on each factor scales as |w|^{L−1}, while the decay gradient scales as 2λ|w|.
+  - For L = 2 both are linear, and a feature escapes when its data correlation beats λ.
+  - For L ≥ 3 the decay always wins near 0. The origin is a strict local minimum, so a true feature whose factors start small stays at zero however long one trains.
+  - Depth 3 thus deletes weak true features at any λ large enough to suppress noise: λ = 0.01–0.03 underfits, and λ = 10⁻³ lets noise in (Spike 355: accuracy 0.698, noise share 0.67).
+  - Theorem 18's depth prediction concerns prior volume, the Bayesian posterior (Spike 341, HELD). The trap is a property of the regularised point estimate, not of the volume.
+- **Practical consequence.** With weight decay and gradient training, diagonal depth 2 is the sweet spot. Deeper diagonal factorisations need a different estimator (posterior sampling, or a non-zero initialisation scale with early stopping) to realise their volume advantage.
+

@@ -3118,5 +3118,15 @@
   "learned": "Width itself strengthens the essential-variable razor; the other decomposition terms are width-free.",
   "moved": "U1: PARTIAL → PARTIAL (width dependence isolated to the variable razor (P545))",
   "claims": "P545"
+ },
+ {
+  "spike": "360",
+  "date": "2026-12-30",
+  "commit": "093ee84 (pre-registration); results in the following commit",
+  "question": "Is depth 3's shortfall under weight decay an optimisation-time limit (4x longer training)?",
+  "overall": "BROKEN (3)",
+  "learned": "Depth 3 under weight decay is trapped at the origin (decay beats the |w|^2 data gradient), not slow; longer training changes nothing. The volume prediction concerns the posterior, not this point estimate.",
+  "moved": "S2: PARTIAL → PARTIAL (depth-3 shortfall explained as an origin trap (P546))",
+  "claims": "P546"
  }
 ]

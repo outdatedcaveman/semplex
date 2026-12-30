@@ -7270,5 +7270,29 @@
   "verdict": "HELD",
   "measured": "plug-in > V and |kappa| <= 0.14 at all widths",
   "bar": "all widths"
+ },
+ {
+  "key": "360:H360.1",
+  "spike": "360",
+  "id": "H360.1",
+  "verdict": "BROKEN",
+  "measured": "best diag3 0.855 vs diag2 0.922",
+  "bar": "broken < diag2 - 0.03"
+ },
+ {
+  "key": "360:H360.2",
+  "spike": "360",
+  "id": "H360.2",
+  "verdict": "BROKEN",
+  "measured": "diag3 train acc 0.89-0.975",
+  "bar": "broken < 0.95 on any"
+ },
+ {
+  "key": "360:H360.3",
+  "spike": "360",
+  "id": "H360.3",
+  "verdict": "BROKEN",
+  "measured": "gain -0.0013",
+  "bar": "broken <= 0"
  }
 ]
