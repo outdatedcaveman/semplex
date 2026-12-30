@@ -1,0 +1,216 @@
+{
+  "spike": "dec30b_combinatory_closures_dissoc",
+  "elapsed_sec": 39.51,
+  "references": {
+    "obermeyer_2612_31795": "reference:420e1450e08bce125bd4f44eec69cb32be2d98713312c831c2d02ec8e2f05669:bc35faf5517a320d4eb0688ad5250b2fef89b6c1737d4e9a90f6106ee834942f",
+    "gani_double_dissociation": "https://www.alphaxiv.org/abs/2612.double-dissociation",
+    "planeswalkers_2612_17813": "reference:7ef1bd629c8372acb0998ff075a92ef9fc6ffe081366184416acb1c561e531ed:35490aea3048492dbe03e9cf8b94e4a988fc28a79a504e97c136fcb1e00070bf",
+    "signrank_2612_44110": "reference:d936e731619fc5b7e23e236a213c3721d58e414e235d942686d2b74868f5402b:2c18b33e090ede29a70c3b9fad1be8927441b1a9c9737a23275542a2038c4a61"
+  },
+  "skja_closures": {
+    "semi_cases": {
+      "Semi_bot": 0,
+      "Semi_I": 1,
+      "Semi_eta_I": 1,
+      "Semi_K": -1,
+      "Semi_const_top": -1,
+      "Semi_nonfwd": -1
+    },
+    "semi_trichotomy_ok": true,
+    "poly_counts": {
+      "m=0": {
+        "observed_inhabitants": 2,
+        "expected_2m_plus_1": 2,
+        "hostile_raised_to_top": true,
+        "exact_match": true
+      },
+      "m=1": {
+        "observed_inhabitants": 3,
+        "expected_2m_plus_1": 3,
+        "hostile_raised_to_top": true,
+        "exact_match": true
+      },
+      "m=2": {
+        "observed_inhabitants": 5,
+        "expected_2m_plus_1": 5,
+        "hostile_raised_to_top": true,
+        "exact_match": true
+      },
+      "m=3": {
+        "observed_inhabitants": 9,
+        "expected_2m_plus_1": 9,
+        "hostile_raised_to_top": true,
+        "exact_match": true
+      }
+    },
+    "all_finite_counts_exact": true,
+    "bool_closure_laws_ok": true,
+    "ambiguous_J_val": 3,
+    "exact_bool_inhabitants": 4,
+    "exact_bool_ok": true,
+    "shared_r_s_val": 1,
+    "crossed_r1_s2_val": -1,
+    "non_duplicability_eq413_ok": true,
+    "example11_negation_ok": true,
+    "skja_finite_type_exact_match": 1.0
+  },
+  "double_dissociation": {
+    "seeds": [
+      11,
+      23,
+      37,
+      41,
+      53
+    ],
+    "mean_base_math_acc": 0.8579,
+    "mean_base_mem_acc": 1.0,
+    "mean_ablate_math_on_math_drop": 0.7026,
+    "mean_ablate_math_on_mem_drop": 0.5938,
+    "mean_ablate_mem_on_mem_drop": 0.175,
+    "mean_ablate_mem_on_math_drop": 0.2368,
+    "mean_rand_math_on_math_drop": 0.1979,
+    "mean_rand_mem_on_mem_drop": 0.05,
+    "math_layer_totals": [
+      15,
+      11,
+      34
+    ],
+    "mem_layer_totals": [
+      47,
+      7,
+      6
+    ],
+    "runs": [
+      {
+        "seed": 11,
+        "base_math_acc": 0.8289,
+        "base_mem_acc": 1.0,
+        "circuit_size": 12,
+        "circuit_fraction": 0.0625,
+        "disjoint_overlap": 0,
+        "math_circuit_layers": [
+          3,
+          3,
+          6
+        ],
+        "mem_circuit_layers": [
+          1,
+          6,
+          5
+        ],
+        "ablate_math_on_math_drop": 0.75,
+        "ablate_math_on_mem_drop": 0.5625,
+        "ablate_mem_on_mem_drop": 0.4062,
+        "ablate_mem_on_math_drop": 0.4342,
+        "rand_matched_math_on_math_drop": 0.1895,
+        "rand_matched_mem_on_mem_drop": 0.0375,
+        "rand_matched_math_on_mem_drop": 0.0,
+        "rand_matched_mem_on_math_drop": 0.1526
+      },
+      {
+        "seed": 23,
+        "base_math_acc": 0.8158,
+        "base_mem_acc": 1.0,
+        "circuit_size": 12,
+        "circuit_fraction": 0.0625,
+        "disjoint_overlap": 0,
+        "math_circuit_layers": [
+          1,
+          3,
+          8
+        ],
+        "mem_circuit_layers": [
+          11,
+          1,
+          0
+        ],
+        "ablate_math_on_math_drop": 0.7237,
+        "ablate_math_on_mem_drop": 0.4375,
+        "ablate_mem_on_mem_drop": 0.0938,
+        "ablate_mem_on_math_drop": 0.1184,
+        "rand_matched_math_on_math_drop": 0.1921,
+        "rand_matched_mem_on_mem_drop": 0.0688,
+        "rand_matched_math_on_mem_drop": 0.025,
+        "rand_matched_mem_on_math_drop": 0.1868
+      },
+      {
+        "seed": 37,
+        "base_math_acc": 0.9737,
+        "base_mem_acc": 1.0,
+        "circuit_size": 12,
+        "circuit_fraction": 0.0625,
+        "disjoint_overlap": 0,
+        "math_circuit_layers": [
+          2,
+          2,
+          8
+        ],
+        "mem_circuit_layers": [
+          12,
+          0,
+          0
+        ],
+        "ablate_math_on_math_drop": 0.6842,
+        "ablate_math_on_mem_drop": 0.625,
+        "ablate_mem_on_mem_drop": 0.1562,
+        "ablate_mem_on_math_drop": 0.2895,
+        "rand_matched_math_on_math_drop": 0.2237,
+        "rand_matched_mem_on_mem_drop": 0.05,
+        "rand_matched_math_on_mem_drop": 0.0063,
+        "rand_matched_mem_on_math_drop": 0.2579
+      },
+      {
+        "seed": 41,
+        "base_math_acc": 0.8421,
+        "base_mem_acc": 1.0,
+        "circuit_size": 12,
+        "circuit_fraction": 0.0625,
+        "disjoint_overlap": 0,
+        "math_circuit_layers": [
+          2,
+          2,
+          8
+        ],
+        "mem_circuit_layers": [
+          12,
+          0,
+          0
+        ],
+        "ablate_math_on_math_drop": 0.6842,
+        "ablate_math_on_mem_drop": 0.625,
+        "ablate_mem_on_mem_drop": 0.2188,
+        "ablate_mem_on_math_drop": 0.2368,
+        "rand_matched_math_on_math_drop": 0.3053,
+        "rand_matched_mem_on_mem_drop": 0.0063,
+        "rand_matched_math_on_mem_drop": 0.1375,
+        "rand_matched_mem_on_math_drop": 0.1237
+      },
+      {
+        "seed": 53,
+        "base_math_acc": 0.8289,
+        "base_mem_acc": 1.0,
+        "circuit_size": 12,
+        "circuit_fraction": 0.0625,
+        "disjoint_overlap": 0,
+        "math_circuit_layers": [
+          7,
+          1,
+          4
+        ],
+        "mem_circuit_layers": [
+          11,
+          0,
+          1
+        ],
+        "ablate_math_on_math_drop": 0.6711,
+        "ablate_math_on_mem_drop": 0.7188,
+        "ablate_mem_on_mem_drop": 0.0,
+        "ablate_mem_on_math_drop": 0.1053,
+        "rand_matched_math_on_math_drop": 0.0789,
+        "rand_matched_mem_on_mem_drop": 0.0875,
+        "rand_matched_math_on_mem_drop": 0.0125,
+        "rand_matched_mem_on_math_drop": 0.1763
+      }
+    ]
+  }
+}
