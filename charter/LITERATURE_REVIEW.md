@@ -1243,3 +1243,47 @@ What was read: arXiv abstracts; the full blog pages; the Nature/Crossref abstrac
   - Verbatim: "an agreement number computed through a fitted rotation certifies an aligning rotation, not the uniqueness assumption on which the theorem rests." Proposition 1: with same-state pairs and d_z − 1 ≥ 2k, two global minimizers can have best-rotation squared residual 2k.
   - What it changes here: semplex's Plato's Key results (Spikes 110–115, P238) must be checked for which alignment statistic they used and whether two orthogonal minimizers could pass it. The paper's resource–gauge ledger (paired rank-k samples for O(k), anchors or component semantics for permutations) is the template for a non-vacuous alignment claim.
 
+### Sources read on 2026-12-30, sixth batch (gap K1: prior art behind the prior and code-prior claims)
+
+- **Dingle, Camargo & Louis, "Input–output maps are strongly biased towards simple outputs", Nat. Commun. 9:761 (2018).**
+  - Read: pp. 1–4 (theory and the first examples), from the publisher PDF.
+  - Verbatim: "P(x) ≲ 2^{−a K̃(x) − b}"; "the lack of a lower bound in Eq. (3) means that simple outputs may also have low probabilities".
+  - What it changes here:
+    - The simplicity-bias bound is an upper bound only, so simple-but-improbable outputs are expected.
+    - That matches P547: short-formula functions that nets rarely pick.
+    - It also makes the network prior (P536), not any code length, the right object.
+- **Fink, "Deep-layered machines have a built-in Occam's razor", arXiv:2603.01217 (2026).**
+  - Read: in full. It was listed in `charter/LITERATURE_ATLAS.md` since early 2026 but not read until this audit.
+  - Verbatim: "In an exactly solvable deep-layered machine, we prove that simplicity bias strengthens with every layer. The probability of an output function F approaches Pr(F) ∝ 2^{−K(F)}."
+    - The proof uses total positivity (TP2) of a folded Hamming-weight transition matrix.
+    - Probabilities depend only on Hamming weight.
+  - What it changes here:
+    - It is an exact, solvable simplicity-bias result for compositions of random Boolean gates, in the same family as our exact prior-volume theorems (Theorems 7, 18, 24).
+    - Its "complexity" is Hamming-weight entropy, so its razor is about output balance, not about inert inputs. Our u log u razor (Theorem 7) concerns irrelevant inputs at fixed function and is not implied by it.
+    - Its depth monotonicity (TP2) is a candidate tool for our depth = tail result (Proposition 19).
+- **Mingard, Rees, Valle-Pérez & Louis, "Deep neural networks have an inbuilt Occam's razor", Nat. Commun. 16:220 (2025), arXiv:2304.06670.**
+  - Read: alphaXiv's structured report only, not the full text. To be read in full.
+  - Claims:
+    - on n = 7 Boolean functions, P(f) ∝ 2^{−K(f)} at initialisation;
+    - P_SGD(f|S) ≈ P_B(f|S);
+    - σ_w tunes the bias (the chaotic tanh regime weakens it);
+    - a flat P(K) for well-generalising nets.
+  - What it changes here:
+    - P536/P537 restate the P_SGD ≈ P_B line on an exact atlas. That part is prior art, now cited.
+    - What we add is measured departures from it: a tempering exponent T, an essential-variable razor beyond the prior (P537, P545), and its post-fit origin (P543, P544, P550).
+- **Dravid et al., "Scaling Laws for Rosetta Neurons" (blog, 2026).**
+  - Read: the blog via a web summary, plus the stated claims.
+  - Claims: the matched-neuron count grows as N^α with α ≈ 0.5–0.7 (mutual nearest neighbours by Pearson correlation), with a Θ(N^{1/β}) theory.
+  - What it changes here: our Rosetta-unit exponent m^0.87 (P319) is measured on Boolean nets with a different matcher. The two are comparable only in sign: sublinear.
+- **Qu, Guo, Yang & Liu, "Shannon's Ruler: Measuring Learnable Structure in Data", arXiv:2612.32776.**
+  - Read: abstract, §1–2 (definitions, Theorems 1–3 statements), §4 opening, conclusion.
+  - Claim: Structance = the second-regime slope of normalised information gain against N (a memory–structure transition).
+  - What it changes here: a candidate data-side measure for the atlas, the learner-relative structure of a truth table. No claim of ours depends on it.
+- **Tian et al., "Weight Averaging Silently Drops Exclusive Knowledge", arXiv:2612.30467.**
+  - Read: abstract.
+  - Claim: averaging retains 29–47 % of branch-exclusive facts; there is an allocation law.
+  - What it changes here: nothing in canon (it is outside the atlas).
+- **Christou et al., "Where Structure Enters a World Model", arXiv:2611.27149.**
+  - Read: abstract, §1, §7–8.
+  - What it changes here: nothing in canon. Physical inductive bias helps only where it enters the computation that generates states.
+

@@ -138,6 +138,8 @@ Theorem 17 is one row of a two-exponent law. Let p be the exponent of the slack 
 
 ### 5b. What training adds to the prior (n = 4, exact atlas)
 
+*Prior work.* That trained networks sample roughly like the Bayesian posterior under the initialisation prior, and that this prior is biased towards simple functions, is established: Valle-Pérez, Camargo & Louis 2019; Mingard et al. 2021 and 2025 ("Deep neural networks have an inbuilt Occam's razor"); Dingle, Camargo & Louis 2018 for input–output maps in general. Fink 2026 proves an exact 2^{−K} razor for random deep Boolean compositions. What this section adds is measured *departures* from prior sampling on an exact atlas: a tempering exponent T, a razor on essential variables beyond the prior, and its post-fit origin.
+
 - **The prior predicts best.** The network family's own prior, the initialisation distribution sampled 2·10⁷ times, predicts trained completions with nothing fitted. It scores −1.81 nats/run, better than any fitted simplicity law (P536).
 - **Training adds a razor.** Trained completions follow P_trained ∝ P_prior^T · exp(−β·C − θ·nv):
   - T ≈ 1.2–1.5;

@@ -57,3 +57,25 @@ Before writing that something is "new", "open", "first", "unverified" or "the st
 4. record in the annotation which queries were run.
 
 A theorem's novelty claim needs a named search with no hits, not just an absence of known counterexamples.
+
+## Follow-up the same day: gap K1
+
+**P238 against the gauge objection of arXiv:2611.16182.**
+- **The objection.** An alignment score computed through a fitted rotation certifies only that some aligning rotation exists. If the paired samples have effective rank r < k, a residual O(k − r) gauge remains (Li, Theorem 2).
+- **Our test differs.** Spikes 108/115 fit centred Procrustes plus scale on the seen inputs. They then score whether the rotated donor key writes the donor's answer on held-out disagreement points, against random and shuffled maps. That is an out-of-sample functional test, not an in-sample residual.
+- **The rank condition.**
+  - At n = 8, every task has 64 seen inputs, more than both widths (8 and 32).
+  - On the six real datasets, the seen sets have 21–47 cells. For the tanh8 → relu32 pair on breast_cancer (21 cells < 32), the receiver-side span is not full. Up to O(32 − 21) of the frame is fixed only by the hidden data, not by the pairs.
+  - All other real-data cells meet r ≥ k.
+- **The other gauge.** Li's permutation gauge is irrelevant: Procrustes allows any orthogonal map, so relative permutations are included.
+- **Unpaired alignment.** The Gromov–Wasserstein version (Spike 171, P299/P300) uses Nerode minimality, i.e. no symmetries. That is the "component semantics" resource of Li's ledger.
+- **Verdict.** P238 survives: its claim is about relative frames, fixed by paired samples of full rank, and is validated out of sample. Caveat: breast_cancer tanh8 → relu32 has rank 21 < 32.
+
+**Prior art read** (`charter/LITERATURE_REVIEW.md`, sixth batch):
+- Dingle et al. 2018 (read);
+- Fink 2026, an exact Occam razor in deep-layered machines. It was indexed in `charter/LITERATURE_ATLAS.md` months ago and never read, which is the failure rule 9 targets;
+- Mingard et al. 2025 (structured report only, to be read in full). P536/P537's "trained ≈ prior" is that line of work on an exact atlas. Our new content is the departures from it: T, the essential-variable razor, and its post-fit origin;
+- the four frontier items flagged in memory #18925.
+
+**Still open in K1.** The library full-text checks for Theorems 7, 12, 15 and 18 timed out again (60 s). An alphaXiv search for exact prior-volume asymptotics with irrelevant inputs found Fink 2026 and Fink's exact output distribution (arXiv:2606.11965), neither of which gives a u log u law. A full read of Mingard 2025 is pending.
+
