@@ -638,3 +638,26 @@ Tests of the leap conjectures in `research/LEAPS.md`:
   - The miss: p = 4 with Laplace, where the predicted u^{1/4} cannot be resolved at u ≤ 256.
 - **Theorem 22 (exact XOR factorisation, real weights).** P_net = Σ_g P(g)·Σ P_T1·P_T2. It matches a full-network Monte Carlo at u = 0–3. It proves Conjecture 17b for XOR: twice the one-unit razor. Confirmed (P528): XOR coefficients 1.9986, 1.4968, 0.9817, 0.000 against 2, 1.5, 1, 0, and every 2-input table has the one-unit coefficient.
 - **Gated MLPs (P527).** One elementwise input gate before a ReLU MLP trained with weight decay cuts the weight on 300 noise features from 0.78 to 0.48 (cancer) and from 0.67 to 0.24 (digits); two gates cut it to 0.16 and 0.016. Accuracy improves in 17–18 of 18 runs. An extra dense layer does nothing, as Proposition 21 predicts.
+
+## Round 10: references round, razor convergence, learner-side razor, grid–continuum bridge, 30 December (P529–P534)
+
+- **References (2026-12-30 batch of 77 works; `research/references/2026-12-30/`).** Read in full: minimal-RNN Boolean logic (2611.38168), arithmetic naturalness (2612.15655), the Boolean-ring logic of processes (2612.05777), and two marginal works. Two works are partial. 56 works are routed to Synesism. Vault receipts are pending.
+- **Converged (P530, Spike 346).** Both earlier misses of the razor law were finite-u effects. By exact quadrature to u = 2^20:
+  - the p = 4 Laplace exponent is 0.2505 (¼ predicted);
+  - depth-3 and depth-4 Gaussian products match their effective densities to leading constant (ratios 1.0004 and 1.0037, monotone).
+- **Practice at scale (P531, Spike 347).** With 1000 noise features on 4 datasets, two input gates beat group lasso on every dataset (0.923 against 0.876) and tie L1-logistic (0.922). One gate equals group lasso; dense depth is inert.
+- **Learner-side razor (P529, Spike 348).** Nets' completions follow threshold cost, not 𝔽₂-algebraic simplicity:
+  - cost beats ANF degree and the Gröbner normal form by 0.42 nats/run;
+  - the 𝔽₂ terms add 0.0195 nats/run;
+  - on top of cost and kernel distance, nets pay about 3 nats per extra essential variable.
+- **The learner-side razor is a rich-regime term (P532, Spike 350).** θ_nv is 2.3–2.7 at α = 1 and stable in width, and falls to 0.83 under laziness (ρ = −1). "Present in every regime" is NEITHER.
+- **Refuted: the capped-loss razor (P533, Spike 349).**
+  - Proposal (a) said a margin-capped loss strengthens the razor. It does not: hinge puts more weight on noise than CE, with and without weight decay.
+  - The proposal ignored scale invariance; it was never a consequence of Theorem 18.
+  - Weight decay is the large effect: diagonal depth 2 + CE + λ = 10⁻² gives noise share 0.13 and accuracy 0.93, against 0.82 and 0.71 without.
+- **Theorem 24 (P534, exact).**
+  - For all u and M: (2M+1)^u/u! ≤ #{v ∈ ℤ^u : ‖v‖₁ ≤ M} ≤ (2M+1)^u/u!·exp(u(u−1)(2u−1)/(6(2M+1)²)).
+  - Proof: the count is a Meixner–Pollaczek polynomial, whose zeros lie on Re M = −½.
+  - The grid counts are the continuum volumes at the half-shifted margin, and the grid and continuum razors agree iff u³ ≪ M².
+  - So the polynomial-in-u grid laws (Theorems 12 and 15) and the u log u continuum razor (Theorems 7 and 17) are the two orders of one double limit.
+- **Lean hygiene.** An independent kernel replay (lean4checker, --fresh) accepts all 112 modules, and its positive control is rejected. The statement audit corrected one overstatement (Theorem 12's no-compensation check covers two configurations) and recorded two integer-only instances.

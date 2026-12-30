@@ -190,6 +190,43 @@ Write G_u(A) = P(‖v‖_p ≤ A) and V_p = 2Γ(1 + 1/p).
 
 *Open (Conjecture 23b).* Width w > w*, with free units. The lower bound is immediate: free units can carry any inert weight. The upper bound needs a freezing lemma for unbounded weights, showing that every network computing f has at least w* units with bounded relative inert mass. Theorem 7's zonotope lemma uses a bound on the entries.
 
+## Theorem 24 (grid–continuum bridge for the ℓ¹ slack body; exact, all u and M)
+
+Let L_u(M) = #{v ∈ ℤ^u : ‖v‖₁ ≤ M}. This counts the integer inert-weight vectors that a one-unit AND with integer margin M tolerates under exact correctness (the cube case of Theorem 18′). Then, for all integers u ≥ 1 and M ≥ 0,
+
+  (2M+1)^u / u!  ≤  L_u(M)  ≤  (2M+1)^u / u! · exp( u(u−1)(2u−1) / (6(2M+1)²) ).
+
+The lower end (2M+1)^u/u! is exactly vol B₁^u(M + ½), the volume of the ℓ¹ ball of radius M + ½. So **the grid count is the continuum volume at the half-integer-shifted margin**, up to a factor between 1 and exp(u³/(3(2M+1)²)).
+
+*Proof.*
+1. **Hypergeometric form.** Write L_u(M) = Σ_k 2^k C(u,k) C(M,k) = ₂F₁(−u, −M; 1; 2): split v by its support size k and the signs on the support, then count the compositions of at most M.
+2. **Zeros on the line Re M = −½.**
+   - The Meixner–Pollaczek polynomials are P_n^{(λ)}(x; φ) = (2λ)_n/n! · e^{inφ} · ₂F₁(−n, λ + ix; 2λ; 1 − e^{−2iφ}).
+   - At λ = ½ and φ = π/2 this gives L_u(−½ − ix) = i^{−u} P_u^{(1/2)}(x; π/2).
+   - For λ > 0 and 0 < φ < π these polynomials are orthogonal on ℝ with the positive weight |Γ(λ + ix)|² e^{(2φ−π)x} (DLMF 18.19.8 for the weight and orthogonality on ℝ; DLMF 18.20.10 for the ₂F₁ form). Hence their zeros x_j are real and simple.
+   - So in z = M + ½ the polynomial L_u has the form (2^u/u!)·∏_j (z − i y_j), with real y_j = −x_j that come in ± pairs, since L_u is real.
+3. **Bounds.** Because the y_j come in ± pairs, L_u(M) = (2^u/u!)·∏_j |z − iy_j| = (2^u/u!)·∏_j √(z² + y_j²).
+   - Each factor is ≥ z, which gives the lower bound.
+   - √(1 + t) ≤ e^{t/2} gives L_u ≤ (2^u/u!)·z^u·exp(Σ y_j²/(2z²)).
+4. **The second moment.** Σ y_j² = u(u−1)(2u−1)/12.
+   - The z^{u−2} coefficient of the monic form is e₂(iy) = ½·Σ y_j², since Σ y_j = 0.
+   - Expanding the k = u, u−1, u−2 terms with Stirling numbers s(u, u−1) = −C(u,2) and s(u, u−2) = (3u−1)C(u,3)/4 gives the coefficient −u(u−1)/8 + a₂ with a₂ = (3u−1)C(u,3)/4 − (u²/2)·C(u−1,2) + C(u,2)²/2. This simplifies to u(u−1)(2u−1)/24.
+   - With 2z² = (2M+1)²/2, this gives the stated exponent. ∎
+
+*Checks* (`research/checks/theorem24_check.py`):
+- the coefficient identity holds symbolically for general u;
+- the Meixner–Pollaczek identity holds to 10⁻²⁵ at sample points;
+- both bounds hold with exact integers for u ≤ 60 and M ∈ {0…39, 64, 128, 256, 1000, 4096}, with no violation;
+- for M ≥ u, the log excess is 0.85–1.00 of the upper bound, so the bound is tight to a constant;
+- the zeros lie on Re M = −½ to 10⁻⁵⁸ for u = 10, 16 and 24.
+
+*What it settles.*
+- **Where grid and continuum agree, and where they do not.** The grid reproduces the continuum (uniform-prior) razor to first order iff u³ ≪ M², that is u ≪ W^{2/3} at weight scale W ~ M. For fixed M and u → ∞, L_u(M) is a polynomial in u of degree M, because C(M,k) = 0 for k > M. That is the grid regime of Theorems 12 and 15, with degree W − 1. The continuum factorial razor u log u is the opposite limit.
+- So the two families of results describe the two orders of the limits (u, W) → ∞. The crossover scale is u ~ W^{2/3}. It is not u ~ W, which is what proposal (b) guessed.
+- The half-integer shift M → M + ½ is the exact first-order correction. It equals the boundary term of a lattice-point count.
+- *Not covered.* The box slack bodies of Theorem 15 (pos v ≤ p, neg v ≤ n) and multi-unit cells (Spike 314) are not covered. Their counts are sums of products of the same kind; whether their Ehrhart zeros are also confined to a line is open.
+- *Status of proposal (b).* Done for the ℓ¹ body, by a different route from the one proposed: orthogonal polynomials instead of Barroero–Widmer. The o-minimal counting gives only O(W^{d−1}) error terms with dimension-dependent constants, which cannot see the u³/M² crossover.
+
 ## What would refute it
 
 - Spike 339 (p = 2, probable correctness): the coefficients ½, ¼ and 0 for uniform, β = 4 and Gaussian priors; Θ(u^{1/2}) for Laplace; Θ(log u) for Cauchy.
@@ -205,9 +242,11 @@ These are proposals, not yet pre-registered. Each one becomes a spike report wit
   - Train the same planted-feature tasks as Spikes 341–342 with cross-entropy and with a margin-capped loss: hinge with margin m, or Anselmi's RDZ.
   - Prediction from Theorem 18: capping the margin keeps weights at the scale where the slack region is narrow. The capped loss should then put less total weight on the u irrelevant inputs at equal training accuracy.
   - Broken if the capped loss gives ≥ the CE weight on noise features at 3 or more of 4 values of u.
+  - **Refuted (Spike 349, P533).** Hinge puts *more* weight on noise than CE, with and without weight decay. The prediction ignored scale invariance: slack counts relative to the margin, which CE keeps growing. It was not a consequence of Theorem 18.
 - **(b) Grid–continuum bridge theorem.**
   - Use Barroero–Widmer counting in definable families to prove N_u(W) = W^{d}·vol(slack region)·(1 + O(u/W)) for the integer-weight atlas.
   - Check the error term against the exact counts of Spike 314.
+  - **Done for the ℓ¹ slack body as Theorem 24 (P534)**, with exact two-sided bounds. The crossover is u ~ W^{2/3}, not u ~ W. The box and multi-unit cases remain open.
 - **(c) Prior volume of exact RNN adders.**
   - Compute, by the razorquad machinery, the Gaussian prior volume of Anselmi's open sets of exact solutions for d = 2, 3.
   - Compare with the volume of the minimal threshold circuits for the same truth tables.

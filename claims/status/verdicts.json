@@ -7014,5 +7014,37 @@
   "verdict": "HELD",
   "measured": "width theta_nv ratio 1.158",
   "bar": "<= 1.25"
+ },
+ {
+  "key": "349:H349.1",
+  "spike": "349",
+  "id": "H349.1",
+  "verdict": "BROKEN",
+  "measured": "hinge share > CE for both models (0.884 vs 0.873; 0.849 vs 0.816)",
+  "bar": "held: hinge < CE for both"
+ },
+ {
+  "key": "349:H349.2",
+  "spike": "349",
+  "id": "H349.2",
+  "verdict": "NEITHER",
+  "measured": "CE depth1 share falls monotonically by 0.0041",
+  "bar": "held: >= 0.02; broken: rises"
+ },
+ {
+  "key": "349:H349.3",
+  "spike": "349",
+  "id": "H349.3",
+  "verdict": "BROKEN",
+  "measured": "|hinge - CE| at lambda 1e-2 = 0.0558",
+  "bar": "<= 0.05"
+ },
+ {
+  "key": "349:H349.4",
+  "spike": "349",
+  "id": "H349.4",
+  "verdict": "HELD",
+  "measured": "lower-share loss (CE) has higher accuracy in both models",
+  "bar": "both"
  }
 ]

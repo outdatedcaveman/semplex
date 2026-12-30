@@ -1180,3 +1180,11 @@ What was read: arXiv abstracts; the full blog pages; the Nature/Crossref abstrac
   - Read: Chapter 5 audit in full; the rest is partial.
   - Claim: a "proof" accepted through a frontend `.assign` bypass and reflexive inductives. A soundness fix in Lean v4.34.1 is claimed; we have not verified it.
   - What it changes here: we audited `proofs/lean`. The forbidden constructs (native_decide, implemented_by, addDecl, `.assign`, unsafe, axiom, sorry, admit, extern) appear only in comments. Next: a lean4checker replay.
+
+### Sources read on 2026-12-30, second batch (Theorem 24; `research/RAZOR_LAW.md`)
+
+- **NIST DLMF §18.19 and §18.20 (Hahn class: Meixner–Pollaczek polynomials).**
+  - Read: the definitions on both pages.
+  - Verbatim: the polynomials "are orthogonal on (−∞,∞)" with weight w^{(λ)}(x;ϕ) = |Γ(λ+ix)|² e^{(2ϕ−π)x}, for "λ>0, 0<ϕ<π" (18.19.8). The hypergeometric form is P_n^{(λ)}(x;ϕ) = ((2λ)_n/n!)·e^{inϕ}·₂F₁(−n, λ+ix; 2λ; 1−e^{−2iϕ}) (18.20.10).
+  - What it changes here: at λ = ½ and ϕ = π/2 the lattice-point count of the ℓ¹ ball is L_u(−½ − ix) = i^{−u} P_u^{(1/2)}(x; π/2). Its zeros therefore lie on Re M = −½, which gives Theorem 24's two-sided bounds.
+  - The "zeros on the line ½" property of the cross-polytope's Ehrhart polynomial is classical; it is attributed in the literature to Bump–Choi–Kurlberg–Vaaler and Rodriguez-Villegas. We did not read those papers and do not rely on them: the proof goes through DLMF.

@@ -11762,6 +11762,51 @@
    "claims": [
     "P532"
    ]
+  },
+  {
+   "spike": "349",
+   "date": "2026-12-30",
+   "commit": "1525679 (pre-registration); results in the following commit",
+   "question": "Does a margin-capped loss (hinge) strengthen the razor against irrelevant inputs relative to CE, or does training inherit its initialisation?",
+   "overall": "BROKEN (2), NEITHER (1), HELD (1)",
+   "verdicts": [
+    {
+     "id": "H349.1",
+     "verdict": "BROKEN",
+     "measured": "hinge share > CE for both models (0.884 vs 0.873; 0.849 vs 0.816)",
+     "bar": "held: hinge < CE for both"
+    },
+    {
+     "id": "H349.2",
+     "verdict": "NEITHER",
+     "measured": "CE depth1 share falls monotonically by 0.0041",
+     "bar": "held: >= 0.02; broken: rises"
+    },
+    {
+     "id": "H349.3",
+     "verdict": "BROKEN",
+     "measured": "|hinge - CE| at lambda 1e-2 = 0.0558",
+     "bar": "<= 0.05"
+    },
+    {
+     "id": "H349.4",
+     "verdict": "HELD",
+     "measured": "lower-share loss (CE) has higher accuracy in both models",
+     "bar": "both"
+    }
+   ],
+   "learned": "The capped-loss razor is refuted: CE's growing margin, not a scale cap, keeps irrelevant weight relatively small. Weight decay is the large effect (diag2+CE+wd: share 0.13, acc 0.93), so the depth effect with a real prior is large once the initialisation is forgotten.",
+   "gaps_moved": [
+    {
+     "gap": "S2",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "proposal (a) refuted; weight decay depth effect measured (P533)"
+    }
+   ],
+   "claims": [
+    "P533"
+   ]
   }
  ]
 }

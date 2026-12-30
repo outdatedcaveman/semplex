@@ -3018,5 +3018,15 @@
   "learned": "The essential-variable razor is a feature-learning term like the cost term: present in the rich regime at 2.3-2.7 nats per variable, width-stable, and fading under laziness while the kernel term grows.",
   "moved": "U1: PARTIAL → PARTIAL (third term located in the rich regime (P532))",
   "claims": "P532"
+ },
+ {
+  "spike": "349",
+  "date": "2026-12-30",
+  "commit": "1525679 (pre-registration); results in the following commit",
+  "question": "Does a margin-capped loss (hinge) strengthen the razor against irrelevant inputs relative to CE, or does training inherit its initialisation?",
+  "overall": "BROKEN (2), NEITHER (1), HELD (1)",
+  "learned": "The capped-loss razor is refuted: CE's growing margin, not a scale cap, keeps irrelevant weight relatively small. Weight decay is the large effect (diag2+CE+wd: share 0.13, acc 0.93), so the depth effect with a real prior is large once the initialisation is forgotten.",
+  "moved": "S2: PARTIAL → PARTIAL (proposal (a) refuted; weight decay depth effect measured (P533))",
+  "claims": "P533"
  }
 ]
