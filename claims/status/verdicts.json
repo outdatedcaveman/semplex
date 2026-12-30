@@ -7254,5 +7254,21 @@
   "verdict": "HELD",
   "measured": "mean nv 3.951 -> 3.909",
   "bar": "drop > 0.02"
+ },
+ {
+  "key": "359:H359.1",
+  "spike": "359",
+  "id": "H359.1",
+  "verdict": "NEITHER",
+  "measured": "theta_nv extra 2.57, 2.94, 3.22, 3.59; ratio 1.396",
+  "bar": "held <= 1.25; broken > 1.5"
+ },
+ {
+  "key": "359:H359.2",
+  "spike": "359",
+  "id": "H359.2",
+  "verdict": "HELD",
+  "measured": "plug-in > V and |kappa| <= 0.14 at all widths",
+  "bar": "all widths"
  }
 ]

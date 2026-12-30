@@ -12131,6 +12131,39 @@
    "claims": [
     "P544"
    ]
+  },
+  {
+   "spike": "359",
+   "date": "2026-12-30",
+   "commit": "430aa65 (pre-registration); results in the following commit",
+   "question": "Is the feature-learning razor width-stable when laziness is held fixed (output scale 0.5 sqrt(8/width))?",
+   "overall": "HELD (1), NEITHER (1)",
+   "verdicts": [
+    {
+     "id": "H359.1",
+     "verdict": "NEITHER",
+     "measured": "theta_nv extra 2.57, 2.94, 3.22, 3.59; ratio 1.396",
+     "bar": "held <= 1.25; broken > 1.5"
+    },
+    {
+     "id": "H359.2",
+     "verdict": "HELD",
+     "measured": "plug-in > V and |kappa| <= 0.14 at all widths",
+     "bar": "all widths"
+    }
+   ],
+   "learned": "Width itself strengthens the essential-variable razor; the other decomposition terms are width-free.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "width dependence isolated to the variable razor (P545)"
+    }
+   ],
+   "claims": [
+    "P545"
+   ]
   }
  ]
 }

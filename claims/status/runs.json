@@ -3108,5 +3108,15 @@
   "learned": "Post-fit drift under GD changes 47% of completions and removes essential variables 81:1, while slightly raising circuit cost: the variable razor and the cost term have different origins.",
   "moved": "U1: PARTIAL → PARTIAL (mechanism of the post-fit razor observed at the level of individual nets (P544))",
   "claims": "P544"
+ },
+ {
+  "spike": "359",
+  "date": "2026-12-30",
+  "commit": "430aa65 (pre-registration); results in the following commit",
+  "question": "Is the feature-learning razor width-stable when laziness is held fixed (output scale 0.5 sqrt(8/width))?",
+  "overall": "HELD (1), NEITHER (1)",
+  "learned": "Width itself strengthens the essential-variable razor; the other decomposition terms are width-free.",
+  "moved": "U1: PARTIAL → PARTIAL (width dependence isolated to the variable razor (P545))",
+  "claims": "P545"
  }
 ]
