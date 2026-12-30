@@ -3058,5 +3058,15 @@
   "learned": "Weight decay is what makes diagonal depth sparsify at scale; depth 2 + wd matches L1-logistic, depth 3 over-sparsifies at the same lambda (underfits). Dead-zone losses weaken the razor, replicating P533.",
   "moved": "S2: PARTIAL → PARTIAL (weight-decay depth effect at scale; optimum depth at fixed lambda (P538))",
   "claims": "P538"
+ },
+ {
+  "spike": "356",
+  "date": "2026-12-30",
+  "commit": "414d099 (pre-registration); results in the following commit",
+  "question": "Is the feature-learning razor (extra theta_nv on top of the tempered prior) made by weight decay?",
+  "overall": "HELD (1), NEITHER (2)",
+  "learned": "80% of the feature-learning razor is present without weight decay; it is made by the CE/Adam dynamics, not by decay of unsupported weights. The prior x razor decomposition replicates on new seeds.",
+  "moved": "U1: PARTIAL → PARTIAL (weight-decay mechanism ruled out as main source (P540))",
+  "claims": "P540"
  }
 ]

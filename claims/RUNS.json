@@ -11930,6 +11930,45 @@
    "claims": [
     "P538"
    ]
+  },
+  {
+   "spike": "356",
+   "date": "2026-12-30",
+   "commit": "414d099 (pre-registration); results in the following commit",
+   "question": "Is the feature-learning razor (extra theta_nv on top of the tempered prior) made by weight decay?",
+   "overall": "HELD (1), NEITHER (2)",
+   "verdicts": [
+    {
+     "id": "H356.1",
+     "verdict": "NEITHER",
+     "measured": "theta_nv extra 2.29, 2.40, 2.87, 2.59 over wd 0..0.1",
+     "bar": "held strictly increasing; broken theta(0.1) <= theta(0)"
+    },
+    {
+     "id": "H356.2",
+     "verdict": "NEITHER",
+     "measured": "theta(0)/theta(0.03) = 0.80",
+     "bar": "held <= 0.5; broken >= 0.9"
+    },
+    {
+     "id": "H356.3",
+     "verdict": "HELD",
+     "measured": "theta(0.03) = 2.87",
+     "bar": "|.-2.94| <= 0.6"
+    }
+   ],
+   "learned": "80% of the feature-learning razor is present without weight decay; it is made by the CE/Adam dynamics, not by decay of unsupported weights. The prior x razor decomposition replicates on new seeds.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "weight-decay mechanism ruled out as main source (P540)"
+    }
+   ],
+   "claims": [
+    "P540"
+   ]
   }
  ]
 }
