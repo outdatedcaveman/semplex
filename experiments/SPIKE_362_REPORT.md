@@ -1,6 +1,6 @@
 # Spike 362: code priors with sharing and with threshold gates
 
-**Date:** 2026-12-30 · **Status:** pre-registered · **Follows:** Spike 361 (P547). There, an And/Or/Not *formula* prior lost to the network prior by 1.28 nats/run and was worse than uniform. Its stated limitation was "One grammar … An MLISP-style language or threshold-gate formulas could behave differently". This spike tests both, closing Proposal A of `research/NEXT_DIRECTIONS.md`.
+**Date:** 2026-12-30 · **Status:** answered (HELD ×3, NEITHER ×1) · **Follows:** Spike 361 (P547). There, an And/Or/Not *formula* prior lost to the network prior by 1.28 nats/run and was worse than uniform. Its stated limitation was "One grammar … An MLISP-style language or threshold-gate formulas could behave differently". This spike tests both, closing Proposal A of `research/NEXT_DIRECTIONS.md`.
 
 **Prior-art search (AGENTS rule 9).**
 - Read: Tegmark's MLISP (arXiv:2611.31775) and Spike 361.
@@ -50,4 +50,45 @@ Outcomes between the bounds are NEITHER.
 
 ## Results
 
-(to be filled after the run)
+Run on 2026-12-30 from the pre-registration commit (decace2). Results: `experiments/results/spike362.json`. Counts: `experiments/results/spike362_counts.npy` (TF, SL, validation). Meta: `experiments/results/spike362_meta.json`.
+
+**Measurement gate.** Population dynamics reproduced Spike 361's exact prior to TV = 0.0019 (bar ≤ 0.02). It passed.
+- The stack language produced 2,387,545 valid programs out of 4·10⁷ (6 %). They reach 1,132 distinct functions.
+- The TF pool reached 11,655 functions.
+
+**Plug-in log-likelihood per net run (nats), nothing fitted:**
+
+| network prior | threshold formulas (TF) | stack language (SL) | Spike 361 formulas | uniform |
+|---|---|---|---|---|
+| **−1.806** | −2.169 | −2.664 | −3.081 | −2.773 |
+
+**Held-out (fitted):**
+
+| TV (P537) | TV + log P_TF | TV + log P_SL | TF tempered | SL tempered |
+|---|---|---|---|---|
+| −1.660 | −1.648 | −1.650 | −2.096 | −2.665 |
+
+corr(log P_code, −C): TF −0.03, SL −0.10. Both are well under the 0.95 validity bound.
+
+**Verdicts:**
+
+| ID | Verdict | Measured | Criterion |
+|---|---|---|---|
+| H362.1 | **HELD** | net − max(TF, SL) = +0.363 | ≥ 0.05 |
+| H362.2 | **HELD** | SL − formulas = +0.417 | ≥ 0.1 |
+| H362.3 | **HELD** | TF − formulas = +0.912 | ≥ 0.1 |
+| H362.4 | NEITHER | max gain over TV = +0.012 | held ≥ 0.02; broken ≤ 0.005 |
+
+## What this means
+
+- **The primitive matters more than sharing.** Adding MAJ₃ to the formula grammar closes 72 % of the gap between Spike 361's formula prior and the network prior: 0.91 of 1.27 nats/run. Untempered, it becomes the first code prior here that beats uniform (+0.60).
+  - Sharing via DUP/SWAP helps by 0.42, but the stack prior stays worse than uniform.
+  - So most of what made the formula prior wrong was its basis: it lacked the threshold primitive that the nets and the atlas are built from. Formula-versus-circuit counting mattered less.
+- **The network prior still wins** by 0.36 nats/run. Weight volume is still the better description of what nets prefer. With threshold gates, the code-prior view is no longer far off.
+- **Little beyond the network-prior law.** The threshold-code term adds +0.012 held-out, between the bounds. A small residual may exist; it is not established.
+- **Reading.** This sharpens P547 rather than reversing it. A code prior approaches a learner's prior when its primitives match the learner's units. That is the dictionary-dependence of simplicity seen in Spike 350 (P526), now on the program side.
+- **Limitations.**
+  - One threshold primitive (MAJ₃ with unit weights), and n = 4.
+  - The stack prior's support is small (1,132 functions), so add-one smoothing dominates its tail.
+  - The stopping probabilities and q were fixed in advance, not tuned. Other values could change the gaps.
+  - Prior art: Dingle et al. 2018 is not yet read (rule 9).

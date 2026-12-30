@@ -7318,5 +7318,37 @@
   "verdict": "BROKEN",
   "measured": "(TV+code) - TV = +0.0016",
   "bar": "held >= 0.02; broken <= 0.005"
+ },
+ {
+  "key": "362:H362.1",
+  "spike": "362",
+  "id": "H362.1",
+  "verdict": "HELD",
+  "measured": "net - max(TF, SL) plug-in = +0.363",
+  "bar": ">= 0.05"
+ },
+ {
+  "key": "362:H362.2",
+  "spike": "362",
+  "id": "H362.2",
+  "verdict": "HELD",
+  "measured": "SL - formulas = +0.417",
+  "bar": ">= 0.1"
+ },
+ {
+  "key": "362:H362.3",
+  "spike": "362",
+  "id": "H362.3",
+  "verdict": "HELD",
+  "measured": "TF - formulas = +0.912",
+  "bar": ">= 0.1"
+ },
+ {
+  "key": "362:H362.4",
+  "spike": "362",
+  "id": "H362.4",
+  "verdict": "NEITHER",
+  "measured": "max (TV+code) - TV = +0.012",
+  "bar": "held >= 0.02; broken <= 0.005"
  }
 ]

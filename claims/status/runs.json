@@ -3138,5 +3138,15 @@
   "learned": "The network prior beats an exact Solomonoff-style formula prior by 1.28 nats/run; the code prior is worse than uniform plug-in, informative only when tempered, and adds nothing beyond the network-prior law.",
   "moved": "U1: PARTIAL → PARTIAL (program-length prior ruled out as nets' simplicity measure at n = 4 (P547))",
   "claims": "P547"
+ },
+ {
+  "spike": "362",
+  "date": "2026-12-30",
+  "commit": "decace2 (pre-registration); results in the following commit",
+  "question": "Do code priors with sharing (stack language) or with a threshold primitive (MAJ3) come closer to trained nets' completions than Spike 361's formula prior?",
+  "overall": "HELD (3), NEITHER (1)",
+  "learned": "A threshold primitive closes 72% of the formula prior's gap to the network prior (-2.17 vs -1.81 vs -3.08 nats/run); sharing helps less (-2.66). Code priors approach the learner's prior when their primitives match its units; the network prior still wins.",
+  "moved": "U1: PARTIAL → PARTIAL (Proposal A closed: code-prior basis dependence measured (P549))",
+  "claims": "P549"
  }
 ]
