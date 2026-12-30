@@ -3068,5 +3068,25 @@
   "learned": "80% of the feature-learning razor is present without weight decay; it is made by the CE/Adam dynamics, not by decay of unsupported weights. The prior x razor decomposition replicates on new seeds.",
   "moved": "U1: PARTIAL → PARTIAL (weight-decay mechanism ruled out as main source (P540))",
   "claims": "P540"
+ },
+ {
+  "spike": "354",
+  "date": "2026-12-30",
+  "commit": "5e69f52 (pre-registration); results in the following commit",
+  "question": "Does the prior x feature-learning razor decomposition hold at every width?",
+  "overall": "HELD (3), NEITHER (1)",
+  "learned": "The decomposition is general across widths; the kernel lives in the prior; the feature-learning razor grows with width at fixed output scale.",
+  "moved": "U1: PARTIAL → PARTIAL (decomposition holds across widths (P541))",
+  "claims": "P541"
+ },
+ {
+  "spike": "355",
+  "date": "2026-12-30",
+  "commit": "856cf9a (pre-registration); results in the following commit",
+  "question": "Weight-decay sweep per depth: does the optimal lambda fall with depth, and does tuned depth 3 match depth 2?",
+  "overall": "HELD (1), BROKEN (2)",
+  "learned": "Optimal weight decay falls with depth as Proposition 19 predicts, but depth 3 under GD never catches depth 2 (optimisation limit near the origin saddle).",
+  "moved": "S2: PARTIAL → PARTIAL (lambda scaling confirmed; depth-3 GD limit found (P542))",
+  "claims": "P542"
  }
 ]

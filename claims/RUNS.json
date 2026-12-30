@@ -11969,6 +11969,90 @@
    "claims": [
     "P540"
    ]
+  },
+  {
+   "spike": "354",
+   "date": "2026-12-30",
+   "commit": "5e69f52 (pre-registration); results in the following commit",
+   "question": "Does the prior x feature-learning razor decomposition hold at every width?",
+   "overall": "HELD (3), NEITHER (1)",
+   "verdicts": [
+    {
+     "id": "H354.1",
+     "verdict": "HELD",
+     "measured": "plug-in > V at all 4 widths",
+     "bar": "all widths"
+    },
+    {
+     "id": "H354.2",
+     "verdict": "HELD",
+     "measured": "theta_nv extra 2.62, 2.94, 3.23, 3.96",
+     "bar": ">= 1.5 at all"
+    },
+    {
+     "id": "H354.3",
+     "verdict": "NEITHER",
+     "measured": "max/min 1.513",
+     "bar": "held <= 1.5; broken > 2"
+    },
+    {
+     "id": "H354.4",
+     "verdict": "HELD",
+     "measured": "kappa extra -0.05..-0.13",
+     "bar": "|kappa| <= 0.3"
+    }
+   ],
+   "learned": "The decomposition is general across widths; the kernel lives in the prior; the feature-learning razor grows with width at fixed output scale.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "decomposition holds across widths (P541)"
+    }
+   ],
+   "claims": [
+    "P541"
+   ]
+  },
+  {
+   "spike": "355",
+   "date": "2026-12-30",
+   "commit": "856cf9a (pre-registration); results in the following commit",
+   "question": "Weight-decay sweep per depth: does the optimal lambda fall with depth, and does tuned depth 3 match depth 2?",
+   "overall": "HELD (1), BROKEN (2)",
+   "verdicts": [
+    {
+     "id": "H355.1",
+     "verdict": "BROKEN",
+     "measured": "tuned acc 0.799 / 0.921 / 0.857",
+     "bar": "diag3 >= diag2 - 0.005 and diag2 > depth1 + 0.05"
+    },
+    {
+     "id": "H355.2",
+     "verdict": "HELD",
+     "measured": "lambda* 0.1, 0.03, 0.01",
+     "bar": "non-increasing with depth"
+    },
+    {
+     "id": "H355.3",
+     "verdict": "BROKEN",
+     "measured": "share at lambda*: 0.742, 0.017, 0.110",
+     "bar": "diag3 < diag2 < depth1"
+    }
+   ],
+   "learned": "Optimal weight decay falls with depth as Proposition 19 predicts, but depth 3 under GD never catches depth 2 (optimisation limit near the origin saddle).",
+   "gaps_moved": [
+    {
+     "gap": "S2",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "lambda scaling confirmed; depth-3 GD limit found (P542)"
+    }
+   ],
+   "claims": [
+    "P542"
+   ]
   }
  ]
 }

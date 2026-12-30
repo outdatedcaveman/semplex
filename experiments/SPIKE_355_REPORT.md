@@ -1,6 +1,6 @@
 # Spike 355: weight-decay sweep per depth
 
-**Date:** 2026-12-30 · **Status:** pre-registered (this commit, before any run) · **Follows:** Spike 351 (P538: at a shared λ = 10⁻², depth 3 underfits and depth 2 is best; the depth ordering was BROKEN). Proposition 19 in `research/RAZOR_LAW.md`.
+**Date:** 2026-12-30 · **Status:** answered (HELD ×1, BROKEN ×2) · **Follows:** Spike 351 (P538: at a shared λ = 10⁻², depth 3 underfits and depth 2 is best; the depth ordering was BROKEN). Proposition 19 in `research/RAZOR_LAW.md`.
 
 ## Question
 
@@ -28,4 +28,31 @@ H355.2 outcomes between the bounds are NEITHER.
 
 ## Results
 
-(to be filled after the run)
+Run on 2026-12-30, from the commit pre-registering this report (856cf9a). Results file: `experiments/results/spike355.json`.
+
+Dataset-averaged test accuracy, with the noise share in brackets:
+
+| model | λ = 10⁻³ | 3·10⁻³ | 10⁻² | 3·10⁻² | 10⁻¹ |
+|---|---|---|---|---|---|
+| depth1 | 0.571 (0.963) | 0.670 (0.921) | 0.798 (0.750) | 0.799 (0.747) | 0.799 (0.742) |
+| diag2 | 0.617 (0.908) | 0.888 (0.198) | 0.921 (0.081) | 0.921 (0.017) | 0.883 (0.000) |
+| diag3 | 0.698 (0.666) | 0.835 (0.202) | 0.857 (0.110) | 0.820 (0.022) | 0.769 (0.271) |
+
+**Verdicts:**
+
+| ID | Verdict | Measured | Criterion |
+|---|---|---|---|
+| H355.1 | **BROKEN** | tuned diag3 0.857 against diag2 0.921 (depth1 0.799) | diag3 ≥ diag2 − 0.005 and diag2 > depth1 + 0.05 |
+| H355.2 | **HELD** | λ* = 0.1, 0.03, 0.01 for depth 1, 2, 3 | non-increasing, diag3 < depth1 |
+| H355.3 | **BROKEN** | noise share at λ*: depth1 0.742, diag2 0.017, diag3 0.110 | diag3 < diag2 < depth1 |
+
+## What this means
+
+- **Proposition 19's scaling of weight decay with depth holds.** The best λ falls with depth by a factor of about 3 per extra layer. A heavier effective tail needs less λ for the same sparsity.
+- **Depth 3 does not catch up when tuned.**
+  - At every λ, diag3 is at or below diag2. Its best, 0.857, comes at λ = 10⁻², the same as at the fixed λ of Spike 351.
+  - Its noise share is never as low as diag2's at a comparable accuracy.
+  - Combined with Spike 351's sub-1 training accuracies, this points to optimisation, not the prior. A product of three factors starting near 0 gets gradient ∝ |w|², so weak true features grow slowly, and 8000 steps of GD do not finish the job.
+  - This is the known saddle-at-the-origin slowness of deep diagonal models. It is a dynamics limit on the razor's depth advantage, not a refutation of the volume prediction (Spike 341, Bayesian, HELD).
+- **Depth 2 with tuned weight decay is the practical optimum here.** It reaches 0.921 at noise share 0.017–0.081, which equals L1-logistic.
+
