@@ -1288,3 +1288,15 @@ What was read: arXiv abstracts; the full blog pages; the Nature/Crossref abstrac
   - Read: abstract, §1, §7–8.
   - What it changes here: nothing in canon. Physical inductive bias helps only where it enters the computation that generates states.
 
+### Sources read on 2026-12-31 (margin-conditioned prior; Spikes 370–374)
+
+- **Farhang, Bernstein, Tirumala, Liu & Yue, "Investigating Generalization by Controlling Normalized Margin", ICML 2022.**
+  - Read: §4.2, §5.1, §6.1, from the PMLR PDF.
+  - Verbatim: "There is also a gap in generalization performance between twin networks from Experiment 2, which have nearly identical normalized margins but were trained with different optimization methods."
+  - In that experiment the trained twin is trained "to perfectly mimic the output of" the randomly sampled one, at the random net's margin. §6.1 builds a Gaussian-process posterior with an explicit normalised-margin parameter.
+  - What it changes here: margin as a parameter of a function posterior is their idea. Their Experiment 2 is a warning that equal margins need not mean equal functions.
+- **Peleg & Hein, "Bias of Stochastic Gradient Descent or the Architecture", ICML 2024, arXiv:2407.03848.**
+  - Read: abstract and §1–3.
+  - Verbatim: "increasing width, even for randomly sampled networks, does not harm generalization, and the implicit bias of SGD leads to networks with higher margins, significantly improving generalization."
+  - What it changes here: it predicts that plain and margin-conditioned random nets should separate as width grows. Width is therefore a natural next test of P559.
+
