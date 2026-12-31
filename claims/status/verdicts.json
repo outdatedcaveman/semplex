@@ -7582,5 +7582,37 @@
   "verdict": "BROKEN",
   "measured": "best lambda 0 (no data at lambda = 1)",
   "bar": "in [0.75, 1.25]; broken <= 0.25"
+ },
+ {
+  "key": "371:H371.1",
+  "spike": "371",
+  "id": "H371.1",
+  "verdict": "HELD",
+  "measured": "+0.515 (0.431-0.601)",
+  "bar": ">= 0.05"
+ },
+ {
+  "key": "371:H371.2",
+  "spike": "371",
+  "id": "H371.2",
+  "verdict": "HELD",
+  "measured": "law - conditioned prior = -0.430",
+  "bar": "<= 0.05"
+ },
+ {
+  "key": "371:H371.3",
+  "spike": "371",
+  "id": "H371.3",
+  "verdict": "HELD",
+  "measured": "theta_nv ratio -0.15",
+  "bar": "<= 0.5"
+ },
+ {
+  "key": "371:H371.4",
+  "spike": "371",
+  "id": "H371.4",
+  "verdict": "HELD",
+  "measured": "monotone in lambda",
+  "bar": "rises at every step"
  }
 ]

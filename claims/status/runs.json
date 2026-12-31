@@ -3228,5 +3228,15 @@
   "learned": "Trained margins lie far outside the initialisation's range, so direct sampling cannot test the conjecture; the pilot that said otherwise pooled across tasks. Post hoc, attainable margins help.",
   "moved": "U1: PARTIAL → PARTIAL (conjecture untested; needs rare-event sampling)",
   "claims": "P558"
+ },
+ {
+  "spike": "371",
+  "date": "2026-12-31",
+  "commit": "88e7c93 (pre-registration); results in the following commit",
+  "question": "Sampled at the trained margin, does the margin-conditioned prior predict trained nets with zero fitted constants?",
+  "overall": "HELD (4); gate met",
+  "learned": "Trained nets select nearly like random nets conditioned on their margin. Post hoc: P346's one-constant path-norm law remains slightly better, the conditioned prior implies 91% of its constant, and the essential-variable razor was a proxy for path norm.",
+  "moved": "U1: PARTIAL → PARTIAL (zero-constant law at n = 4 (P559); correction of P536-P557 (P560))",
+  "claims": "P559 P560"
  }
 ]

@@ -12627,6 +12627,52 @@
    "claims": [
     "P558"
    ]
+  },
+  {
+   "spike": "371",
+   "date": "2026-12-31",
+   "commit": "88e7c93 (pre-registration); results in the following commit",
+   "question": "Sampled at the trained margin, does the margin-conditioned prior predict trained nets with zero fitted constants?",
+   "overall": "HELD (4); gate met",
+   "verdicts": [
+    {
+     "id": "H371.1",
+     "verdict": "HELD",
+     "measured": "+0.515 (0.431-0.601)",
+     "bar": ">= 0.05"
+    },
+    {
+     "id": "H371.2",
+     "verdict": "HELD",
+     "measured": "law - conditioned prior = -0.430",
+     "bar": "<= 0.05"
+    },
+    {
+     "id": "H371.3",
+     "verdict": "HELD",
+     "measured": "theta_nv ratio -0.15",
+     "bar": "<= 0.5"
+    },
+    {
+     "id": "H371.4",
+     "verdict": "HELD",
+     "measured": "monotone in lambda",
+     "bar": "rises at every step"
+    }
+   ],
+   "learned": "Trained nets select nearly like random nets conditioned on their margin. Post hoc: P346's one-constant path-norm law remains slightly better, the conditioned prior implies 91% of its constant, and the essential-variable razor was a proxy for path norm.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "zero-constant law at n = 4 (P559); correction of P536-P557 (P560)"
+    }
+   ],
+   "claims": [
+    "P559",
+    "P560"
+   ]
   }
  ]
 }
