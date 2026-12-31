@@ -3178,5 +3178,15 @@
   "learned": "Unsupported share decays as t^-gamma under all optimizers (0.089 GD, 0.163 Adam, 0.281 AdamW). Adam is faster, not slower, yet drops variables at the same late rate as GD: decay rate alone does not set the razor.",
   "moved": "U1: PARTIAL → PARTIAL (power law established (P553); P543's Adam-vs-GD gap needs a new explanation)",
   "claims": "P553"
+ },
+ {
+  "spike": "366",
+  "date": "2026-12-31",
+  "commit": "d4e6f83 (pre-registration); results in the following commit",
+  "question": "Is GD's stronger razor (P543) a head start set at fitting or a faster post-fit rate? (analysis of frozen Spike 365 trajectories)",
+  "overall": "HELD (2), NEITHER (2)",
+  "learned": "GD's razor advantage is part head start (40% by step 400) and part rate: GD's theta_nv keeps growing ~0.12 per log t, AdamW's fastest (0.17), Adam's levels off despite faster share decay. Razor growth tracks share decay under GD and AdamW but decouples under Adam.",
+  "moved": "U1: PARTIAL → PARTIAL (theta_nv(t) measured per optimizer (P554); Adam decoupling opened)",
+  "claims": "P554"
  }
 ]

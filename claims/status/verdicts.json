@@ -7438,5 +7438,37 @@
   "verdict": "HELD",
   "measured": "drop slope +0.0023 per log t, R2 0.913",
   "bar": "slope > 0, R2 >= 0.8"
+ },
+ {
+  "key": "366:H366.1",
+  "spike": "366",
+  "id": "H366.1",
+  "verdict": "HELD",
+  "measured": "theta_GD - theta_Adam at 25600 = 0.593",
+  "bar": ">= 0.2"
+ },
+ {
+  "key": "366:H366.2",
+  "spike": "366",
+  "id": "H366.2",
+  "verdict": "NEITHER",
+  "measured": "GD b 0.117 (R2 0.83); Adam b 0.045 (R2 0.53)",
+  "bar": "both b > 0 and R2 >= 0.8"
+ },
+ {
+  "key": "366:H366.3",
+  "spike": "366",
+  "id": "H366.3",
+  "verdict": "NEITHER",
+  "measured": "gap(400) = 0.40 x gap(25600)",
+  "bar": "held >= 0.75x; broken <= 0.25x"
+ },
+ {
+  "key": "366:H366.4",
+  "spike": "366",
+  "id": "H366.4",
+  "verdict": "HELD",
+  "measured": "b_AdamW - b_Adam = +0.126",
+  "bar": ">= 0.05"
  }
 ]

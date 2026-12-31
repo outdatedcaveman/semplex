@@ -12414,6 +12414,51 @@
    "claims": [
     "P553"
    ]
+  },
+  {
+   "spike": "366",
+   "date": "2026-12-31",
+   "commit": "d4e6f83 (pre-registration); results in the following commit",
+   "question": "Is GD's stronger razor (P543) a head start set at fitting or a faster post-fit rate? (analysis of frozen Spike 365 trajectories)",
+   "overall": "HELD (2), NEITHER (2)",
+   "verdicts": [
+    {
+     "id": "H366.1",
+     "verdict": "HELD",
+     "measured": "theta_GD - theta_Adam at 25600 = 0.593",
+     "bar": ">= 0.2"
+    },
+    {
+     "id": "H366.2",
+     "verdict": "NEITHER",
+     "measured": "GD b 0.117 (R2 0.83); Adam b 0.045 (R2 0.53)",
+     "bar": "both b > 0 and R2 >= 0.8"
+    },
+    {
+     "id": "H366.3",
+     "verdict": "NEITHER",
+     "measured": "gap(400) = 0.40 x gap(25600)",
+     "bar": "held >= 0.75x; broken <= 0.25x"
+    },
+    {
+     "id": "H366.4",
+     "verdict": "HELD",
+     "measured": "b_AdamW - b_Adam = +0.126",
+     "bar": ">= 0.05"
+    }
+   ],
+   "learned": "GD's razor advantage is part head start (40% by step 400) and part rate: GD's theta_nv keeps growing ~0.12 per log t, AdamW's fastest (0.17), Adam's levels off despite faster share decay. Razor growth tracks share decay under GD and AdamW but decouples under Adam.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "theta_nv(t) measured per optimizer (P554); Adam decoupling opened"
+    }
+   ],
+   "claims": [
+    "P554"
+   ]
   }
  ]
 }
