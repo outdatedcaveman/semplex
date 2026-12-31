@@ -7494,5 +7494,61 @@
   "verdict": "HELD",
   "measured": "refit - clean-law gap 0.009, 0.0006 nats/run",
   "bar": "<= 0.10"
+ },
+ {
+  "key": "368:H368.1",
+  "spike": "368",
+  "id": "H368.1",
+  "verdict": "BROKEN",
+  "measured": "gamma_F Adam - GD = +0.102",
+  "bar": "held <= -0.02; broken >= +0.02"
+ },
+ {
+  "key": "368:H368.2",
+  "spike": "368",
+  "id": "H368.2",
+  "verdict": "HELD",
+  "measured": "absolute unsupported path norm +0.59 (log)",
+  "bar": ">= 0"
+ },
+ {
+  "key": "368:H368.3",
+  "spike": "368",
+  "id": "H368.3",
+  "verdict": "BROKEN",
+  "measured": "AdamW > Adam > GD",
+  "bar": "AdamW > GD > Adam"
+ },
+ {
+  "key": "369:H369.1",
+  "spike": "369",
+  "id": "H369.1",
+  "verdict": "HELD",
+  "measured": "largest gap 0.011 nats/run",
+  "bar": "<= 0.10"
+ },
+ {
+  "key": "369:H369.2",
+  "spike": "369",
+  "id": "H369.2",
+  "verdict": "NEITHER",
+  "measured": "smallest relative score 0.760",
+  "bar": "held >= 0.85; broken < 0.70"
+ },
+ {
+  "key": "369:H369.3",
+  "spike": "369",
+  "id": "H369.3",
+  "verdict": "NEITHER",
+  "measured": "smallest agreement 0.798",
+  "bar": "held >= 0.85; broken < 0.75"
+ },
+ {
+  "key": "369:H369.4",
+  "spike": "369",
+  "id": "H369.4",
+  "verdict": "HELD",
+  "measured": "smallest margin 0.050",
+  "bar": ">= 0.03"
  }
 ]

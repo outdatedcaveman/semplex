@@ -1,6 +1,6 @@
 # Spike 369: the noise-transfer result on fresh tasks, with heavier noise and an honest ceiling
 
-**Date:** 2026-12-31 · **Status:** pre-registered · **Follows:** Spike 367 (P555). **Gap:** A8.
+**Date:** 2026-12-31 · **Status:** answered (HELD ×2, NEITHER ×2) · **Follows:** Spike 367 (P555). **Gap:** A8.
 
 **What Spike 367 left weak.**
 - Its noisy tasks were the same 200 tasks the law had been fitted on, with 1–2 labels flipped.
@@ -34,4 +34,26 @@ Outcomes between the bounds are NEITHER. n = 5 is not attempted: there is no exa
 
 ## Results
 
-(to be filled after the run)
+Run on 2026-12-31 from the pre-registration commit (d46815a). Results: `experiments/results/spike369.json`.
+
+| k flipped | law | circuit | kernel | ceiling (out of sample) | relative score | transfer gap (nats/run) |
+|---|---|---|---|---|---|---|
+| 0 | 0.810 | 0.736 | 0.729 | 0.906 | 0.764 | -0.006 |
+| 1 | 0.819 | 0.769 | 0.750 | 0.913 | 0.771 | +0.011 |
+| 2 | 0.831 | 0.747 | 0.723 | 0.901 | 0.825 | -0.015 |
+| 4 | 0.798 | 0.729 | 0.680 | 0.893 | 0.760 | +0.005 |
+| 6 | 0.839 | 0.783 | 0.753 | 0.911 | 0.824 | -0.006 |
+
+| ID | Verdict | Measured (k = 1, 2, 4, 6) | Criterion |
+|---|---|---|---|
+| H369.1 | **HELD** | largest gap +0.011 | ≤ 0.10 |
+| H369.2 | NEITHER | smallest relative score 0.760 | held ≥ 0.85; broken < 0.70 |
+| H369.3 | NEITHER | smallest agreement 0.798 | held ≥ 0.85; broken < 0.75 |
+| H369.4 | **HELD** | smallest margin +0.050 | ≥ 0.03 |
+
+## What this means
+
+- **Transfer is confirmed on tasks the law never saw,** up to half the seen labels flipped. A negative gap means the frozen law beat a held-out refit.
+- **The ceiling concern was unfounded in practice.** Out of sample it is 0.89–0.91, the same as Spike 367's in-sample 0.91.
+- **The law leaves about a fifth of the attainable agreement unexplained.** A8 does not close by either bar.
+- **What this does not show.** At n = 4 a flipped target is simply another small Boolean function (the cheapest consistent circuit costs 2.6–2.8 at every k). So "noise" here is a change of task, and the result is best read as transfer across tasks. It does not speak to noise in problems with a real underlying rule to recover.

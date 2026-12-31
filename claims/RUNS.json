@@ -12498,6 +12498,90 @@
    "claims": [
     "P555"
    ]
+  },
+  {
+   "spike": "368",
+   "date": "2026-12-31",
+   "commit": "d46815a (pre-registration); results in the following commit",
+   "question": "Is Adam's falling share of unsupported weight an artefact of weight-counting?",
+   "overall": "HELD (1), BROKEN (2)",
+   "verdicts": [
+    {
+     "id": "H368.1",
+     "verdict": "BROKEN",
+     "measured": "gamma_F Adam - GD = +0.102",
+     "bar": "held <= -0.02; broken >= +0.02"
+    },
+    {
+     "id": "H368.2",
+     "verdict": "HELD",
+     "measured": "absolute unsupported path norm +0.59 (log)",
+     "bar": ">= 0"
+    },
+    {
+     "id": "H368.3",
+     "verdict": "BROKEN",
+     "measured": "AdamW > Adam > GD",
+     "bar": "AdamW > GD > Adam"
+    }
+   ],
+   "learned": "Unsupported inputs lose functional influence fastest under Adam too; share decay is not the driver of the razor.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "explanation of Adam's plateau refuted"
+    }
+   ],
+   "claims": [
+    "P556"
+   ]
+  },
+  {
+   "spike": "369",
+   "date": "2026-12-31",
+   "commit": "d46815a (pre-registration); results in the following commit",
+   "question": "Does the clean law transfer to fresh tasks with heavier label noise?",
+   "overall": "HELD (2), NEITHER (2)",
+   "verdicts": [
+    {
+     "id": "H369.1",
+     "verdict": "HELD",
+     "measured": "largest gap 0.011 nats/run",
+     "bar": "<= 0.10"
+    },
+    {
+     "id": "H369.2",
+     "verdict": "NEITHER",
+     "measured": "smallest relative score 0.760",
+     "bar": "held >= 0.85; broken < 0.70"
+    },
+    {
+     "id": "H369.3",
+     "verdict": "NEITHER",
+     "measured": "smallest agreement 0.798",
+     "bar": "held >= 0.85; broken < 0.75"
+    },
+    {
+     "id": "H369.4",
+     "verdict": "HELD",
+     "measured": "smallest margin 0.050",
+     "bar": ">= 0.03"
+    }
+   ],
+   "learned": "Transfer across tasks is confirmed; the law misses about a fifth of the attainable agreement.",
+   "gaps_moved": [
+    {
+     "gap": "A8",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "transfer confirmed on fresh tasks; neither bar met"
+    }
+   ],
+   "claims": [
+    "P557"
+   ]
   }
  ]
 }

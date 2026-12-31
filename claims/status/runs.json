@@ -3198,5 +3198,25 @@
   "learned": "Label noise does not change what nets prefer, only which completions are admissible: the clean law transfers to noisy-label nets with no loss and beats circuit and kernel predictors by 6 points; 0.83 agreement vs a 0.91 seed ceiling.",
   "moved": "A8: PARTIAL → PARTIAL (an account of noisy-label completions (P555); closure bar 0.85 missed at 0.83)",
   "claims": "P555"
+ },
+ {
+  "spike": "368",
+  "date": "2026-12-31",
+  "commit": "d46815a (pre-registration); results in the following commit",
+  "question": "Is Adam's falling share of unsupported weight an artefact of weight-counting?",
+  "overall": "HELD (1), BROKEN (2)",
+  "learned": "Unsupported inputs lose functional influence fastest under Adam too; share decay is not the driver of the razor.",
+  "moved": "U1: PARTIAL → PARTIAL (explanation of Adam's plateau refuted)",
+  "claims": "P556"
+ },
+ {
+  "spike": "369",
+  "date": "2026-12-31",
+  "commit": "d46815a (pre-registration); results in the following commit",
+  "question": "Does the clean law transfer to fresh tasks with heavier label noise?",
+  "overall": "HELD (2), NEITHER (2)",
+  "learned": "Transfer across tasks is confirmed; the law misses about a fifth of the attainable agreement.",
+  "moved": "A8: PARTIAL → PARTIAL (transfer confirmed on fresh tasks; neither bar met)",
+  "claims": "P557"
  }
 ]
