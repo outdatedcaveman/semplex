@@ -3218,5 +3218,15 @@
   "learned": "Transfer across tasks is confirmed; the law misses about a fifth of the attainable agreement.",
   "moved": "A8: PARTIAL → PARTIAL (transfer confirmed on fresh tasks; neither bar met)",
   "claims": "P557"
+ },
+ {
+  "spike": "370",
+  "date": "2026-12-31",
+  "commit": "70acc23 (pre-registration); results in the following commit",
+  "question": "Is a trained net a random net conditioned on its margin (zero fitted constants)?",
+  "overall": "BROKEN (4) by the letter; uninformative: zero survivors at the tested margin",
+  "learned": "Trained margins lie far outside the initialisation's range, so direct sampling cannot test the conjecture; the pilot that said otherwise pooled across tasks. Post hoc, attainable margins help.",
+  "moved": "U1: PARTIAL → PARTIAL (conjecture untested; needs rare-event sampling)",
+  "claims": "P558"
  }
 ]

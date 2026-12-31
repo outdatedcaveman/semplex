@@ -7550,5 +7550,37 @@
   "verdict": "HELD",
   "measured": "smallest margin 0.050",
   "bar": ">= 0.03"
+ },
+ {
+  "key": "370:H370.1",
+  "spike": "370",
+  "id": "H370.1",
+  "verdict": "BROKEN",
+  "measured": "-1.098 (no data at lambda = 1)",
+  "bar": ">= 0.05; broken <= 0"
+ },
+ {
+  "key": "370:H370.2",
+  "spike": "370",
+  "id": "H370.2",
+  "verdict": "BROKEN",
+  "measured": "1.204 (no data at lambda = 1)",
+  "bar": "<= 0.05; broken > 0.10"
+ },
+ {
+  "key": "370:H370.3",
+  "spike": "370",
+  "id": "H370.3",
+  "verdict": "BROKEN",
+  "measured": "ratio 1.23 (no data at lambda = 1)",
+  "bar": "<= 0.5; broken >= 1"
+ },
+ {
+  "key": "370:H370.4",
+  "spike": "370",
+  "id": "H370.4",
+  "verdict": "BROKEN",
+  "measured": "best lambda 0 (no data at lambda = 1)",
+  "bar": "in [0.75, 1.25]; broken <= 0.25"
  }
 ]

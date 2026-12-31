@@ -1,0 +1,35 @@
+{
+ "pn lambda=0.25": {
+  "tasks": 69,
+  "ll_conditioned_minus_prior": 0.13682619863140258,
+  "ci95": [
+   0.108,
+   0.167
+  ],
+  "mean_nv_prior": 3.894398687232942,
+  "mean_nv_conditioned": 3.863510537744951,
+  "mean_nv_trained": 3.822463768115942
+ },
+ "pn lambda=0.5": {
+  "tasks": 26,
+  "ll_conditioned_minus_prior": 0.4178599845081474,
+  "ci95": [
+   0.317,
+   0.518
+  ],
+  "mean_nv_prior": 3.732360019667418,
+  "mean_nv_conditioned": 3.610435316599607,
+  "mean_nv_trained": 3.5807692307692305
+ },
+ "l2 lambda=0.25": {
+  "tasks": 31,
+  "ll_conditioned_minus_prior": 0.28736581970541486,
+  "ci95": [
+   0.222,
+   0.354
+  ],
+  "mean_nv_prior": 3.7735796907686607,
+  "mean_nv_conditioned": 3.693763004156575,
+  "mean_nv_trained": 3.6370967741935485
+ }
+}
