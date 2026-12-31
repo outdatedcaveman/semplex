@@ -12816,6 +12816,51 @@
     "P563",
     "P564"
    ]
+  },
+  {
+   "spike": "375",
+   "date": "2026-12-31",
+   "commit": "1f57fda (pre-registration); results in a later commit",
+   "question": "Does the trained margin imply the path-norm constant at widths never tested?",
+   "overall": "NEITHER (3, gate missed), HELD (1)",
+   "verdicts": [
+    {
+     "id": "H375.1",
+     "verdict": "NEITHER",
+     "measured": "ratio 0.94, 1.11, 1.16; gate missed",
+     "bar": "[0.90, 1.10] at all widths"
+    },
+    {
+     "id": "H375.2",
+     "verdict": "NEITHER",
+     "measured": "largest 0.74; gate missed",
+     "bar": "<= 0.85"
+    },
+    {
+     "id": "H375.3",
+     "verdict": "NEITHER",
+     "measured": "smallest gain +0.249; gate missed",
+     "bar": ">= 0.20"
+    },
+    {
+     "id": "H375.4",
+     "verdict": "HELD",
+     "measured": "1.58",
+     "bar": ">= 1.10"
+    }
+   ],
+   "learned": "The margin gives the direction and most of the size of the width effect but overshoots at large width (post hoc). The path-norm constant itself depends on width.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "P564 narrowed to near width 8; the constant depends on width (P565)"
+    }
+   ],
+   "claims": [
+    "P565"
+   ]
   }
  ]
 }

@@ -142,7 +142,7 @@ Theorem 17 is one row of a two-exponent law. Let p be the exponent of the slack 
 
 **The descriptive law.** Trained completions follow P(f) ∝ exp(−β·PN(f)), with PN the minimum ℓ₁ path norm at margin 1.
 
-- β = 3.26 was fitted once at n = 4 and never refitted. It transfers to n = 6 (P348) and to 200 fresh n = 4 tasks with up to half the seen labels flipped, where it predicts about as well as 20 other trained seeds (P561).
+- β = 3.26 was fitted once at n = 4, width 8, and never refitted. It transfers to n = 6 (P348) and to 200 fresh n = 4 tasks with up to half the seen labels flipped, where it predicts about as well as 20 other trained seeds (P561).
 - Earlier drafts reported a separate "razor" on essential variables. It was a stand-in for path norm: once path norm is in the law, its coefficient falls from 3.0–3.5 to between −0.41 and +0.28 for GD, Adam and AdamW (P560, P562).
 
 **The zero-constant rule.** Condition the initialisation distribution on fitting the data with the trained nets' own normalised margin. The margin is measured on seen inputs of other seeds; nothing is fitted.
@@ -157,6 +157,7 @@ Theorem 17 is one row of a two-exponent law. Let p be the exponent of the slack 
 - It explains why GD selects more sharply than Adam (P562).
 - It does **not** explain why GD keeps sharpening while its margin stays flat (P562).
 - At n = 4 it predicts worse than the path-norm law, by 0.09–0.16 nats per net (P561).
+- **Width (P565).** β is not universal: measured at widths 4, 16 and 32 it is 2.82, 3.57 and 3.91. The margin-conditioned prior implies 2.64, 3.95 and 4.53, so it follows the trend but overshoots at large width, and it trails the frozen path-norm law by 0.08, 0.16 and 0.28 nats. The registered test missed its sampler-precision gate at widths 16 and 32, so these comparisons are exploratory.
 
 ## 6. Limitations and open problems
 

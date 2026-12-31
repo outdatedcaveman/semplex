@@ -3268,5 +3268,15 @@
   "learned": "It ties the frozen path-norm law. The beta failure is mostly add-one smoothing in our analysis (raw 3.09 vs 3.26, post hoc).",
   "moved": "U1: PARTIAL → PARTIAL (zero-constant law at n = 6 (P563))",
   "claims": "P563 P564"
+ },
+ {
+  "spike": "375",
+  "date": "2026-12-31",
+  "commit": "1f57fda (pre-registration); results in a later commit",
+  "question": "Does the trained margin imply the path-norm constant at widths never tested?",
+  "overall": "NEITHER (3, gate missed), HELD (1)",
+  "learned": "The margin gives the direction and most of the size of the width effect but overshoots at large width (post hoc). The path-norm constant itself depends on width.",
+  "moved": "U1: PARTIAL → PARTIAL (P564 narrowed to near width 8; the constant depends on width (P565))",
+  "claims": "P565"
  }
 ]

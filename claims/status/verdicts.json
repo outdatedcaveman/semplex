@@ -7710,5 +7710,37 @@
   "verdict": "BROKEN",
   "measured": "ratio 0.561",
   "bar": "held [0.85, 1.15]; broken outside [0.7, 1.3]"
+ },
+ {
+  "key": "375:H375.1",
+  "spike": "375",
+  "id": "H375.1",
+  "verdict": "NEITHER",
+  "measured": "ratio 0.94, 1.11, 1.16; gate missed",
+  "bar": "[0.90, 1.10] at all widths"
+ },
+ {
+  "key": "375:H375.2",
+  "spike": "375",
+  "id": "H375.2",
+  "verdict": "NEITHER",
+  "measured": "largest 0.74; gate missed",
+  "bar": "<= 0.85"
+ },
+ {
+  "key": "375:H375.3",
+  "spike": "375",
+  "id": "H375.3",
+  "verdict": "NEITHER",
+  "measured": "smallest gain +0.249; gate missed",
+  "bar": ">= 0.20"
+ },
+ {
+  "key": "375:H375.4",
+  "spike": "375",
+  "id": "H375.4",
+  "verdict": "HELD",
+  "measured": "1.58",
+  "bar": ">= 1.10"
  }
 ]
