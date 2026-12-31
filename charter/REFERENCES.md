@@ -72,7 +72,7 @@ One row per external source used anywhere in the project. Details and discussion
 | HermannPichler09 | M. Hermann, R. Pichler, "Complexity of counting the optimal solutions", TCS 410 (2009) | META (cited in Baril26) | S19 | #·OptP: counting optimal solutions |
 | Bistarelli97 | S. Bistarelli, U. Montanari, F. Rossi, "Semiring-based constraint satisfaction and optimization", JACM 44 (1997) | META (cited in Baril26) | S19 | Soft CSP over c-semirings |
 | Mingard21 | C. Mingard et al., "Is SGD a Bayesian sampler? Well, almost" | MEMORY | S10b F2 | Volume hypothesis |
-| Chiang23 | P. Chiang et al., "Loss landscapes are all you need" (guess and check) | MEMORY | S10b F2 | Random fitting networks generalize |
+| Chiang23 | P. Chiang et al., "Loss landscapes are all you need" (guess and check) | MEMORY (known via Peleg & Hein 2024 only) | S10b F2 | Random fitting networks generalize; conditional on normalised loss they are claimed to match SGD — the origin of the idea tested in Spikes 370–375 |
 | Nokland16 | A. Nøkland, direct feedback alignment | MEMORY | S10b | Error broadcast |
 | BaldiSadowski15 | P. Baldi, P. Sadowski, "A theory of local learning, the learning channel, and the optimality of backpropagation" | META (cited in Perin26) | THEORY Thm 12 | Backward channel is necessary |
 | Cammarata26 | N. Cammarata, "Neural Networks Are Already Clean", Goodfire essay, 15 Oct 2026 | Opening "Short Version" read from the primary source; remainder keyword-scanned only | Review §3b, H-D | Neuron-level legibility; recursive generalization; width claim |

@@ -26,6 +26,8 @@ Spike 371 tested one recipe at one time. Here the same rule, with no change, mus
 
 Outcomes between the bounds are NEITHER. H373.4 does not depend on the gate.
 
+> **Correction (2026-12-31, after the verdicts).** The prior-art note above is wrong in one point. Chiang et al. (ICLR 2023) already compared random and trained nets conditional on normalised loss, and Peleg & Hein (§4.1, read in full since) dispute their conclusion. The idea is theirs. See `charter/LITERATURE_REVIEW.md` §5.
+
 ## Results
 
 Run from the pre-registration commit (2ec2682). `experiments/results/spike373.json`. **Gate met:** 200/200 tasks, replicate TV 0.152.

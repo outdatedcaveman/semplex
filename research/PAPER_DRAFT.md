@@ -136,21 +136,27 @@ Theorem 17 is one row of a two-exponent law. Let p be the exponent of the slack 
   - The noise share of ‖θ‖² is 0.05, 0.88 and 0.90.
   - The Gauss–cube contrast is within split-to-split noise.
 
-### 5b. What training adds to the prior (n = 4, exact atlas)
+### 5b. What training adds to the prior (small n, exact atlas)
 
-> **This section must be rewritten (P559, P560).** "Better than any fitted simplicity law" is false: P346's path-norm law was omitted. The essential-variable razor disappears once path norm is included. The replacement result is that trained nets select nearly as random nets conditioned on their margin, with no fitted constant (Spike 371).
+*Prior work.* Networks sample roughly like the Bayesian posterior under the initialisation prior, and that prior favours simple functions: Valle-Pérez, Camargo & Louis 2019; Mingard et al. 2021 and 2025; Dingle, Camargo & Louis 2018 for input–output maps. Comparing random and trained networks at *equal normalised loss* is due to Chiang et al. (ICLR 2023, known to us through Peleg & Hein). Peleg & Hein (ICML 2024) dispute the match and note that random sampling hardly ever reaches trained margins. Pakman et al. (ICML 2026) sample weight space by Wang–Landau, conditioning on training accuracy. This section reaches trained margins by rare-event sampling and compares per function, on an exact atlas.
 
-*Prior work.* That trained networks sample roughly like the Bayesian posterior under the initialisation prior, and that this prior is biased towards simple functions, is established: Valle-Pérez, Camargo & Louis 2019; Mingard et al. 2021 and 2025 ("Deep neural networks have an inbuilt Occam's razor"); Dingle, Camargo & Louis 2018 for input–output maps in general. Fink 2026 proves an exact 2^{−K} razor for random deep Boolean compositions. What this section adds is measured *departures* from prior sampling on an exact atlas: a tempering exponent T, a razor on essential variables beyond the prior, and its post-fit origin.
+**The descriptive law.** Trained completions follow P(f) ∝ exp(−β·PN(f)), with PN the minimum ℓ₁ path norm at margin 1.
 
-- **The prior predicts best.** The network family's own prior, the initialisation distribution sampled 2·10⁷ times, predicts trained completions with nothing fitted. It scores −1.81 nats/run, better than any fitted simplicity law (P536).
-- **Training adds a razor.** Trained completions follow P_trained ∝ P_prior^T · exp(−β·C − θ·nv):
-  - T ≈ 1.2–1.5;
-  - β ≈ 1 nat per unit of threshold cost;
-  - θ ≈ 2–4 nats per essential variable.
-  - The kernel term of earlier fits lies entirely inside the prior. This holds at widths 4–32 (P537, P541).
-- **Where the razor comes from.** It is not weight decay: 80 % of it is present at wd = 0 (P540). It builds up during training, more strongly under plain GD than Adam (P543).
-- **Individual nets drift.** After fitting, 47 % of nets keep changing their unseen outputs. Changes that alter the number of essential variables remove one, 81 times to 1, while threshold cost drifts slightly up (P544). The essential-variable razor is a post-fit implicit bias; the cost term is set at fitting.
-- **Two refuted predictions.** Margin-capped and dead-zone losses weaken the razor rather than strengthen it (P533, P538).
+- β = 3.26 was fitted once at n = 4 and never refitted. It transfers to n = 6 (P348) and to 200 fresh n = 4 tasks with up to half the seen labels flipped, where it predicts about as well as 20 other trained seeds (P561).
+- Earlier drafts reported a separate "razor" on essential variables. It was a stand-in for path norm: once path norm is in the law, its coefficient falls from 3.0–3.5 to between −0.41 and +0.28 for GD, Adam and AdamW (P560, P562).
+
+**The zero-constant rule.** Condition the initialisation distribution on fitting the data with the trained nets' own normalised margin. The margin is measured on seen inputs of other seeds; nothing is fitted.
+
+| setting | plain prior | margin-conditioned | path norm, frozen β |
+|---|---|---|---|
+| n = 4, 200 fresh tasks (P561) | −1.656 | −1.227 | −1.063 |
+| n = 6, 100 tasks (P563) | −1.143 | −0.933 | −0.932 |
+
+(Log-likelihood per trained net, nats.)
+
+- It explains why GD selects more sharply than Adam (P562).
+- It does **not** explain why GD keeps sharpening while its margin stays flat (P562).
+- At n = 4 it predicts worse than the path-norm law, by 0.09–0.16 nats per net (P561).
 
 ## 6. Limitations and open problems
 

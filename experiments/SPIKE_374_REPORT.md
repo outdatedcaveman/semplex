@@ -22,6 +22,8 @@
 
 Outcomes between the bounds are NEITHER.
 
+> **Correction (2026-12-31, after the verdicts).** The prior-art note above is wrong in one point. Chiang et al. (ICLR 2023) already compared random and trained nets conditional on normalised loss, and Peleg & Hein (§4.1, read in full since) dispute their conclusion. The idea is theirs. See `charter/LITERATURE_REVIEW.md` §5.
+
 ## Results
 
 Run from the pre-registration commit (2ec2682). `experiments/results/spike374.json`. **Gate met, narrowly:** 100/100 tasks reached; replicate TV 0.229 at m (≤ 0.25). The conditioned event has median prior probability e^(−52).

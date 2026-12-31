@@ -1291,12 +1291,20 @@ What was read: arXiv abstracts; the full blog pages; the Nature/Crossref abstrac
 ### Sources read on 2026-12-31 (margin-conditioned prior; Spikes 370–374)
 
 - **Farhang, Bernstein, Tirumala, Liu & Yue, "Investigating Generalization by Controlling Normalized Margin", ICML 2022.**
-  - Read: §4.2, §5.1, §6.1, from the PMLR PDF.
+  - Read: main text in full (2026-12-31), PMLR PDF; appendix not read.
   - Verbatim: "There is also a gap in generalization performance between twin networks from Experiment 2, which have nearly identical normalized margins but were trained with different optimization methods."
   - In that experiment the trained twin is trained "to perfectly mimic the output of" the randomly sampled one, at the random net's margin. §6.1 builds a Gaussian-process posterior with an explicit normalised-margin parameter.
   - What it changes here: margin as a parameter of a function posterior is their idea. Their Experiment 2 is a warning that equal margins need not mean equal functions.
 - **Peleg & Hein, "Bias of Stochastic Gradient Descent or the Architecture", ICML 2024, arXiv:2407.03848.**
-  - Read: abstract and §1–3.
+  - Read: main text in full (2026-12-31), arXiv v2; appendix not read.
   - Verbatim: "increasing width, even for randomly sampled networks, does not harm generalization, and the implicit bias of SGD leads to networks with higher margins, significantly improving generalization."
-  - What it changes here: it predicts that plain and margin-conditioned random nets should separate as width grows. Width is therefore a natural next test of P559.
+  - What it changes here: it predicts that plain and margin-conditioned random nets should separate as width grows. Width is therefore a natural next test of P559 (Spike 375).
+  - Verbatim, §4.1: "Chiang et al. (2023) find that conditioned on a specific bin of the weight normalized loss, G&C and SGD have similar test errors." And in reply: "it is essentially impossible to compare SGD and G&C conditional on loss bins, as they achieve significantly different normalized losses"; for one-epoch SGD, where the losses do overlap, "conditional on the bin of the normalized loss, the average test accuracy of SGD is better than G&C."
+  - **Correction to our own notes.** Conditioning random nets on a trained net's normalised loss is **Chiang et al.'s idea (ICLR 2023)**, not ours. The prior-art notes in Spikes 372–375 say these papers do not do it; that is wrong. What differs here: rare-event sampling reaches the trained margin (they could not), and the comparison is per function on an exact atlas rather than by mean test accuracy.
+- **Chiang, Ni, Miller, Bansal, Geiping, Goldblum & Goldstein, "Loss Landscapes Are All You Need", ICLR 2023.**
+  - **Not read.** OpenReview did not serve the PDF here. Everything above is through Peleg & Hein's account. It had been in `charter/REFERENCES.md` as MEMORY (cited unread), which is how the attribution was missed.
+- **Pakman, Kreimer & Berchenko, "Revisiting the Volume Hypothesis", ICML 2026, arXiv:2606.31282.**
+  - Read: main text to §6.
+  - Verbatim: "the generalization advantage of gradient learning over random sampling training generally diminishes as the training data size grows". They sample the joint density over train and test accuracy with Wang–Landau, on binary-weight networks. They cite Yang et al. (2026; not read), who estimate the density over training loss by molecular dynamics.
+  - What it changes here: rare-event sampling of weight space for this question is established. They condition on training accuracy, not margin. Their data-size trend is untested here: all our tasks see 75 % (n = 4) or 91 % (n = 6) of inputs, and the plain prior's shortfall is indeed smaller at n = 6 (0.21 against 0.4–0.5 nats).
 

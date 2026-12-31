@@ -24,6 +24,8 @@
 
 Outcomes between the bounds are NEITHER. **A8 closes if H372.3 or H372.4 holds** (its registered condition is that *a* predictor reaches 0.85).
 
+> **Correction (2026-12-31, after the verdicts).** The prior-art note above is wrong in one point. Chiang et al. (ICLR 2023) already compared random and trained nets conditional on normalised loss, and Peleg & Hein (§4.1, read in full since) dispute their conclusion. The idea is theirs. See `charter/LITERATURE_REVIEW.md` §5.
+
 ## Results
 
 Run from the pre-registration commit (2ec2682). `experiments/results/spike372.json`. **Gate met:** 200/200 tasks at every k, replicate TV 0.151–0.167, all completions equal Spike 369's.
