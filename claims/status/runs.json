@@ -3238,5 +3238,35 @@
   "learned": "Trained nets select nearly like random nets conditioned on their margin. Post hoc: P346's one-constant path-norm law remains slightly better, the conditioned prior implies 91% of its constant, and the essential-variable razor was a proxy for path norm.",
   "moved": "U1: PARTIAL → PARTIAL (zero-constant law at n = 4 (P559); correction of P536-P557 (P560))",
   "claims": "P559 P560"
+ },
+ {
+  "spike": "372",
+  "date": "2026-12-31",
+  "commit": "2ec2682 (pre-registration); results in the following commit",
+  "question": "Blind on fresh and noisy tasks, does the margin prior match the path-norm law?",
+  "overall": "HELD (2), NEITHER (2), BROKEN (1); gate met",
+  "learned": "The frozen path-norm law predicts as well as other seeds; the margin prior is worse as a predictor.",
+  "moved": "A8: PARTIAL → CLOSED (H372.4 held; bar weak at n = 4, remainder in A13); A13: NEW → OPEN (noise with a recoverable rule at larger n)",
+  "claims": "P561"
+ },
+ {
+  "spike": "373",
+  "date": "2026-12-31",
+  "commit": "2ec2682 (pre-registration); results in the following commit",
+  "question": "Does the measured margin predict selection over time for GD, Adam and AdamW?",
+  "overall": "HELD (4); gate met",
+  "learned": "The premise was wrong: the margin does not grow. It explains optimizer differences, not GD's sharpening. The essential-variable razor is path norm for all three optimizers.",
+  "moved": "U1: PARTIAL → PARTIAL (optimizer differences explained (P562))",
+  "claims": "P562 P564"
+ },
+ {
+  "spike": "374",
+  "date": "2026-12-31",
+  "commit": "2ec2682 (pre-registration); results in the following commit",
+  "question": "Does the margin-conditioned prior work at n = 6?",
+  "overall": "HELD (1), NEITHER (1), BROKEN (1); gate met",
+  "learned": "It ties the frozen path-norm law. The beta failure is mostly add-one smoothing in our analysis (raw 3.09 vs 3.26, post hoc).",
+  "moved": "U1: PARTIAL → PARTIAL (zero-constant law at n = 6 (P563))",
+  "claims": "P563 P564"
  }
 ]

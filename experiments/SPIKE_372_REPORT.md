@@ -1,6 +1,6 @@
 # Spike 372: blind test of the margin-conditioned prior on fresh and noisy tasks
 
-**Date:** 2026-12-31 · **Status:** pre-registered · **Follows:** Spikes 371 (P559) and 369 (P557). **Gaps:** U1, A8.
+**Date:** 2026-12-31 · **Status:** answered (HELD ×2, NEITHER ×2, BROKEN ×1) · **Follows:** Spikes 371 (P559) and 369 (P557). **Gaps:** U1, A8.
 
 **Prior art (AGENTS rule 9).** Shared mind and library unreachable. Read in the published PDFs: Farhang et al. (ICML 2022) §4.2, §5.1, §6.1; Peleg \& Hein (arXiv:2407.03848) abstract, §1–3. Farhang et al. match Frobenius margins between a randomly sampled net and a net trained to mimic its outputs, and still find different test accuracy at some widths. Peleg \& Hein find SGD margins grow with width while random nets do not. Neither conditions random nets on a trained net's margin. The ingredients are theirs and Mingard et al.'s; no novelty is claimed for the idea.
 
@@ -26,4 +26,31 @@ Outcomes between the bounds are NEITHER. **A8 closes if H372.3 or H372.4 holds**
 
 ## Results
 
-(to be filled after the run)
+Run from the pre-registration commit (2ec2682). `experiments/results/spike372.json`. **Gate met:** 200/200 tasks at every k, replicate TV 0.151–0.167, all completions equal Spike 369's.
+
+| flips k (of 12) | plain prior | **margin prior** | path norm (frozen β) | 20 other seeds | margin agreement | path-norm agreement |
+|---|---|---|---|---|---|---|
+| 0 | −1.656 | −1.227 | −1.063 | −1.047 | 0.858 | 0.874 |
+| 1 | −1.493 | −1.103 | −0.990 | −1.004 | 0.874 | 0.892 |
+| 2 | −1.563 | −1.154 | −1.038 | −1.060 | 0.863 | 0.884 |
+| 4 | −1.729 | −1.263 | −1.114 | −1.103 | 0.842 | 0.868 |
+| 6 | −1.511 | −1.056 | −0.962 | −0.984 | 0.873 | 0.891 |
+
+| ID | Verdict | Measured | Criterion |
+|---|---|---|---|
+| H372.1 | **HELD** | smallest gain +0.390 | ≥ 0.30 at every k |
+| H372.2 | **BROKEN** | worst difference −0.164 (CI −0.239 to −0.090), at k = 0 | held ≥ −0.05; broken < −0.15 |
+| H372.3 | **NEITHER** | smallest agreement 0.842, at k = 4 | held ≥ 0.85; broken < 0.80 |
+| H372.4 | **HELD** | smallest agreement 0.868 | ≥ 0.85 |
+| H372.5 | **NEITHER** | β ratio 0.873–0.969 | held in [0.9, 1.1]; broken outside [0.8, 1.2] |
+
+**A8 closes through H372.4**, by its registered condition. The bar is weak at n = 4: the plain prior already reaches 0.79–0.84, and flipping labels here amounts to changing the task (P557).
+
+## Post hoc (not verdicts; `research/checks/spike372_374_posthoc.py`)
+
+Before fitting β to the margin prior, the registered code adds one count to every completion (total 1000). That puts false mass on completions with high path norm and lowers the implied β. From raw counts the ratio is 1.06, 0.99, 1.00, 1.01, 0.96 for k = 0, 1, 2, 4, 6; every 95 % interval contains 1. This needs a registered test.
+
+## What this means
+
+- On fresh tasks the frozen path-norm law is as good a predictor as 20 other trained seeds. The margin prior is clearly worse than it as a predictor (0.09–0.16 nats).
+- Margin conditioning still recovers 65–79 % of the distance from the plain prior to the seeds.

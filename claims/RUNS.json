@@ -12673,6 +12673,149 @@
     "P559",
     "P560"
    ]
+  },
+  {
+   "spike": "372",
+   "date": "2026-12-31",
+   "commit": "2ec2682 (pre-registration); results in the following commit",
+   "question": "Blind on fresh and noisy tasks, does the margin prior match the path-norm law?",
+   "overall": "HELD (2), NEITHER (2), BROKEN (1); gate met",
+   "verdicts": [
+    {
+     "id": "H372.1",
+     "verdict": "HELD",
+     "measured": "smallest gain +0.390",
+     "bar": ">= 0.30"
+    },
+    {
+     "id": "H372.2",
+     "verdict": "BROKEN",
+     "measured": "worst -0.164",
+     "bar": "held >= -0.05; broken < -0.15"
+    },
+    {
+     "id": "H372.3",
+     "verdict": "NEITHER",
+     "measured": "smallest agreement 0.842",
+     "bar": ">= 0.85"
+    },
+    {
+     "id": "H372.4",
+     "verdict": "HELD",
+     "measured": "smallest agreement 0.868",
+     "bar": ">= 0.85"
+    },
+    {
+     "id": "H372.5",
+     "verdict": "NEITHER",
+     "measured": "ratio 0.873-0.969",
+     "bar": "[0.9, 1.1]"
+    }
+   ],
+   "learned": "The frozen path-norm law predicts as well as other seeds; the margin prior is worse as a predictor.",
+   "gaps_moved": [
+    {
+     "gap": "A8",
+     "from": "PARTIAL",
+     "to": "CLOSED",
+     "why": "H372.4 held; bar weak at n = 4, remainder in A13"
+    },
+    {
+     "gap": "A13",
+     "from": "NEW",
+     "to": "OPEN",
+     "why": "noise with a recoverable rule at larger n"
+    }
+   ],
+   "claims": [
+    "P561"
+   ]
+  },
+  {
+   "spike": "373",
+   "date": "2026-12-31",
+   "commit": "2ec2682 (pre-registration); results in the following commit",
+   "question": "Does the measured margin predict selection over time for GD, Adam and AdamW?",
+   "overall": "HELD (4); gate met",
+   "verdicts": [
+    {
+     "id": "H373.1",
+     "verdict": "HELD",
+     "measured": "smallest gain +0.356",
+     "bar": ">= 0.20 in 12 cells"
+    },
+    {
+     "id": "H373.2",
+     "verdict": "HELD",
+     "measured": "r = 0.947",
+     "bar": ">= 0.8"
+    },
+    {
+     "id": "H373.3",
+     "verdict": "HELD",
+     "measured": "gap 0.946 measured, 0.800 implied",
+     "bar": "same sign, >= 0.15"
+    },
+    {
+     "id": "H373.4",
+     "verdict": "HELD",
+     "measured": "largest coefficient +0.28",
+     "bar": "<= 0.5"
+    }
+   ],
+   "learned": "The premise was wrong: the margin does not grow. It explains optimizer differences, not GD's sharpening. The essential-variable razor is path norm for all three optimizers.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "optimizer differences explained (P562)"
+    }
+   ],
+   "claims": [
+    "P562",
+    "P564"
+   ]
+  },
+  {
+   "spike": "374",
+   "date": "2026-12-31",
+   "commit": "2ec2682 (pre-registration); results in the following commit",
+   "question": "Does the margin-conditioned prior work at n = 6?",
+   "overall": "HELD (1), NEITHER (1), BROKEN (1); gate met",
+   "verdicts": [
+    {
+     "id": "H374.1",
+     "verdict": "NEITHER",
+     "measured": "+0.210 (0.082-0.328)",
+     "bar": "held >= 0.30; broken <= 0"
+    },
+    {
+     "id": "H374.2",
+     "verdict": "HELD",
+     "measured": "-0.001",
+     "bar": ">= -0.15"
+    },
+    {
+     "id": "H374.3",
+     "verdict": "BROKEN",
+     "measured": "ratio 0.561",
+     "bar": "held [0.85, 1.15]; broken outside [0.7, 1.3]"
+    }
+   ],
+   "learned": "It ties the frozen path-norm law. The beta failure is mostly add-one smoothing in our analysis (raw 3.09 vs 3.26, post hoc).",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "zero-constant law at n = 6 (P563)"
+    }
+   ],
+   "claims": [
+    "P563",
+    "P564"
+   ]
   }
  ]
 }

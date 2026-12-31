@@ -7614,5 +7614,101 @@
   "verdict": "HELD",
   "measured": "monotone in lambda",
   "bar": "rises at every step"
+ },
+ {
+  "key": "372:H372.1",
+  "spike": "372",
+  "id": "H372.1",
+  "verdict": "HELD",
+  "measured": "smallest gain +0.390",
+  "bar": ">= 0.30"
+ },
+ {
+  "key": "372:H372.2",
+  "spike": "372",
+  "id": "H372.2",
+  "verdict": "BROKEN",
+  "measured": "worst -0.164",
+  "bar": "held >= -0.05; broken < -0.15"
+ },
+ {
+  "key": "372:H372.3",
+  "spike": "372",
+  "id": "H372.3",
+  "verdict": "NEITHER",
+  "measured": "smallest agreement 0.842",
+  "bar": ">= 0.85"
+ },
+ {
+  "key": "372:H372.4",
+  "spike": "372",
+  "id": "H372.4",
+  "verdict": "HELD",
+  "measured": "smallest agreement 0.868",
+  "bar": ">= 0.85"
+ },
+ {
+  "key": "372:H372.5",
+  "spike": "372",
+  "id": "H372.5",
+  "verdict": "NEITHER",
+  "measured": "ratio 0.873-0.969",
+  "bar": "[0.9, 1.1]"
+ },
+ {
+  "key": "373:H373.1",
+  "spike": "373",
+  "id": "H373.1",
+  "verdict": "HELD",
+  "measured": "smallest gain +0.356",
+  "bar": ">= 0.20 in 12 cells"
+ },
+ {
+  "key": "373:H373.2",
+  "spike": "373",
+  "id": "H373.2",
+  "verdict": "HELD",
+  "measured": "r = 0.947",
+  "bar": ">= 0.8"
+ },
+ {
+  "key": "373:H373.3",
+  "spike": "373",
+  "id": "H373.3",
+  "verdict": "HELD",
+  "measured": "gap 0.946 measured, 0.800 implied",
+  "bar": "same sign, >= 0.15"
+ },
+ {
+  "key": "373:H373.4",
+  "spike": "373",
+  "id": "H373.4",
+  "verdict": "HELD",
+  "measured": "largest coefficient +0.28",
+  "bar": "<= 0.5"
+ },
+ {
+  "key": "374:H374.1",
+  "spike": "374",
+  "id": "H374.1",
+  "verdict": "NEITHER",
+  "measured": "+0.210 (0.082-0.328)",
+  "bar": "held >= 0.30; broken <= 0"
+ },
+ {
+  "key": "374:H374.2",
+  "spike": "374",
+  "id": "H374.2",
+  "verdict": "HELD",
+  "measured": "-0.001",
+  "bar": ">= -0.15"
+ },
+ {
+  "key": "374:H374.3",
+  "spike": "374",
+  "id": "H374.3",
+  "verdict": "BROKEN",
+  "measured": "ratio 0.561",
+  "bar": "held [0.85, 1.15]; broken outside [0.7, 1.3]"
  }
 ]
