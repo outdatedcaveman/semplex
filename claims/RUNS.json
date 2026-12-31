@@ -12459,6 +12459,45 @@
    "claims": [
     "P554"
    ]
+  },
+  {
+   "spike": "367",
+   "date": "2026-12-31",
+   "commit": "e6141cf (pre-registration); results in the following commit",
+   "question": "Does the unified selection law, fitted on clean tasks, predict what noisy-label nets do on held-out inputs? (gap A8)",
+   "overall": "HELD (2), NEITHER (1)",
+   "verdicts": [
+    {
+     "id": "H367.1",
+     "verdict": "NEITHER",
+     "measured": "law agreement 0.825 (k=1), 0.835 (k=2)",
+     "bar": "held >= 0.85 at both; broken < 0.75"
+    },
+    {
+     "id": "H367.2",
+     "verdict": "HELD",
+     "measured": "law - max(circuit, kernel) = +0.062 at both k",
+     "bar": ">= 0.03"
+    },
+    {
+     "id": "H367.3",
+     "verdict": "HELD",
+     "measured": "refit - clean-law gap 0.009, 0.0006 nats/run",
+     "bar": "<= 0.10"
+    }
+   ],
+   "learned": "Label noise does not change what nets prefer, only which completions are admissible: the clean law transfers to noisy-label nets with no loss and beats circuit and kernel predictors by 6 points; 0.83 agreement vs a 0.91 seed ceiling.",
+   "gaps_moved": [
+    {
+     "gap": "A8",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "an account of noisy-label completions (P555); closure bar 0.85 missed at 0.83"
+    }
+   ],
+   "claims": [
+    "P555"
+   ]
   }
  ]
 }

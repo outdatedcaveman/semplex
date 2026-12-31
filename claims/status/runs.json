@@ -3188,5 +3188,15 @@
   "learned": "GD's razor advantage is part head start (40% by step 400) and part rate: GD's theta_nv keeps growing ~0.12 per log t, AdamW's fastest (0.17), Adam's levels off despite faster share decay. Razor growth tracks share decay under GD and AdamW but decouples under Adam.",
   "moved": "U1: PARTIAL → PARTIAL (theta_nv(t) measured per optimizer (P554); Adam decoupling opened)",
   "claims": "P554"
+ },
+ {
+  "spike": "367",
+  "date": "2026-12-31",
+  "commit": "e6141cf (pre-registration); results in the following commit",
+  "question": "Does the unified selection law, fitted on clean tasks, predict what noisy-label nets do on held-out inputs? (gap A8)",
+  "overall": "HELD (2), NEITHER (1)",
+  "learned": "Label noise does not change what nets prefer, only which completions are admissible: the clean law transfers to noisy-label nets with no loss and beats circuit and kernel predictors by 6 points; 0.83 agreement vs a 0.91 seed ceiling.",
+  "moved": "A8: PARTIAL → PARTIAL (an account of noisy-label completions (P555); closure bar 0.85 missed at 0.83)",
+  "claims": "P555"
  }
 ]

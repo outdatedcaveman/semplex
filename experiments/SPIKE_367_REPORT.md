@@ -1,6 +1,6 @@
 # Spike 367: does the unified selection law predict what noisy-label nets do?
 
-**Date:** 2026-12-31 · **Status:** pre-registered · **Follows:** Spikes 46 (P157–P159) and 352/353 (P536/P537).
+**Date:** 2026-12-31 · **Status:** answered (HELD ×2, NEITHER ×1) · **Follows:** Spikes 46 (P157–P159) and 352/353 (P536/P537).
 - **Front switch (AGENTS rule 6).** Spikes 363–366 studied training dynamics; this one returns to gap A8, label noise.
 - **A8.** Spike 46 found that noisy-label nets agree with their best circuit only 0.75 of the time, about as often as with the kernel. A8 closes, by its pre-registered condition, when "a predictor agrees with noisy-label nets ≥ 0.85".
 - **The candidate.** The unified law P537: trained ∝ P_prior^T · exp(−βC − κK − θ·nv), fitted on clean tasks. It is used here without refitting.
@@ -40,4 +40,41 @@ Outcomes between the bounds are NEITHER.
 
 ## Results
 
-(to be filled after the run)
+Run on 2026-12-31 from the pre-registration commit (e6141cf). Results: `experiments/results/spike367.json`; nets in `experiments/results/spike367_raw/`. Every noisy-label net fits its noisy seen labels (fit fraction 1.0, 2000 runs per k).
+
+The clean-law parameters, fitted once on Spike 139's clean completions: T = 1.34, β = 0.94, κ = −0.10, θ_nv = 2.94.
+
+**Per-cell agreement with the nets' held-out labels:**
+
+| k flipped | law (clean, no refit) | circuit | kernel |
+|---|---|---|---|
+| 0 (descriptive; Spike 139's nets) | 0.799 | 0.726 | 0.702 |
+| 1 | **0.825** | 0.763 | 0.737 |
+| 2 | **0.835** | 0.773 | 0.739 |
+
+**Transfer, in nats per run:**
+
+| k | clean-law plug-in | refit held-out | gap |
+|---|---|---|---|
+| 1 | −1.432 | −1.423 | 0.009 |
+| 2 | −1.457 | −1.456 | 0.0006 |
+
+| ID | Verdict | Measured | Criterion |
+|---|---|---|---|
+| H367.1 | NEITHER | law agreement 0.825 (k = 1), 0.835 (k = 2) | held ≥ 0.85 at both; broken < 0.75 |
+| H367.2 | **HELD** | law − max(circuit, kernel) = +0.062 (k = 1), +0.062 (k = 2) | ≥ 0.03 at both |
+| H367.3 | **HELD** | gap 0.009 and 0.0006 | ≤ 0.10 at both |
+
+**Post-hoc ceiling (not a verdict).** The nets' own per-cell majority agrees with individual nets 0.909 (k = 1) and 0.914 (k = 2). No deterministic per-task predictor can exceed it. The law captures (0.83 − 0.5)/(0.91 − 0.5) ≈ 80 % of the attainable agreement above chance.
+
+## What this means
+
+- **The unified law is noise-proof.** Fitted on clean tasks and never refitted, it predicts the completions of nets trained on corrupted labels as well as a law refitted on the noisy data itself (gaps ≤ 0.01 nats per run).
+  - Label noise does not change what nets prefer. It only changes which completions are admissible.
+  - That is the account A8 asked for: what noisy-label nets do on held-out inputs is the same selection law applied to the noisy constraints.
+- **It beats the circuit and kernel predictors by about 6 points,** at every noise level, including k = 0.
+- **A8's closure bar (0.85) is not reached.** The law reaches 0.83, about 80 % of the way from chance to the 0.91 ceiling set by the nets' own seed-to-seed variability. A predictor-based closure of A8 at n = 4 needs either a sharper law or a lower bar, matched to the seed ceiling.
+- **Comparison with Spike 46.** That was n = 6 with 48 seen cells, where the best circuit and the kernel each reached about 0.75. The settings differ, so the numbers are not directly comparable.
+- **Limitations.**
+  - n = 4, one recipe, k ≤ 2 of 12 seen labels (17 %).
+  - The law is evaluated by its per-cell modal prediction.

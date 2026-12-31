@@ -7470,5 +7470,29 @@
   "verdict": "HELD",
   "measured": "b_AdamW - b_Adam = +0.126",
   "bar": ">= 0.05"
+ },
+ {
+  "key": "367:H367.1",
+  "spike": "367",
+  "id": "H367.1",
+  "verdict": "NEITHER",
+  "measured": "law agreement 0.825 (k=1), 0.835 (k=2)",
+  "bar": "held >= 0.85 at both; broken < 0.75"
+ },
+ {
+  "key": "367:H367.2",
+  "spike": "367",
+  "id": "H367.2",
+  "verdict": "HELD",
+  "measured": "law - max(circuit, kernel) = +0.062 at both k",
+  "bar": ">= 0.03"
+ },
+ {
+  "key": "367:H367.3",
+  "spike": "367",
+  "id": "H367.3",
+  "verdict": "HELD",
+  "measured": "refit - clean-law gap 0.009, 0.0006 nats/run",
+  "bar": "<= 0.10"
  }
 ]

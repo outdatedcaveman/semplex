@@ -70,15 +70,16 @@
    "title": "Label noise: where the Occam pull breaks",
    "status": "PARTIAL",
    "leverage": "HIGH",
-   "have": "Dose–response measured (Spike 46): the pull is 0.83 with no flipped labels, 0.66 with 2 of 48, 0.57 with 5 or 8. The exact cost–error frontier is computed and certified. The 'one level simpler plus exceptions' predictor (C20′) is not supported.",
+   "have": "Dose–response measured (Spike 46): the pull is 0.83 with no flipped labels, 0.66 with 2 of 48, 0.57 with 5 or 8. The exact cost–error frontier is computed and certified. The 'one level simpler plus exceptions' predictor (C20′) is not supported. Spike 367 (P555, n = 4): the clean unified law predicts noisy-label nets with no transfer loss (gap ≤ 0.01 nats/run) and agrees with them 0.83 per cell, beating circuit (0.77) and kernel (0.74); the nets' own seed ceiling is 0.91.",
    "claims": [
     "P157",
     "P158",
-    "P159"
+    "P159",
+    "P555"
    ],
-   "missing": "An account of what noisy-label nets do on held-out inputs: they agree with their best circuit only 0.75 of the time, about as much as with the kernel. Untested: nets that are not forced to fit every label.",
+   "missing": "The 0.85 closure bar (law reaches 0.83 at n = 4); nets not forced to fit every label; n = 6 replication of the law-as-predictor.",
    "closes_when": "Pre-registered: with early stopping or stronger weight decay chosen without the test labels, the pull toward the clean rule's circuit returns to ≥ 0.65 at 5 and 8 flips; or a predictor agrees with noisy-label nets ≥ 0.85.",
-   "next": "Unscheduled; lower priority than A9"
+   "next": "Re-state A8's closure bar relative to the seed ceiling (pre-registered), or sharpen the law; replicate at n = 5/6 with larger k; early stopping."
   },
   {
    "id": "A3",
