@@ -54,5 +54,5 @@ Run from the pre-registration commit (1f80e44). `experiments/results/spike379.js
 ## What this means
 
 - P317's reading is corrected: machines **can** be read exactly out of transformers' states, in 9 of 28 fitted models here against 0 of 16 before, and mostly when the machine is R-trivial.
-- The length effect has the predicted order but is much smaller than Yang et al.'s collapse. Our test differs: many of our long strings are diluted with neutral letters, we stop at 8 times the training length, and we train one recipe without their per-language model selection. This is not evidence against their theorem.
+- **The class boundary itself shows no length effect here.** In against out_aperiodic does not differ at length 120 or 240 (Mann–Whitney p = 0.85, 0.97); only the periodic machines fall behind (p = 0.004, 0.027), and they already fit less well at length 30. Yang et al. report a collapse outside the class. Our test differs: many of our long strings are diluted with neutral letters, we stop at 8 times the training length, and we train one recipe without their per-language model selection. This is not evidence against their theorem.
 - The practical case for state-based extraction is weak until it beats output queries somewhere.
