@@ -12861,6 +12861,141 @@
    "claims": [
     "P565"
    ]
+  },
+  {
+   "spike": "376",
+   "date": "2027-01-02",
+   "commit": "91873eb (pre-registration)",
+   "question": "Does the raw margin set the path-norm law's sharpness across width, time and optimizer?",
+   "overall": "BROKEN (4)",
+   "verdicts": [
+    {
+     "id": "H376.1",
+     "verdict": "BROKEN",
+     "measured": "max error 0.227",
+     "bar": "<= 0.10"
+    },
+    {
+     "id": "H376.2",
+     "verdict": "BROKEN",
+     "measured": "1.02 x the constant's error",
+     "bar": "<= 0.5 x"
+    },
+    {
+     "id": "H376.3",
+     "verdict": "BROKEN",
+     "measured": "max error 0.454",
+     "bar": "<= 0.10"
+    },
+    {
+     "id": "H376.4",
+     "verdict": "BROKEN",
+     "measured": "beta ratio 1.58",
+     "bar": "within 1.07"
+    }
+   ],
+   "learned": "P368's law holds for GD at one width only. The width effect is not a speed or output-scale effect under Adam.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "raw-margin law refuted (P566)"
+    }
+   ],
+   "claims": [
+    "P566"
+   ]
+  },
+  {
+   "spike": "377",
+   "date": "2027-01-02",
+   "commit": "91873eb (pre-registration)",
+   "question": "Does the path-norm law survive label noise when there is a rule to recover?",
+   "overall": "HELD (1), NEITHER (2), BROKEN (1); gate met",
+   "verdicts": [
+    {
+     "id": "H377.1",
+     "verdict": "NEITHER",
+     "measured": "smallest agreement 0.778",
+     "bar": ">= 0.85"
+    },
+    {
+     "id": "H377.2",
+     "verdict": "BROKEN",
+     "measured": "gains -0.001, -0.010, +0.015",
+     "bar": ">= 0.05"
+    },
+    {
+     "id": "H377.3",
+     "verdict": "NEITHER",
+     "measured": "ratio 0.66-0.73",
+     "bar": "[0.80, 1.25]"
+    },
+    {
+     "id": "H377.4",
+     "verdict": "HELD",
+     "measured": "largest error 0.006",
+     "bar": "<= 0.03"
+    }
+   ],
+   "learned": "Under noise the law adds no agreement over the plain prior and its rate falls. Average clean accuracy is matched, but the prior nearly matches it too.",
+   "gaps_moved": [
+    {
+     "gap": "A13",
+     "from": "OPEN",
+     "to": "PARTIAL",
+     "why": "tested; closing condition not met"
+    }
+   ],
+   "claims": [
+    "P567"
+   ]
+  },
+  {
+   "spike": "378",
+   "date": "2027-01-02",
+   "commit": "3c19f15 (pre-registration)",
+   "question": "Does the normalised margin set the sharpness in unseen regimes?",
+   "overall": "BROKEN (3), NEITHER (1); gate met",
+   "verdicts": [
+    {
+     "id": "H378.1",
+     "verdict": "BROKEN",
+     "measured": "max error 1.22",
+     "bar": "<= 0.10"
+    },
+    {
+     "id": "H378.2",
+     "verdict": "BROKEN",
+     "measured": "0.350 vs constant 0.293",
+     "bar": "<= half"
+    },
+    {
+     "id": "H378.3",
+     "verdict": "BROKEN",
+     "measured": "0.350 vs raw margin 0.213",
+     "bar": "<= half"
+    },
+    {
+     "id": "H378.4",
+     "verdict": "NEITHER",
+     "measured": "Spearman 0.53",
+     "bar": ">= 0.8"
+    }
+   ],
+   "learned": "No single margin statistic sets beta. Post hoc fits found in one family failed in the next, twice.",
+   "gaps_moved": [
+    {
+     "gap": "U1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "normalised-margin law refuted (P568); parked"
+    }
+   ],
+   "claims": [
+    "P568"
+   ]
   }
  ]
 }

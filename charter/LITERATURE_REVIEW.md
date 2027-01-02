@@ -1308,3 +1308,12 @@ What was read: arXiv abstracts; the full blog pages; the Nature/Crossref abstrac
   - Verbatim: "the generalization advantage of gradient learning over random sampling training generally diminishes as the training data size grows". They sample the joint density over train and test accuracy with Wang–Landau, on binary-weight networks. They cite Yang et al. (2026; not read), who estimate the density over training loss by molecular dynamics.
   - What it changes here: rare-event sampling of weight space for this question is established. They condition on training accuracy, not margin. Their data-size trend is untested here: all our tasks see 75 % (n = 4) or 91 % (n = 6) of inputs, and the plain prior's shortfall is indeed smaller at n = 6 (0.21 against 0.4–0.5 nats).
 
+
+### Added 2027-01-02 (F1, found through the knowledge graph and library)
+
+- **Yang, Veseli, Barloy, Cadilhac, Krebs, Paperman, Straubing & Hahn, "Algebraic Decomposition Theory for Transformer Length Generalization", COLM 2026, arXiv:2608.13433** (read: §1–5 and Q&A; proofs not read).
+  - Claim: the regular languages in C-RASP are the wreath products of bounded Dyck languages, decidable in polynomial time; R ⊊ C-RASP ∩ REG ⊊ R^ω ⊊ aperiodic. Transformers without positional encoding generalise from length 50 to 500 on languages inside and fail outside (125 languages).
+  - Changes here: our transformer-extraction failures (P317, P347) used only automata outside the class (P569). `cerp/monoid.py` implements the R-trivial and R^ω tests, not the full procedure.
+- **Huang, Bakalova, Bhattamishra, Merrill & Hahn, "Discovering Interpretable Algorithms by Decompiling Transformers to RASP", ICML 2026, arXiv:2602.08857** (read: §1–2; results by search only).
+  - Claim: a GPT-2-style transformer can be rewritten as a RASP program and pruned by causal interventions; this succeeds for most length-generalising models and mostly fails for the others.
+  - Changes here: it is the published extraction baseline for gap F1, and prior art for the inside/outside contrast of Spike 379.

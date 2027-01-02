@@ -1,7 +1,7 @@
 [
  {
   "class": "Other",
-  "claims": 204
+  "claims": 207
  },
  {
   "class": "Empirical",
@@ -28,11 +28,11 @@
   "claims": 7
  },
  {
-  "class": "Kernel-checked",
-  "claims": 6
+  "class": "Computed",
+  "claims": 7
  },
  {
-  "class": "Computed",
+  "class": "Kernel-checked",
   "claims": 6
  },
  {

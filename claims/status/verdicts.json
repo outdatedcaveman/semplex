@@ -7742,5 +7742,101 @@
   "verdict": "HELD",
   "measured": "1.58",
   "bar": ">= 1.10"
+ },
+ {
+  "key": "376:H376.1",
+  "spike": "376",
+  "id": "H376.1",
+  "verdict": "BROKEN",
+  "measured": "max error 0.227",
+  "bar": "<= 0.10"
+ },
+ {
+  "key": "376:H376.2",
+  "spike": "376",
+  "id": "H376.2",
+  "verdict": "BROKEN",
+  "measured": "1.02 x the constant's error",
+  "bar": "<= 0.5 x"
+ },
+ {
+  "key": "376:H376.3",
+  "spike": "376",
+  "id": "H376.3",
+  "verdict": "BROKEN",
+  "measured": "max error 0.454",
+  "bar": "<= 0.10"
+ },
+ {
+  "key": "376:H376.4",
+  "spike": "376",
+  "id": "H376.4",
+  "verdict": "BROKEN",
+  "measured": "beta ratio 1.58",
+  "bar": "within 1.07"
+ },
+ {
+  "key": "377:H377.1",
+  "spike": "377",
+  "id": "H377.1",
+  "verdict": "NEITHER",
+  "measured": "smallest agreement 0.778",
+  "bar": ">= 0.85"
+ },
+ {
+  "key": "377:H377.2",
+  "spike": "377",
+  "id": "H377.2",
+  "verdict": "BROKEN",
+  "measured": "gains -0.001, -0.010, +0.015",
+  "bar": ">= 0.05"
+ },
+ {
+  "key": "377:H377.3",
+  "spike": "377",
+  "id": "H377.3",
+  "verdict": "NEITHER",
+  "measured": "ratio 0.66-0.73",
+  "bar": "[0.80, 1.25]"
+ },
+ {
+  "key": "377:H377.4",
+  "spike": "377",
+  "id": "H377.4",
+  "verdict": "HELD",
+  "measured": "largest error 0.006",
+  "bar": "<= 0.03"
+ },
+ {
+  "key": "378:H378.1",
+  "spike": "378",
+  "id": "H378.1",
+  "verdict": "BROKEN",
+  "measured": "max error 1.22",
+  "bar": "<= 0.10"
+ },
+ {
+  "key": "378:H378.2",
+  "spike": "378",
+  "id": "H378.2",
+  "verdict": "BROKEN",
+  "measured": "0.350 vs constant 0.293",
+  "bar": "<= half"
+ },
+ {
+  "key": "378:H378.3",
+  "spike": "378",
+  "id": "H378.3",
+  "verdict": "BROKEN",
+  "measured": "0.350 vs raw margin 0.213",
+  "bar": "<= half"
+ },
+ {
+  "key": "378:H378.4",
+  "spike": "378",
+  "id": "H378.4",
+  "verdict": "NEITHER",
+  "measured": "Spearman 0.53",
+  "bar": ">= 0.8"
  }
 ]

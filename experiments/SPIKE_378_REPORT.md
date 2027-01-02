@@ -1,6 +1,6 @@
 # Spike 378: does the normalised margin set the path-norm law's sharpness in regimes the relation was not fitted on?
 
-**Date:** 2027-01-02 · **Status:** pre-registered · **Follows:** Spikes 376 (raw-margin law broken), 238 and 234 (P368, P364), 222 (P352). **Gap:** U1.
+**Date:** 2027-01-02 · **Status:** answered (BROKEN ×3, NEITHER ×1) · **Follows:** Spikes 376 (raw-margin law broken), 238 and 234 (P368, P364), 222 (P352). **Gap:** U1.
 
 Spike 376 refuted the raw-margin law. Post hoc, over its 26 distinct cells, β follows the *normalised* seen margin μ (minimum margin over path norm; median over fitted nets): rank correlation 0.90, and
 
@@ -30,4 +30,31 @@ Outcomes between the bounds are NEITHER.
 
 ## Results
 
-(to be filled after the run)
+Run from the pre-registration commit (3c19f15). `experiments/results/spike378.json`. **Gate met:** all 10 arms fit (rate 1.00).
+
+| arm | β measured (95 % CI) | normalised-margin law | raw-margin law | μ | raw m |
+|---|---|---|---|---|---|
+| smooth_0.2 | 2.34 (2.23–2.46) | 3.97 | 1.98 | 0.0608 | 2.2 |
+| smooth_0.05 | 2.91 (2.74–3.11) | 4.13 | 2.48 | 0.0645 | 3.7 |
+| smooth_0.01 | 3.43 (3.24–3.66) | 4.17 | 2.84 | 0.0656 | 5.3 |
+| squared | 1.56 (1.46–1.66) | 3.47 | 1.20 | 0.0493 | 1.0 |
+| gd_init_0.25 | 5.15 (4.61–5.76) | 4.04 | 3.37 | 0.0625 | 9.0 |
+| gd_init_1.0 | 2.84 (2.67–3.00) | 3.52 | 3.36 | 0.0505 | 9.0 |
+| gd_out_2.0 | 2.99 (2.75–3.23) | 3.83 | 3.40 | 0.0574 | 9.3 |
+| adam_wd_0.1 | 4.23 (3.94–4.60) | 4.01 | 3.23 | 0.0617 | 7.8 |
+| adam_wd_0.3 | 4.67 (4.30–5.14) | 4.12 | 3.03 | 0.0643 | 6.4 |
+| adam_lr_0.003 | 3.81 (3.57–4.08) | 3.95 | 3.19 | 0.0602 | 7.5 |
+
+| ID | Verdict | Measured | Criterion |
+|---|---|---|---|
+| H378.1 | **BROKEN** | largest error 1.22 (squared loss) | held ≤ 0.10; broken > 0.25 |
+| H378.2 | **BROKEN** | mean error 0.350, constant 0.293 | held ≤ half; broken ≥ it |
+| H378.3 | **BROKEN** | mean error 0.350, raw-margin law 0.213 | held ≤ half; broken ≥ it |
+| H378.4 | **NEITHER** | Spearman 0.53 | held ≥ 0.8; broken ≤ 0.4 |
+
+## What this means
+
+- **No single margin statistic sets β.** The normalised margin follows β across width and optimizer and misses label smoothing and squared loss, where μ hardly moves while β halves. The raw margin does the reverse (Spike 376). Each was found post hoc in one family and failed in the next.
+- The three Adam arms are predicted within 0.12; the failures are all under GD.
+- β ranges from 1.56 to 5.15 here. The path-norm *form* still fits (one parameter per arm), but 3.26 is a property of one recipe.
+- A two-variable law in μ and m is the obvious next guess. It would be a third post hoc fit, so it is **not** claimed and U1 rests here (AGENTS rule 6).

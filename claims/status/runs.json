@@ -3278,5 +3278,35 @@
   "learned": "The margin gives the direction and most of the size of the width effect but overshoots at large width (post hoc). The path-norm constant itself depends on width.",
   "moved": "U1: PARTIAL → PARTIAL (P564 narrowed to near width 8; the constant depends on width (P565))",
   "claims": "P565"
+ },
+ {
+  "spike": "376",
+  "date": "2027-01-02",
+  "commit": "91873eb (pre-registration)",
+  "question": "Does the raw margin set the path-norm law's sharpness across width, time and optimizer?",
+  "overall": "BROKEN (4)",
+  "learned": "P368's law holds for GD at one width only. The width effect is not a speed or output-scale effect under Adam.",
+  "moved": "U1: PARTIAL → PARTIAL (raw-margin law refuted (P566))",
+  "claims": "P566"
+ },
+ {
+  "spike": "377",
+  "date": "2027-01-02",
+  "commit": "91873eb (pre-registration)",
+  "question": "Does the path-norm law survive label noise when there is a rule to recover?",
+  "overall": "HELD (1), NEITHER (2), BROKEN (1); gate met",
+  "learned": "Under noise the law adds no agreement over the plain prior and its rate falls. Average clean accuracy is matched, but the prior nearly matches it too.",
+  "moved": "A13: OPEN → PARTIAL (tested; closing condition not met)",
+  "claims": "P567"
+ },
+ {
+  "spike": "378",
+  "date": "2027-01-02",
+  "commit": "3c19f15 (pre-registration)",
+  "question": "Does the normalised margin set the sharpness in unseen regimes?",
+  "overall": "BROKEN (3), NEITHER (1); gate met",
+  "learned": "No single margin statistic sets beta. Post hoc fits found in one family failed in the next, twice.",
+  "moved": "U1: PARTIAL → PARTIAL (normalised-margin law refuted (P568); parked)",
+  "claims": "P568"
  }
 ]

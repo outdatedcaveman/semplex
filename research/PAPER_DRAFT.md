@@ -158,6 +158,8 @@ Theorem 17 is one row of a two-exponent law. Let p be the exponent of the slack 
 - It does **not** explain why GD keeps sharpening while its margin stays flat (P562).
 - At n = 4 it predicts worse than the path-norm law, by 0.09–0.16 nats per net (P561).
 - **Width (P565).** β is not universal: measured at widths 4, 16 and 32 it is 2.82, 3.57 and 3.91. The margin-conditioned prior implies 2.64, 3.95 and 4.53, so it follows the trend but overshoots at large width, and it trails the frozen path-norm law by 0.08, 0.16 and 0.28 nats. The registered test missed its sampler-precision gate at widths 16 and 32, so these comparisons are exploratory.
+- **What sets β is open (P566, P568).** A law in the raw margin and a law in the normalised margin were each tested with frozen constants and both failed. Across ten recipes that all fit the data, β runs from 1.56 to 5.15.
+- **Label noise (P567).** At n = 6 with 2–8 of 58 labels flipped, the path-norm law agrees with trained nets no better than the plain prior does, and β falls to about 2.2.
 
 ## 6. Limitations and open problems
 
