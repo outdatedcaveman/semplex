@@ -1,0 +1,47 @@
+{
+ "log raw margin": {
+  "spearman": 0.24854700854700856,
+  "power": -0.0040975526471310865,
+  "leave_arm_out_mean_abs_log_error": 0.13888869580935945
+ },
+ "log normalised margin": {
+  "spearman": 0.9008547008547008,
+  "power": 0.6486720668152984,
+  "leave_arm_out_mean_abs_log_error": 0.04796194155065357
+ },
+ "log width": {
+  "spearman": 0.7360036395739246,
+  "power": 0.10353667085855718,
+  "leave_arm_out_mean_abs_log_error": 0.07135915406798296
+ },
+ "log step": {
+  "spearman": 0.10916419097976214,
+  "power": -2.6339508934323673e-05,
+  "leave_arm_out_mean_abs_log_error": 0.11246879236336507
+ },
+ "log seen loss": {
+  "spearman": -0.35521367521367525,
+  "power": 0.0018612102700641306,
+  "leave_arm_out_mean_abs_log_error": 0.14717173959845223
+ },
+ "constant": {
+  "leave_arm_out_mean_abs_log_error": 0.10879373338989523
+ },
+ "normalised margin + width": {
+  "leave_arm_out_mean_abs_log_error": 0.05179765576675006
+ },
+ "spike375_check": {
+  "4": {
+   "beta": 2.8171116055013057,
+   "from_normalised_margin": 2.9866718227512448
+  },
+  "16": {
+   "beta": 3.5737356374636318,
+   "from_normalised_margin": 3.9773973260696365
+  },
+  "32": {
+   "beta": 3.9123662673317496,
+   "from_normalised_margin": 4.04037074079917
+  }
+ }
+}
