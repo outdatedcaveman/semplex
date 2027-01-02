@@ -3308,5 +3308,15 @@
   "learned": "No single margin statistic sets beta. Post hoc fits found in one family failed in the next, twice.",
   "moved": "U1: PARTIAL → PARTIAL (normalised-margin law refuted (P568); parked)",
   "claims": "P568"
+ },
+ {
+  "spike": "379",
+  "date": "2027-01-02",
+  "commit": "1f80e44 (pre-registration)",
+  "question": "Can an automaton be read out of a transformer when it is one a transformer can learn?",
+  "overall": "HELD (2), NEITHER (2)",
+  "learned": "Extraction from transformers works mostly inside the learnable class. The certificate is sound at training length only. Output queries alone did better on machines this small.",
+  "moved": "F1: PARTIAL → PARTIAL (first exact extractions from transformers (P570); no advantage over output queries yet)",
+  "claims": "P570"
  }
 ]

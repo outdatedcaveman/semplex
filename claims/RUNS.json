@@ -12996,6 +12996,51 @@
    "claims": [
     "P568"
    ]
+  },
+  {
+   "spike": "379",
+   "date": "2027-01-02",
+   "commit": "1f80e44 (pre-registration)",
+   "question": "Can an automaton be read out of a transformer when it is one a transformer can learn?",
+   "overall": "HELD (2), NEITHER (2)",
+   "verdicts": [
+    {
+     "id": "H379.1",
+     "verdict": "NEITHER",
+     "measured": "70% exact",
+     "bar": ">= 75%"
+    },
+    {
+     "id": "H379.2",
+     "verdict": "HELD",
+     "measured": "gap 0.59",
+     "bar": ">= 0.40"
+    },
+    {
+     "id": "H379.3",
+     "verdict": "NEITHER",
+     "measured": "0.997 vs 0.965",
+     "bar": "gap >= 0.10"
+    },
+    {
+     "id": "H379.4",
+     "verdict": "HELD",
+     "measured": "7 of 7 certified exact",
+     "bar": "all exact, >= 6 certified"
+    }
+   ],
+   "learned": "Extraction from transformers works mostly inside the learnable class. The certificate is sound at training length only. Output queries alone did better on machines this small.",
+   "gaps_moved": [
+    {
+     "gap": "F1",
+     "from": "PARTIAL",
+     "to": "PARTIAL",
+     "why": "first exact extractions from transformers (P570); no advantage over output queries yet"
+    }
+   ],
+   "claims": [
+    "P570"
+   ]
   }
  ]
 }
