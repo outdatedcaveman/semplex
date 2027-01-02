@@ -22,3 +22,4 @@ experiments/c/spike309_is
 experiments/c/spike315_is
 experiments/c/spike318_is
 experiments/c/spike320_is
+experiments/results/spike379_raw/*.pt

@@ -1,0 +1,322 @@
+[
+ {
+  "id": 74,
+  "states": 5,
+  "monoid": null,
+  "aperiodic": false,
+  "r_trivial": false,
+  "r_omega": false,
+  "verdict": "OUT",
+  "witness": [
+   1
+  ],
+  "spike186": {
+   "fit": 0.965,
+   "exact": false
+  },
+  "spike216": {
+   "fit": 0.934,
+   "exact": false
+  }
+ },
+ {
+  "id": 95,
+  "states": 4,
+  "monoid": null,
+  "aperiodic": false,
+  "r_trivial": false,
+  "r_omega": false,
+  "verdict": "OUT",
+  "witness": [
+   0
+  ],
+  "spike186": {
+   "fit": 0.956,
+   "exact": false
+  },
+  "spike216": {
+   "fit": 0.952,
+   "exact": false
+  }
+ },
+ {
+  "id": 344,
+  "states": 9,
+  "monoid": null,
+  "aperiodic": false,
+  "r_trivial": false,
+  "r_omega": false,
+  "verdict": "OUT",
+  "witness": [
+   1
+  ],
+  "spike186": {
+   "fit": 0.898,
+   "exact": false
+  },
+  "spike216": {
+   "fit": 0.892,
+   "exact": false
+  }
+ },
+ {
+  "id": 8,
+  "states": 8,
+  "monoid": null,
+  "aperiodic": false,
+  "r_trivial": false,
+  "r_omega": false,
+  "verdict": "OUT",
+  "witness": [
+   1
+  ],
+  "spike186": {
+   "fit": 0.903,
+   "exact": false
+  },
+  "spike216": {
+   "fit": 0.868,
+   "exact": false
+  }
+ },
+ {
+  "id": 331,
+  "states": 6,
+  "monoid": null,
+  "aperiodic": false,
+  "r_trivial": false,
+  "r_omega": false,
+  "verdict": "OUT",
+  "witness": [
+   0
+  ],
+  "spike186": {
+   "fit": 0.999,
+   "exact": false
+  },
+  "spike216": {
+   "fit": 0.984,
+   "exact": false
+  }
+ },
+ {
+  "id": 223,
+  "states": 7,
+  "monoid": null,
+  "aperiodic": false,
+  "r_trivial": false,
+  "r_omega": false,
+  "verdict": "OUT",
+  "witness": [
+   1
+  ],
+  "spike186": {
+   "fit": 0.983,
+   "exact": false
+  },
+  "spike216": {
+   "fit": 0.959,
+   "exact": false
+  }
+ },
+ {
+  "id": 205,
+  "states": 5,
+  "monoid": null,
+  "aperiodic": false,
+  "r_trivial": false,
+  "r_omega": false,
+  "verdict": "OUT",
+  "witness": [
+   1
+  ],
+  "spike186": {
+   "fit": 0.999,
+   "exact": false
+  },
+  "spike216": {
+   "fit": 0.996,
+   "exact": false
+  }
+ },
+ {
+  "id": 254,
+  "states": 4,
+  "monoid": null,
+  "aperiodic": false,
+  "r_trivial": false,
+  "r_omega": false,
+  "verdict": "OUT",
+  "witness": [
+   0
+  ],
+  "spike186": {
+   "fit": 0.998,
+   "exact": false
+  },
+  "spike216": {
+   "fit": 1.0,
+   "exact": false
+  }
+ },
+ {
+  "id": 233,
+  "states": 6,
+  "monoid": null,
+  "aperiodic": false,
+  "r_trivial": false,
+  "r_omega": false,
+  "verdict": "OUT",
+  "witness": [
+   0
+  ],
+  "spike186": {
+   "fit": 0.89,
+   "exact": false
+  },
+  "spike216": {
+   "fit": 0.85,
+   "exact": false
+  }
+ },
+ {
+  "id": 194,
+  "states": 6,
+  "monoid": null,
+  "aperiodic": false,
+  "r_trivial": false,
+  "r_omega": false,
+  "verdict": "OUT",
+  "witness": [
+   0
+  ],
+  "spike186": {
+   "fit": 0.912,
+   "exact": false
+  },
+  "spike216": {
+   "fit": 0.859,
+   "exact": false
+  }
+ },
+ {
+  "id": 359,
+  "states": 8,
+  "monoid": null,
+  "aperiodic": false,
+  "r_trivial": false,
+  "r_omega": false,
+  "verdict": "OUT",
+  "witness": [
+   0
+  ],
+  "spike186": {
+   "fit": 0.918,
+   "exact": false
+  },
+  "spike216": {
+   "fit": 0.865,
+   "exact": false
+  }
+ },
+ {
+  "id": 256,
+  "states": 6,
+  "monoid": null,
+  "aperiodic": false,
+  "r_trivial": false,
+  "r_omega": false,
+  "verdict": "OUT",
+  "witness": [
+   0
+  ],
+  "spike186": {
+   "fit": 0.886,
+   "exact": false
+  },
+  "spike216": {
+   "fit": 0.802,
+   "exact": false
+  }
+ },
+ {
+  "id": 335,
+  "states": 8,
+  "monoid": null,
+  "aperiodic": false,
+  "r_trivial": false,
+  "r_omega": false,
+  "verdict": "OUT",
+  "witness": [
+   0
+  ],
+  "spike186": {
+   "fit": 0.908,
+   "exact": false
+  },
+  "spike216": {
+   "fit": 0.892,
+   "exact": false
+  }
+ },
+ {
+  "id": 215,
+  "states": 8,
+  "monoid": null,
+  "aperiodic": false,
+  "r_trivial": false,
+  "r_omega": false,
+  "verdict": "OUT",
+  "witness": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "spike186": {
+   "fit": 0.998,
+   "exact": false
+  },
+  "spike216": {
+   "fit": 0.988,
+   "exact": false
+  }
+ },
+ {
+  "id": 20,
+  "states": 4,
+  "monoid": null,
+  "aperiodic": false,
+  "r_trivial": false,
+  "r_omega": false,
+  "verdict": "OUT",
+  "witness": [
+   0
+  ],
+  "spike186": {
+   "fit": 0.987,
+   "exact": false
+  },
+  "spike216": {
+   "fit": 0.945,
+   "exact": false
+  }
+ },
+ {
+  "id": 263,
+  "states": 6,
+  "monoid": 26,
+  "aperiodic": true,
+  "r_trivial": false,
+  "r_omega": false,
+  "verdict": "OUT",
+  "spike186": {
+   "fit": 0.999,
+   "exact": false
+  },
+  "spike216": {
+   "fit": 0.994,
+   "exact": false
+  }
+ }
+]
