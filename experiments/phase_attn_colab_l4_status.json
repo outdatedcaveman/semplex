@@ -1,0 +1,29 @@
+{
+ "init": {
+  "state": "done",
+  "t": 1798727240,
+  "gpu": "name, memory.total [MiB], compute_cap | NVIDIA L4, 23034 MiB, 8.9"
+ },
+ "install": {
+  "state": "done",
+  "t": 1798727270,
+  "torch": "2.14.1+cu130",
+  "cuda": true
+ },
+ "Qwen/Qwen3-0.6B": {
+  "state": "done",
+  "t": 1798727336,
+  "elapsed_s": 55.11
+ },
+ "Qwen/Qwen3-1.7B": {
+  "state": "done",
+  "t": 1798727387,
+  "elapsed_s": 50.69
+ },
+ "run": {
+  "state": "finished",
+  "t": 1798727387,
+  "receipt": "/content/drive/MyDrive/EgonVault/semplex/phase_attn_colab_l4_receipt.json",
+  "sha256": "97d88e6855b94a838563b3726fa16853805ae338fa4ccc28fdfaed3ab1f5f1c9"
+ }
+}
