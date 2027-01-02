@@ -1,0 +1,11 @@
+﻿Lean (version 4.12.0, x86_64-w64-windows-gnu, commit dc2533473114, Release)
+
+=== AuditCasimirBessel.lean ===
+'CasimirBessel.coarea_jacobian_det' depends on axioms: [propext]
+'CasimirBessel.coarea_product_preserved' depends on axioms: [propext]
+'CasimirBessel.casimir_conservation_deriv' depends on axioms: [propext]
+'CasimirBessel.radial_ode_deriv' depends on axioms: [propext]
+'CasimirBessel.casimir_radial_identity' depends on axioms: [propext]
+'CasimirBessel.phase_coordinate_numerators' does not depend on any axioms
+'CasimirBessel.arsinh_curve_solves_squared_radial_ode' depends on axioms: [propext]
+'CasimirBessel.path_sgd_breaks_casimir_witness' does not depend on any axioms

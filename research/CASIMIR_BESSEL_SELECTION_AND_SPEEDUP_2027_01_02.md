@@ -93,5 +93,56 @@ Every optimizer tuned on separate `tune_seed=999` over wide grids with **0/24 ce
 ## Scope, Limitations & Next Tests
 
 - **Verified scope:** 2-layer bias-free ReLU MLPs (`d=12..16, W=32`, CPU NumPy).
-- **Not yet tested:** GPU-scale deep residual Transformers/MLPs (applying $m_j(\tau)$ per bilinear `(W_in, W_out)` neuron/head pair), AdamW weight decay coupling, and formalization of Theorems 1–2 in Lean/Agda.
 - **Discrete vs continuous invariant:** exact $\dot c_j = 0$ holds in continuous flow (verified to $9.55\times 10^{-15}$); large discrete steps incur $O(\eta^2)$ drift (still $11.5\times$–$120\times$ smaller than Adam/Path-SGD for `CasimirRMS`).
+
+---
+
+## 4. Round `2027-01-02b` — Scaling to Deep Residual MLP & Small Causal Transformer
+
+**Prior Art Credited (from KG + literature):**
+- **`Adam-mini`** (Zhang et al. 2024): neuron/head-wise `v` + full `m` (`~1P` state, `2×` compression vs `AdamW`).
+- **`Lion`** (Chen et al. 2023): evolved sign momentum (`1P` state).
+- **`Muon`** (Jordan 2024) & **`NorMuon`**: Newton–Schulz orthogonalized momentum (`1P` state).
+- **`Pion`** (`spherelab.ai/pion/`): iso-spectral orthogonal equivalence optimization.
+- **Our distinction:** `CasimirRMS` replaces **both `m` and `v`** with 1 joint bilinear Casimir-coupled scalar per unit (`86×`–`90.5×` compression vs `AdamW`, `44×`–`47×` vs `Adam-mini`), while `CasimirMuon` applies the Casimir radial metric directly to Muon's orthogonalized bilinear updates.
+
+### 4A. Small Causal Transformer (`2L, d=24, d_ff=48`, copy-shift algorithmic task, `5` seeds, `0/7` ceiling hits)
+
+| Optimizer | State floats (vs `AdamW`) | `lr` | Steps to target | Wall-clock `ms` | `val_loss` | `val_ppl` |
+|---|---|---|---|---|---|---|
+| `SGD+Mom` | `9,816` (`2.0×` less) | `0.40` | `49.4±10.4` | `4167.9` | `0.972` | `2.65` |
+| `AdamW` | `19,632` (`1.0×`) | `0.01` | `24.2±1.5` | `1214.8` | `1.275` | `3.61` |
+| `Adam-mini` | `10,177` (`1.9×` less) | `0.01` | `26.0±1.5` | `1673.5` | `1.229` | `3.43` |
+| `Lion` | `9,816` (`2.0×` less) | `0.01` | `25.4±2.1` | `2055.8` | `1.120` | `3.08` |
+| `Muon` | `9,816` (`2.0×` less) | `0.64` | `14.8±0.7` | `983.7` | `1.090` | `2.99` |
+| **`CasimirMuon`** | **`9,816` (`2.0×` less)** | `0.32` | **`13.2±0.7`** (`1.83×` vs AdamW, `1.12×` vs Muon) | **`955.6`** (fastest) | `1.104` | `3.02` |
+| **`CasimirRMS`** | **`217` (`90.5×` less)** | `0.16` | `94.4±3.2` | `5237.6` | `1.109` | **`3.07`** (beats AdamW/Adam-mini/Lion) |
+
+### 4B. 3-Block Deep Residual ReLU MLP (`d=24, d_ff=48`, `5` seeds, `0/7` ceiling hits)
+
+- **`CasimirMuon`** beats **`Muon`** on steps (`21.4±1.5` vs `27.2±1.9`, **`1.27×`**) and wall-clock (`274.0` vs `316.3 ms`, **`1.15×`**); `Muon` at higher `lr=0.32` achieves lower `test_mse` (`0.2592` vs `0.3360`).
+- **`CasimirRMS`** uses **`172` state floats** (**`86.0×` smaller than `AdamW`'s `14,784`**, **`44.4×` smaller than `Adam-mini`'s `7,636`**) and reaches the **lowest `test_mse` of all 7 optimizers (`0.2269` vs `AdamW` `0.3679`, `-38.3%` error)** with `c_drift = 0.0088` (**`29×` tighter than `AdamW`**), trading steps (`108.4` vs `20.4`) for zero momentum buffer.
+
+---
+
+## 5. Dynamical U1 Sweep (`W ∈ {4,8,16,32,64}` × `{ReLU, tanh, GELU}` × `{GD, Adam, SignGD}`, 45 Cells)
+
+- **Empirical NTK alignment surges toward `1.0` with width (`relu_r_ntk_cos_vs_lnW = +0.872`):** ReLU/GD `0.73 → 0.99`, ReLU/Adam `0.71 → 0.93`, GELU/GD `0.65 → 0.98`, GELU/Adam `0.62 → 0.92`.
+- **Function entropy collapses tightly with NTK alignment (`relu_r_entropy_vs_ntk_cos = -0.785`):** ReLU/GD `2.22 → 1.27`, ReLU/Adam `2.02 → 0.98`, GELU/Adam `3.32 → 1.07 nats`; `dominant_mode_frac` correlates **`+0.708`** with `ln W`.
+- **`tanh` collapses `100%` to `1` unique mode** across every width (`W=4..64`) and optimizer (`GD`/`Adam`/`SignGD`), even while `ntk_cos` varies `0.40 → 0.99`.
+- **Why scalar `β_PN2` fails:** across all 30 valid-`β` cells, linear correlations with `ln W`, `dominant_mode_frac`, `entropy_nats`, and `ntk_cos` are all weak (`|r| ≤ 0.14`). **Recommendation for U1:** replace single-scalar `β` fits with direct dynamical order parameters `(entropy_nats, dominant_mode_frac, ntk_cos)`.
+
+---
+
+## 6. Lean 4.12.0 Kernel-Checked Algebraic Proofs (`proofs/lean/CasimirBessel.lean`)
+
+Pure Lean 4 core library (zero Mathlib, zero `sorry`, zero custom axioms) covering every commutative ring `CRing α`:
+`coarea_jacobian_det`, `coarea_product_preserved`, `casimir_conservation_deriv`, `radial_ode_deriv`, `casimir_radial_identity`, `phase_coordinate_numerators`, `arsinh_curve_solves_squared_radial_ode`, and `path_sgd_breaks_casimir_witness` (concrete `Int` counterexample: joint scaling gives `0`, diagonal Path-SGD gives `-12 ≠ 0`).
+
+*Audit log:* `proofs/lean/CASIMIR_BESSEL_CHECK_LOG.txt`.
+
+## Remaining Open Work
+
+- GPU-scale pretraining validation of `CasimirMuon` and `CasimirRMS` (e.g., 10M–100M parameter Transformer on Colab once active peer jobs clear) and testing `CasimirMuon` + `Adam-mini`-style hybrid scaling.
+- Full analytic `R` / MeasureTheory formalization of the Bessel integral identity (beyond the algebraic/differential core in `CasimirBessel.lean`).
+

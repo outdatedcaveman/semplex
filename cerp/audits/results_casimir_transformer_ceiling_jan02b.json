@@ -1,0 +1,69 @@
+{
+  "deep_resmlp": {
+    "muon": {
+      "tuned_lr": 0.32,
+      "hit_grid_ceiling": false,
+      "hit_rate": 1.0,
+      "steps_mean": 27.2,
+      "steps_std": 1.9390719429665315,
+      "wall_ms_mean": 316.30384002346545,
+      "test_mse_mean": 0.25915329846980584,
+      "test_mse_std": 0.023875222267433376,
+      "c_drift_mean": 1.5717955107386614,
+      "state_floats": 7392
+    },
+    "casimir_muon": {
+      "tuned_lr": 0.16,
+      "hit_grid_ceiling": false,
+      "hit_rate": 1.0,
+      "steps_mean": 21.4,
+      "steps_std": 1.4966629547095764,
+      "wall_ms_mean": 274.0300400182605,
+      "test_mse_mean": 0.3360182720341009,
+      "test_mse_std": 0.026008585487658224,
+      "c_drift_mean": 0.6204688855691319,
+      "state_floats": 7392
+    }
+  },
+  "small_transformer": {
+    "muon": {
+      "tuned_lr": 0.64,
+      "hit_grid_ceiling": false,
+      "hit_rate": 1.0,
+      "steps_mean": 14.8,
+      "steps_std": 0.7483314773547882,
+      "wall_ms_mean": 983.7108200415969,
+      "val_loss_mean": 1.0898224368482257,
+      "val_loss_std": 0.08999592437273675,
+      "c_drift_mean": 2.1030649888532396,
+      "state_floats": 9816,
+      "val_ppl_mean": 2.985428070010944
+    },
+    "casimir_muon": {
+      "tuned_lr": 0.32,
+      "hit_grid_ceiling": false,
+      "hit_rate": 1.0,
+      "steps_mean": 13.2,
+      "steps_std": 0.7483314773547882,
+      "wall_ms_mean": 955.5563799804077,
+      "val_loss_mean": 1.1036572357221097,
+      "val_loss_std": 0.056265992742576855,
+      "c_drift_mean": 0.7583533226919583,
+      "state_floats": 9816,
+      "val_ppl_mean": 3.0198769009182724
+    },
+    "casimir_rms": {
+      "tuned_lr": 0.16,
+      "hit_grid_ceiling": false,
+      "hit_rate": 1.0,
+      "steps_mean": 94.4,
+      "steps_std": 3.1999999999999997,
+      "wall_ms_mean": 5237.593080010265,
+      "val_loss_mean": 1.1089262987534385,
+      "val_loss_std": 0.1619137968075226,
+      "c_drift_mean": 0.5057611307607678,
+      "state_floats": 217,
+      "val_ppl_mean": 3.0722244343585294
+    }
+  }
+}
